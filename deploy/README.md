@@ -36,6 +36,21 @@ Dockerfile 的默认基础镜像已锁定官方 `19.0-20261112` 对应 digest；
 
 ## 当前测试上线方式：暂不绑定域名
 
+### 新测试域名入口
+
+用户于 2026-11-22 指定测试域名为 `test.pioneiroleandro.com`，不再使用此前拟定的 `sys-test.pioneiroleandro.com`。
+新的测试 HTTPS 入口采用 `edge/compose.test-tls.yaml` 和 `edge/nginx.test-tls.conf`；现有 IP:8019 入口保持可用，不启动原双环境入口。
+证书由服务器 Certbot 管理，首次可在空闲 80 端口使用 standalone 验证；TLS 入口启动后将续期改为 webroot `/srv/pengzhan/test/acme`。
+续期成功调用 `bash /opt/pengzhan/test/deploy/edge/reload-test-tls.sh` 检查并重载测试 Nginx。须实际通过续期 dry-run，不能仅凭安装 Certbot 宣称续期可用。
+证书及私钥不提交 Git；Nginx 只读挂载该测试域名的 live/archive 目录。无需重新初始化数据库或更改其连接配置。
+
+```bash
+docker compose --env-file /srv/pengzhan/test/edge.env \
+  -f /opt/pengzhan/test/deploy/edge/compose.test-tls.yaml up -d
+```
+
+以下保留 IP 测试入口操作说明。
+
 2026-11-22 用户决定先不绑定域名，测试入口使用 `http://122.8.133.105:8019`。
 仅启动测试应用栈及 `edge/compose.test-http.yaml`，后者使用 `edge/nginx.test-http.conf`，不引用正式服务、正式证书，也不占用主机 80/443。
 入口仅接受服务器 IP 的 Host，数据库管理页面返回 404，其他 Host 不提供服务。

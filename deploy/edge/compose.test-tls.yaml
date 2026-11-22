@@ -1,0 +1,45 @@
+# 独立测试域名入口，保留既有 IP:8019 入口，不创建正式服务。
+name: pengzhan-test-tls
+services:
+  nginx:
+    image: ${NGINX_IMAGE:?Set the verified Nginx image ID or digest}
+    pull_policy: never
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - type: bind
+        source: ./nginx.test-tls.conf
+        target: /etc/nginx/nginx.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /etc/letsencrypt/live/test.pioneiroleandro.com
+        target: /etc/letsencrypt/live/test.pioneiroleandro.com
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /etc/letsencrypt/archive/test.pioneiroleandro.com
+        target: /etc/letsencrypt/archive/test.pioneiroleandro.com
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/pengzhan/test/acme
+        target: /var/www/acme
+        read_only: true
+        bind:
+          create_host_path: false
+    networks: [edge]
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+networks:
+  edge:
+    external: true
+    name: pengzhan-edge
