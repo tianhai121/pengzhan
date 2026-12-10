@@ -6,14 +6,14 @@ class ir_ui_menu(models.Model):
 
     @api.model
     def search(self, args, offset=0, limit=None, order=None):
-        """菜单限制使用服务端已验证公司，不依赖可伪造的 cookie。"""
+        """按当前公司过滤菜单；整数菜单 ID 转为记录集后求差，再执行分页。"""
         ids = super(ir_ui_menu, self).search(args, offset=0, limit=None, order=order)
         user = self.env.user
         cids = self.env.company.id
         for menu_id in user.access_management_ids.filtered(
             lambda line: line.active and cids in line.company_ids.ids
         ).mapped('hide_menu_ids.menu_id'):
-            ids -= menu_id
+            ids -= self.browse(menu_id)
         if offset:
             ids = ids[offset:]
         if limit:
