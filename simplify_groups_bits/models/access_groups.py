@@ -27,3 +27,17 @@ class access_group(models.Model):
             rec.onchange_access_group_ids()
             # rec.user_ids = rec.access_group_ids.mapped('user_ids')
         return res
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        """权限组通过接口建立关联后同步成员，与页面修改保持一致。"""
+        records = super().create(vals_list)
+        records.access_management_ids.onchange_access_group_ids()
+        return records
+
+    def unlink(self):
+        """删除权限组后按剩余组重算成员，避免残留用户限制。"""
+        packs = self.access_management_ids
+        result = super().unlink()
+        packs.onchange_access_group_ids()
+        return result

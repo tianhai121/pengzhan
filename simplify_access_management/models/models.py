@@ -10,13 +10,14 @@ class BaseModel(models.AbstractModel):
 
     @api.model
     def get_views(self, views, options=None):
+        # 权限查询只解析模型 ID，避免普通用户关联搜索 ir.model 时触发技术模型 ACL。
         res = super().get_views(views, options)
         form_toolbar = res['views'].get('form', {}).get('toolbar') or False
         tree_toolbar = res['views'].get('list', {}).get('toolbar') or False
         remove_action = self.env['remove.action'].search(
             [('access_management_id.company_ids', 'in', self.env.company.id),
              ('access_management_id', 'in', self.env.user.access_management_ids.ids),
-             ('model_id.model', '=', self._name)])
+             ('model_id', '=', self.env['ir.model']._get_id(self._name) or 0)])
         if form_toolbar or tree_toolbar:
             remove_server_action = remove_action.mapped('server_action_ids.action_id').ids
             remove_print_action = remove_action.mapped('report_action_ids.action_id').ids
@@ -47,11 +48,12 @@ class BaseModel(models.AbstractModel):
 
     @api.model
     def load_views(self, views, options=None):
+        # 权限查询只解析模型 ID，避免普通用户关联搜索 ir.model 时触发技术模型 ACL。
         actions_and_prints = []
         for access in self.env['remove.action'].search([('access_management_id.company_ids', 'in', self.env.company.id),
                                                         ('access_management_id', 'in',
                                                          self.env.user.access_management_ids.ids),
-                                                        ('model_id.model', '=', self._name)]):
+                                                        ('model_id', '=', self.env['ir.model']._get_id(self._name) or 0)]):
             actions_and_prints = actions_and_prints + access.mapped('report_action_ids.action_id').ids
             actions_and_prints = actions_and_prints + access.mapped('server_action_ids.action_id').ids
             for view_data in access.view_data_ids:
@@ -79,6 +81,7 @@ class BaseModel(models.AbstractModel):
 
     @api.model
     def _get_view(self, view_id=None, view_type='form', **options):
+        # 权限查询只解析模型 ID，避免普通用户关联搜索 ir.model 时触发技术模型 ACL。
         arch, view = super()._get_view(view_id, view_type, **options)
         access_management_obj = self.env['access.management']
         # cids = request.httprequest.cookies.get('cids') and request.httprequest.cookies.get('cids').split(',')[0] or request.env.company.id
@@ -89,13 +92,13 @@ class BaseModel(models.AbstractModel):
         access_recs = self.env['access.domain.ah'].search(
             [('access_management_id.company_ids', 'in', self.env.company.id),
              ('access_management_id.user_ids', 'in', self.env.user.id), ('access_management_id.active', '=', True),
-             ('model_id.model', '=', self._name)])
+             ('model_id', '=', self.env['ir.model']._get_id(self._name) or 0)])
 
         access_model_recs = self.env['remove.action'].search(
             [('access_management_id.company_ids', 'in', self.env.company.id),
              ('access_management_id.user_ids', 'in', self.env.user.id),
              ('access_management_id.active', '=', True),
-             ('model_id.model', '=', self._name)])
+             ('model_id', '=', self.env['ir.model']._get_id(self._name) or 0)])
         if view_type == 'form':
             access_management_id = access_management_obj.search([('company_ids', 'in', self.env.company.id),
                                                                  ('active', '=', True),
@@ -109,7 +112,7 @@ class BaseModel(models.AbstractModel):
                 if self.env['hide.chatter'].search([('access_management_id.company_ids', 'in', self.env.company.id),
                                                     ('access_management_id.active', '=', True),
                                                     ('access_management_id.user_ids', 'in', self.env.user.id),
-                                                    ('model_id.model', '=', self._name),
+                                                    ('model_id', '=', self.env['ir.model']._get_id(self._name) or 0),
                                                     ('hide_chatter', '=', True)],
                                                    limit=1):
 

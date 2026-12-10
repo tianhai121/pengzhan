@@ -11,6 +11,7 @@ class access_management(models.Model):
     field_conditional_access_ids = fields.One2many('field.conditional.access', 'access_management_id', 'Field Conditional Access')
     
     def is_custom_filter_and_group_available(self, model):
+        # 权限查询只解析模型 ID，避免普通用户关联搜索 ir.model 时触发技术模型 ACL。
         result = {'filter': False, 'group': False}
         if self.search([('user_ids', 'in', self.env.user.id), ('company_ids', 'in', self.env.company.id), ('active', '=', True),('hide_custom_filter','=',True)]):
             result['filter'] = True
@@ -19,7 +20,7 @@ class access_management(models.Model):
             if self.env['hide.filters.groups'].search([('access_management_id.active', '=', True),
                                                  ('access_management_id.user_ids', 'in', self.env.user.id), 
                                                  ('access_management_id.company_ids', 'in', self.env.company.id),
-                                                 ('model_id.model', '=', model),
+                                                 ('model_id', '=', self.env['ir.model']._get_id(model) or 0),
                                                  ('restrict_custom_filter', '=', True)]):
                 result['filter'] = True
             else:
@@ -32,7 +33,7 @@ class access_management(models.Model):
             if self.env['hide.filters.groups'].search([('access_management_id.active', '=', True),
                                                  ('access_management_id.user_ids', 'in', self.env.user.id), 
                                                  ('access_management_id.company_ids', 'in', self.env.company.id),
-                                                 ('model_id.model', '=', model),
+                                                 ('model_id', '=', self.env['ir.model']._get_id(model) or 0),
                                                  ('restrict_custom_group', '=', True)]):
                 result['group'] = True
             else:

@@ -119,6 +119,7 @@ def set_env_user_and_company(self,domain_tuple,model):
                     value[zero_index] = self.env.company.id
 
 def _postprocess_tag_field(self, node, name_manager, node_info):
+    # 权限查询只解析模型 ID，避免普通用户关联搜索 ir.model 时触发技术模型 ACL。
     super(ir_ui_view,self)._postprocess_tag_field(node, name_manager, node_info)
     try:
         hide_field_obj = self.env['hide.field'].sudo()
@@ -128,7 +129,7 @@ def _postprocess_tag_field(self, node, name_manager, node_info):
             
             for hide_field in hide_field_obj.search(
                     [('access_management_id.company_ids', 'in', self.env.company.id),
-                        ('model_id.model', '=', name_manager.model._name), ('access_management_id.active', '=', True),
+                        ('model_id', '=', self.env['ir.model']._get_id(name_manager.model._name) or 0), ('access_management_id.active', '=', True),
                         ('access_management_id.user_ids', 'in', self._uid)]):
                 for field_id in hide_field.field_id:
                     if (node.tag == 'field' and node.get('name') == field_id.name) or (
@@ -179,7 +180,7 @@ def _postprocess_tag_field(self, node, name_manager, node_info):
                             node_info['required'] = True
                             node.set('required', '1')
             
-            for field_conditional in field_conditional_obj.search([('access_management_id.company_ids','in',self.env.company.id),('model_id.model','=',name_manager.model._name),('access_management_id.active','=',True),('access_management_id.user_ids','in',self._uid)]):
+            for field_conditional in field_conditional_obj.search([('access_management_id.company_ids','in',self.env.company.id),('model_id', '=', self.env['ir.model']._get_id(name_manager.model._name) or 0),('access_management_id.active','=',True),('access_management_id.user_ids','in',self._uid)]):
                 
                 if (node.tag == 'field' and node.get('name') == field_conditional.attrs_field_id.name and node_info.get('view_type') != 'search'):
                         
@@ -261,19 +262,20 @@ def _postprocess_tag_field(self, node, name_manager, node_info):
         pass
 
 def _postprocess_tag_label(self, node, name_manager, node_info):
+    # 权限查询只解析模型 ID，避免普通用户关联搜索 ir.model 时触发技术模型 ACL。
     postprocessor = getattr(super(ir_ui_view, self), '_postprocess_tag_label', False)
     hide_field_obj = self.env['hide.field'].sudo()
     field_conditional_obj = self.env['field.conditional.access'].sudo()
     if postprocessor:
         super(ir_ui_view, self)._postprocess_tag_label(node, name_manager, node_info)
         if node.get('for'):
-            for hide_field in hide_field_obj.search([('access_management_id.company_ids','in',self.env.company.id),('model_id.model','=',name_manager.model._name),('access_management_id.active','=',True),('access_management_id.user_ids','in',self._uid)]):
+            for hide_field in hide_field_obj.search([('access_management_id.company_ids','in',self.env.company.id),('model_id', '=', self.env['ir.model']._get_id(name_manager.model._name) or 0),('access_management_id.active','=',True),('access_management_id.user_ids','in',self._uid)]):
                 for field_id in hide_field.field_id:
                     if node.get('for') == field_id.name and node.get('string') == field_id.field_description:
                         node_info['modifiers']['invisible'] = True
                         node.set('invisible', '1')
 
-            for field_conditional in field_conditional_obj.search([('access_management_id.company_ids','in',self.env.company.id),('model_id.model','=',name_manager.model._name),('access_management_id.active','=',True),('access_management_id.user_ids','in',self._uid)]):
+            for field_conditional in field_conditional_obj.search([('access_management_id.company_ids','in',self.env.company.id),('model_id', '=', self.env['ir.model']._get_id(name_manager.model._name) or 0),('access_management_id.active','=',True),('access_management_id.user_ids','in',self._uid)]):
                 
                 if node.get('for') == field_conditional.attrs_field_id.name and node.get('string') == field_conditional.attrs_field_id.field_description:
                     if field_conditional.apply_attrs and field_conditional.field_attrs:

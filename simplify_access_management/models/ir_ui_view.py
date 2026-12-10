@@ -8,6 +8,7 @@ class ir_ui_view(models.Model):
     _inherit = 'ir.ui.view'
 
     def _postprocess_tag_field(self, node, name_manager, node_info):
+        # 权限查询只解析模型 ID，避免普通用户关联搜索 ir.model 时触发技术模型 ACL。
         super()._postprocess_tag_field(node, name_manager, node_info)
         try:
             hide_field_obj = self.env['hide.field'].sudo()
@@ -15,8 +16,8 @@ class ir_ui_view(models.Model):
             if node.tag == 'field' or node.tag == 'label':
                 for hide_field in hide_field_obj.search(
                         [('access_management_id.company_ids', 'in', self.env.company.id),
-                         ('model_id.model', '=', name_manager.model._name), ('access_management_id.active', '=', True),
-                         ('access_management_id.user_ids', 'in', request.env.uid)]):
+                         ('model_id', '=', self.env['ir.model']._get_id(name_manager.model._name) or 0), ('access_management_id.active', '=', True),
+                         ('access_management_id.user_ids', 'in', self.env.uid)]):
                     for field_id in hide_field.field_id:
                         # print(node.get('name'), '\n')
                         if (node.tag == 'field' and node.get('name') == field_id.name) or (
@@ -66,6 +67,7 @@ class ir_ui_view(models.Model):
 
     def _postprocess_tag_button(self, node, name_manager, node_info):
         # Hide Any Button
+        # 权限查询只解析模型 ID，避免普通用户关联搜索 ir.model 时触发技术模型 ACL。
         postprocessor = getattr(super(ir_ui_view, self), '_postprocess_tag_button', False)
         if postprocessor:
             super(ir_ui_view, self)._postprocess_tag_button(node, name_manager, node_info)
@@ -74,8 +76,8 @@ class ir_ui_view(models.Model):
         hide_button_obj = self.env['hide.view.nodes']
         hide_button_ids = hide_button_obj.sudo().search(
             [('access_management_id.company_ids', 'in', self.env.company.id),
-             ('model_id.model', '=', name_manager.model._name), ('access_management_id.active', '=', True),
-             ('access_management_id.user_ids', 'in', request.env.uid)])
+             ('model_id', '=', self.env['ir.model']._get_id(name_manager.model._name) or 0), ('access_management_id.active', '=', True),
+             ('access_management_id.user_ids', 'in', self.env.uid)])
 
         # Filtered with same env user and current model
         btn_store_model_nodes_ids = hide_button_ids.mapped('btn_store_model_nodes_ids')
@@ -101,6 +103,7 @@ class ir_ui_view(models.Model):
 
     def _postprocess_tag_page(self, node, name_manager, node_info):
         # Hide Any Notebook Page
+        # 权限查询只解析模型 ID，避免普通用户关联搜索 ir.model 时触发技术模型 ACL。
         postprocessor = getattr(super(ir_ui_view, self), '_postprocess_tag_page', False)
         if postprocessor:
             super(ir_ui_view, self)._postprocess_tag_page(node, name_manager, node_info)
@@ -108,9 +111,9 @@ class ir_ui_view(models.Model):
         hide = None
         hide_tab_obj = self.env['hide.view.nodes']
         hide_tab_ids = hide_tab_obj.sudo().search([('access_management_id.company_ids', 'in', self.env.company.id),
-                                                   ('model_id.model', '=', name_manager.model._name),
+                                                   ('model_id', '=', self.env['ir.model']._get_id(name_manager.model._name) or 0),
                                                    ('access_management_id.active', '=', True),
-                                                   ('access_management_id.user_ids', 'in', request.env.uid)])
+                                                   ('access_management_id.user_ids', 'in', self.env.uid)])
         # translation_obj = self.env['ir.translation']
         # Filtered with same env user and current model
         page_store_model_nodes_ids = hide_tab_ids.mapped('page_store_model_nodes_ids')
@@ -143,6 +146,7 @@ class ir_ui_view(models.Model):
 
     def _postprocess_tag_a(self, node, name_manager, node_info):
         # Hide Any Notebook Page
+        # 权限查询只解析模型 ID，避免普通用户关联搜索 ir.model 时触发技术模型 ACL。
         postprocessor = getattr(super(ir_ui_view, self), '_postprocess_tag_a', False)
         if postprocessor:
             super(ir_ui_view, self)._postprocess_tag_page(node, name_manager, node_info)
@@ -150,9 +154,9 @@ class ir_ui_view(models.Model):
         hide = None
         hide_tab_obj = self.env['hide.view.nodes']
         hide_tab_ids = hide_tab_obj.sudo().search([('access_management_id.company_ids', 'in', self.env.company.id),
-                                                   ('model_id.model', '=', name_manager.model._name),
+                                                   ('model_id', '=', self.env['ir.model']._get_id(name_manager.model._name) or 0),
                                                    ('access_management_id.active', '=', True),
-                                                   ('access_management_id.user_ids', 'in', request.env.uid)])
+                                                   ('access_management_id.user_ids', 'in', self.env.uid)])
         # translation_obj = self.env['ir.translation']
         # Filtered with same env user and current model
         link_store_model_nodes_ids = hide_tab_ids.mapped('link_store_model_nodes_ids')
@@ -182,6 +186,7 @@ class ir_ui_view(models.Model):
 
     def _postprocess_tag_div(self, node, name_manager, node_info):
         # Hide Any Notebook Page
+        # 权限查询只解析模型 ID，避免普通用户关联搜索 ir.model 时触发技术模型 ACL。
         postprocessor = getattr(super(ir_ui_view, self), '_postprocess_tag_div', False)
         if postprocessor:
             super(ir_ui_view, self)._postprocess_tag_page(node, name_manager, node_info)
@@ -190,9 +195,9 @@ class ir_ui_view(models.Model):
 
         if name_manager.model._name == 'res.config.settings' and node.tag == 'app' and node.get('string'):
             for setting_tab in hide_button_obj.search([('access_management_id.company_ids', 'in', self.env.company.id),
-                                                       ('model_id.model', '=', name_manager.model._name),
+                                                       ('model_id', '=', self.env['ir.model']._get_id(name_manager.model._name) or 0),
                                                        ('access_management_id.active', '=', True),
-                                                       ('access_management_id.user_ids', 'in', request.env.uid)]).mapped(
+                                                       ('access_management_id.user_ids', 'in', self.env.uid)]).mapped(
                 'page_store_model_nodes_ids'):
                 attribute_string = setting_tab.attribute_string
                 if setting_tab.lang_code != self.env.lang:
@@ -210,6 +215,7 @@ class ir_ui_view(models.Model):
 
     def _postprocess_tag_filter(self, node, name_manager, node_info):
         # Hide Any Notebook Page
+        # 权限查询只解析模型 ID，避免普通用户关联搜索 ir.model 时触发技术模型 ACL。
         postprocessor = getattr(super(ir_ui_view, self), '_postprocess_tag_filter', False)
         if postprocessor:
             super(ir_ui_view, self)._postprocess_tag_page(node, name_manager, node_info)
@@ -217,8 +223,8 @@ class ir_ui_view(models.Model):
         if node.tag == 'filter' or node.tag == 'group':
             hide_filter_group_obj = self.env['hide.filters.groups'].sudo().search(
                 [('access_management_id.company_ids', 'in', self.env.company.id),
-                 ('model_id.model', '=', name_manager.model._name), ('access_management_id.active', '=', True),
-                 ('access_management_id.user_ids', 'in', request.env.uid)])
+                 ('model_id', '=', self.env['ir.model']._get_id(name_manager.model._name) or 0), ('access_management_id.active', '=', True),
+                 ('access_management_id.user_ids', 'in', self.env.uid)])
 
             for hide_field_obj in hide_filter_group_obj:
                 for hide_filter in hide_field_obj.filters_store_model_nodes_ids.mapped('attribute_name'):
@@ -264,12 +270,13 @@ class ir_ui_view(models.Model):
     #                             node_info['invisible'] = True
     #                             node.set('invisible', '1')
     def _postprocess_tag_label(self, node, name_manager, node_info):
+        # 权限查询只解析模型 ID，避免普通用户关联搜索 ir.model 时触发技术模型 ACL。
         postprocessor = getattr(super(ir_ui_view, self), '_postprocess_tag_label', False)
         hide_field_obj = self.env['hide.field'].sudo()
         if postprocessor:
             super(ir_ui_view, self)._postprocess_tag_label(node, name_manager, node_info)
             if node.get('for'):
-                for hide_field in hide_field_obj.search([('access_management_id.company_ids','in',self.env.company.id),('model_id.model','=',name_manager.model._name),('access_management_id.active','=',True),('access_management_id.user_ids','in',request.env.uid)]):
+                for hide_field in hide_field_obj.search([('access_management_id.company_ids','in',self.env.company.id),('model_id', '=', self.env['ir.model']._get_id(name_manager.model._name) or 0),('access_management_id.active','=',True),('access_management_id.user_ids','in',self.env.uid)]):
                     for field_id in hide_field.field_id:
                         if node.get('for') == field_id.name and node.get('string') == field_id.field_description:
                             node_info['invisible'] = True

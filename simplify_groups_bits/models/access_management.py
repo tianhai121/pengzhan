@@ -27,3 +27,12 @@ class access_management(models.Model):
         if 'access_group_ids' in vals:
             self.onchange_access_group_ids()
         return result
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        """接口创建时同步已指定的权限组，避免仅页面 onchange 分配用户。"""
+        records = super().create(vals_list)
+        for record, values in zip(records, vals_list):
+            if 'access_group_ids' in values:
+                record.onchange_access_group_ids()
+        return records

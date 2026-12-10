@@ -125,13 +125,14 @@ class access_management(models.Model):
         return res
 
     def get_remove_options(self, model):
+        # 权限查询只解析模型 ID，避免普通用户关联搜索 ir.model 时触发技术模型 ACL。
         restrict_export = self.env['access.management'].search([('company_ids', 'in', self.env.company.id),
                                                                 ('active', '=', True),
                                                                 ('user_ids', 'in', self.env.user.id),
                                                                 ('hide_export', '=', True)], limit=1).id
         remove_action = self.env['remove.action'].sudo().search(
             [('access_management_id.company_ids', 'in', self.env.company.id),
-             ('access_management_id', 'in', self.env.user.access_management_ids.ids), ('model_id.model', '=', model)])
+             ('access_management_id', 'in', self.env.user.access_management_ids.ids), ('model_id', '=', self.env['ir.model']._get_id(model) or 0)])
         options = []
         added_export = False
 
@@ -151,6 +152,7 @@ class access_management(models.Model):
 
     @api.model
     def get_chatter_hide_details(self, user_id, company_id, model=False):
+        # 权限查询只解析模型 ID，避免普通用户关联搜索 ir.model 时触发技术模型 ACL。
         """只返回调用者当前公司的界面限制，不接受客户端指定其他身份。"""
         user_id, company_id = self.env.uid, self.env.company.id
         hide_send_mail = True
@@ -178,7 +180,7 @@ class access_management(models.Model):
             hide_ids = self.env['hide.chatter'].search([('access_management_id.company_ids', 'in', company_id),
                                                         ('access_management_id.active', '=', True),
                                                         ('access_management_id.user_ids', 'in', user_id),
-                                                        ('model_id.model', '=', model)])
+                                                        ('model_id', '=', self.env['ir.model']._get_id(model) or 0)])
 
             if hide_ids:
                 if hide_send_mail and hide_ids.filtered(lambda x: x.hide_send_mail):
@@ -197,6 +199,7 @@ class access_management(models.Model):
         }
 
     def is_spread_sheet_available(self, action_model, action_id):
+        # 权限查询只解析模型 ID，避免普通用户关联搜索 ir.model 时触发技术模型 ACL。
         """仅检查可读取的窗口动作，不能借任意模型参数提升读取权限。"""
         if action_model != 'ir.actions.act_window':
             return False
@@ -211,7 +214,7 @@ class access_management(models.Model):
             if self.env['remove.action'].search([('access_management_id.active', '=', True),
                                                  ('access_management_id.user_ids', 'in', self.env.user.id), 
                                                  ('access_management_id.company_ids', 'in', self.env.company.id),
-                                                 ('model_id.model', '=', model),
+                                                 ('model_id', '=', self.env['ir.model']._get_id(model) or 0),
                                                  ('restrict_spreadsheet', '=', True)]):
                 return True
 
@@ -223,6 +226,7 @@ class access_management(models.Model):
         return False
  
     def is_export_hide(self, model=False):
+        # 权限查询只解析模型 ID，避免普通用户关联搜索 ir.model 时触发技术模型 ACL。
         if self.search([('user_ids', 'in', self.env.user.id), ('company_ids', 'in', self.env.company.id), ('active', '=', True), ('hide_export','=',True)]):
             return True
 
@@ -230,19 +234,20 @@ class access_management(models.Model):
             if self.env['remove.action'].search([('access_management_id.active', '=', True),
                                                  ('access_management_id.user_ids', 'in', self.env.user.id), 
                                                  ('access_management_id.company_ids', 'in', self.env.company.id),
-                                                 ('model_id.model', '=', model),
+                                                 ('model_id', '=', self.env['ir.model']._get_id(model) or 0),
                                                  ('restrict_export', '=', True)]):
                 return True
 
         return False
 
     def get_hidden_field(self, model=False):
+        # 权限查询只解析模型 ID，避免普通用户关联搜索 ir.model 时触发技术模型 ACL。
         if model:
             hidden_fields = []
             hide_field_obj = self.env['hide.field'].sudo()
             for hide_field in hide_field_obj.search(
                         [('access_management_id.company_ids', 'in', self.env.company.id),
-                         ('model_id.model', '=', model), ('access_management_id.active', '=', True),
+                         ('model_id', '=', self.env['ir.model']._get_id(model) or 0), ('access_management_id.active', '=', True),
                          ('access_management_id.user_ids', 'in', self._uid), ('invisible', '=', True)]):
                 for field in hide_field.field_id:
                     if field.name:

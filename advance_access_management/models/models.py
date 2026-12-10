@@ -11,6 +11,7 @@ from odoo.addons.simplify_access_management.models.models import BaseModel
 
 @api.model
 def _get_view(self, view_id=None, view_type='form', **options):
+    # 权限查询只解析模型 ID，避免普通用户关联搜索 ir.model 时触发技术模型 ACL。
     arch, view = super(BaseModel,self)._get_view(view_id, view_type, **options)
     access_management_obj = self.env['access.management']
     # cids = request.httprequest.cookies.get('cids') and request.httprequest.cookies.get('cids').split(',')[0] or request.env.company.id
@@ -21,13 +22,13 @@ def _get_view(self, view_id=None, view_type='form', **options):
     access_recs = self.env['access.domain.ah'].search(
         [('access_management_id.company_ids', 'in', self.env.company.id),
             ('access_management_id.user_ids', 'in', self.env.user.id), ('access_management_id.active', '=', True),
-            ('model_id.model', '=', self._name)])
+            ('model_id', '=', self.env['ir.model']._get_id(self._name) or 0)])
 
     access_model_recs = self.env['remove.action'].search(
         [('access_management_id.company_ids', 'in', self.env.company.id),
             ('access_management_id.user_ids', 'in', self.env.user.id),
             ('access_management_id.active', '=', True),
-            ('model_id.model', '=', self._name)])
+            ('model_id', '=', self.env['ir.model']._get_id(self._name) or 0)])
     if view_type == 'form':
         access_management_id = access_management_obj.search([('company_ids', 'in', self.env.company.id),
                                                                 ('active', '=', True),
@@ -41,7 +42,7 @@ def _get_view(self, view_id=None, view_type='form', **options):
             if self.env['hide.chatter'].search([('access_management_id.company_ids', 'in', self.env.company.id),
                                                 ('access_management_id.active', '=', True),
                                                 ('access_management_id.user_ids', 'in', self.env.user.id),
-                                                ('model_id.model', '=', self._name),
+                                                ('model_id', '=', self.env['ir.model']._get_id(self._name) or 0),
                                                 ('hide_chatter', '=', True)],
                                                 limit=1):
 
