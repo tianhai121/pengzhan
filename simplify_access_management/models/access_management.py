@@ -199,13 +199,14 @@ class access_management(models.Model):
         }
 
     def is_spread_sheet_available(self, action_model, action_id):
-        # 权限查询只解析模型 ID，避免普通用户关联搜索 ir.model 时触发技术模型 ACL。
-        """仅检查可读取的窗口动作，不能借任意模型参数提升读取权限。"""
-        if action_model != 'ir.actions.act_window':
+        """仅受控读取窗口动作的模型名，再按调用者本人规则判断按钮限制。"""
+        if action_model != 'ir.actions.act_window' or type(action_id) is not int or action_id <= 0:
             return False
-        action = self.env[action_model].browse(action_id)
-        action.check_access_rights('read')
-        action.check_access_rule('read')
+        # 与原生动作加载器一致：普通用户不能直接读取技术动作模型。
+        # 提权仅限固定模型的 res_model 元数据，不执行动作、不提权读取权限配置或业务数据。
+        action = self.env['ir.actions.act_window'].sudo().browse(action_id).exists()
+        if not action:
+            return False
         model = action.res_model
         if self.search([('user_ids', 'in', self.env.user.id), ('company_ids', 'in', self.env.company.id), ('active', '=', True),('hide_spreadsheet','=',True)]):
             return True

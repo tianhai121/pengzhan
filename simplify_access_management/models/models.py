@@ -9,6 +9,12 @@ class BaseModel(models.AbstractModel):
     _inherit = 'base'
 
     @api.model
+    def _get_view_cache_key(self, view_id=None, view_type='form', **options):
+        """动态视图依赖用户及公司，保留原生键并隔离各身份和公司上下文。"""
+        key = super()._get_view_cache_key(view_id, view_type, **options)
+        return key + (self.env.uid, self.env.su, self.env.company.id, tuple(self.env.companies.ids))
+
+    @api.model
     def get_views(self, views, options=None):
         # 权限查询只解析模型 ID，避免普通用户关联搜索 ir.model 时触发技术模型 ACL。
         res = super().get_views(views, options)
@@ -339,7 +345,7 @@ class BaseModel(models.AbstractModel):
         return result
 
     def _clear_access_security_cache(self):
-        """规则、用户、组或门店变更时统一失效权限缓存。"""
+        """规则或身份变更同时失效权限和视图模板，并沿用原生跨进程失效通知。"""
         from .ir_rule import SECURITY_MODELS
         if self._name in SECURITY_MODELS or self._name in {'res.users', 'res.groups', 'pos.config'}:
-            self.env.registry.clear_cache()
+            self.env.registry.clear_cache('default', 'templates')
