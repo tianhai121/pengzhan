@@ -3,7 +3,7 @@
 {
     'name': 'Angola - Accounting',
     'countries': ['ao'],
-    'version': '17.0.1.0.0',
+    'version': '17.0.1.1.0',
     'author': 'Paulo Matos',
     'website': 'https://github.com/batalhadematos',
     'category': 'Accounting/Localizations/Account Charts',
@@ -15,6 +15,7 @@ This is the module to manage the accounting chart for Angola in Odoo 17.
     'images': ['static/description/module_image.png'],
     'depends': [
         'account',
+        'stock_account',
     ],
     
     'data': [

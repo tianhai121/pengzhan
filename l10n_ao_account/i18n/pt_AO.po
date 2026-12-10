@@ -1,0 +1,19 @@
+msgid ""
+msgstr ""
+"Language: pt_AO\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: l10n_ao_account
+#. odoo-python
+#: code:addons/l10n_ao_account/models/template_ao.py:0
+#, python-format
+msgid "Cannot fill inventory defaults for %(company)s: account %(account)s is missing or invalid."
+msgstr "Não foi possível preencher as contas de inventário de %(company)s: a conta %(account)s não existe ou é inválida."
+
+#. module: l10n_ao_account
+#. odoo-python
+#: code:addons/l10n_ao_account/models/template_ao.py:0
+#, python-format
+msgid "Cannot fill inventory defaults for %(company)s: valuation and input/output accounts must differ."
+msgstr "Não foi possível preencher as contas de inventário de %(company)s: a conta de valorização deve ser diferente das contas de entrada e saída."

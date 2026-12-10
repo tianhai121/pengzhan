@@ -1,6 +1,18 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
+import csv
+
 from odoo import models, Command, fields, api, _
 from odoo.addons.account.models.chart_template import template
+from odoo.exceptions import UserError
+from odoo.tools import file_open
+
+
+# 商品转售的库存资产、入库暂记及出库成本过渡科目；不改变费用科目。
+AO_STOCK_ACCOUNTS = {
+    'property_stock_valuation_account_id': ('ao_2611', 'asset_current'),
+    'property_stock_account_input_categ_id': ('ao_3281', 'liability_current'),
+    'property_stock_account_output_categ_id': ('ao_2612', 'asset_current'),
+}
 
 
 class AccountChartTemplate(models.AbstractModel):
@@ -8,13 +20,84 @@ class AccountChartTemplate(models.AbstractModel):
     
     @template('ao')
     def _get_ao_template_data(self):
+        """为新初始化的安哥拉公司提供科目默认值，包括商品库存的三个科目。"""
         return {
             'code_digits': '1',
             'property_account_receivable_id': 'ao_31121001',
             'property_account_payable_id': 'ao_32121001',
             'property_account_expense_categ_id': 'ao_212111',
             'property_account_income_categ_id': 'ao_6111',
+            **{field: values[0] for field, values in AO_STOCK_ACCOUNTS.items()},
         }
+
+    @api.model
+    def _fill_ao_stock_account_defaults(self):
+        """升级时仅补齐安哥拉公司的空默认值，保留类别覆盖及已配置科目。"""
+        for company in self.env['res.company'].search([('chart_template', '=', 'ao')]):
+            properties = self.env['ir.property'].with_company(company)
+            current = {
+                field: properties._get(field, 'product.category')
+                for field in AO_STOCK_ACCOUNTS
+            }
+            missing = {}
+            for field, (xmlid, account_type) in AO_STOCK_ACCOUNTS.items():
+                if current[field]:
+                    continue
+                # 使用公司独立的外部 ID，不按名称猜测，不借用其他公司的科目。
+                account = self.env.ref('account.%s_%s' % (company.id, xmlid),
+                                       raise_if_not_found=False)
+                if (not account or account._name != 'account.account'
+                        or account.company_id != company or account.deprecated
+                        or account.account_type != account_type):
+                    raise UserError(_(
+                        'Cannot fill inventory defaults for %(company)s: account %(account)s is missing or invalid.',
+                        company=company.display_name, account=xmlid,
+                    ))
+                missing[field] = account
+            if not missing:
+                continue
+            resolved = {**current, **missing}
+            valuation = resolved['property_stock_valuation_account_id']
+            if valuation in (
+                resolved['property_stock_account_input_categ_id'],
+                resolved['property_stock_account_output_categ_id'],
+            ):
+                raise UserError(_(
+                    'Cannot fill inventory defaults for %(company)s: valuation and input/output accounts must differ.',
+                    company=company.display_name,
+                ))
+            for field, account in missing.items():
+                properties._set_default(field, 'product.category', account.id, company=company)
+
+    @api.model
+    def _fill_ao_account_name_translations(self):
+        """补齐现有科目及分组的中葡译名，仅替换原始名称或缺失译文。"""
+        languages = [code for code, _name in self.env['res.lang'].get_installed()
+                     if code == 'zh_CN' or code.startswith('pt_')]
+        if not languages:
+            return
+        companies = self.env['res.company'].search([('chart_template', '=', 'ao')])
+        for model in ('account.account', 'account.group'):
+            path = 'l10n_ao_account/data/template/%s-ao.csv' % model
+            with file_open(path, 'r') as stream:
+                for row in csv.DictReader(stream):
+                    for company in companies:
+                        record = self.env.ref('account.%s_%s' % (company.id, row['id']),
+                                              raise_if_not_found=False)
+                        if not record or record._name != model or record.company_id != company:
+                            continue
+                        stored = record._fields['name']._get_stored_translations(record)
+                        # 用户改过科目原名时不套用模板译文，避免把自定义名称翻译成旧含义。
+                        if not stored or stored.get('en_US') != row['name']:
+                            continue
+                        values = {}
+                        for lang in languages:
+                            translated = row.get('name@zh_CN' if lang == 'zh_CN' else 'name@pt')
+                            if (translated and stored.get(lang) in (None, row['name'])
+                                    and stored.get(lang) != translated):
+                                values[lang] = translated
+                        if values:
+                            record.update_field_translations('name', values)
     
     
     @template('ao', 'account.journal')
