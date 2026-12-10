@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="PartnerListScreen" t-inherit="point_of_sale.PartnerListScreen" t-inherit-mode="extension">
+        <xpath expr="//div[@class='button highlight btn btn-lg btn-primary']" position="attributes">
+            <attribute name="t-if">state.detailIsShown &amp;&amp; access.isSaveAvailable</attribute>
+        </xpath>
+        <xpath expr="//button[hasclass('new-customer')]" position="attributes">
+            <attribute name="t-if">!state.detailIsShown &amp;&amp; access.isCreateAvailable</attribute>
+        </xpath>
+        <xpath expr="//PartnerLine" position="replace">   
+            <t t-if="!access.show_salesperson_customers">
+                <t t-if="pos.cashier">
+                    <t t-set="env_user_id" t-value="pos.cashier.user_id"/>
+                </t>
+                <t t-else="">
+                    <t t-set="env_user_id" t-value="pos.user.id"/>
+                </t>
+                <t t-if="partner.user_id &amp;&amp; partner.user_id[0] == env_user_id">
+                    <PartnerLine partner="partner"
+                                 selectedPartner="state.selectedPartner"
+                                 detailIsShown="state.detailIsShown"
+                                 isBalanceDisplayed="isBalanceDisplayed"
+                                 onClickEdit.bind="editPartner"
+                                 onClickPartner.bind="clickPartner"/>
+                </t> 
+            </t>
+            <t t-else="">
+                <PartnerLine partner="partner"
+                             selectedPartner="state.selectedPartner"
+                             detailIsShown="state.detailIsShown"
+                             isBalanceDisplayed="isBalanceDisplayed"
+                             onClickEdit.bind="editPartner"
+                             onClickPartner.bind="clickPartner"/>
+            </t> 
+        </xpath>
+    </t>
+</templates>

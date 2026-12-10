@@ -1,0 +1,37 @@
+<odoo>
+  <record id="rule_security_own_access_management" model="ir.rule">
+    <field name="name">Access configuration: own records</field>
+    <field name="model_id" ref="model_access_management"/>
+    <field name="domain_force">[] if user.has_group('base.group_system') else [('user_ids', 'in', [user.id]), ('company_ids', 'in', company_ids), ('active', '=', True)]</field>
+  </record>
+  <record id="rule_security_own_access_domain_ah" model="ir.rule">
+    <field name="name">Access configuration: own records</field>
+    <field name="model_id" ref="model_access_domain_ah"/>
+    <field name="domain_force">[] if user.has_group('base.group_system') else [('access_management_id.user_ids', 'in', [user.id]), ('access_management_id.company_ids', 'in', company_ids), ('access_management_id.active', '=', True)]</field>
+  </record>
+  <record id="rule_security_own_remove_action" model="ir.rule">
+    <field name="name">Access configuration: own records</field>
+    <field name="model_id" ref="model_remove_action"/>
+    <field name="domain_force">[] if user.has_group('base.group_system') else [('access_management_id.user_ids', 'in', [user.id]), ('access_management_id.company_ids', 'in', company_ids), ('access_management_id.active', '=', True)]</field>
+  </record>
+  <record id="rule_security_own_hide_field" model="ir.rule">
+    <field name="name">Access configuration: own records</field>
+    <field name="model_id" ref="model_hide_field"/>
+    <field name="domain_force">[] if user.has_group('base.group_system') else [('access_management_id.user_ids', 'in', [user.id]), ('access_management_id.company_ids', 'in', company_ids), ('access_management_id.active', '=', True)]</field>
+  </record>
+  <record id="rule_security_own_hide_view_nodes" model="ir.rule">
+    <field name="name">Access configuration: own records</field>
+    <field name="model_id" ref="model_hide_view_nodes"/>
+    <field name="domain_force">[] if user.has_group('base.group_system') else [('access_management_id.user_ids', 'in', [user.id]), ('access_management_id.company_ids', 'in', company_ids), ('access_management_id.active', '=', True)]</field>
+  </record>
+  <record id="rule_security_own_hide_filters_groups" model="ir.rule">
+    <field name="name">Access configuration: own records</field>
+    <field name="model_id" ref="model_hide_filters_groups"/>
+    <field name="domain_force">[] if user.has_group('base.group_system') else [('access_management_id.user_ids', 'in', [user.id]), ('access_management_id.company_ids', 'in', company_ids), ('access_management_id.active', '=', True)]</field>
+  </record>
+  <record id="rule_security_own_hide_chatter" model="ir.rule">
+    <field name="name">Access configuration: own records</field>
+    <field name="model_id" ref="model_hide_chatter"/>
+    <field name="domain_force">[] if user.has_group('base.group_system') else [('access_management_id.user_ids', 'in', [user.id]), ('access_management_id.company_ids', 'in', company_ids), ('access_management_id.active', '=', True)]</field>
+  </record>
+</odoo>

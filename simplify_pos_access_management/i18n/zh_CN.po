@@ -1,0 +1,538 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* simplify_pos_access_management
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-07-12 07:28+0000\n"
+"PO-Revision-Date: 2024-07-12 07:28+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: simplify_pos_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_pos_access_management.pos_access_view_form
+msgid ""
+"<span style=\"font-weight: bold;\" class=\"text-danger\">Deactivate "
+"Rule</span>"
+msgstr "<span style=\"font-weight: bold;\" class=\"text-danger\">停用规则</span>"
+
+#. module: simplify_pos_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_pos_access_management.pos_access_view_form
+msgid "<span style=\"font-weight: bold;\" class=\"text-success\">Activate Rule</span>"
+msgstr "<span style=\"font-weight: bold;\" class=\"text-success\">启用规则</span>"
+
+#. module: simplify_pos_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_pos_access_management.pos_access_search_view
+msgid "Access Management"
+msgstr "访问管理"
+
+#. module: simplify_pos_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_pos_access_management.pos_access_view_form
+msgid "Action Access"
+msgstr "操作访问权限"
+
+#. module: simplify_pos_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_pos_access_management.pos_access_search_view
+msgid "All"
+msgstr "全部"
+
+#. module: simplify_pos_access_management
+#. odoo-javascript
+#: code:addons/simplify_pos_access_management/static/src/xml/NavbarAccessPatch.xml:0
+#, python-format
+msgid "Backend"
+msgstr "后台"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__show_salesperson_customers
+msgid "By selecting this, salesperson seen only their customers"
+msgstr "选择此选项后，销售人员只能看到他们的客户。"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__show_salesperson_orders
+msgid "By selecting this, salesperson seen only their orders"
+msgstr "选择此选项后，销售人员只能看到他们的订单。"
+
+#. module: simplify_pos_access_management
+#. odoo-javascript
+#: code:addons/simplify_pos_access_management/static/src/xml/NavbarAccessPatch.xml:0
+#, python-format
+msgid "Close Session"
+msgstr "关闭会话"
+
+#. module: simplify_pos_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_pos_access_management.pos_access_search_view
+msgid "Created By"
+msgstr "创建人"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__create_uid
+msgid "Created by"
+msgstr "创建人"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__create_date
+msgid "Created on"
+msgstr "创建于"
+
+#. module: simplify_pos_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_pos_access_management.pos_access_view_form
+msgid "Customer Access"
+msgstr "客户权限"
+
+#. module: simplify_pos_access_management
+#. odoo-javascript
+#: code:addons/simplify_pos_access_management/static/src/xml/NavbarAccessPatch.xml:0
+#, python-format
+msgid "Debug Window"
+msgstr "调试窗口"
+
+#. module: simplify_pos_access_management
+#. odoo-javascript
+#: code:addons/simplify_pos_access_management/static/src/xml/TicketScreen.xml:0
+#: code:addons/simplify_pos_access_management/static/src/xml/TicketScreen.xml:0
+#, python-format
+msgid "Delete"
+msgstr "删除"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_plus_minus
+msgid "Disable '(+/-)' Button"
+msgstr "禁用“(+/-)”按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_discount
+msgid "Disable Discount Button"
+msgstr "禁用折扣按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_price
+msgid "Disable Price Button"
+msgstr "禁用价格按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_qty
+msgid "Disable Qty Button"
+msgstr "禁用数量按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: simplify_pos_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_pos_access_management.pos_access_view_form
+msgid "General Access"
+msgstr "一般权限"
+
+#. module: simplify_pos_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_pos_access_management.pos_access_search_view
+msgid "Group By"
+msgstr "分组"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_backend_pos
+msgid "Hide Backend POS Button"
+msgstr "隐藏后端 POS 按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_cash_in
+msgid "Hide Cash In/Out POS Button"
+msgstr "隐藏现金收入/支出 POS 按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_close
+msgid "Hide Close Session Button"
+msgstr "隐藏关闭会话按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_create_customer
+msgid "Hide Create Customer Button"
+msgstr "隐藏创建客户按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_create_order
+msgid "Hide Create Order Button"
+msgstr "隐藏创建订单按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_customer
+msgid "Hide Customer Button"
+msgstr "隐藏客户按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_customer_note_button
+msgid "Hide Customer Note Button"
+msgstr "隐藏客户备注按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_debug_window
+msgid "Hide Debug Window"
+msgstr "隐藏调试窗口"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_delete_order
+msgid "Hide Delete Order Button"
+msgstr "隐藏删除订单按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_fiscal_button
+msgid "Hide Fiscal Button"
+msgstr "隐藏财政按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_numpad
+msgid "Hide Numpad Buttons"
+msgstr "隐藏数字键按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_payment
+msgid "Hide Payment Button"
+msgstr "隐藏付款按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_payment_customer_button
+msgid "Hide Payment Customer Button"
+msgstr "隐藏付款客户按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_payment_invoice_button
+msgid "Hide Payment Invoice Button"
+msgstr "隐藏付款发票按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_payment_ship_later_button
+msgid "Hide Payment Ship Later Button"
+msgstr "隐藏稍后发货按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_payment_tip_button
+msgid "Hide Payment Tip Button"
+msgstr "隐藏小费按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_payment_validate_button
+msgid "Hide Payment Validate Button"
+msgstr "隐藏验证付款按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_price_list_button
+msgid "Hide Price List Button"
+msgstr "隐藏价格表按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_quotation_button
+msgid "Hide Quotation Button"
+msgstr "隐藏报价按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_refund_button
+msgid "Hide Refund Button"
+msgstr "隐藏退款按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_save_button
+msgid "Hide Save Button"
+msgstr "隐藏保存按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_save_customer
+msgid "Hide Save Customer Button"
+msgstr "隐藏保存客户按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__id
+msgid "ID"
+msgstr ""
+
+#. module: simplify_pos_access_management
+#. odoo-javascript
+#: code:addons/simplify_pos_access_management/static/src/xml/PaymentScreenAccessPatch.xml:0
+#, python-format
+msgid "Invoice"
+msgstr "发票"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__active
+msgid "Is Rule Active"
+msgstr "规则是否激活"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__write_uid
+msgid "Last Updated by"
+msgstr "最后更新者"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__write_date
+msgid "Last Updated on"
+msgstr "最后更新时间"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__name
+#: model_terms:ir.ui.view,arch_db:simplify_pos_access_management.pos_access_search_view
+msgid "Name"
+msgstr "名字"
+
+#. module: simplify_pos_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_pos_access_management.pos_access_view_form
+msgid "Numpad Access"
+msgstr "数字键访问"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__only_show_active_order
+msgid "Only Show Active Order"
+msgstr "仅显示活动订单"
+
+#. module: simplify_pos_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_pos_access_management.pos_access_view_form
+msgid "Order Access"
+msgstr "订单访问"
+
+#. module: simplify_pos_access_management
+#: model:ir.actions.act_window,name:simplify_pos_access_management.pos_access_action
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_config__pos_access_ids
+msgid "POS Access"
+msgstr "POS 访问"
+
+#. module: simplify_pos_access_management
+#: model:ir.model,name:simplify_pos_access_management.model_pos_access
+msgid "POS Access Domain"
+msgstr "POS 访问域"
+
+#. module: simplify_pos_access_management
+#: model:ir.ui.menu,name:simplify_pos_access_management.menu_point_access_product
+msgid "POS Access Right"
+msgstr "POS 访问权限"
+
+#. module: simplify_pos_access_management
+#. odoo-javascript
+#: code:addons/simplify_pos_access_management/static/src/xml/ProductAccessPatch.xml:0
+#, python-format
+msgid "Pay"
+msgstr "付款"
+
+#. module: simplify_pos_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_pos_access_management.pos_access_view_form
+msgid "Payment Access"
+msgstr "付款权限"
+
+#. module: simplify_pos_access_management
+#: model:ir.model,name:simplify_pos_access_management.model_pos_category
+msgid "Point of Sale Category"
+msgstr "销售点分类"
+
+#. module: simplify_pos_access_management
+#: model:ir.model,name:simplify_pos_access_management.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr "销售点配置"
+
+#. module: simplify_pos_access_management
+#: model:ir.model,name:simplify_pos_access_management.model_pos_session
+msgid "Point of Sale Session"
+msgstr "销售点会话"
+
+#. module: simplify_pos_access_management
+#: model:res.groups,name:simplify_pos_access_management.group_pos_management_spt
+msgid "Pos Management"
+msgstr "POS 管理"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__pos_config_ids
+msgid "Pos Shop"
+msgstr "POS 商店"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__pos_payment_method_ids
+msgid "Restrict Payment Method"
+msgstr "限制支付方式"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__pos_category_ids
+msgid "Restrict Pos Categories"
+msgstr "限制 POS 类别"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__pos_category_ids
+msgid "Select the categories you want to restrict for selected user"
+msgstr "选择要为选定用户限制的类别"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__pos_payment_method_ids
+msgid "Select the payment method you want to restrict for selected user"
+msgstr "选择要为选定用户限制的支付方式"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_plus_minus
+msgid "Select this option to Disable (+/-) button from order screen"
+msgstr "选择此选项以从订单屏幕禁用 (+/-) 按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_create_customer
+msgid ""
+"Select this option to create customer payment button from customer screen"
+msgstr "选择此选项以从客户屏幕创建客户付款按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_discount
+msgid "Select this option to disable dicount button from order screen"
+msgstr "选择此选项以从订单屏幕禁用折扣按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_price
+msgid "Select this option to disable price button from order screen"
+msgstr "选择此选项以从订单屏幕禁用价格按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_qty
+msgid "Select this option to disable qty  button from order screen"
+msgstr "选择此选项以从订单屏幕禁用数量按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_backend_pos
+msgid "Select this option to hide 'Backend' button from POS screen"
+msgstr "选择此选项以从 POS 屏幕隐藏“后端”按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_close
+msgid "Select this option to hide 'Close Session' button from POS screen"
+msgstr "选择此选项以从 POS 屏幕隐藏“关闭会话”按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_cash_in
+msgid "Select this option to hide cash in/out button from POS screen"
+msgstr "选择此选项以从 POS 屏幕隐藏现金收入/支出按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_customer
+msgid "Select this option to hide customer button from order screen"
+msgstr "选择此选项以从订单屏幕隐藏客户按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_payment_customer_button
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_payment_validate_button
+msgid "Select this option to hide customer button from payment screen"
+msgstr "选择此选项以从付款屏幕隐藏客户按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_customer_note_button
+msgid "Select this option to hide customer note from product screen"
+msgstr "选择此选项以从产品屏幕隐藏客户备注"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_payment_tip_button
+msgid "Select this option to hide customer tip from payment screen"
+msgstr "选择此选项以从付款屏幕隐藏客户小费"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_debug_window
+msgid "Select this option to hide debug window from POS screen"
+msgstr "选择此选项以从 POS 屏幕隐藏调试窗口"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_delete_order
+msgid "Select this option to hide delete order button from orders screen"
+msgstr "选择此选项以从订单屏幕隐藏删除订单按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__only_show_active_order
+msgid "Select this option to hide filter option from orders screen"
+msgstr "选择此选项以从订单屏幕隐藏筛选选项"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_fiscal_button
+msgid "Select this option to hide fiscal from product screen"
+msgstr "选择此选项以从产品屏幕隐藏财政"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_payment_invoice_button
+msgid "Select this option to hide invoice button from payment screen"
+msgstr "选择此选项以从付款屏幕隐藏发票按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_create_order
+msgid "Select this option to hide new order button from orders screen"
+msgstr "选择此选项以从订单屏幕隐藏新订单按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_payment
+msgid "Select this option to hide payment button from order screen"
+msgstr "选择此选项以从订单屏幕隐藏付款按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_price_list_button
+msgid "Select this option to hide price list from product screen"
+msgstr "选择此选项以从产品屏幕隐藏价格表"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_quotation_button
+msgid "Select this option to hide quotation from product screen"
+msgstr "选择此选项以从产品屏幕隐藏报价"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_refund_button
+msgid "Select this option to hide refund from product screen"
+msgstr "选择此选项以从产品屏幕隐藏退款"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_save_customer
+msgid "Select this option to hide save button from customer screen"
+msgstr "选择此选项以从客户屏幕隐藏保存按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_save_button
+msgid "Select this option to hide save from product screen"
+msgstr "选择此选项以从产品屏幕隐藏保存按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_payment_ship_later_button
+msgid "Select this option to hide sip later button from payment screen"
+msgstr "选择此选项以从付款屏幕隐藏稍后发货按钮"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_numpad
+msgid "Select this option to hide whole numpad from order screen"
+msgstr "选择此选项以从订单屏幕隐藏整个数字键盘"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__show_salesperson_customers
+msgid "Show Only Salesperson's Customers"
+msgstr "仅显示销售人员的客户"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__show_salesperson_orders
+msgid "Show Only Salesperson's Orders"
+msgstr "仅显示销售人员的订单"
+
+#. module: simplify_pos_access_management
+#. odoo-javascript
+#: code:addons/simplify_pos_access_management/static/src/xml/PaymentScreenAccessPatch.xml:0
+#, python-format
+msgid "Tip"
+msgstr "小费"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__user
+msgid "User"
+msgstr "用户"
+
+#. module: simplify_pos_access_management
+#: code:addons/simplify_pos_access_management/models/pos_config.py:0
+msgid "Only system administrators may change access configuration."
+msgstr "只有系统管理员可以修改权限配置。"
+
+#. module: simplify_pos_access_management
+#: code:addons/simplify_pos_access_management/models/pos_config.py:0
+msgid "Invalid access configuration request."
+msgstr "无效的权限配置请求。"
+
+#. module: simplify_pos_access_management
+#: model:ir.rule,name:simplify_pos_access_management.rule_security_own_pos_access
+msgid "Access configuration: own records"
+msgstr "权限配置：本人记录"

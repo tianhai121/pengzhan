@@ -1,0 +1,1802 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* simplify_access_management
+# 	* simplify_pos_access_management
+# 	* simplify_groups_bits
+# 	* mdc_access
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-09-19 15:30+0000\n"
+"PO-Revision-Date: 2024-09-19 15:30+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: simplify_access_management
+#. odoo-python
+#: code:addons/simplify_access_management/models/ir_rule.py:0
+#, python-format
+msgid "%s is a read-only user. So you can not make any changes in the system!"
+msgstr ""
+"%s é um usuário somente leitura. Então você não pode fazer nenhuma alteração"
+" no sistema!"
+
+#. module: simplify_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_form_view_ah
+msgid "<span class=\"o_stat_text\">Access Rules</span>"
+msgstr "<span class=\"o_stat_text\">Regras de acesso</span>"
+
+#. modules: simplify_access_management, simplify_pos_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_form_view_ah
+#: model_terms:ir.ui.view,arch_db:simplify_pos_access_management.pos_access_view_form
+msgid ""
+"<span style=\"font-weight: bold;\" class=\"text-danger\">Deactivate "
+"Rule</span>"
+msgstr ""
+"<span style=\"font-weight: bold;\" class=\"text-danger\">Desativar "
+"regra</span>"
+
+#. modules: simplify_access_management, simplify_pos_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_form_view_ah
+#: model_terms:ir.ui.view,arch_db:simplify_pos_access_management.pos_access_view_form
+msgid "<span style=\"font-weight: bold;\" class=\"text-success\">Activate Rule</span>"
+msgstr "<span style=\"font-weight: bold;\" class=\"text-success\">Ativar regra</span>"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_ir_model__abstract
+msgid "Abstract"
+msgstr "Resumo"
+
+#. module: simplify_access_management
+#: model:ir.model,name:simplify_access_management.model_access_domain_ah
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__access_domain_ah_ids
+msgid "Access Domain"
+msgstr "Domínio de acesso"
+
+#. module: simplify_groups_bits
+#: model:ir.actions.act_window,name:simplify_groups_bits.action_access_group
+#: model:ir.model,name:simplify_groups_bits.model_access_group
+#: model:ir.ui.menu,name:simplify_groups_bits.menu_access_group
+msgid "Access Group"
+msgstr "Grupo de acesso"
+
+#. module: simplify_groups_bits
+#: model:ir.model.fields,field_description:simplify_groups_bits.field_access_management__access_group_ids
+msgid "Access Groups"
+msgstr "Grupos de acesso"
+
+#. modules: mdc_access, simplify_access_management, simplify_groups_bits,
+#. simplify_pos_access_management
+#: model:ir.actions.act_window,name:simplify_access_management.action_access_management_ah
+#: model:ir.model,name:simplify_groups_bits.model_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_domain_ah__access_management_id
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_chatter__access_management_id
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_field__access_management_id
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_filters_groups__access_management_id
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_view_nodes__access_management_id
+#: model:ir.model.fields,field_description:simplify_access_management.field_remove_action__access_management_id
+#: model:ir.ui.menu,name:mdc_access.menu_access_management
+#: model:res.groups,name:simplify_access_management.group_access_management_spt
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_search_view
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.security_ninja_res_users_inherit_form_view_ah
+#: model_terms:ir.ui.view,arch_db:simplify_pos_access_management.pos_access_search_view
+msgid "Access Management"
+msgstr "Gestão de acesso"
+
+#. module: simplify_groups_bits
+#: model:ir.model.fields,field_description:simplify_groups_bits.field_access_group__access_management_ids
+msgid "Access Management Rules"
+msgstr "Regras de gerenciamento de acesso"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_res_users__access_management_ids
+msgid "Access Pack"
+msgstr "Pacote de acesso"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__total_rules
+msgid "Access Rules"
+msgstr "Regras de acesso"
+
+#. module: simplify_access_management
+#: model:ir.ui.menu,name:simplify_access_management.main_menu_simplify_access_management
+msgid "Access Studio"
+msgstr "Acesso Estúdio"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_action_data__action_id
+#: model:ir.model.fields.selection,name:simplify_access_management.selection__store_model_nodes__button_type__action
+msgid "Action"
+msgstr "Ação"
+
+#. module: simplify_pos_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_pos_access_management.pos_access_view_form
+msgid "Action Access"
+msgstr "Acesso à ação"
+
+#. module: simplify_access_management
+#: model:ir.model,name:simplify_access_management.model_action_data
+msgid "Action Data"
+msgstr "Dados de ação"
+
+#. module: simplify_access_management
+#: model:ir.model,name:simplify_access_management.model_ir_actions_actions
+msgid "Actions"
+msgstr "Ações"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__active
+msgid "Active"
+msgstr "Ativo"
+
+#. module: simplify_access_management
+#. odoo-javascript
+#: code:addons/simplify_access_management/static/src/search_menu_patch/search_menu_patch.xml:0
+#, python-format
+msgid "Add Custom Filter"
+msgstr "Adicionar filtro personalizado"
+
+#. module: simplify_access_management
+#. odoo-python
+#: code:addons/simplify_access_management/models/access_management.py:0
+#: code:addons/simplify_access_management/models/access_management.py:0
+#: code:addons/simplify_access_management/models/res_users.py:0
+#: code:addons/simplify_access_management/models/res_users.py:0
+#, python-format
+msgid "Admin user can not be set as a read-only..!"
+msgstr "O usuário administrador não pode ser definido como somente leitura..!"
+
+#. modules: simplify_access_management, simplify_pos_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_search_view
+#: model_terms:ir.ui.view,arch_db:simplify_pos_access_management.pos_access_search_view
+msgid "All"
+msgstr "Todos"
+
+#. module: simplify_groups_bits
+#: model:ir.model.fields,field_description:simplify_groups_bits.field_access_management__apply_by_group
+msgid "Apply By Group"
+msgstr "Aplicar por grupo"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_domain_ah__apply_domain
+msgid "Apply Filter"
+msgstr "Aplicar filtro"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_remove_action__restrict_archive_unarchive
+msgid ""
+"Archive and Unarchive action will be hidden in selected model from the "
+"defined users."
+msgstr ""
+"As ações de arquivamento e desarquivamento ficarão ocultas no modelo "
+"selecionado dos usuários definidos."
+
+#. module: simplify_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_search_view
+msgid "Archived"
+msgstr "Arquivado"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_store_filters_groups__attribute_name
+#: model:ir.model.fields,field_description:simplify_access_management.field_store_model_nodes__attribute_name
+msgid "Attribute Name"
+msgstr "Nome do Atributo"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_store_filters_groups__attribute_string
+#: model:ir.model.fields,field_description:simplify_access_management.field_store_model_nodes__attribute_string
+msgid "Attribute String"
+msgstr "Atributo String"
+
+#. module: simplify_pos_access_management
+#. odoo-javascript
+#: code:addons/simplify_pos_access_management/static/src/xml/NavbarAccessPatch.xml:0
+#, python-format
+msgid "Backend"
+msgstr "Back-end"
+
+#. module: simplify_access_management
+#: model:ir.model,name:simplify_access_management.model_base
+msgid "Base"
+msgstr "Base"
+
+#. module: simplify_access_management
+#: model:ir.model.fields.selection,name:simplify_access_management.selection__store_model_nodes__node_option__button
+msgid "Button"
+msgstr "Botão"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_store_model_nodes__button_type
+msgid "Button Type"
+msgstr "Tipo de botão"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__hide_view_nodes_ids
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_form_view_ah
+msgid "Button/Tab Access"
+msgstr "Acesso por botão/aba"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__show_salesperson_customers
+msgid "By selecting this, salesperson seen only their customers"
+msgstr "Ao selecionar isso, o vendedor verá apenas seus clientes"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__show_salesperson_orders
+msgid "By selecting this, salesperson seen only their orders"
+msgstr "Ao selecionar isso, o vendedor verá apenas seus pedidos"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_chatter__hide_chatter
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_form_view_ah
+msgid "Chatter"
+msgstr "Conversa fiada"
+
+#. module: simplify_access_management
+#: model:ir.model,name:simplify_access_management.model_hide_chatter
+msgid "Chatter Rights"
+msgstr "Direitos de Chatter"
+
+#. module: simplify_access_management
+#. odoo-python
+#: code:addons/simplify_access_management/models/models.py:0
+#, python-format
+msgid ""
+"Check Applied Rule on Access Management:\n"
+" %(access_name)s"
+msgstr ""
+"Verifique a regra aplicada no gerenciamento de acesso: %(access_name)s"
+
+#. module: simplify_pos_access_management
+#. odoo-javascript
+#: code:addons/simplify_pos_access_management/static/src/xml/NavbarAccessPatch.xml:0
+#, python-format
+msgid "Close Session"
+msgstr "Fechar sessão"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__company_ids
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_search_view
+msgid "Companies"
+msgstr "Empresas"
+
+#. module: simplify_access_management
+#. odoo-python
+#: code:addons/simplify_access_management/models/ir_model_access.py:0
+#, python-format
+msgid "Contact your administrator to request access if necessary."
+msgstr ""
+"Entre em contato com seu administrador para solicitar acesso, se necessário."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_domain_ah__create_right
+msgid "Create"
+msgstr "Criar"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_remove_action__restrict_create
+msgid "Create Button will be hidden in selected model from the defined users."
+msgstr ""
+"O botão Criar ficará oculto no modelo selecionado para os usuários "
+"definidos."
+
+#. modules: simplify_access_management, simplify_pos_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_search_view
+#: model_terms:ir.ui.view,arch_db:simplify_pos_access_management.pos_access_search_view
+msgid "Created By"
+msgstr "Criado por"
+
+#. modules: simplify_access_management, simplify_groups_bits,
+#. simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_domain_ah__create_uid
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__create_uid
+#: model:ir.model.fields,field_description:simplify_access_management.field_action_data__create_uid
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_chatter__create_uid
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_field__create_uid
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_filters_groups__create_uid
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_view_nodes__create_uid
+#: model:ir.model.fields,field_description:simplify_access_management.field_menu_item__create_uid
+#: model:ir.model.fields,field_description:simplify_access_management.field_remove_action__create_uid
+#: model:ir.model.fields,field_description:simplify_access_management.field_store_filters_groups__create_uid
+#: model:ir.model.fields,field_description:simplify_access_management.field_store_model_nodes__create_uid
+#: model:ir.model.fields,field_description:simplify_access_management.field_view_data__create_uid
+#: model:ir.model.fields,field_description:simplify_groups_bits.field_access_group__create_uid
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__create_uid
+msgid "Created by"
+msgstr "Criado por"
+
+#. modules: simplify_access_management, simplify_groups_bits,
+#. simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_domain_ah__create_date
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__create_date
+#: model:ir.model.fields,field_description:simplify_access_management.field_action_data__create_date
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_chatter__create_date
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_field__create_date
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_filters_groups__create_date
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_view_nodes__create_date
+#: model:ir.model.fields,field_description:simplify_access_management.field_menu_item__create_date
+#: model:ir.model.fields,field_description:simplify_access_management.field_remove_action__create_date
+#: model:ir.model.fields,field_description:simplify_access_management.field_store_filters_groups__create_date
+#: model:ir.model.fields,field_description:simplify_access_management.field_store_model_nodes__create_date
+#: model:ir.model.fields,field_description:simplify_access_management.field_view_data__create_date
+#: model:ir.model.fields,field_description:simplify_groups_bits.field_access_group__create_date
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__create_date
+msgid "Created on"
+msgstr "Criado em"
+
+#. module: simplify_pos_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_pos_access_management.pos_access_view_form
+msgid "Customer Access"
+msgstr "Acesso do cliente"
+
+#. module: simplify_pos_access_management
+#. odoo-javascript
+#: code:addons/simplify_pos_access_management/static/src/xml/NavbarAccessPatch.xml:0
+#, python-format
+msgid "Debug Window"
+msgstr "Janela de depuração"
+
+#. modules: simplify_access_management, simplify_pos_access_management
+#. odoo-javascript
+#: code:addons/simplify_pos_access_management/static/src/xml/TicketScreen.xml:0
+#: code:addons/simplify_pos_access_management/static/src/xml/TicketScreen.xml:0
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_domain_ah__delete_right
+#, python-format
+msgid "Delete"
+msgstr "Excluir"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_remove_action__restrict_delete
+msgid "Delete Button will be hidden in selected model from the defined users."
+msgstr ""
+"O botão Excluir ficará oculto no modelo selecionado para os usuários "
+"definidos."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_access_management__disable_debug_mode
+msgid "Developer mode will be hidden from the defined users."
+msgstr "O modo de desenvolvedor ficará oculto para os usuários definidos."
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_plus_minus
+msgid "Disable '(+/-)' button"
+msgstr "Desativar botão &#39;(+/-)&#39;"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__disable_debug_mode
+msgid "Disable Developer Mode"
+msgstr "Desativar o modo de desenvolvedor"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__disable_login
+msgid "Disable Login"
+msgstr "Desativar login"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_discount
+msgid "Disable discount button"
+msgstr "Desativar botão de desconto"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_price
+msgid "Disable price button"
+msgstr "Desativar botão de preço"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_qty
+msgid "Disable qty button"
+msgstr "Desativar botão qtd"
+
+#. modules: simplify_access_management, simplify_groups_bits,
+#. simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_domain_ah__display_name
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__display_name
+#: model:ir.model.fields,field_description:simplify_access_management.field_action_data__display_name
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_chatter__display_name
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_field__display_name
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_filters_groups__display_name
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_view_nodes__display_name
+#: model:ir.model.fields,field_description:simplify_access_management.field_menu_item__display_name
+#: model:ir.model.fields,field_description:simplify_access_management.field_remove_action__display_name
+#: model:ir.model.fields,field_description:simplify_access_management.field_store_filters_groups__display_name
+#: model:ir.model.fields,field_description:simplify_access_management.field_store_model_nodes__display_name
+#: model:ir.model.fields,field_description:simplify_access_management.field_view_data__display_name
+#: model:ir.model.fields,field_description:simplify_groups_bits.field_access_group__display_name
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__display_name
+msgid "Display Name"
+msgstr "Nome de exibição"
+
+#. module: simplify_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_form_view_ah
+msgid "Domain Access"
+msgstr "Acesso ao domínio"
+
+#. module: simplify_access_management
+#. odoo-python
+#: code:addons/simplify_access_management/models/models.py:0
+#, python-format
+msgid ""
+"Due to access management rule,\n"
+"You are not allowed to create records from (%(document_model)s) model."
+msgstr ""
+"Devido à regra de gerenciamento de acesso, você não tem permissão para criar"
+" registros do modelo (%(document_model)s)."
+
+#. module: simplify_access_management
+#. odoo-python
+#: code:addons/simplify_access_management/models/models.py:0
+#, python-format
+msgid ""
+"Due to access management rule,\n"
+"You are not allowed to delete record '%(record)s' from (%(document_model)s) model."
+msgstr ""
+"Devido à regra de gerenciamento de acesso, você não tem permissão para "
+"excluir o registro &#39;%(record)s&#39; do modelo (%(document_model)s)."
+
+#. module: simplify_access_management
+#. odoo-python
+#: code:addons/simplify_access_management/models/models.py:0
+#, python-format
+msgid ""
+"Due to access management rule,\n"
+"You are not allowed to edit record '%(record)s' from (%(document_model)s) model."
+msgstr ""
+"Devido à regra de gerenciamento de acesso, você não tem permissão para "
+"editar o registro &#39;%(record)s&#39; do modelo (%(document_model)s)."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_remove_action__restrict_duplicate
+msgid ""
+"Duplicate action will be hidden in selected model from the defined users."
+msgstr ""
+"A ação duplicada será ocultada no modelo selecionado pelos usuários "
+"definidos."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_remove_action__restrict_edit
+msgid "Edit Button will be hidden in selected model from the defined users."
+msgstr ""
+"O botão Editar ficará oculto no modelo selecionado para os usuários "
+"definidos."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_remove_action__restrict_export
+msgid "Export Button will be hidden in selected model from the defined users."
+msgstr ""
+"O botão Exportar ficará oculto no modelo selecionado para os usuários "
+"definidos."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_hide_field__external_link
+msgid ""
+"External Link will be hidden for relational fields in selected model from "
+"the defined users."
+msgstr ""
+"O link externo ficará oculto para campos relacionais no modelo selecionado "
+"dos usuários definidos."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_field__field_id
+msgid "Field"
+msgstr "Campo"
+
+#. module: simplify_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_form_view_ah
+msgid "Field Access"
+msgstr "Acesso de campo"
+
+#. module: simplify_access_management
+#: model:ir.model,name:simplify_access_management.model_ir_model_fields
+msgid "Fields"
+msgstr "Campos"
+
+#. module: simplify_access_management
+#: model:ir.model,name:simplify_access_management.model_hide_field
+msgid "Fields Rights"
+msgstr "Direitos de Campos"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_domain_ah__domain
+#: model:ir.model.fields.selection,name:simplify_access_management.selection__store_filters_groups__node_option__filter
+msgid "Filter"
+msgstr "Filtro"
+
+#. module: simplify_pos_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_pos_access_management.pos_access_view_form
+msgid "General Access"
+msgstr "Acesso Geral"
+
+#. module: simplify_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_form_view_ah
+msgid "Global"
+msgstr "Global"
+
+#. modules: simplify_access_management, simplify_pos_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_search_view
+#: model_terms:ir.ui.view,arch_db:simplify_pos_access_management.pos_access_search_view
+msgid "Group By"
+msgstr "Agrupar por"
+
+#. module: simplify_access_management
+#: model:ir.model.fields.selection,name:simplify_access_management.selection__store_filters_groups__node_option__group
+msgid "Groups"
+msgstr "Grupos"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_remove_action__server_action_ids
+msgid "Hide Actions"
+msgstr "Ocultar ações"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__hide_add_property
+msgid "Hide Add Property"
+msgstr "Ocultar Adicionar Propriedade"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_remove_action__restrict_archive_unarchive
+msgid "Hide Archive/Unarchive"
+msgstr "Ocultar arquivo/desarquivar"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_view_nodes__btn_store_model_nodes_ids
+msgid "Hide Button"
+msgstr "Ocultar botão"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__hide_chatter
+#: model:ir.model.fields,field_description:simplify_access_management.field_remove_action__restrict_chatter
+msgid "Hide Chatter"
+msgstr "Ocultar Chatter"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__hide_chatter_ids
+msgid "Hide Chatters"
+msgstr "Ocultar Chatters"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_remove_action__restrict_create
+msgid "Hide Create"
+msgstr "Ocultar Criar"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_remove_action__restrict_delete
+msgid "Hide Delete"
+msgstr "Ocultar Excluir"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_remove_action__restrict_duplicate
+msgid "Hide Duplicate"
+msgstr "Ocultar Duplicado"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_remove_action__restrict_edit
+msgid "Hide Edit"
+msgstr "Ocultar Editar"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__hide_export
+#: model:ir.model.fields,field_description:simplify_access_management.field_remove_action__restrict_export
+msgid "Hide Export"
+msgstr "Ocultar Exportação"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__hide_field_ids
+msgid "Hide Field"
+msgstr "Ocultar campo"
+
+#. module: simplify_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_form_view_ah
+msgid "Hide Filter/Group By"
+msgstr "Ocultar filtro/agrupar por"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_filters_groups__filters_store_model_nodes_ids
+msgid "Hide Filters"
+msgstr "Ocultar filtros"
+
+#. module: simplify_access_management
+#: model:ir.model,name:simplify_access_management.model_hide_filters_groups
+msgid "Hide Filters Groups"
+msgstr "Ocultar grupos de filtros"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__hide_filters_groups_ids
+msgid "Hide Filters/Group By"
+msgstr "Ocultar filtros/Agrupar por"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_filters_groups__groups_store_model_nodes_ids
+msgid "Hide Groups"
+msgstr "Ocultar grupos"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__hide_import
+#: model:ir.model.fields,field_description:simplify_access_management.field_remove_action__restrict_import
+msgid "Hide Import"
+msgstr "Ocultar importação"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_view_nodes__link_store_model_nodes_ids
+msgid "Hide Kanban Link"
+msgstr "Ocultar link Kanban"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__hide_log_notes
+msgid "Hide Log Notes"
+msgstr "Ocultar notas de log"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__hide_menu_ids
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_form_view_ah
+msgid "Hide Menu"
+msgstr "Ocultar Menu"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_remove_action__report_action_ids
+msgid "Hide Reports"
+msgstr "Ocultar relatórios"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__hide_schedule_activity
+msgid "Hide Schedule Activity"
+msgstr "Ocultar atividade programada"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__hide_send_mail
+msgid "Hide Send Message"
+msgstr "Ocultar Enviar mensagem"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__hide_spreadsheet
+#: model:ir.model.fields,field_description:simplify_access_management.field_remove_action__restrict_spreadsheet
+msgid "Hide Spreadsheet"
+msgstr "Ocultar planilha"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_view_nodes__page_store_model_nodes_ids
+msgid "Hide Tab/Page"
+msgstr "Ocultar aba/página"
+
+#. module: simplify_access_management
+#: model:ir.model,name:simplify_access_management.model_hide_view_nodes
+msgid "Hide View Nodes"
+msgstr "Ocultar nós de visualização"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_remove_action__view_data_ids
+msgid "Hide Views"
+msgstr "Ocultar visualizações"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_backend_pos
+msgid "Hide backend POS button"
+msgstr "Ocultar botão POS de backend"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_cash_in
+msgid "Hide cash in/out POS button"
+msgstr "Ocultar botão POS de entrada/saída de dinheiro"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_close
+msgid "Hide close session button"
+msgstr "Ocultar botão de fechar sessão"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_create_customer
+msgid "Hide create customer button"
+msgstr "Ocultar botão criar cliente"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_create_order
+msgid "Hide create order button"
+msgstr "Ocultar botão de criação de pedido"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_customer
+msgid "Hide customer button"
+msgstr "Ocultar botão do cliente"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_customer_note_button
+msgid "Hide customer note button"
+msgstr "Ocultar botão de nota do cliente"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_debug_window
+msgid "Hide debug window"
+msgstr "Ocultar janela de depuração"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_delete_order
+msgid "Hide delete order button"
+msgstr "Ocultar botão de exclusão de pedido"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_fiscal_button
+msgid "Hide fiscal button"
+msgstr "Ocultar botão fiscal"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_numpad
+msgid "Hide numpad buttons"
+msgstr "Ocultar botões do teclado numérico"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_payment
+msgid "Hide payment button"
+msgstr "Ocultar botão de pagamento"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_payment_customer_button
+msgid "Hide payment customer button"
+msgstr "Ocultar botão de pagamento do cliente"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_payment_invoice_button
+msgid "Hide payment invoice button"
+msgstr "Ocultar botão de fatura de pagamento"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_payment_ship_later_button
+msgid "Hide payment ship later button"
+msgstr "Ocultar botão de envio de pagamento mais tarde"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_payment_tip_button
+msgid "Hide payment tip button"
+msgstr "Ocultar botão de dica de pagamento"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_payment_validate_button
+msgid "Hide payment validate button"
+msgstr "Ocultar botão de validação de pagamento"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_price_list_button
+msgid "Hide price list button"
+msgstr "Ocultar botão de lista de preços"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_quotation_button
+msgid "Hide quotation button"
+msgstr "Ocultar botão de citação"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_refund_button
+msgid "Hide refund button"
+msgstr "Ocultar botão de reembolso"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_save_button
+msgid "Hide save button"
+msgstr "Ocultar botão salvar"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__hide_save_customer
+msgid "Hide save customer button"
+msgstr "Ocultar botão salvar cliente"
+
+#. modules: simplify_access_management, simplify_groups_bits,
+#. simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_domain_ah__id
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__id
+#: model:ir.model.fields,field_description:simplify_access_management.field_action_data__id
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_chatter__id
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_field__id
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_filters_groups__id
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_view_nodes__id
+#: model:ir.model.fields,field_description:simplify_access_management.field_menu_item__id
+#: model:ir.model.fields,field_description:simplify_access_management.field_remove_action__id
+#: model:ir.model.fields,field_description:simplify_access_management.field_store_filters_groups__id
+#: model:ir.model.fields,field_description:simplify_access_management.field_store_model_nodes__id
+#: model:ir.model.fields,field_description:simplify_access_management.field_view_data__id
+#: model:ir.model.fields,field_description:simplify_groups_bits.field_access_group__id
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__id
+msgid "ID"
+msgstr "ID"
+
+#. module: simplify_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_form_view_ah
+msgid "Import & Export"
+msgstr "Importação e Exportação"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_remove_action__restrict_import
+msgid "Import Button will be hidden in selected model from the defined users."
+msgstr ""
+"O botão Importar ficará oculto no modelo selecionado para os usuários "
+"definidos."
+
+#. module: simplify_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_form_view_ah
+msgid ""
+"In this tab you can apply the rule for every model.\n"
+"                                    <br/>\n"
+"                                    <br/>You can hide chatter, send message, log notes, schedule activities, import,\n"
+"                                    export from everywhere with single chabox\n"
+"                                    <br/>\n"
+"                                    <br/>selection for specific user."
+msgstr ""
+"Nesta aba você pode aplicar a regra para cada modelo.<br/><br/> Você pode "
+"ocultar conversas, enviar mensagens, registrar notas, agendar atividades, "
+"importar e exportar de qualquer lugar com um único chabox<br/><br/> seleção "
+"para usuário específico."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_field__invisible
+msgid "Invisible"
+msgstr "Invisível"
+
+#. module: simplify_pos_access_management
+#. odoo-javascript
+#: code:addons/simplify_pos_access_management/static/src/xml/PaymentScreenAccessPatch.xml:0
+#, python-format
+msgid "Invoice"
+msgstr "Fatura"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__active
+msgid "Is rule active"
+msgstr "A regra está ativa"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_store_model_nodes__lang_code
+msgid "Language Code"
+msgstr "Código de idioma"
+
+#. modules: simplify_access_management, simplify_groups_bits,
+#. simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_domain_ah__write_uid
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__write_uid
+#: model:ir.model.fields,field_description:simplify_access_management.field_action_data__write_uid
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_chatter__write_uid
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_field__write_uid
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_filters_groups__write_uid
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_view_nodes__write_uid
+#: model:ir.model.fields,field_description:simplify_access_management.field_menu_item__write_uid
+#: model:ir.model.fields,field_description:simplify_access_management.field_remove_action__write_uid
+#: model:ir.model.fields,field_description:simplify_access_management.field_store_filters_groups__write_uid
+#: model:ir.model.fields,field_description:simplify_access_management.field_store_model_nodes__write_uid
+#: model:ir.model.fields,field_description:simplify_access_management.field_view_data__write_uid
+#: model:ir.model.fields,field_description:simplify_groups_bits.field_access_group__write_uid
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__write_uid
+msgid "Last Updated by"
+msgstr "Última atualização por"
+
+#. modules: simplify_access_management, simplify_groups_bits,
+#. simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_domain_ah__write_date
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__write_date
+#: model:ir.model.fields,field_description:simplify_access_management.field_action_data__write_date
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_chatter__write_date
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_field__write_date
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_filters_groups__write_date
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_view_nodes__write_date
+#: model:ir.model.fields,field_description:simplify_access_management.field_menu_item__write_date
+#: model:ir.model.fields,field_description:simplify_access_management.field_remove_action__write_date
+#: model:ir.model.fields,field_description:simplify_access_management.field_store_filters_groups__write_date
+#: model:ir.model.fields,field_description:simplify_access_management.field_store_model_nodes__write_date
+#: model:ir.model.fields,field_description:simplify_access_management.field_view_data__write_date
+#: model:ir.model.fields,field_description:simplify_groups_bits.field_access_group__write_date
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__write_date
+msgid "Last Updated on"
+msgstr "Última atualização em"
+
+#. module: simplify_access_management
+#: model:ir.model.fields.selection,name:simplify_access_management.selection__store_model_nodes__node_option__link
+msgid "Link"
+msgstr "Link"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_chatter__hide_log_notes
+msgid "Log Notes"
+msgstr "Anotações de Log"
+
+#. module: simplify_access_management
+#: model:ir.model,name:simplify_access_management.model_ir_ui_menu
+#: model:ir.model.fields,field_description:simplify_access_management.field_menu_item__name
+msgid "Menu"
+msgstr "Menu"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_menu_item__menu_id
+msgid "Menu ID"
+msgstr "Menu ID"
+
+#. module: simplify_access_management
+#: model:ir.model,name:simplify_access_management.model_menu_item
+msgid "Menu Item"
+msgstr "Item do menu"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_domain_ah__model_id
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_chatter__model_id
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_field__model_id
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_filters_groups__model_id
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_view_nodes__model_id
+#: model:ir.model.fields,field_description:simplify_access_management.field_remove_action__model_id
+#: model:ir.model.fields,field_description:simplify_access_management.field_store_filters_groups__model_id
+#: model:ir.model.fields,field_description:simplify_access_management.field_store_model_nodes__model_id
+msgid "Model"
+msgstr "Modelo"
+
+#. module: simplify_access_management
+#: model:ir.model,name:simplify_access_management.model_ir_model_access
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_form_view_ah
+msgid "Model Access"
+msgstr "Acesso ao modelo"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_domain_ah__model_name
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_filters_groups__model_name
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_view_nodes__model_name
+msgid "Model Name"
+msgstr "Nome do modelo"
+
+#. module: simplify_access_management
+#: model:ir.model,name:simplify_access_management.model_ir_model
+msgid "Models"
+msgstr "Modelos"
+
+#. module: simplify_access_management
+#: model:ir.model,name:simplify_access_management.model_remove_action
+msgid "Models Right"
+msgstr "Modelos Certos"
+
+#. module: simplify_access_management
+#: model:ir.model,name:simplify_access_management.model_ir_module_module
+msgid "Module"
+msgstr "Módulo"
+
+#. modules: simplify_access_management, simplify_groups_bits,
+#. simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__name
+#: model:ir.model.fields,field_description:simplify_access_management.field_action_data__name
+#: model:ir.model.fields,field_description:simplify_access_management.field_view_data__name
+#: model:ir.model.fields,field_description:simplify_groups_bits.field_access_group__name
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__name
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_search_view
+#: model_terms:ir.ui.view,arch_db:simplify_groups_bits.access_group_form_view
+#: model_terms:ir.ui.view,arch_db:simplify_pos_access_management.pos_access_search_view
+msgid "Name"
+msgstr "Nome"
+
+#. module: simplify_access_management
+#. odoo-python
+#: code:addons/simplify_access_management/models/ir_model_access.py:0
+#, python-format
+msgid "No group currently allows this operation."
+msgstr "Nenhum grupo permite esta operação no momento."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_store_filters_groups__node_option
+#: model:ir.model.fields,field_description:simplify_access_management.field_store_model_nodes__node_option
+msgid "Node Option"
+msgstr "Opção de nó"
+
+#. module: simplify_pos_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_pos_access_management.pos_access_view_form
+msgid "Numpad Access"
+msgstr "Acesso ao teclado numérico"
+
+#. module: simplify_access_management
+#: model:ir.model.fields.selection,name:simplify_access_management.selection__store_model_nodes__button_type__object
+msgid "Object"
+msgstr "Objeto"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__only_show_active_order
+msgid "Only show active order"
+msgstr "Mostrar apenas o pedido ativo"
+
+#. module: simplify_pos_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_pos_access_management.pos_access_view_form
+msgid "Order Access"
+msgstr "Acesso ao pedido"
+
+#. module: simplify_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_form_view_ah
+msgid "Others"
+msgstr "Outros"
+
+#. module: simplify_pos_access_management
+#: model:ir.actions.act_window,name:simplify_pos_access_management.pos_access_action
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_config__pos_access_ids
+msgid "POS Access"
+msgstr "Acesso POS"
+
+#. module: simplify_pos_access_management
+#: model:ir.model,name:simplify_pos_access_management.model_pos_access
+msgid "POS Access Domain"
+msgstr "Domínio de acesso POS"
+
+#. module: mdc_access
+#: model:ir.ui.menu,name:mdc_access.menu_point_access_product
+msgid "POS Access Right"
+msgstr "Direito de acesso POS"
+
+#. module: simplify_pos_access_management
+#: model:ir.ui.menu,name:simplify_pos_access_management.menu_point_access_product
+msgid "POS access Right"
+msgstr "Direito de acesso POS"
+
+#. module: simplify_access_management
+#: model:ir.model.fields.selection,name:simplify_access_management.selection__store_model_nodes__node_option__page
+msgid "Page"
+msgstr "Página"
+
+#. module: simplify_pos_access_management
+#. odoo-javascript
+#: code:addons/simplify_pos_access_management/static/src/xml/ProductAccessPatch.xml:0
+#, python-format
+msgid "Pay"
+msgstr "Pagar"
+
+#. module: simplify_pos_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_pos_access_management.pos_access_view_form
+msgid "Payment Access"
+msgstr "Acesso ao pagamento"
+
+#. module: simplify_pos_access_management
+#: model:ir.model,name:simplify_pos_access_management.model_pos_category
+msgid "Point of Sale Category"
+msgstr "Categoria do Ponto de Venda"
+
+#. module: simplify_pos_access_management
+#: model:ir.model,name:simplify_pos_access_management.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr "Configuração do Ponto de Venda"
+
+#. module: simplify_pos_access_management
+#: model:ir.model,name:simplify_pos_access_management.model_pos_session
+msgid "Point of Sale Session"
+msgstr "Sessão do Ponto de Venda"
+
+#. module: simplify_pos_access_management
+#: model:res.groups,name:simplify_pos_access_management.group_pos_management_spt
+msgid "Pos Management"
+msgstr "Gestão de POS"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__pos_config_ids
+msgid "Pos Shop"
+msgstr "Loja Pos"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_domain_ah__read_right
+msgid "Read"
+msgstr "Ler"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__readonly
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_field__readonly
+#: model:ir.model.fields,field_description:simplify_access_management.field_remove_action__readonly
+msgid "Read-Only"
+msgstr "Somente leitura"
+
+#. module: simplify_access_management
+#: model:ir.model,name:simplify_access_management.model_ir_rule
+msgid "Record Rule"
+msgstr "Regra de Registo"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__remove_action_ids
+msgid "Remove Action"
+msgstr "Remover ação"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_field__external_link
+msgid "Remove External Link"
+msgstr "Remover Link Externo"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_field__required
+msgid "Required"
+msgstr "Obrigatório"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__pos_payment_method_ids
+msgid "Restrict payment method"
+msgstr "Restringir método de pagamento"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__pos_category_ids
+msgid "Restrict pos categories"
+msgstr "Restringir categorias de pos"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_chatter__hide_schedule_activity
+msgid "Schedule Activity"
+msgstr "Agendar atividade"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__pos_category_ids
+msgid "Select the categories you want to restrict for selected user"
+msgstr ""
+"Selecione as categorias que deseja restringir para o usuário selecionado"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__pos_payment_method_ids
+msgid "Select the payment method you want to restrict for selected user"
+msgstr ""
+"Selecione o método de pagamento que deseja restringir para o usuário "
+"selecionado"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_plus_minus
+msgid "Select this option to Disable (+/-) button from order screen"
+msgstr ""
+"Selecione esta opção para desabilitar o botão (+/-) da tela de pedidos"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_create_customer
+msgid ""
+"Select this option to create customer payment button from customer screen"
+msgstr ""
+"Selecione esta opção para criar um botão de pagamento do cliente na tela do "
+"cliente"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_discount
+msgid "Select this option to disable dicount button from order screen"
+msgstr ""
+"Selecione esta opção para desabilitar o botão de desconto na tela de pedidos"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_price
+msgid "Select this option to disable price button from order screen"
+msgstr ""
+"Selecione esta opção para desabilitar o botão de preço na tela de pedidos"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_qty
+msgid "Select this option to disable qty  button from order screen"
+msgstr ""
+"Selecione esta opção para desabilitar o botão de quantidade na tela de "
+"pedidos"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_backend_pos
+msgid "Select this option to hide 'Backend' button from POS screen"
+msgstr ""
+"Selecione esta opção para ocultar o botão &#39;Backend&#39; da tela POS"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_close
+msgid "Select this option to hide 'Close Session' button from POS screen"
+msgstr ""
+"Selecione esta opção para ocultar o botão &#39;Fechar sessão&#39; da tela "
+"POS"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_cash_in
+msgid "Select this option to hide cash in/out button from POS screen"
+msgstr ""
+"Selecione esta opção para ocultar o botão de entrada/saída de dinheiro da "
+"tela do POS"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_customer
+msgid "Select this option to hide customer button from order screen"
+msgstr ""
+"Selecione esta opção para ocultar o botão do cliente da tela de pedido"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_payment_customer_button
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_payment_validate_button
+msgid "Select this option to hide customer button from payment screen"
+msgstr ""
+"Selecione esta opção para ocultar o botão do cliente da tela de pagamento"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_customer_note_button
+msgid "Select this option to hide customer note from product screen"
+msgstr ""
+"Selecione esta opção para ocultar a nota do cliente na tela do produto"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_payment_tip_button
+msgid "Select this option to hide customer tip from payment screen"
+msgstr ""
+"Selecione esta opção para ocultar a gorjeta do cliente na tela de pagamento"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_debug_window
+msgid "Select this option to hide debug window from POS screen"
+msgstr "Selecione esta opção para ocultar a janela de depuração da tela POS"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_delete_order
+msgid "Select this option to hide delete order button from orders screen"
+msgstr ""
+"Selecione esta opção para ocultar o botão de exclusão de pedido da tela de "
+"pedidos"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__only_show_active_order
+msgid "Select this option to hide filter option from orders screen"
+msgstr ""
+"Selecione esta opção para ocultar a opção de filtro da tela de pedidos"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_fiscal_button
+msgid "Select this option to hide fiscal from product screen"
+msgstr "Selecione esta opção para ocultar o fiscal da tela do produto"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_payment_invoice_button
+msgid "Select this option to hide invoice button from payment screen"
+msgstr ""
+"Selecione esta opção para ocultar o botão de fatura da tela de pagamento"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_create_order
+msgid "Select this option to hide new order button from orders screen"
+msgstr ""
+"Selecione esta opção para ocultar o botão de novo pedido da tela de pedidos"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_payment
+msgid "Select this option to hide payment button from order screen"
+msgstr ""
+"Selecione esta opção para ocultar o botão de pagamento da tela do pedido"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_price_list_button
+msgid "Select this option to hide price list from product screen"
+msgstr ""
+"Selecione esta opção para ocultar a lista de preços da tela do produto"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_quotation_button
+msgid "Select this option to hide quotation from product screen"
+msgstr "Selecione esta opção para ocultar a cotação da tela do produto"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_refund_button
+msgid "Select this option to hide refund from product screen"
+msgstr "Selecione esta opção para ocultar o reembolso da tela do produto"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_save_customer
+msgid "Select this option to hide save button from customer screen"
+msgstr "Selecione esta opção para ocultar o botão salvar da tela do cliente"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_save_button
+msgid "Select this option to hide save from product screen"
+msgstr "Selecione esta opção para ocultar o salvamento da tela do produto"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_payment_ship_later_button
+msgid "Select this option to hide sip later button from payment screen"
+msgstr ""
+"Selecione esta opção para ocultar o botão SIP Later da tela de pagamento"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,help:simplify_pos_access_management.field_pos_access__hide_numpad
+msgid "Select this option to hide whole numpad from order screen"
+msgstr ""
+"Selecione esta opção para ocultar todo o teclado numérico da tela de pedidos"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_hide_field__readonly
+msgid ""
+"Selected Field will be Read only in selected model from the defined users."
+msgstr ""
+"O campo selecionado será somente leitura no modelo selecionado pelos "
+"usuários definidos."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_hide_field__invisible
+msgid ""
+"Selected Field will be hidden in selected model from the defined users."
+msgstr ""
+"O campo selecionado ficará oculto no modelo selecionado para os usuários "
+"definidos."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_hide_field__required
+msgid ""
+"Selected Field will be set as required for selected model from the defined "
+"users."
+msgstr ""
+"O campo selecionado será definido como obrigatório para o modelo selecionado"
+" entre os usuários definidos."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__self_module_menu_ids
+msgid "Self Module Menu"
+msgstr "Menu do módulo Self"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_hide_chatter__hide_send_mail
+msgid "Send Message"
+msgstr "Enviar mensagem"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__show_salesperson_customers
+msgid "Show only salesperson's customers"
+msgstr "Mostrar apenas clientes do vendedor"
+
+#. module: simplify_pos_access_management
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__show_salesperson_orders
+msgid "Show only salesperson's orders"
+msgstr "Mostrar apenas pedidos do vendedor"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_store_model_nodes__is_smart_button
+msgid "Smart Button"
+msgstr "Botão inteligente"
+
+#. module: simplify_access_management
+#: model:ir.model,name:simplify_access_management.model_store_filters_groups
+msgid "Store Filters Groups"
+msgstr "Grupos de filtros de loja"
+
+#. module: simplify_access_management
+#: model:ir.model,name:simplify_access_management.model_store_model_nodes
+msgid "Store Model Nodes"
+msgstr "Nós do modelo de loja"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_view_data__techname
+msgid "Tech Name"
+msgstr "Nome técnico"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_hide_view_nodes__btn_store_model_nodes_ids
+msgid ""
+"The Buttons are added on list will be hidden in selected model from the "
+"defined users."
+msgstr ""
+"Os botões adicionados na lista ficarão ocultos no modelo selecionado para os"
+" usuários definidos."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_access_management__hide_chatter
+msgid "The Chatter will be hidden in all model from the specified users."
+msgstr ""
+"O Chatter ficará oculto em todos os modelos dos usuários especificados."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_remove_action__restrict_chatter
+msgid "The Chatter will be hidden in selected model from the defined users."
+msgstr ""
+"O Chatter ficará oculto no modelo selecionado pelos usuários definidos."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_hide_chatter__hide_chatter
+msgid "The Chatter will be hidden in selected model from the specified users."
+msgstr ""
+"O Chatter ficará oculto no modelo selecionado para os usuários "
+"especificados."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_hide_filters_groups__groups_store_model_nodes_ids
+msgid ""
+"The Defalut Group are added on list will be hidden in search view of "
+"selected model from the specified users."
+msgstr ""
+"O Grupo Padrão adicionado à lista ficará oculto na visualização de pesquisa "
+"do modelo selecionado pelos usuários especificados."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_hide_filters_groups__filters_store_model_nodes_ids
+msgid ""
+"The Defalut filter are added on list will be hidden in search view of "
+"selected model from the specified users."
+msgstr ""
+"O filtro Padrão adicionado à lista ficará oculto na visualização de pesquisa"
+" do modelo selecionado pelos usuários especificados."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_access_management__hide_export
+msgid ""
+"The Export button will be hidden in all model from the specified users."
+msgstr ""
+"O botão Exportar ficará oculto em todos os modelos dos usuários "
+"especificados."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_access_management__hide_import
+msgid ""
+"The Import button will be hidden in all model from the specified users."
+msgstr ""
+"O botão Importar ficará oculto em todos os modelos dos usuários "
+"especificados."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_hide_view_nodes__link_store_model_nodes_ids
+msgid ""
+"The Kanban view action are added on list will be hidden in selected model "
+"from the defined users."
+msgstr ""
+"A ação de visualização Kanban adicionada à lista ficará oculta no modelo "
+"selecionado dos usuários definidos."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_access_management__hide_log_notes
+msgid ""
+"The Log Notes button will be hidden in chatter of all model from the "
+"specified users."
+msgstr ""
+"O botão Anotações do Log ficará oculto nas conversas de todos os modelos dos"
+" usuários especificados."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_hide_chatter__hide_log_notes
+msgid ""
+"The Log Notes button will be hidden in chatter of selected model from the "
+"specified users."
+msgstr ""
+"O botão Notas de Log ficará oculto nas conversas do modelo selecionado dos "
+"usuários especificados."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_remove_action__report_action_ids
+msgid ""
+"The Reports are added on list will be hidden in selected model from the "
+"defined users."
+msgstr ""
+"Os relatórios adicionados na lista ficarão ocultos no modelo selecionado "
+"pelos usuários definidos."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_access_management__hide_schedule_activity
+msgid ""
+"The Schedule Activity button will be hidden in chatter of all model from the"
+" specified users."
+msgstr ""
+"O botão Agendar atividade ficará oculto no chat de todos os modelos dos "
+"usuários especificados."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_hide_chatter__hide_schedule_activity
+msgid ""
+"The Schedule Activity button will be hidden in chatter of selected model "
+"from the specified users."
+msgstr ""
+"O botão Agendar atividade ficará oculto no bate-papo do modelo selecionado "
+"pelos usuários especificados."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_access_management__hide_send_mail
+msgid ""
+"The Send Message button will be hidden in chatter of all model from the "
+"specified users."
+msgstr ""
+"O botão Enviar mensagem ficará oculto no bate-papo de todos os modelos dos "
+"usuários especificados."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_hide_chatter__hide_send_mail
+msgid ""
+"The Send Message button will be hidden in chatter of selected model from the"
+" specified users."
+msgstr ""
+"O botão Enviar mensagem ficará oculto no bate-papo do modelo selecionado "
+"pelos usuários especificados."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_hide_view_nodes__page_store_model_nodes_ids
+msgid ""
+"The Tabs(pages) are added on list will be hidden in selected model from the "
+"defined users."
+msgstr ""
+"As guias (páginas) adicionadas na lista ficarão ocultas no modelo "
+"selecionado para os usuários definidos."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_access_management__disable_login
+msgid "The Users can not login if this button is chek."
+msgstr "Os usuários não poderão efetuar login se este botão estiver marcado."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_remove_action__server_action_ids
+msgid ""
+"The actions are added on list will be hidden in selected model from the "
+"defined users."
+msgstr ""
+"As ações adicionadas na lista serão ocultadas no modelo selecionado pelos "
+"usuários definidos."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_access_domain_ah__domain
+msgid ""
+"The create customised domain rule where we can customise rule by selecting "
+"specific fields and records"
+msgstr ""
+"Crie uma regra de domínio personalizada onde podemos personalizar a regra "
+"selecionando campos e registros específicos"
+
+#. module: simplify_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_form_view_ah
+msgid ""
+"The menu or submenu added on above list\n"
+"                                    will be hidden from the defined user(s).\n"
+"                                    <br/>\n"
+"                                    <br/>"
+msgstr ""
+"O menu ou submenu adicionado na lista acima ficará oculto para os usuários "
+"definidos.<br/><br/>"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_access_management__hide_menu_ids
+msgid ""
+"The menu or submenu added on above list will be hidden from the defined "
+"users."
+msgstr ""
+"O menu ou submenu adicionado na lista acima ficará oculto para os usuários "
+"definidos."
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_access_domain_ah__create_right
+msgid "The set 'Create' access of the selected model for the specified users"
+msgstr ""
+"O acesso definido &#39;Criar&#39; do modelo selecionado para os usuários "
+"especificados"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_access_domain_ah__delete_right
+msgid "The set 'Delete' access of the selected model for the specified users"
+msgstr ""
+"O acesso definido &#39;Excluir&#39; do modelo selecionado para os usuários "
+"especificados"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_access_domain_ah__read_right
+msgid "The set 'Read' access of the selected model for the specified users"
+msgstr ""
+"O acesso &#39;Leitura&#39; definido do modelo selecionado para os usuários "
+"especificados"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_access_domain_ah__write_right
+msgid "The set 'Write' access of the selected model for the specified users"
+msgstr ""
+"O acesso definido &#39;Gravar&#39; do modelo selecionado para os usuários "
+"especificados"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_remove_action__view_data_ids
+msgid ""
+"The views are added on list will be hidden in selected model from the "
+"defined users."
+msgstr ""
+"As visualizações adicionadas na lista serão ocultadas no modelo selecionado "
+"pelos usuários definidos."
+
+#. module: simplify_access_management
+#. odoo-python
+#: code:addons/simplify_access_management/models/ir_model_access.py:0
+#, python-format
+msgid ""
+"This operation is allowed for the following groups:\n"
+"%(groups_list)s"
+msgstr "Esta operação é permitida para os seguintes grupos: %(groups_list)s"
+
+#. module: simplify_pos_access_management
+#. odoo-javascript
+#: code:addons/simplify_pos_access_management/static/src/xml/PaymentScreenAccessPatch.xml:0
+#, python-format
+msgid "Tip"
+msgstr "Dica"
+
+#. module: simplify_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_form_view_ah
+msgid "Update"
+msgstr "Atualizar"
+
+#. modules: simplify_access_management, simplify_pos_access_management
+#: model:ir.model,name:simplify_access_management.model_res_users
+#: model:ir.model.fields,field_description:simplify_pos_access_management.field_pos_access__user
+msgid "User"
+msgstr "Utilizador"
+
+#. modules: simplify_access_management, simplify_groups_bits
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_management__user_ids
+#: model:ir.model.fields,field_description:simplify_groups_bits.field_access_group__user_ids
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_search_view
+msgid "Users"
+msgstr "Usuários"
+
+#. module: simplify_access_management
+#: model:ir.model,name:simplify_access_management.model_ir_ui_view
+msgid "View"
+msgstr "Ver"
+
+#. module: simplify_access_management
+#: model:ir.model,name:simplify_access_management.model_view_data
+msgid "View Data"
+msgstr "Exibir dados"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,field_description:simplify_access_management.field_access_domain_ah__write_right
+msgid "Write"
+msgstr "Escrever"
+
+#. module: simplify_access_management
+#. odoo-python
+#: code:addons/simplify_access_management/models/ir_model_access.py:0
+#, python-format
+msgid ""
+"You are not allowed to access '%(document_kind)s' (%(document_model)s) "
+"records."
+msgstr ""
+"Você não tem permissão para acessar &#39;%(document_kind)s&#39; "
+"(%(document_model)s) registros."
+
+#. module: simplify_access_management
+#. odoo-python
+#: code:addons/simplify_access_management/models/ir_model_access.py:0
+#, python-format
+msgid ""
+"You are not allowed to create '%(document_kind)s' (%(document_model)s) "
+"records."
+msgstr ""
+"Você não tem permissão para criar &#39;%(document_kind)s&#39; "
+"(%(document_model)s) registros."
+
+#. module: simplify_access_management
+#. odoo-python
+#: code:addons/simplify_access_management/models/ir_model_access.py:0
+#, python-format
+msgid ""
+"You are not allowed to delete '%(document_kind)s' (%(document_model)s) "
+"records."
+msgstr ""
+"Você não tem permissão para excluir &#39;%(document_kind)s&#39; "
+"(%(document_model)s) registros."
+
+#. module: simplify_access_management
+#. odoo-python
+#: code:addons/simplify_access_management/models/ir_model_access.py:0
+#, python-format
+msgid ""
+"You are not allowed to modify '%(document_kind)s' (%(document_model)s) "
+"records."
+msgstr ""
+"Você não tem permissão para modificar &#39;%(document_kind)s&#39; "
+"(%(document_model)s) registros."
+
+#. module: simplify_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_form_view_ah
+msgid ""
+"You can Hide any field of any model, Turn any field to Read-Only or Set any field as\n"
+"                                    Required for the specified user(s) from here.\n"
+"                                    <br/>\n"
+"                                    <br/>"
+msgstr ""
+"Você pode ocultar qualquer campo de qualquer modelo, tornar qualquer campo "
+"somente leitura ou definir qualquer campo como obrigatório para o(s) "
+"usuário(s) especificado(s) aqui.<br/><br/>"
+
+#. module: simplify_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_form_view_ah
+msgid ""
+"You can Hide reports, Hide action buttons like Create, Edit, Export, Hide Views\n"
+"                                    (list, kanban, report, etc), Also hide some actions like Archive, Delete, Duplicate,\n"
+"                                    etc from defined user(s).\n"
+"                                    <br/>\n"
+"                                    <br/>Note: the restriction added here will only become hidden for defined users.\n"
+"                                    They can still be accessed by python code or API, so it won't intruppet the process\n"
+"                                    in some cases like from POS and API. If you strictly want to block the Create, Edit,\n"
+"                                    Delete process entirely from the user, you can use the 'Domain Access' Tab of the\n"
+"                                    form and deine the rule there.\n"
+"                                    <br/>\n"
+"                                    <br/>"
+msgstr ""
+"Você pode ocultar relatórios, ocultar botões de ação como Criar, Editar, "
+"Exportar, ocultar visualizações (lista, kanban, relatório, etc.) e também "
+"ocultar algumas ações como Arquivar, Excluir, Duplicar, etc. de usuários "
+"definidos.<br/><br/> Nota: a restrição adicionada aqui só ficará oculta para"
+" usuários definidos. Eles ainda podem ser acessados por código python ou "
+"API, então não interferirá no processo em alguns casos como de POS e API. Se"
+" você quiser bloquear estritamente o processo Criar, Editar, Excluir "
+"inteiramente do usuário, você pode usar a aba &#39;Acesso ao Domínio&#39; do"
+" formulário e definir a regra lá.<br/><br/>"
+
+#. module: simplify_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_form_view_ah
+msgid ""
+"You can hide Chatter and Buttons of Chatter for any model for specified user from\n"
+"                                    this tab.\n"
+"                                    <br/>\n"
+"                                    <br/>Here Button of Chatter means 'Send message', 'Log note', 'Activities'."
+msgstr ""
+"Você pode ocultar o Chatter e os botões do Chatter para qualquer modelo de "
+"usuário especificado nesta aba.<br/><br/> Aqui, o botão do Chatter significa"
+" &#39;Enviar mensagem&#39;, &#39;Registrar nota&#39;, &#39;Atividades&#39;."
+
+#. module: simplify_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_form_view_ah
+msgid ""
+"You can hide access of Filters and Group By of any model for specified user from\n"
+"                                    this tab.\n"
+"                                    <br/>\n"
+"                                    <br/>Here Filters means any Filters visible on List/Tree view.\n"
+"                                    <br/>\n"
+"                                    <br/>Group By means any Group By visible on List/Tree view."
+msgstr ""
+"Você pode ocultar o acesso de Filtros e Agrupar por de qualquer modelo para "
+"um usuário especificado nesta aba.<br/><br/> Aqui, Filtros significa "
+"quaisquer Filtros visíveis na visualização Lista/Árvore.<br/><br/> Agrupar "
+"por significa qualquer Agrupar por visível na visualização Lista/Árvore."
+
+#. module: simplify_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_form_view_ah
+msgid ""
+"You can hide access of action buttons, object buttons, tabs and links (in kanban\n"
+"                                    box) of any model for specified user from this tab.\n"
+"                                    <br/>\n"
+"                                    <br/>Here Button means any action button visible on any view.\n"
+"                                    <br/>\n"
+"                                    <br/>Page means any tab visible on any form view.\n"
+"                                    <br/>\n"
+"                                    <br/>And Link means any action link visible on Kanban view.\n"
+"                                    <br/>\n"
+"                                    <br/>"
+msgstr ""
+"Você pode ocultar o acesso de botões de ação, botões de objeto, guias e "
+"links (na caixa kanban) de qualquer modelo para um usuário especificado "
+"nesta guia.<br/><br/> Aqui, Botão significa qualquer botão de ação visível "
+"em qualquer visualização.<br/><br/> Página significa qualquer aba visível em"
+" qualquer visualização de formulário.<br/><br/> E Link significa qualquer "
+"link de ação visível na visualização Kanban.<br/><br/>"
+
+#. module: simplify_access_management
+#: model_terms:ir.ui.view,arch_db:simplify_access_management.access_management_form_view_ah
+msgid ""
+"You can set strict access rights of the model(read, write, delete, update) and set\n"
+"                                    the domain to access the model's records for any user and from one place. The access\n"
+"                                    defined here will either allow or block the entire access from the specified\n"
+"                                    user(s), not only from the system, but also from the code and API. So be careful\n"
+"                                    while defining the accesses here. If you just want to hide the Create, Edit and\n"
+"                                    Delete buttons from the backend user for sales order but want to allow them to use\n"
+"                                    POS, then defining access here will genereate the error on POS side. To prevent\n"
+"                                    that, you can use the 'Model Access' tab to Hide the Create, Edit and Delete\n"
+"                                    buttons.\n"
+"                                    <br/>\n"
+"                                    <br/>You can allow the Read (View), Write (Create), Delete, Update (Edit) rights by\n"
+"                                    just checking the check-boxes of respective actions, and to restrict them of those\n"
+"                                    rights, don't check any of those checkboxes. And also this tab gives you advance\n"
+"                                    configurator to allow those rights for your user on specific conditions, to set that\n"
+"                                    condition check 'Apply Filter' checkbox.\n"
+"                                    <br/>\n"
+"                                    <br/>"
+msgstr ""
+"Você pode definir direitos de acesso estritos do modelo (ler, escrever, "
+"excluir, atualizar) e definir o domínio para acessar os registros do modelo "
+"para qualquer usuário e de um só lugar. O acesso definido aqui permitirá ou "
+"bloqueará todo o acesso do(s) usuário(s) especificado(s), não apenas do "
+"sistema, mas também do código e da API. Portanto, tenha cuidado ao definir "
+"os acessos aqui. Se você deseja apenas ocultar os botões Criar, Editar e "
+"Excluir do usuário de backend para o pedido de vendas, mas deseja permitir "
+"que eles usem o POS, definir o acesso aqui gerará o erro no lado do POS. "
+"Para evitar isso, você pode usar a guia &#39;Acesso ao modelo&#39; para "
+"ocultar os botões Criar, Editar e Excluir.<br/><br/> Você pode permitir os "
+"direitos Ler (Visualizar), Escrever (Criar), Excluir, Atualizar (Editar) "
+"apenas marcando as caixas de seleção das respectivas ações e, para "
+"restringi-los desses direitos, não marque nenhuma dessas caixas de seleção. "
+"E também esta aba lhe dá um configurador avançado para permitir esses "
+"direitos para seu usuário em condições específicas, para definir essa "
+"condição, marque a caixa de seleção &#39;Aplicar Filtro&#39;.<br/><br/>"
+
+#. module: simplify_access_management
+#. odoo-python
+#: code:addons/simplify_access_management/controllers/action.py:0
+#, python-format
+msgid ""
+"You don't have the permission to access any views. Please contact to "
+"administrator."
+msgstr ""
+"Você não tem permissão para acessar nenhuma visualização. Entre em contato "
+"com o administrador."

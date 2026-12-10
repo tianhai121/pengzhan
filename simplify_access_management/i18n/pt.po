@@ -1,0 +1,40 @@
+#
+msgid ""
+msgstr ""
+"Language: pt\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: simplify_access_management
+#: code:addons/simplify_access_management/models/ir_model_access.py:0
+msgid "Access management rules deny this operation."
+msgstr "As regras de gestão de acessos não permitem esta operação."
+
+#. module: simplify_access_management
+#: code:addons/simplify_access_management/models/models.py:0
+msgid "Only system administrators may change access configuration."
+msgstr ""
+"Apenas administradores do sistema podem alterar a configuração de acessos."
+
+#. module: simplify_access_management
+#: model:ir.rule,name:simplify_access_management.rule_security_own_access_management
+#: model:ir.rule,name:simplify_access_management.rule_security_own_access_domain_ah
+#: model:ir.rule,name:simplify_access_management.rule_security_own_remove_action
+#: model:ir.rule,name:simplify_access_management.rule_security_own_hide_field
+#: model:ir.rule,name:simplify_access_management.rule_security_own_hide_view_nodes
+#: model:ir.rule,name:simplify_access_management.rule_security_own_hide_filters_groups
+#: model:ir.rule,name:simplify_access_management.rule_security_own_hide_chatter
+msgid "Access configuration: own records"
+msgstr "Configuração de acessos: registos próprios"
+
+#. module: simplify_access_management
+#: model:ir.model.fields,help:simplify_access_management.field_access_domain_ah__read_right
+#: model:ir.model.fields,help:simplify_access_management.field_access_domain_ah__create_right
+#: model:ir.model.fields,help:simplify_access_management.field_access_domain_ah__write_right
+#: model:ir.model.fields,help:simplify_access_management.field_access_domain_ah__delete_right
+msgid ""
+"Restricts existing Odoo permissions; enabling this option does not grant "
+"additional access."
+msgstr ""
+"Restringe as permissões existentes do Odoo; ativar esta opção não concede "
+"acesso adicional."

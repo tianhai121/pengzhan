@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+<!--    <t t-name="TicketScreen" t-inherit="point_of_sale.TicketScreen" t-inherit-mode="extension">-->
+<!--        <xpath expr="//div[@class='orders overflow-y-auto flex-grow-1']//t[@t-if='!ui.isSmall']/div[@class='order-row']"-->
+<!--               position="replace">-->
+<!--            <t t-if="!access.show_salesperson_orders">-->
+<!--                <t t-if="pos.cashier">-->
+<!--                    <t t-set="env_user_id" t-value="pos.cashier.id"/>-->
+<!--                </t>-->
+<!--                <t t-else="">-->
+<!--                    <t t-set="env_user_id" t-value="pos.user.id"/>-->
+<!--                </t>-->
+<!--                <div t-if="order.user_id &amp;&amp; order.user_id == env_user_id"-->
+<!--                     class="order-row"-->
+<!--                     t-att-class="{ 'highlight bg-primary text-white': isHighlighted(order) }"-->
+<!--                     t-on-click="() => this.onClickOrder(order)"-->
+<!--                     t-on-dblclick="() => order.locked ? ()=>{} : this._setOrder(order)">-->
+<!--                    <div class="col wide p-2">-->
+<!--                        <div><t t-esc="getDate(order)"></t></div>-->
+<!--                    </div>-->
+<!--                    <div class="col wide p-2">-->
+<!--                        <div><t t-esc="order.name"></t></div>-->
+<!--                    </div>-->
+<!--                    <div class="col wide p-2">-->
+<!--                        <div><t t-esc="order.voucherNumber "></t></div>-->
+<!--                    </div>-->
+<!--                    <div class="col p-2">-->
+<!--                        <div><t t-esc="getPartner(order)"></t></div>-->
+<!--                    </div>-->
+<!--                    <div t-if="showCardholderName()" class="col p-2">-->
+<!--                        <div><t t-esc="getCardholderName(order)"></t></div>-->
+<!--                    </div>-->
+<!--                    <div class="col p-2">-->
+<!--                        <t t-esc="getCashier(order)"></t>-->
+<!--                    </div>-->
+<!--                    <div class="col end p-2">-->
+<!--                        <div><t t-esc="getTotal(order)"></t></div>-->
+<!--                    </div>-->
+<!--                    <div class="col narrow p-2">-->
+<!--                        <div><t t-esc="getStatus(order)"></t></div>-->
+<!--                    </div>-->
+<!--                    <div t-if="!shouldHideDeleteButton(order)" class="col very-narrow delete-button p-2" name="delete"-->
+<!--                         t-on-click.stop="() => this.onDeleteOrder(order)">-->
+<!--                        <i class="fa fa-trash" aria-hidden="true"/>-->
+<!--                    </div>-->
+<!--                    <div t-else="" class="col very-narrow p-2"></div>-->
+<!--                </div>-->
+<!--            </t>-->
+<!--            <t t-else="">-->
+<!--                <div class="order-row" t-att-class="{ 'highlight bg-primary text-white': isHighlighted(order) }"-->
+<!--                     t-on-click="() => this.onClickOrder(order)"-->
+<!--                     t-on-dblclick="() => order.locked ? ()=>{} : this._setOrder(order)">-->
+<!--                    <div class="col wide p-2 ">-->
+<!--                        <div><t t-esc="getDate(order)"></t></div>-->
+<!--                    </div>-->
+<!--                    <div class="col wide p-2">-->
+<!--                        <div><t t-esc="order.name"></t></div>-->
+<!--                    </div>-->
+<!--                    <div class="col wide p-2">-->
+<!--                        <div><t t-esc="order.voucherNumber "></t></div>-->
+<!--                    </div>-->
+<!--                    <div class="col p-2">-->
+<!--                        <div><t t-esc="getPartner(order)"></t></div>-->
+<!--                    </div>-->
+<!--                    <div t-if="showCardholderName()" class="col p-2">-->
+<!--                        <div><t t-esc="getCardholderName(order)"></t></div>-->
+<!--                    </div>-->
+<!--                    <div class="col p-2">-->
+<!--                        <t t-esc="getCashier(order)"></t>-->
+<!--                    </div>-->
+<!--                    <div class="col end p-2">-->
+<!--                        <div><t t-esc="getTotal(order)"></t></div>-->
+<!--                    </div>-->
+<!--                    <div class="col narrow p-2">-->
+<!--                        <div><t t-esc="getStatus(order)"></t></div>-->
+<!--                    </div>-->
+<!--                    <div t-if="!shouldHideDeleteButton(order)" class="col very-narrow delete-button p-2" name="delete"-->
+<!--                         t-on-click.stop="() => this.onDeleteOrder(order)">-->
+<!--                        <i class="fa fa-trash" aria-hidden="true"/>-->
+<!--                    </div>-->
+<!--                    <div t-else="" class="col very-narrow p-2"></div>-->
+<!--                </div>-->
+<!--            </t>-->
+<!--        </xpath>-->
+<!--        <xpath expr="//div[@class='orders overflow-y-auto flex-grow-1']//t[@t-if='ui.isSmall']/div[@class='mobileOrderList order-row']"-->
+<!--               position="replace">-->
+<!--            <t t-if="!access.show_salesperson_orders">-->
+<!--                <div t-if="order.cashier &amp;&amp; pos.cashier.user_id &amp;&amp; order.cashier.user_id == pos.cashier.user_id"-->
+<!--                     class="mobileOrderList order-row"-->
+<!--                     t-att-class="{ 'highlight bg-primary text-white': isHighlighted(order) }"-->
+<!--                     t-on-click="() => this.onClickOrder(order)"-->
+<!--                     t-on-dblclick="() =>  order.locked ? ()=>{} : this._setOrder(order)">-->
+<!--                    <div class="col p-2 d-flex justify-content-between align-items-center">-->
+<!--                        <div><t t-esc="order.name"></t>-->
+<!--                            /-->
+<!--                            <t t-esc="order.voucherNumber "></t></div>-->
+<!--                        <div><t t-esc="getTotal(order)"></t></div>-->
+<!--                    </div>-->
+<!--                    <div class="col p-2 d-flex justify-content-between align-items-center">-->
+<!--                        <div><t t-esc="getDate(order)"></t></div>-->
+<!--                        <div class="orderStatus"><t t-esc="getStatus(order)"></t></div>-->
+<!--                    </div>-->
+<!--                    <div class="col p-2">-->
+<!--                        <div t-if="!shouldHideDeleteButton(order)" class="col very-narrow delete-button p-2 rounded-2"-->
+<!--                             name="delete" t-on-click.stop="() => this.onDeleteOrder(order)">-->
+<!--                            <i class="fa fa-trash" aria-hidden="true"/>-->
+<!--                            Delete-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </t>-->
+<!--            <t t-else="">-->
+<!--                <div class="mobileOrderList order-row"-->
+<!--                     t-att-class="{ 'highlight bg-primary text-white': isHighlighted(order) }"-->
+<!--                     t-on-click="() => this.onClickOrder(order)"-->
+<!--                     t-on-dblclick="() =>  order.locked ? ()=>{} : this._setOrder(order)">-->
+<!--                    <div class="col p-2 d-flex justify-content-between align-items-center">-->
+<!--                        <div><t t-esc="order.name"></t>-->
+<!--                            /-->
+<!--                            <t t-esc="order.voucherNumber "></t></div>-->
+<!--                        <div><t t-esc="getTotal(order)"></t></div>-->
+<!--                    </div>-->
+<!--                    <div class="col p-2 d-flex justify-content-between align-items-center">-->
+<!--                        <div><t t-esc="getDate(order)"></t></div>-->
+<!--                        <div class="orderStatus"><t t-esc="getStatus(order)"></t></div>-->
+<!--                    </div>-->
+<!--                    <div class="col p-2">-->
+<!--                        <div t-if="!shouldHideDeleteButton(order)" class="col very-narrow delete-button p-2 rounded-2"-->
+<!--                             name="delete" t-on-click.stop="() => this.onDeleteOrder(order)">-->
+<!--                            <i class="fa fa-trash" aria-hidden="true"/>-->
+<!--                            Delete-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </t>-->
+<!--        </xpath>-->
+<!--    </t>-->
+</templates>

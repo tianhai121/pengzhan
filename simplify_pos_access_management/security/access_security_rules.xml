@@ -1,0 +1,7 @@
+<odoo>
+  <record id="rule_security_own_pos_access" model="ir.rule">
+    <field name="name">Access configuration: own records</field>
+    <field name="model_id" ref="model_pos_access"/>
+    <field name="domain_force">[] if user.has_group('base.group_system') else [('user', 'in', [user.id]), ('pos_config_ids.company_id', 'in', company_ids), ('active', '=', True)]</field>
+  </record>
+</odoo>

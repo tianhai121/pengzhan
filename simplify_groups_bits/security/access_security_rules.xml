@@ -1,0 +1,7 @@
+<odoo>
+  <record id="rule_security_own_access_group" model="ir.rule">
+    <field name="name">Access configuration: own records</field>
+    <field name="model_id" ref="model_access_group"/>
+    <field name="domain_force">[] if user.has_group('base.group_system') else [('user_ids', 'in', [user.id])]</field>
+  </record>
+</odoo>

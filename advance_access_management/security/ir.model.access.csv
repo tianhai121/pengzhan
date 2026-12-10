@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_access_domain_ah,access.access.domain.ah,model_access_domain_ah,base.group_user,1,0,0,0
+access_access_domain_ah_system,access.access.domain.ah.system,model_access_domain_ah,base.group_system,1,1,1,1
+access_field_conditional_access,access.field.conditional.access,model_field_conditional_access,base.group_user,1,0,0,0
+access_field_conditional_access_system,access.field.conditional.access.system,model_field_conditional_access,base.group_system,1,1,1,1

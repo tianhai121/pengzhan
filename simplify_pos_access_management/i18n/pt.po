@@ -1,0 +1,22 @@
+#
+msgid ""
+msgstr ""
+"Language: pt\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: simplify_pos_access_management
+#: code:addons/simplify_pos_access_management/models/pos_config.py:0
+msgid "Only system administrators may change access configuration."
+msgstr ""
+"Apenas administradores do sistema podem alterar a configuração de acessos."
+
+#. module: simplify_pos_access_management
+#: code:addons/simplify_pos_access_management/models/pos_config.py:0
+msgid "Invalid access configuration request."
+msgstr "Pedido de configuração de acessos inválido."
+
+#. module: simplify_pos_access_management
+#: model:ir.rule,name:simplify_pos_access_management.rule_security_own_pos_access
+msgid "Access configuration: own records"
+msgstr "Configuração de acessos: registos próprios"

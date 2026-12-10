@@ -1,0 +1,255 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* advance_access_management
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-09-09 12:48+0000\n"
+"PO-Revision-Date: 2024-09-09 12:48+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: advance_access_management
+#. odoo-python
+#: code:addons/advance_access_management/models/ir_rule.py:0
+#, python-format
+msgid "%s is a read-only user. So you can not make any changes in the system!"
+msgstr "%s is a read-only user. So you can not make any changes in the system!"
+
+#. module: advance_access_management
+#: model:ir.model,name:advance_access_management.model_access_domain_ah
+msgid "Access Domain"
+msgstr "Access Domain"
+
+#. module: advance_access_management
+#: model:ir.model,name:advance_access_management.model_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__access_management_id
+msgid "Access Management"
+msgstr "Access Management"
+
+#. module: advance_access_management
+#. odoo-javascript
+#: code:addons/advance_access_management/static/src/search_menu_patch/search_menu_patch.xml:0
+#, python-format
+msgid "Add Custom Filter"
+msgstr "Add Custom Filter"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__apply_attrs
+msgid "Apply Attrs"
+msgstr "Apply Attrs"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__apply_field_domain
+msgid "Apply Domain"
+msgstr "Apply Domain"
+
+#. module: advance_access_management
+#: model_terms:ir.ui.view,arch_db:advance_access_management.access_management_form_view_ah
+msgid "Attrs"
+msgstr "Attrs"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__attrs_type
+msgid "Attrs Type"
+msgstr "Attrs Type"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__create_uid
+msgid "Created by"
+msgstr "Created by"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__create_date
+msgid "Created on"
+msgstr "Created on"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__display_name
+msgid "Display Name"
+msgstr "Display Name"
+
+#. module: advance_access_management
+#: model_terms:ir.ui.view,arch_db:advance_access_management.access_management_form_view_ah
+msgid "Domain"
+msgstr "Domain"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__attrs_field_id
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__domain_field_id
+msgid "Field"
+msgstr "Field"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__field_attrs
+msgid "Field Attrs"
+msgstr "Field Attrs"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_access_management__field_conditional_access_ids
+#: model_terms:ir.ui.view,arch_db:advance_access_management.access_management_form_view_ah
+msgid "Field Conditional Access"
+msgstr "Field Conditional Access"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__field_domain
+#: model_terms:ir.ui.view,arch_db:advance_access_management.access_management_form_view_ah
+msgid "Field Domain"
+msgstr "Field Domain"
+
+#. module: advance_access_management
+#: model:ir.model,name:advance_access_management.model_field_conditional_access
+msgid "Fields Conditional Access"
+msgstr "Fields Conditional Access"
+
+#. module: advance_access_management
+#: model:ir.model,name:advance_access_management.model_hide_field
+msgid "Fields Rights"
+msgstr "Fields Rights"
+
+#. module: advance_access_management
+#: model:ir.model.fields,help:advance_access_management.field_field_conditional_access__domain_field_relation
+msgid "For relationship fields, the technical name of the target model"
+msgstr "For relationship fields, the technical name of the target model"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_access_management__hide_custom_filter
+#: model_terms:ir.ui.view,arch_db:advance_access_management.access_management_form_view_ah
+msgid "Hide Custom Filter"
+msgstr "Hide Custom Filter"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_access_management__hide_custom_group
+#: model_terms:ir.ui.view,arch_db:advance_access_management.access_management_form_view_ah
+msgid "Hide Custom Group"
+msgstr "Hide Custom Group"
+
+#. module: advance_access_management
+#: model:ir.model,name:advance_access_management.model_hide_filters_groups
+msgid "Hide Filters Groups"
+msgstr "Hide Filters Groups"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__id
+msgid "ID"
+msgstr "ID"
+
+#. module: advance_access_management
+#: model:ir.model.fields.selection,name:advance_access_management.selection__field_conditional_access__attrs_type__invisible
+msgid "Invisible"
+msgstr "Invisible"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__write_uid
+msgid "Last Updated by"
+msgstr "Last Updated by"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__write_date
+msgid "Last Updated on"
+msgstr "Last Updated on"
+
+#. module: advance_access_management
+#: model:ir.model.fields,help:advance_access_management.field_field_conditional_access__field_attrs
+msgid ""
+"Make selected fields read only, invisible, or required based on another "
+"field in selected model from the defined users"
+msgstr ""
+"Make selected fields read only, invisible, or required based on another "
+"field in selected model from the defined users"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__model_id
+#: model:ir.model.fields,field_description:advance_access_management.field_remove_action__model
+msgid "Model"
+msgstr "Model"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__model_name
+msgid "Model Name"
+msgstr "Model Name"
+
+#. module: advance_access_management
+#: model:ir.model,name:advance_access_management.model_remove_action
+msgid "Models Right"
+msgstr "Models Right"
+
+#. module: advance_access_management
+#: model:ir.model.fields.selection,name:advance_access_management.selection__field_conditional_access__attrs_type__readonly
+msgid "Read-Only"
+msgstr "Read-Only"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__domain_field_relation
+msgid "Related Model"
+msgstr "Related Model"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_hide_field__create_option
+#: model_terms:ir.ui.view,arch_db:advance_access_management.access_management_form_view_ah
+msgid "Remove Create Option"
+msgstr "Remove Create Option"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_hide_field__edit_option
+msgid "Remove Edit Option"
+msgstr "Remove Edit Option"
+
+#. module: advance_access_management
+#: model:ir.model.fields.selection,name:advance_access_management.selection__field_conditional_access__attrs_type__required
+msgid "Required"
+msgstr "Required"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_hide_filters_groups__restrict_custom_filter
+msgid "Restrict Custom Filter"
+msgstr "Restrict Custom Filter"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_hide_filters_groups__restrict_custom_group
+msgid "Restrict Custom Group"
+msgstr "Restrict Custom Group"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_access_domain_ah__soft_restrict
+msgid "Soft Restrict"
+msgstr "Soft Restrict"
+
+#. module: advance_access_management
+#: model:ir.model.fields,help:advance_access_management.field_access_management__hide_custom_filter
+msgid ""
+"The Add Custom Filter will be hidden in search view of all model from the "
+"specified users."
+msgstr ""
+"The Add Custom Filter will be hidden in search view of all model from the "
+"specified users."
+
+#. module: advance_access_management
+#: model:ir.model.fields,help:advance_access_management.field_access_management__hide_custom_group
+msgid ""
+"The Add Custom Groupby will be hidden in search view of all model from the "
+"specified users."
+msgstr ""
+"The Add Custom Groupby will be hidden in search view of all model from the "
+"specified users."
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_remove_action__view_ids
+#: model_terms:ir.ui.view,arch_db:advance_access_management.access_management_form_view_ah
+msgid "Views"
+msgstr "Views"
+
+#. module: advance_access_management
+#: model_terms:ir.ui.view,arch_db:advance_access_management.access_management_form_view_ah
+msgid ""
+"You can apply attrs and domain in field of specific model for the specified "
+"user(s) from here."
+msgstr ""
+"You can apply attrs and domain in field of specific model for the specified "
+"user(s) from here."

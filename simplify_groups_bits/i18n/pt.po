@@ -1,0 +1,11 @@
+#
+msgid ""
+msgstr ""
+"Language: pt\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: simplify_groups_bits
+#: model:ir.rule,name:simplify_groups_bits.rule_security_own_access_group
+msgid "Access configuration: own records"
+msgstr "Configuração de acessos: registos próprios"

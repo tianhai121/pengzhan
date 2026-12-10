@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <menuitem id="menu_access_management" name="Access Management"
+                  action="simplify_access_management.action_access_management_ah"
+                  parent="simplify_access_management.main_menu_simplify_access_management" sequence="1" groups="base.group_system"/>
+
+        <menuitem id="menu_point_access_product" name="POS Access Right"
+                  parent="simplify_access_management.main_menu_simplify_access_management"
+                  action="simplify_pos_access_management.pos_access_action" sequence="5" groups="base.group_system"/>
+    </data>
+</odoo>

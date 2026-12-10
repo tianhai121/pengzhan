@@ -1,0 +1,254 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* advance_access_management
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-08-15 08:45+0000\n"
+"PO-Revision-Date: 2024-08-15 08:45+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: advance_access_management
+#. odoo-python
+#: code:addons/advance_access_management/models/ir_rule.py:0
+#, python-format
+msgid "%s is a read-only user. So you can not make any changes in the system!"
+msgstr "%s 是只读用户，所以您不能在系统中进行任何更改！"
+
+#. module: advance_access_management
+#: model:ir.model,name:advance_access_management.model_access_domain_ah
+msgid "Access Domain"
+msgstr "访问域"
+
+#. module: advance_access_management
+#: model:ir.model,name:advance_access_management.model_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__access_management_id
+msgid "Access Management"
+msgstr "访问管理"
+
+#. module: advance_access_management
+#. odoo-javascript
+#: code:addons/advance_access_management/static/src/search_menu_patch/search_menu_patch.xml:0
+#, python-format
+msgid "Add Custom Filter"
+msgstr "添加自定义过滤器"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__apply_attrs
+msgid "Apply Attrs"
+msgstr "应用属性"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__apply_field_domain
+msgid "Apply Domain"
+msgstr "应用域"
+
+#. module: advance_access_management
+#: model_terms:ir.ui.view,arch_db:advance_access_management.access_management_form_view_ah
+msgid "Attrs"
+msgstr "属性"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__attrs_type
+msgid "Attrs Type"
+msgstr "属性类型"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__create_uid
+msgid "Created by"
+msgstr "创建者"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__create_date
+msgid "Created on"
+msgstr "创建于"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: advance_access_management
+#: model_terms:ir.ui.view,arch_db:advance_access_management.access_management_form_view_ah
+msgid "Domain"
+msgstr "域"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__attrs_field_id
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__domain_field_id
+msgid "Field"
+msgstr "字段"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__field_attrs
+msgid "Field Attrs"
+msgstr "字段属性"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_access_management__field_conditional_access_ids
+#: model_terms:ir.ui.view,arch_db:advance_access_management.access_management_form_view_ah
+msgid "Field Conditional Access"
+msgstr "字段条件访问"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__field_domain
+#: model_terms:ir.ui.view,arch_db:advance_access_management.access_management_form_view_ah
+msgid "Field Domain"
+msgstr "字段域"
+
+#. module: advance_access_management
+#: model:ir.model,name:advance_access_management.model_field_conditional_access
+msgid "Fields Conditional Access"
+msgstr "字段条件访问"
+
+#. module: advance_access_management
+#: model:ir.model,name:advance_access_management.model_hide_field
+msgid "Fields Rights"
+msgstr "字段权限"
+
+#. module: advance_access_management
+#: model:ir.model.fields,help:advance_access_management.field_field_conditional_access__domain_field_relation
+msgid "For relationship fields, the technical name of the target model"
+msgstr "对于关系字段，目标模型的技术名称"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_access_management__hide_custom_filter
+#: model_terms:ir.ui.view,arch_db:advance_access_management.access_management_form_view_ah
+msgid "Hide Custom Filter"
+msgstr "隐藏自定义过滤器"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_access_management__hide_custom_group
+#: model_terms:ir.ui.view,arch_db:advance_access_management.access_management_form_view_ah
+msgid "Hide Custom Group"
+msgstr "隐藏自定义组"
+
+#. module: advance_access_management
+#: model:ir.model,name:advance_access_management.model_hide_filters_groups
+msgid "Hide Filters Groups"
+msgstr "隐藏筛选群组"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__id
+msgid "ID"
+msgstr "编号"
+
+#. module: advance_access_management
+#: model:ir.model.fields.selection,name:advance_access_management.selection__field_conditional_access__attrs_type__invisible
+msgid "Invisible"
+msgstr "不可见"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__write_uid
+msgid "Last Updated by"
+msgstr "最后更新人"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__write_date
+msgid "Last Updated on"
+msgstr "最后更新于"
+
+#. module: advance_access_management
+#: model:ir.model.fields,help:advance_access_management.field_field_conditional_access__field_attrs
+msgid ""
+"Make selected fields read only, invisible, or required based on another "
+"field in selected model from the defined users"
+msgstr "根据定义的用户在所选模型中的另一个字段，使选定的字段变为只读、不可见或必填状态。"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__model_id
+#: model:ir.model.fields,field_description:advance_access_management.field_remove_action__model
+msgid "Model"
+msgstr "模型"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__model_name
+msgid "Model Name"
+msgstr "模型名称"
+
+#. module: advance_access_management
+#: model:ir.model,name:advance_access_management.model_remove_action
+msgid "Models Right"
+msgstr "模型权限"
+
+#. module: advance_access_management
+#: model:ir.model.fields.selection,name:advance_access_management.selection__field_conditional_access__attrs_type__readonly
+msgid "Read-Only"
+msgstr "只读"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_field_conditional_access__domain_field_relation
+msgid "Related Model"
+msgstr "相关模型"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_hide_field__create_option
+#: model_terms:ir.ui.view,arch_db:advance_access_management.access_management_form_view_ah
+msgid "Remove Create Option"
+msgstr "删除创建选项"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_hide_field__edit_option
+#: model_terms:ir.ui.view,arch_db:advance_access_management.access_management_form_view_ah
+msgid "Remove Edit Option"
+msgstr "删除编辑选项"
+
+#. module: advance_access_management
+#: model:ir.model.fields.selection,name:advance_access_management.selection__field_conditional_access__attrs_type__required
+msgid "Required"
+msgstr "必填"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_hide_filters_groups__restrict_custom_filter
+msgid "Restrict Custom Filter"
+msgstr "限制自定义过滤器"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_hide_filters_groups__restrict_custom_group
+msgid "Restrict Custom Group"
+msgstr "限制自定义组"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_access_domain_ah__soft_restrict
+msgid "Soft Restrict"
+msgstr "软限制"
+
+#. module: advance_access_management
+#: model:ir.model.fields,help:advance_access_management.field_access_management__hide_custom_filter
+msgid ""
+"The Add Custom Filter will be hidden in search view of all model from the "
+"specified users."
+msgstr "添加自定义过滤器”功能将在所有模型的搜索视图中对特定用户隐藏"
+
+#. module: advance_access_management
+#: model:ir.model.fields,help:advance_access_management.field_access_management__hide_custom_group
+msgid ""
+"The Add Custom Groupby will be hidden in search view of all model from the "
+"specified users."
+msgstr "对于指定的用户，在所有模型的搜索视图中，“添加自定义分组（Add Custom Groupby）”功能将被隐藏。"
+
+#. module: advance_access_management
+#: model:ir.model.fields,field_description:advance_access_management.field_remove_action__view_ids
+#: model_terms:ir.ui.view,arch_db:advance_access_management.access_management_form_view_ah
+msgid "Views"
+msgstr "视图"
+
+#. module: advance_access_management
+#: model_terms:ir.ui.view,arch_db:advance_access_management.access_management_form_view_ah
+msgid ""
+"You can apply attrs and domain in field of specific model for the specified "
+"user(s) from here."
+msgstr "你可以在这里为指定的用户在特定模型的字段中应用属性（attrs）和域（domain）。"
+
+#. module: advance_access_management
+#: model:ir.rule,name:advance_access_management.rule_security_own_field_conditional_access
+msgid "Access configuration: own records"
+msgstr "权限配置：本人记录"
