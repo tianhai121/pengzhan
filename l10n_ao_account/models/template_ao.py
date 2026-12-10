@@ -71,7 +71,7 @@ class AccountChartTemplate(models.AbstractModel):
 
     @api.model
     def _fill_ao_account_name_translations(self):
-        """补齐现有科目及分组的中葡译名，仅替换原始名称或缺失译文。"""
+        """包含汇总科目补齐现有科目及分组译名，仅替换原始名称或缺失译文。"""
         languages = [code for code, _name in self.env['res.lang'].get_installed()
                      if code == 'zh_CN' or code.startswith('pt_')]
         if not languages:
@@ -84,7 +84,11 @@ class AccountChartTemplate(models.AbstractModel):
                     for company in companies:
                         record = self.env.ref('account.%s_%s' % (company.id, row['id']),
                                               raise_if_not_found=False)
-                        if not record or record._name != model or record.company_id != company:
+                        if not record or record._name != model:
+                            continue
+                        # Odoo 17 读取字段也经过 _search；翻译须包含汇总科目，避免被业务过滤排除。
+                        record = record.with_context(show_view_accounts=True)
+                        if record.company_id != company:
                             continue
                         stored = record._fields['name']._get_stored_translations(record)
                         # 用户改过科目原名时不套用模板译文，避免把自定义名称翻译成旧含义。
