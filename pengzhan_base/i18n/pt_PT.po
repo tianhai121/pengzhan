@@ -1,0 +1,31 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: pt_PT\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_product_category__code
+msgid "Category Code"
+msgstr "Código da categoria"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_product_category__category_level
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.product_category_search
+msgid "Category Level"
+msgstr "Nível da categoria"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,help:pengzhan_base.field_product_category__category_level
+msgid "Root categories are level 1. Each child adds one level."
+msgstr "As categorias de raiz são de nível 1. Cada subcategoria acrescenta um nível."
+
+#. module: pengzhan_base
+#: model:ir.model.constraint,message:pengzhan_base.constraint_product_category_code_unique
+msgid "The category code must be unique."
+msgstr "O código da categoria deve ser único."
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.product_category_search
+msgid "Group By"
+msgstr "Agrupar por"
