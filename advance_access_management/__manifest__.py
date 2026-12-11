@@ -13,7 +13,7 @@
     'data': [
         'security/ir.model.access.csv',
         'security/access_security_rules.xml',
-        # 'views/access_domain_ah.xml',
+        'views/access_domain_ah.xml',
         'views/access_management_view.xml',
     ],
     'assets': {
