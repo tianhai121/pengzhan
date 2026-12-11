@@ -17,3 +17,15 @@ msgstr "无法为 %(company)s 补齐库存默认科目：科目 %(account)s 缺�
 #, python-format
 msgid "Cannot fill inventory defaults for %(company)s: valuation and input/output accounts must differ."
 msgstr "无法为 %(company)s 补齐库存默认科目：库存计价科目不能与进货或出货科目相同。"
+
+#. module: l10n_ao_account
+#. odoo-python
+#: code:addons/l10n_ao_account/models/template_ao.py:0
+msgid "Account code 7161 already exists without the localization reference. Review it before upgrading."
+msgstr "科目编码7161已存在，但未关联本地化模块。请核对后再升级。"
+
+#. module: l10n_ao_account
+#. odoo-python
+#: code:addons/l10n_ao_account/models/template_ao.py:0
+msgid "The trading account is missing or incompatible: %s"
+msgstr "商品贸易科目缺失或配置不兼容：%s"

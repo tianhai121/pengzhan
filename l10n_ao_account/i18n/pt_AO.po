@@ -17,3 +17,15 @@ msgstr "Não foi possível preencher as contas de inventário de %(company)s: a 
 #, python-format
 msgid "Cannot fill inventory defaults for %(company)s: valuation and input/output accounts must differ."
 msgstr "Não foi possível preencher as contas de inventário de %(company)s: a conta de valorização deve ser diferente das contas de entrada e saída."
+
+#. module: l10n_ao_account
+#. odoo-python
+#: code:addons/l10n_ao_account/models/template_ao.py:0
+msgid "Account code 7161 already exists without the localization reference. Review it before upgrading."
+msgstr "O código de conta 7161 já existe sem referência à localização. Verifique antes de atualizar."
+
+#. module: l10n_ao_account
+#. odoo-python
+#: code:addons/l10n_ao_account/models/template_ao.py:0
+msgid "The trading account is missing or incompatible: %s"
+msgstr "A conta comercial está em falta ou é incompatível: %s"

@@ -3,7 +3,7 @@
 {
     'name': 'Angola - Accounting',
     'countries': ['ao'],
-    'version': '17.0.1.1.0',
+    'version': '17.0.1.2.0',
     'author': 'Paulo Matos',
     'website': 'https://github.com/batalhadematos',
     'category': 'Accounting/Localizations/Account Charts',

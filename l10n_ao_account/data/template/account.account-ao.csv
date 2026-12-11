@@ -42,27 +42,27 @@ ao_2,2,group_ao_0,EXISTENCIAS,view,False,EXISTENCIAS,存货
 ao_21,21,group_ao_2,COMPRAS,view,False,COMPRAS,采购
 ao_211,211,group_ao_21,"Matérias-primas, subsidiárias e de consumo",view,False,"Matérias-primas, subsidiárias e de consumo",原材料、辅助材料及消耗材料
 ao_2111,2111,group_ao_211,Matérias-primas,view,False,Matérias-primas,原材料
-ao_21111,21111,group_ao_2111,Mp.-Mercado Nacional,view,False,Mp.-Mercado Nacional,原材料—国内市场
+ao_21111,21111,group_ao_2111,Mp.-Mercado Nacional,view,False,Mp.-Mercado Nacional,原材料
 ao_21112,21112,group_ao_2111,Mp.-Mercado Estrangeiro,view,False,Mp.-Mercado Estrangeiro,原材料—国外市场
 ao_2112,2112,group_ao_211,Matérias subsidiárias,view,False,Matérias subsidiárias,辅助材料
-ao_21121,21121,group_ao_2112,Ms.-Mercado Nacional,view,False,Ms.-Mercado Nacional,辅助材料—国内市场
+ao_21121,21121,group_ao_2112,Ms.-Mercado Nacional,view,False,Ms.-Mercado Nacional,辅助材料
 ao_21122,21122,group_ao_2112,Ms.-Mercado Estrangeiro,view,False,Ms.-Mercado Estrangeiro,辅助材料—国外市场
 ao_2113,2113,group_ao_211,Materiais diversos,view,False,Materiais diversos,杂项材料
-ao_21131,21131,group_ao_2113,Md.-Mercado Nacional,view,False,Md.-Mercado Nacional,杂项材料—国内市场
+ao_21131,21131,group_ao_2113,Md.-Mercado Nacional,view,False,Md.-Mercado Nacional,杂项材料
 ao_21132,21132,group_ao_2113,Md.-Mercado Estrangeiro,view,False,Md.-Mercado Estrangeiro,杂项材料—国外市场
 ao_2114,2114,group_ao_211,Embalagens de consumo,view,False,Embalagens de consumo,消耗性包装
-ao_21141,21141,group_ao_2114,Ec.-Mercado Nacional,view,False,Ec.-Mercado Nacional,消耗性包装—国内市场
+ao_21141,21141,group_ao_2114,Ec.-Mercado Nacional,view,False,Ec.-Mercado Nacional,消耗性包装
 ao_21142,21142,group_ao_2114,Ec.Mercado estrangeiro,view,False,Ec.Mercado estrangeiro,消耗性包装—国外市场
 ao_2115,2115,group_ao_211,Outros materiais,view,False,Outros materiais,其他材料
-ao_21151,21151,group_ao_2115,Om.-Mercado Nacional,view,False,Om.-Mercado Nacional,其他材料—国内市场
+ao_21151,21151,group_ao_2115,Om.-Mercado Nacional,view,False,Om.-Mercado Nacional,其他材料
 ao_21152,21152,group_ao_2115,Om.-Mercado Estrangeiro,view,False,Om.-Mercado Estrangeiro,其他材料—国外市场
 ao_212,212,group_ao_21,Mercadorias,view,False,Mercadorias,商品
 ao_2121,2121,group_ao_212,Mercadorias,view,False,Mercadorias,商品
-ao_21211,21211,group_ao_2121,Mr.-Mercado Nacional,view,False,Mr.-Mercado Nacional,商品—国内市场
+ao_21211,21211,group_ao_2121,Mr.-Mercado Nacional,view,False,Mr.-Mercado Nacional,商品
 ao_21212,21212,group_ao_2121,Mr.-Mercado Estrangeiro,view,False,Mr.-Mercado Estrangeiro,商品—国外市场
 ao_214,214,group_ao_21,Embalagens,view,False,Embalagens,包装物
 ao_2141,2141,group_ao_214,Embalagens,view,False,Embalagens,包装物
-ao_21411,21411,group_ao_2141,Em.-Mercado Nacional,view,False,Em.-Mercado Nacional,包装物—国内市场
+ao_21411,21411,group_ao_2141,Em.-Mercado Nacional,view,False,Em.-Mercado Nacional,包装物
 ao_21412,21412,group_ao_2141,Em.-Mercado estrangeiro,view,False,Em.-Mercado estrangeiro,包装物—国外市场
 ao_217,217,group_ao_21,Devoluções de compras,view,False,Devoluções de compras,采购退货
 ao_2171,2171,group_ao_217,"Materias-primas, súbs.e de consumo",view,False,"Materias-primas, súbs.e de consumo",原材料、辅助材料及消耗材料
@@ -125,7 +125,7 @@ ao_31,31,group_ao_3,CLIENTES,view,False,CLIENTES,客户
 ao_311,311,group_ao_31,Clientes correntes,view,False,Clientes correntes,客户往来款
 ao_3111,3111,group_ao_311,Grupo,view,False,Grupo,集团
 ao_3112,3112,group_ao_311,Não Grupo,view,False,Não Grupo,非集团
-ao_31121,31121,group_ao_3112,Nacionais,view,False,Nacionais,国内
+ao_31121,31121,group_ao_3112,Nacionais,view,False,Nacionais,非集团
 ao_31122,31122,group_ao_3112,Estrangeiros,view,False,Estrangeiros,国外
 ao_312,312,group_ao_31,Clientes - títulos a receber,view,False,Clientes - títulos a receber,客户—应收票据
 ao_3121,3121,group_ao_312,Grupo,view,False,Grupo,集团
@@ -140,7 +140,7 @@ ao_32,32,group_ao_3,FORNECEDORES,view,False,FORNECEDORES,供应商
 ao_321,321,group_ao_32,Fornecedores - correntes,view,False,Fornecedores - correntes,供应商—往来款
 ao_3211,3211,group_ao_321,Grupo,view,False,Grupo,集团
 ao_3212,3212,group_ao_321,Não grupo,view,False,Não grupo,非集团
-ao_32121,32121,group_ao_3212,Nacionais,view,False,Nacionais,国内
+ao_32121,32121,group_ao_3212,Nacionais,view,False,Nacionais,非集团
 ao_32122,32122,group_ao_3212,Estrangeiros,view,False,Estrangeiros,国外
 ao_322,322,group_ao_32,Fornecedores - títulos a pagar,view,False,Fornecedores - títulos a pagar,供应商—应付票据
 ao_3221,3221,group_ao_322,Grupo,view,False,Grupo,集团
@@ -166,53 +166,53 @@ ao_3451,3451,group_ao_345,IVA Suportado,view,False,IVA Suportado,购入承担的
 ao_3452,3452,group_ao_345,IVA - Dedutivel,view,False,IVA - Dedutivel,可抵扣增值税
 ao_34521,34521,group_ao_3452,IVA Dedutível - Existências,view,False,IVA Dedutível - Existências,可抵扣增值税—存货
 ao_345211,345211,group_ao_34521,IVA - Ded. - Existências - 14%,view,False,IVA - Ded. - Existências - 14%,可抵扣增值税—存货—14%
-ao_3452111,3452111,group_ao_345211,IVA - Ded. Exist. - Mercado Interno,view,False,IVA - Ded. Exist. - Mercado Interno,可抵扣增值税—存货—国内市场
+ao_3452111,3452111,group_ao_345211,IVA - Ded. Exist. - Mercado Interno,view,False,IVA - Ded. Exist. - Mercado Interno,可抵扣增值税—存货
 ao_3452112,3452112,group_ao_345211,IVA - Ded. Exist. - M.Externo,view,False,IVA - Ded. Exist. - M.Externo,可抵扣增值税—存货—国外市场
 ao_345212,345212,group_ao_34521,IVA - Ded. - Existências - 1%,view,False,IVA - Ded. - Existências - 1%,可抵扣增值税—存货—1%
-ao_3452121,3452121,group_ao_345212,IVA - Ded. Exist. - Mercado Interno,view,False,IVA - Ded. Exist. - Mercado Interno,可抵扣增值税—存货—国内市场
+ao_3452121,3452121,group_ao_345212,IVA - Ded. Exist. - Mercado Interno,view,False,IVA - Ded. Exist. - Mercado Interno,可抵扣增值税—存货
 ao_345213,345213,group_ao_34521,IVA - Ded. - Existências - 5%,view,False,IVA - Ded. - Existências - 5%,可抵扣增值税—存货—5%
-ao_3452131,3452131,group_ao_345213,IVA - Ded. Exist. - Mercado Interno,view,False,IVA - Ded. Exist. - Mercado Interno,可抵扣增值税—存货—国内市场
+ao_3452131,3452131,group_ao_345213,IVA - Ded. Exist. - Mercado Interno,view,False,IVA - Ded. Exist. - Mercado Interno,可抵扣增值税—存货
 ao_345214,345214,group_ao_34521,IVA - Ded. - Existências - 7%,view,False,IVA - Ded. - Existências - 7%,可抵扣增值税—存货—7%
-ao_3452141,3452141,group_ao_345214,IVA - Ded. Exist. - Mercado Interno,view,False,IVA - Ded. Exist. - Mercado Interno,可抵扣增值税—存货—国内市场
+ao_3452141,3452141,group_ao_345214,IVA - Ded. Exist. - Mercado Interno,view,False,IVA - Ded. Exist. - Mercado Interno,可抵扣增值税—存货
 ao_34522,34522,group_ao_3452,Meios Fixos e Investimentos,view,False,Meios Fixos e Investimentos,固定资产及投资
 ao_345221,345221,group_ao_34522,IVA - Ded. - Meios Fixos e Inv. - 14%,view,False,IVA - Ded. - Meios Fixos e Inv. - 14%,可抵扣增值税—固定资产及投资—14%
-ao_3452211,3452211,group_ao_345221,IVA - Ded. - Meios Fixos e Inv. - M. Interno,view,False,IVA - Ded. - Meios Fixos e Inv. - M. Interno,可抵扣增值税—固定资产及投资—国内市场
+ao_3452211,3452211,group_ao_345221,IVA - Ded. - Meios Fixos e Inv. - M. Interno,view,False,IVA - Ded. - Meios Fixos e Inv. - M. Interno,可抵扣增值税—固定资产及投资
 ao_3452212,3452212,group_ao_345221,IVA - Ded. - Meios Fixos e Invest. - M. Externo,view,False,IVA - Ded. - Meios Fixos e Invest. - M. Externo,可抵扣增值税—固定资产及投资—国外市场
 ao_34523,34523,group_ao_3452,Outros Bens e Serviços,view,False,Outros Bens e Serviços,其他货物及服务
 ao_345231,345231,group_ao_34523,IVA - Ded. - Outros Bens - 14%,view,False,IVA - Ded. - Outros Bens - 14%,可抵扣增值税—其他货物—14%
-ao_3452311,3452311,group_ao_345231,IVA - Ded. - Outros Bens - Mercado Interno,view,False,IVA - Ded. - Outros Bens - Mercado Interno,可抵扣增值税—其他货物—国内市场
+ao_3452311,3452311,group_ao_345231,IVA - Ded. - Outros Bens - Mercado Interno,view,False,IVA - Ded. - Outros Bens - Mercado Interno,可抵扣增值税—其他货物
 ao_3452312,3452312,group_ao_345231,IVA - Ded. - Outros Bens - M. Externo,view,False,IVA - Ded. - Outros Bens - M. Externo,可抵扣增值税—其他货物—国外市场
 ao_345232,345232,group_ao_34523,IVA - Ded. - Serviços - 14%,view,False,IVA - Ded. - Serviços - 14%,可抵扣增值税—服务—14%
-ao_3452321,3452321,group_ao_345232,IVA - Ded. - Serviços - Mercado Interno,view,False,IVA - Ded. - Serviços - Mercado Interno,可抵扣增值税—服务—国内市场
+ao_3452321,3452321,group_ao_345232,IVA - Ded. - Serviços - Mercado Interno,view,False,IVA - Ded. - Serviços - Mercado Interno,可抵扣增值税—服务
 ao_345239,345239,group_ao_34523,IVA - Ded. - Serviços - Autoliquidação,view,False,IVA - Ded. - Serviços - Autoliquidação,可抵扣增值税—服务—反向征税
 ao_3453,3453,group_ao_345,IVA Liquidado,view,False,IVA Liquidado,已计提增值税
 ao_34531,34531,group_ao_3453,Operações Gerais,view,False,Operações Gerais,一般交易
 ao_345311,345311,group_ao_34531,IVA Liq. - Op. gerais - Vendas,view,False,IVA Liq. - Op. gerais - Vendas,已计提增值税—一般交易—销售
 ao_3453111,3453111,group_ao_345311,IVA Liq. - Op. gerais - Vendas - 14%,view,False,IVA Liq. - Op. gerais - Vendas - 14%,已计提增值税—一般交易—销售—14%
-ao_34531111,34531111,group_ao_3453111,IVA Liq. - Op. gerais - Vendas - Mercado Interno,view,False,IVA Liq. - Op. gerais - Vendas - Mercado Interno,已计提增值税—一般交易—销售—国内市场
+ao_34531111,34531111,group_ao_3453111,IVA Liq. - Op. gerais - Vendas - Mercado Interno,view,False,IVA Liq. - Op. gerais - Vendas - Mercado Interno,已计提增值税—一般交易—销售
 ao_3453112,3453112,group_ao_345311,IVA Liq. - Op. gerais - Vendas - 5%,view,False,IVA Liq. - Op. gerais - Vendas - 5%,已计提增值税—一般交易—销售—5%
-ao_34531121,34531121,group_ao_3453112,IVA Liq. - Op. gerais - Vendas - Mercado Interno,view,False,IVA Liq. - Op. gerais - Vendas - Mercado Interno,已计提增值税—一般交易—销售—国内市场
+ao_34531121,34531121,group_ao_3453112,IVA Liq. - Op. gerais - Vendas - Mercado Interno,view,False,IVA Liq. - Op. gerais - Vendas - Mercado Interno,已计提增值税—一般交易—销售
 ao_3453113,3453113,group_ao_345311,IVA Liq. - Op. gerais - Vendas - 7%,view,False,IVA Liq. - Op. gerais - Vendas - 7%,已计提增值税—一般交易—销售—7%
-ao_34531131,34531131,group_ao_3453113,IVA Liq. - Op. gerais - Vendas - Mercado Interno,view,False,IVA Liq. - Op. gerais - Vendas - Mercado Interno,已计提增值税—一般交易—销售—国内市场
+ao_34531131,34531131,group_ao_3453113,IVA Liq. - Op. gerais - Vendas - Mercado Interno,view,False,IVA Liq. - Op. gerais - Vendas - Mercado Interno,已计提增值税—一般交易—销售
 ao_3453114,3453114,group_ao_345311,IVA Liq. - Op. gerais - Vendas - 1%,view,False,IVA Liq. - Op. gerais - Vendas - 1%,已计提增值税—一般交易—销售—1%
-ao_34531141,34531141,group_ao_3453114,IVA Liq. - Op. gerais - Vendas - Mercado Interno/Cabinda,view,False,IVA Liq. - Op. gerais - Vendas - Mercado Interno/Cabinda,已计提增值税—一般交易—销售—国内市场/卡宾达
+ao_34531141,34531141,group_ao_3453114,IVA Liq. - Op. gerais - Vendas - Mercado Interno/Cabinda,view,False,IVA Liq. - Op. gerais - Vendas - Mercado Interno/Cabinda,已计提增值税—一般交易—销售—/卡宾达
 ao_345312,345312,group_ao_34531,IVA Liq. - Op. gerais - Prest. Serviços,view,False,IVA Liq. - Op. gerais - Prest. Serviços,已计提增值税—一般交易—服务
 ao_3453121,3453121,group_ao_345312,IVA Liq. - Op. gerais - Prest. Serviços - 14%,view,False,IVA Liq. - Op. gerais - Prest. Serviços - 14%,已计提增值税—一般交易—服务—14%
-ao_34531211,34531211,group_ao_3453121,IVA Liq. - Op. gerais - Mercado Interno - Prest. Serviços,view,False,IVA Liq. - Op. gerais - Mercado Interno - Prest. Serviços,已计提增值税—一般交易—国内市场—服务
+ao_34531211,34531211,group_ao_3453121,IVA Liq. - Op. gerais - Mercado Interno - Prest. Serviços,view,False,IVA Liq. - Op. gerais - Mercado Interno - Prest. Serviços,已计提增值税—一般交易—服务
 ao_345313,345313,group_ao_34531,IVA Liq. - Op. Gerais  - Adiantamentos,view,False,IVA Liq. - Op. Gerais  - Adiantamentos,已计提增值税—一般交易—预收款
 ao_3453131,3453131,group_ao_345313,IVA Liq. - Op. Gerais  - Adiant. - 14%,view,False,IVA Liq. - Op. Gerais  - Adiant. - 14%,已计提增值税—一般交易—预收款—14%
-ao_34531311,34531311,group_ao_3453131,IVA Liq. - Op. Gerais  - Adiant. - 14% - Mercado Interno,view,False,IVA Liq. - Op. Gerais  - Adiant. - 14% - Mercado Interno,已计提增值税—一般交易—预收款—14%—国内市场
+ao_34531311,34531311,group_ao_3453131,IVA Liq. - Op. Gerais  - Adiant. - 14% - Mercado Interno,view,False,IVA Liq. - Op. Gerais  - Adiant. - 14% - Mercado Interno,已计提增值税—一般交易—预收款—14%
 ao_345319,345319,group_ao_34531,IVA Liq. - Op. gerais - Autoliq.,view,False,IVA Liq. - Op. gerais - Autoliq.,已计提增值税—一般交易—反向征税
 ao_3453191,3453191,group_ao_345319,IVA Liq. - Op. gerais - Autoliq.- Serv.,view,False,IVA Liq. - Op. gerais - Autoliq.- Serv.,已计提增值税—一般交易—反向征税—服务
 ao_34532,34532,group_ao_3453,Operações abrangidas pelo regime de IVA de caixa,view,False,Operações abrangidas pelo regime de IVA de caixa,适用收付实现制增值税的交易
 ao_345321,345321,group_ao_34532,IVA Liq. - Regime de IVA de Caixa - 14%,view,False,IVA Liq. - Regime de IVA de Caixa - 14%,已计提增值税—收付实现制—14%
-ao_3453211,3453211,group_ao_345321,IVA Liq. - Regime de IVA de Caixa - Mercado Interno,view,False,IVA Liq. - Regime de IVA de Caixa - Mercado Interno,已计提增值税—收付实现制—国内市场
+ao_3453211,3453211,group_ao_345321,IVA Liq. - Regime de IVA de Caixa - Mercado Interno,view,False,IVA Liq. - Regime de IVA de Caixa - Mercado Interno,已计提增值税—收付实现制
 ao_34533,34533,group_ao_3453,Autoconsumo e operações gratuitas,view,False,Autoconsumo e operações gratuitas,自用及无偿交易
 ao_345331,345331,group_ao_34533,IVA Liq. - AutoCon. Op. Grat. 14%,view,False,IVA Liq. - AutoCon. Op. Grat. 14%,已计提增值税—自用及无偿交易—14%
-ao_3453311,3453311,group_ao_345331,IVA Liq. - AutoCon. Op. Grat. - Mercado Interno,view,False,IVA Liq. - AutoCon. Op. Grat. - Mercado Interno,已计提增值税—自用及无偿交易—国内市场
+ao_3453311,3453311,group_ao_345331,IVA Liq. - AutoCon. Op. Grat. - Mercado Interno,view,False,IVA Liq. - AutoCon. Op. Grat. - Mercado Interno,已计提增值税—自用及无偿交易
 ao_34534,34534,group_ao_3453,Operações especiais,view,False,Operações especiais,特殊交易
 ao_345341,345341,group_ao_34534,IVA Liq. - Op. Esp. 14%,view,False,IVA Liq. - Op. Esp. 14%,已计提增值税—特殊交易—14%
-ao_3453411,3453411,group_ao_345341,IVA Liq. - Op. Esp. - Mercado Interno,view,False,IVA Liq. - Op. Esp. - Mercado Interno,已计提增值税—特殊交易—国内市场
+ao_3453411,3453411,group_ao_345341,IVA Liq. - Op. Esp. - Mercado Interno,view,False,IVA Liq. - Op. Esp. - Mercado Interno,已计提增值税—特殊交易
 ao_3454,3454,group_ao_345,IVA Regularizações,view,False,IVA Regularizações,增值税调整
 ao_34541,34541,group_ao_3454,IVA Reg. Mensais a favor do sujeito passivo,view,False,IVA Reg. Mensais a favor do sujeito passivo,增值税月度调整—纳税人方
 ao_345411,345411,group_ao_34541,IVA Reg. Suj. Passivo -Op.Gerais,view,False,IVA Reg. Suj. Passivo -Op.Gerais,纳税人方增值税调整—一般交易
@@ -351,18 +351,18 @@ ao_614,614,group_ao_61,Embalagens de consumo,view,False,Embalagens de consumo,�
 ao_6142,6142,group_ao_614,Mercado estrangeiro,view,False,Mercado estrangeiro,国外市场
 ao_615,615,group_ao_61,Subsídios a preços,view,False,Subsídios a preços,价格补贴
 ao_617,617,group_ao_61,Devoluções,view,False,Devoluções,退回
-ao_6171,6171,group_ao_617,Mercado nacional,view,False,Mercado nacional,国内市场
+ao_6171,6171,group_ao_617,Mercado nacional,view,False,Mercado nacional,退回
 ao_6172,6172,group_ao_617,Mercado estrangeiro,view,False,Mercado estrangeiro,国外市场
 ao_61721,61721,group_ao_6172,Mercado africano,view,False,Mercado africano,非洲市场
 ao_61722,61722,group_ao_6172,Outros mercados,view,False,Outros mercados,其他市场
 ao_618,618,group_ao_61,Descontos e abatimentos,view,False,Descontos e abatimentos,折扣及折让
-ao_6181,6181,group_ao_618,Mercado nacional,view,False,Mercado nacional,国内市场
+ao_6181,6181,group_ao_618,Mercado nacional,view,False,Mercado nacional,折扣及折让
 ao_6182,6182,group_ao_618,Mercado estrangeiro,view,False,Mercado estrangeiro,国外市场
 ao_61821,61821,group_ao_6182,Mercado africano,view,False,Mercado africano,非洲市场
 ao_61822,61822,group_ao_6182,Outros mercados,view,False,Outros mercados,其他市场
 ao_62,62,group_ao_6,PRESTACOES DE SERVICOS,view,False,PRESTACOES DE SERVICOS,服务收入
 ao_621,621,group_ao_62,Serviços principais,view,False,Serviços principais,主要服务
-ao_6211,6211,group_ao_621,Mercado nacional,view,False,Mercado nacional,国内市场
+ao_6211,6211,group_ao_621,Mercado nacional,view,False,Mercado nacional,主要服务
 ao_6212,6212,group_ao_621,Mercado estrangeiro,view,False,Mercado estrangeiro,国外市场
 ao_622,622,group_ao_62,Serviços secundários,view,False,Serviços secundários,次要服务
 ao_6222,6222,group_ao_622,Mercado estrangeiro,view,False,Mercado estrangeiro,国外市场
@@ -523,7 +523,7 @@ ao_87,87,group_ao_8,IMPOSTOS SOBRE OS LUCROS,view,False,IMPOSTOS SOBRE OS LUCROS
 ao_88,88,group_ao_8,RESULTADOS LIQUIDOS DO EXERCICIO,view,False,RESULTADOS LIQUIDOS DO EXERCICIO,本期净损益
 ao_89,89,group_ao_8,DIVIDENDOS ANTECIPADOS,view,False,DIVIDENDOS ANTECIPADOS,预分股利
 ao_9,9,group_ao_0,LUCROS E PREJUÍZOS NÃO DISTRIBUÍDOS,view,False,LUCROS E PREJUÍZOS NÃO DISTRIBUÍDOS,未分配利润及未弥补亏损
-ao_32121001,32121001,group_ao_32121,Fornecedores Gerais,liability_payable,True,Fornecedores Gerais,一般供应商
+ao_32121001,32121001,group_ao_32121,Trade Payables,liability_payable,True,Fornecedores Gerais,应付账款—供应商
 ao_32121002,32121002,group_ao_32121,Fornecedor …..,liability_payable,True,Fornecedor …..,供应商……
 ao_32121003,32121003,group_ao_32121,Fornecedor …..,liability_payable,True,Fornecedor …..,供应商……
 ao_32121004,32121004,group_ao_32121,Fornecedor …..,liability_payable,True,Fornecedor …..,供应商……
@@ -540,9 +540,9 @@ ao_3211001,3211001,group_ao_3211,Subsidiárias,liability_current,False,Subsidiá
 ao_3211002,3211002,group_ao_3211,Associadas,liability_current,False,Associadas,联营企业
 ao_32211,32211,group_ao_3221,Subsidiárias,liability_current,False,Subsidiárias,子公司
 ao_32212,32212,group_ao_3221,Associadas,liability_current,False,Associadas,联营企业
-ao_32221,32221,group_ao_3222,Nacionais,liability_current,False,Nacionais,国内
+ao_32221,32221,group_ao_3222,Nacionais,liability_current,False,Nacionais,非集团
 ao_32222,32222,group_ao_3222,Estrangeiros,liability_current,False,Estrangeiros,国外
-ao_3281,3281,group_ao_328,Facturas em recepção e conferência,liability_current,False,Facturas em recepção e conferência,待接收及核验发票
+ao_3281,3281,group_ao_328,Goods Received - Interim,liability_current,True,Mercadorias recebidas - Faturas em recepção e conferência,暂估入库—待收供应商账单
 ao_3291,3291,group_ao_329,Adiantamentos,liability_current,False,Adiantamentos,预付款
 ao_3292,3292,group_ao_329,Embalagens a devolver,liability_current,False,Embalagens a devolver,待退还包装物
 ao_3293,3293,group_ao_329,Material a consignação,liability_current,False,Material a consignação,寄售材料
@@ -563,46 +563,46 @@ ao_3441,3441,group_ao_344,........................................,liability_cur
 ao_34511,34511,group_ao_3451,Existências,liability_current,False,Existências,存货
 ao_34512,34512,group_ao_3451,Meios Fixos e Investimentos,liability_current,False,Meios Fixos e Investimentos,固定资产及投资
 ao_34513,34513,group_ao_3451,Outros Bens e Serviços,liability_current,False,Outros Bens e Serviços,其他货物及服务
-ao_34521111,34521111,group_ao_3452111,IVA - Ded. Exist. - M. Int. - 14%,liability_current,False,IVA - Ded. Exist. - M. Int. - 14%,可抵扣增值税—存货—国内—14%
-ao_34521112,34521112,group_ao_3452111,IVA - Ded. Exist. - M. Int. IVA Cativo - 14%,liability_current,False,IVA - Ded. Exist. - M. Int. IVA Cativo - 14%,可抵扣增值税—存货—国内—扣留增值税—14%
+ao_34521111,34521111,group_ao_3452111,IVA - Ded. Exist. - M. Int. - 14%,liability_current,False,IVA - Ded. Exist. - M. Int. - 14%,可抵扣增值税—存货—14%
+ao_34521112,34521112,group_ao_3452111,IVA - Ded. Exist. - M. Int. IVA Cativo - 14%,liability_current,False,IVA - Ded. Exist. - M. Int. IVA Cativo - 14%,可抵扣增值税—存货—扣留增值税—14%
 ao_34521121,34521121,group_ao_3452112,IVA - Ded. Exist. - M.Externo - 14%,liability_current,False,IVA - Ded. Exist. - M.Externo - 14%,可抵扣增值税—存货—国外—14%
-ao_34521211,34521211,group_ao_3452121,IVA - Ded. Exist. - M. Int. - 1%,liability_current,False,IVA - Ded. Exist. - M. Int. - 1%,可抵扣增值税—存货—国内—1%
-ao_34521311,34521311,group_ao_3452131,IVA - Ded. Exist. - M. Int. - 5%,liability_current,False,IVA - Ded. Exist. - M. Int. - 5%,可抵扣增值税—存货—国内—5%
-ao_34521411,34521411,group_ao_3452141,IVA - Ded. Exist. - M. Int. - 7%,liability_current,False,IVA - Ded. Exist. - M. Int. - 7%,可抵扣增值税—存货—国内—7%
-ao_34522111,34522111,group_ao_3452211,IVA - Ded. - Meios Fixos e Inv. - M. Int. - 14%,liability_current,False,IVA - Ded. - Meios Fixos e Inv. - M. Int. - 14%,可抵扣增值税—固定资产及投资—国内—14%
-ao_34522112,34522112,group_ao_3452211,IVA - Ded. - Meios Fixos e Inv. - M. Int. - IVA Cativo - 14%,liability_current,False,IVA - Ded. - Meios Fixos e Inv. - M. Int. - IVA Cativo - 14%,可抵扣增值税—固定资产及投资—国内—扣留增值税—14%
+ao_34521211,34521211,group_ao_3452121,IVA - Ded. Exist. - M. Int. - 1%,liability_current,False,IVA - Ded. Exist. - M. Int. - 1%,可抵扣增值税—存货—1%
+ao_34521311,34521311,group_ao_3452131,IVA - Ded. Exist. - M. Int. - 5%,liability_current,False,IVA - Ded. Exist. - M. Int. - 5%,可抵扣增值税—存货—5%
+ao_34521411,34521411,group_ao_3452141,IVA - Ded. Exist. - M. Int. - 7%,liability_current,False,IVA - Ded. Exist. - M. Int. - 7%,可抵扣增值税—存货—7%
+ao_34522111,34522111,group_ao_3452211,IVA - Ded. - Meios Fixos e Inv. - M. Int. - 14%,liability_current,False,IVA - Ded. - Meios Fixos e Inv. - M. Int. - 14%,可抵扣增值税—固定资产及投资—14%
+ao_34522112,34522112,group_ao_3452211,IVA - Ded. - Meios Fixos e Inv. - M. Int. - IVA Cativo - 14%,liability_current,False,IVA - Ded. - Meios Fixos e Inv. - M. Int. - IVA Cativo - 14%,可抵扣增值税—固定资产及投资—扣留增值税—14%
 ao_34522121,34522121,group_ao_3452212,IVA - Ded. - Meios Fixos e Invest. - M. Externo - 14%,liability_current,False,IVA - Ded. - Meios Fixos e Invest. - M. Externo - 14%,可抵扣增值税—固定资产及投资—国外—14%
-ao_34523111,34523111,group_ao_3452311,IVA - Ded. - Out. Bens - M. Int. - 14%,liability_current,False,IVA - Ded. - Out. Bens - M. Int. - 14%,可抵扣增值税—其他货物—国内—14%
-ao_34523112,34523112,group_ao_3452311,IVA - Ded. - Out. Bens - M. Int. - IVA Cativo  - 14%,liability_current,False,IVA - Ded. - Out. Bens - M. Int. - IVA Cativo  - 14%,可抵扣增值税—其他货物—国内—扣留增值税—14%
+ao_34523111,34523111,group_ao_3452311,IVA - Ded. - Out. Bens - M. Int. - 14%,liability_current,False,IVA - Ded. - Out. Bens - M. Int. - 14%,可抵扣增值税—其他货物—14%
+ao_34523112,34523112,group_ao_3452311,IVA - Ded. - Out. Bens - M. Int. - IVA Cativo  - 14%,liability_current,False,IVA - Ded. - Out. Bens - M. Int. - IVA Cativo  - 14%,可抵扣增值税—其他货物—扣留增值税—14%
 ao_34523121,34523121,group_ao_3452312,IVA - Ded. - Outros Bens - M. Externo - 14%,liability_current,False,IVA - Ded. - Outros Bens - M. Externo - 14%,可抵扣增值税—其他货物—国外—14%
-ao_34523211,34523211,group_ao_3452321,IVA - Ded. - Serviços - M. Interno - 14%,liability_current,False,IVA - Ded. - Serviços - M. Interno - 14%,可抵扣增值税—服务—国内—14%
-ao_34523212,34523212,group_ao_3452321,IVA - Ded. - Serviços - M. Interno - IVA Cativo - 14%,liability_current,False,IVA - Ded. - Serviços - M. Interno - IVA Cativo - 14%,可抵扣增值税—服务—国内—扣留增值税—14%
+ao_34523211,34523211,group_ao_3452321,IVA - Ded. - Serviços - M. Interno - 14%,liability_current,False,IVA - Ded. - Serviços - M. Interno - 14%,可抵扣增值税—服务—14%
+ao_34523212,34523212,group_ao_3452321,IVA - Ded. - Serviços - M. Interno - IVA Cativo - 14%,liability_current,False,IVA - Ded. - Serviços - M. Interno - IVA Cativo - 14%,可抵扣增值税—服务—扣留增值税—14%
 ao_3452391,3452391,group_ao_345239,IVA - Ded. - Serviços - Autoliquidação - 14% -,liability_current,False,IVA - Ded. - Serviços - Autoliquidação - 14% -,可抵扣增值税—服务—反向征税—14%
-ao_345311111,345311111,group_ao_34531111,IVA Liq. - Op. gerais - M. Int. - Vendas - 14%,liability_current,False,IVA Liq. - Op. gerais - M. Int. - Vendas - 14%,已计提增值税—一般交易—国内—销售—14%
-ao_345311112,345311112,group_ao_34531111,IVA Liq. - Op. gerais - M. Int. - Vendas - IVA Cativo - 14%,liability_current,False,IVA Liq. - Op. gerais - M. Int. - Vendas - IVA Cativo - 14%,已计提增值税—一般交易—国内—销售—扣留增值税—14%
-ao_345311211,345311211,group_ao_34531121,IVA Liq. - Op. gerais - M. Int. - Vendas - 5%,liability_current,False,IVA Liq. - Op. gerais - M. Int. - Vendas - 5%,已计提增值税—一般交易—国内—销售—5%
-ao_345311212,345311212,group_ao_34531121,IVA Liq. - Op. gerais - M. Int. - Vendas - IVA Cativo - 5%,liability_current,False,IVA Liq. - Op. gerais - M. Int. - Vendas - IVA Cativo - 5%,已计提增值税—一般交易—国内—销售—扣留增值税—5%
-ao_345311311,345311311,group_ao_34531131,IVA Liq. - Op. gerais - M. Int. - Vendas - 7%,liability_current,False,IVA Liq. - Op. gerais - M. Int. - Vendas - 7%,已计提增值税—一般交易—国内—销售—7%
-ao_345311312,345311312,group_ao_34531131,IVA Liq. - Op. gerais - M. Int. - Vendas - IVA Cativo - 7%,liability_current,False,IVA Liq. - Op. gerais - M. Int. - Vendas - IVA Cativo - 7%,已计提增值税—一般交易—国内—销售—扣留增值税—7%
-ao_345311411,345311411,group_ao_34531141,IVA Liq. - Op. gerais - M. Int. - Vendas - 1%,liability_current,False,IVA Liq. - Op. gerais - M. Int. - Vendas - 1%,已计提增值税—一般交易—国内—销售—1%
-ao_345311412,345311412,group_ao_34531141,IVA Liq. - Op. gerais - M. Int. - Vendas - IVA Cativo - 1%,liability_current,False,IVA Liq. - Op. gerais - M. Int. - Vendas - IVA Cativo - 1%,已计提增值税—一般交易—国内—销售—扣留增值税—1%
-ao_345312111,345312111,group_ao_34531211,IVA Liq. - Op. gerais - M.Int. - Prest. Serv. - 14%,liability_current,False,IVA Liq. - Op. gerais - M.Int. - Prest. Serv. - 14%,已计提增值税—一般交易—国内—服务—14%
-ao_345312112,345312112,group_ao_34531211,IVA Liq. - Op. gerais - M. Int. - Prest. Serv. - 14% - IVA Cativo,liability_current,False,IVA Liq. - Op. gerais - M. Int. - Prest. Serv. - 14% - IVA Cativo,已计提增值税—一般交易—国内—服务—14%—扣留增值税
-ao_345313111,345313111,group_ao_34531311,IVA Liq. - Op. gerais - Adiant.  - 14% - M. Int.,liability_current,False,IVA Liq. - Op. gerais - Adiant.  - 14% - M. Int.,已计提增值税—一般交易—预收款—14%—国内
-ao_345313112,345313112,group_ao_34531311,IVA Liq. - Op. gerais - Adiant. - 14% - M. Int. IVA Cativo,liability_current,False,IVA Liq. - Op. gerais - Adiant. - 14% - M. Int. IVA Cativo,已计提增值税—一般交易—预收款—国内—扣留增值税—14%
+ao_345311111,345311111,group_ao_34531111,IVA Liq. - Op. gerais - M. Int. - Vendas - 14%,liability_current,False,IVA Liq. - Op. gerais - M. Int. - Vendas - 14%,已计提增值税—一般交易—销售—14%
+ao_345311112,345311112,group_ao_34531111,IVA Liq. - Op. gerais - M. Int. - Vendas - IVA Cativo - 14%,liability_current,False,IVA Liq. - Op. gerais - M. Int. - Vendas - IVA Cativo - 14%,已计提增值税—一般交易—销售—扣留增值税—14%
+ao_345311211,345311211,group_ao_34531121,IVA Liq. - Op. gerais - M. Int. - Vendas - 5%,liability_current,False,IVA Liq. - Op. gerais - M. Int. - Vendas - 5%,已计提增值税—一般交易—销售—5%
+ao_345311212,345311212,group_ao_34531121,IVA Liq. - Op. gerais - M. Int. - Vendas - IVA Cativo - 5%,liability_current,False,IVA Liq. - Op. gerais - M. Int. - Vendas - IVA Cativo - 5%,已计提增值税—一般交易—销售—扣留增值税—5%
+ao_345311311,345311311,group_ao_34531131,IVA Liq. - Op. gerais - M. Int. - Vendas - 7%,liability_current,False,IVA Liq. - Op. gerais - M. Int. - Vendas - 7%,已计提增值税—一般交易—销售—7%
+ao_345311312,345311312,group_ao_34531131,IVA Liq. - Op. gerais - M. Int. - Vendas - IVA Cativo - 7%,liability_current,False,IVA Liq. - Op. gerais - M. Int. - Vendas - IVA Cativo - 7%,已计提增值税—一般交易—销售—扣留增值税—7%
+ao_345311411,345311411,group_ao_34531141,IVA Liq. - Op. gerais - M. Int. - Vendas - 1%,liability_current,False,IVA Liq. - Op. gerais - M. Int. - Vendas - 1%,已计提增值税—一般交易—销售—1%
+ao_345311412,345311412,group_ao_34531141,IVA Liq. - Op. gerais - M. Int. - Vendas - IVA Cativo - 1%,liability_current,False,IVA Liq. - Op. gerais - M. Int. - Vendas - IVA Cativo - 1%,已计提增值税—一般交易—销售—扣留增值税—1%
+ao_345312111,345312111,group_ao_34531211,IVA Liq. - Op. gerais - M.Int. - Prest. Serv. - 14%,liability_current,False,IVA Liq. - Op. gerais - M.Int. - Prest. Serv. - 14%,已计提增值税—一般交易—服务—14%
+ao_345312112,345312112,group_ao_34531211,IVA Liq. - Op. gerais - M. Int. - Prest. Serv. - 14% - IVA Cativo,liability_current,False,IVA Liq. - Op. gerais - M. Int. - Prest. Serv. - 14% - IVA Cativo,已计提增值税—一般交易—服务—14%—扣留增值税
+ao_345313111,345313111,group_ao_34531311,IVA Liq. - Op. gerais - Adiant.  - 14% - M. Int.,liability_current,False,IVA Liq. - Op. gerais - Adiant.  - 14% - M. Int.,已计提增值税—一般交易—预收款—14%
+ao_345313112,345313112,group_ao_34531311,IVA Liq. - Op. gerais - Adiant. - 14% - M. Int. IVA Cativo,liability_current,False,IVA Liq. - Op. gerais - Adiant. - 14% - M. Int. IVA Cativo,已计提增值税—一般交易—预收款—扣留增值税—14%
 ao_34531911,34531911,group_ao_3453191,IVA Liq. - Op. gerais - Autoliq.- Serv.-14%,liability_current,False,IVA Liq. - Op. gerais - Autoliq.- Serv.-14%,已计提增值税—一般交易—反向征税—服务—14%
-ao_34532111,34532111,group_ao_3453211,IVA Liq. - Regime de IVA de Caixa - M. Interno 14%,liability_current,False,IVA Liq. - Regime de IVA de Caixa - M. Interno 14%,已计提增值税—收付实现制—国内—14%
-ao_34533111,34533111,group_ao_3453311,IVA Liq. - AutoCon. Op. Grat. - M. Interno - 14%,liability_current,False,IVA Liq. - AutoCon. Op. Grat. - M. Interno - 14%,已计提增值税—自用及无偿交易—国内—14%
-ao_34534111,34534111,group_ao_3453411,IVA Liq. - Op. Esp. - M.Interno - 14%,liability_current,False,IVA Liq. - Op. Esp. - M.Interno - 14%,已计提增值税—特殊交易—国内—14%
-ao_345411101,345411101,group_ao_34541110,IVA Reg. Suj. Passivo -Op.Gerais-Venda-Isentas - Mercado Interno,liability_current,False,IVA Reg. Suj. Passivo -Op.Gerais-Venda-Isentas - Mercado Interno,纳税人方增值税调整—一般交易—销售—免税—国内市场
-ao_345411111,345411111,group_ao_34541111,IVA Reg. Suj. Passivo.-Op.Gerais-Vendas - M. Interno,liability_current,False,IVA Reg. Suj. Passivo.-Op.Gerais-Vendas - M. Interno,纳税人方增值税调整—一般交易—销售—国内市场
-ao_345411211,345411211,group_ao_34541121,IVA Reg. Suj. Passivo.-Op.Gerais-Prest.Serv. - 14%- M.Int.,liability_current,False,IVA Reg. Suj. Passivo.-Op.Gerais-Prest.Serv. - 14%- M.Int.,纳税人方增值税调整—一般交易—服务—14%—国内
-ao_34542101,34542101,group_ao_3454210,IVA Reg. Mensais favor do Est. -Existencias-Isentas-Mercado interno,liability_current,False,IVA Reg. Mensais favor do Est. -Existencias-Isentas-Mercado interno,国家方增值税月度调整—存货—免税—国内市场
-ao_34542111,34542111,group_ao_3454211,IVA Reg. Mensais favor do Est.-Existencias - 14% - M. Int.,liability_current,False,IVA Reg. Mensais favor do Est.-Existencias - 14% - M. Int.,国家方增值税月度调整—存货—14%—国内
-ao_34542201,34542201,group_ao_3454220,IVA Reg. Mensais Est.-Meios Fixos e Invest. - Isentas - M.interno,liability_current,False,IVA Reg. Mensais Est.-Meios Fixos e Invest. - Isentas - M.interno,国家方增值税月度调整—固定资产及投资—免税—国内
-ao_34542211,34542211,group_ao_3454221,IVA Reg. Mensais Est.-Meios Fixos e Investimentos - 14% - M.int.,liability_current,False,IVA Reg. Mensais Est.-Meios Fixos e Investimentos - 14% - M.int.,国家方增值税月度调整—固定资产及投资—14%—国内
-ao_34542301,34542301,group_ao_3454230,IVA Reg. Est.-Outros bens e serviços-Isentas-M.int,liability_current,False,IVA Reg. Est.-Outros bens e serviços-Isentas-M.int,国家方增值税调整—其他货物及服务—免税—国内
-ao_34542311,34542311,group_ao_3454231,IVA Reg. Est.-Outros bens e serviços-M.interno-14%,liability_current,False,IVA Reg. Est.-Outros bens e serviços-M.interno-14%,国家方增值税调整—其他货物及服务—国内—14%
+ao_34532111,34532111,group_ao_3453211,IVA Liq. - Regime de IVA de Caixa - M. Interno 14%,liability_current,False,IVA Liq. - Regime de IVA de Caixa - M. Interno 14%,已计提增值税—收付实现制—14%
+ao_34533111,34533111,group_ao_3453311,IVA Liq. - AutoCon. Op. Grat. - M. Interno - 14%,liability_current,False,IVA Liq. - AutoCon. Op. Grat. - M. Interno - 14%,已计提增值税—自用及无偿交易—14%
+ao_34534111,34534111,group_ao_3453411,IVA Liq. - Op. Esp. - M.Interno - 14%,liability_current,False,IVA Liq. - Op. Esp. - M.Interno - 14%,已计提增值税—特殊交易—14%
+ao_345411101,345411101,group_ao_34541110,IVA Reg. Suj. Passivo -Op.Gerais-Venda-Isentas - Mercado Interno,liability_current,False,IVA Reg. Suj. Passivo -Op.Gerais-Venda-Isentas - Mercado Interno,纳税人方增值税调整—一般交易—销售—免税
+ao_345411111,345411111,group_ao_34541111,IVA Reg. Suj. Passivo.-Op.Gerais-Vendas - M. Interno,liability_current,False,IVA Reg. Suj. Passivo.-Op.Gerais-Vendas - M. Interno,纳税人方增值税调整—一般交易—销售
+ao_345411211,345411211,group_ao_34541121,IVA Reg. Suj. Passivo.-Op.Gerais-Prest.Serv. - 14%- M.Int.,liability_current,False,IVA Reg. Suj. Passivo.-Op.Gerais-Prest.Serv. - 14%- M.Int.,纳税人方增值税调整—一般交易—服务—14%
+ao_34542101,34542101,group_ao_3454210,IVA Reg. Mensais favor do Est. -Existencias-Isentas-Mercado interno,liability_current,False,IVA Reg. Mensais favor do Est. -Existencias-Isentas-Mercado interno,国家方增值税月度调整—存货—免税
+ao_34542111,34542111,group_ao_3454211,IVA Reg. Mensais favor do Est.-Existencias - 14% - M. Int.,liability_current,False,IVA Reg. Mensais favor do Est.-Existencias - 14% - M. Int.,国家方增值税月度调整—存货—14%
+ao_34542201,34542201,group_ao_3454220,IVA Reg. Mensais Est.-Meios Fixos e Invest. - Isentas - M.interno,liability_current,False,IVA Reg. Mensais Est.-Meios Fixos e Invest. - Isentas - M.interno,国家方增值税月度调整—固定资产及投资—免税
+ao_34542211,34542211,group_ao_3454221,IVA Reg. Mensais Est.-Meios Fixos e Investimentos - 14% - M.int.,liability_current,False,IVA Reg. Mensais Est.-Meios Fixos e Investimentos - 14% - M.int.,国家方增值税月度调整—固定资产及投资—14%
+ao_34542301,34542301,group_ao_3454230,IVA Reg. Est.-Outros bens e serviços-Isentas-M.int,liability_current,False,IVA Reg. Est.-Outros bens e serviços-Isentas-M.int,国家方增值税调整—其他货物及服务—免税
+ao_34542311,34542311,group_ao_3454231,IVA Reg. Est.-Outros bens e serviços-M.interno-14%,liability_current,False,IVA Reg. Est.-Outros bens e serviços-M.interno-14%,国家方增值税调整—其他货物及服务—14%
 ao_34543,34543,group_ao_3454,Anual por cálculo do pró rata definitivo,liability_current,False,Anual por cálculo do pró rata definitivo,按最终抵扣比例进行年度调整
 ao_34544,34544,group_ao_3454,Outras regularizações anuais,liability_current,False,Outras regularizações anuais,其他年度调整
 ao_34551,34551,group_ao_3455,Apuramento do regime de IVA normal,liability_current,False,Apuramento do regime de IVA normal,一般制度增值税结算
@@ -625,11 +625,11 @@ ao_36111,36111,group_ao_3611,Remunerações orgãos sociais,liability_current,Fa
 ao_36121,36121,group_ao_3612,Remunerações pessoal,liability_current,False,Remunerações pessoal,员工薪酬
 ao_36211,36211,group_ao_3621,........................................,liability_current,False,........................................,........................................
 ao_36221,36221,group_ao_3622,........................................,liability_current,False,........................................,........................................
-ao_371111,371111,group_ao_37111,Nacionais,liability_current,False,Nacionais,国内
+ao_371111,371111,group_ao_37111,Nacionais,liability_current,False,Nacionais,非集团
 ao_371112,371112,group_ao_37111,Estrangeiros,liability_current,False,Estrangeiros,国外
-ao_371211,371211,group_ao_37121,Nacionais,liability_current,False,Nacionais,国内
+ao_371211,371211,group_ao_37121,Nacionais,liability_current,False,Nacionais,非集团
 ao_371212,371212,group_ao_37121,Estrangeiros,liability_current,False,Estrangeiros,国外
-ao_371311,371311,group_ao_37131,Nacionais,liability_current,False,Nacionais,国内
+ao_371311,371311,group_ao_37131,Nacionais,liability_current,False,Nacionais,非集团
 ao_371312,371312,group_ao_37131,Estrangeiros,liability_current,False,Estrangeiros,国外
 ao_3751,3751,group_ao_375,Remunerações,liability_current,False,Remunerações,薪酬
 ao_3752,3752,group_ao_375,Juros,liability_current,False,Juros,利息
@@ -704,16 +704,16 @@ ao_8809,8809,group_ao_88,Transferência para resultados transitados,liability_cu
 ao_8909,8909,group_ao_89,Transferência para resultados transitados,liability_current,False,Transferência para resultados transitados,结转留存损益
 ao_6383,6383,group_ao_638,Ganhos de diferenças de arredondamento,income_other,False,Ganhos de diferenças de arredondamento,舍入差额收益
 ao_911,911,group_ao_9,Abertura - Conta de Débito,income_other,False,Abertura - Conta de Débito,期初余额—借方
-ao_6111,6111,group_ao_611,Mercado nacional,income,False,Mercado nacional,国内市场
+ao_6111,6111,group_ao_611,Mercado nacional,income,False,Mercado nacional,产成品及半成品
 ao_61121,61121,group_ao_6112,Mercado africano,income,False,Mercado africano,非洲市场
 ao_61122,61122,group_ao_6112,Outros mercados,income,False,Outros mercados,其他市场
-ao_6121,6121,group_ao_612,Mercado nacional,income,False,Mercado nacional,国内市场
+ao_6121,6121,group_ao_612,Mercado nacional,income,False,Mercado nacional,副产品、废料、残料及次品
 ao_61221,61221,group_ao_6122,Mercado africano,income,False,Mercado africano,非洲市场
 ao_61222,61222,group_ao_6122,Outros mercados,income,False,Outros mercados,其他市场
-ao_6131,6131,group_ao_613,Mercado nacional,income,False,Mercado nacional,国内市场
+ao_6131,6131,group_ao_613,Merchandise Sales - Domestic,income,False,Vendas de mercadorias - Mercado nacional,主营业务收入—商品销售
 ao_61321,61321,group_ao_6132,Mercado africano,income,False,Mercado africano,非洲市场
 ao_61322,61322,group_ao_6132,Outros mercados,income,False,Outros mercados,其他市场
-ao_6141,6141,group_ao_614,Mercado nacional,income,False,Mercado nacional,国内市场
+ao_6141,6141,group_ao_614,Mercado nacional,income,False,Mercado nacional,消耗性包装
 ao_61421,61421,group_ao_6142,Mercado africano,income,False,Mercado africano,非洲市场
 ao_61422,61422,group_ao_6142,Outros mercados,income,False,Outros mercados,其他市场
 ao_6151,6151,group_ao_615,Produtos acabados e intermédios,income,False,Produtos acabados e intermédios,产成品及半成品
@@ -750,10 +750,10 @@ ao_619,619,group_ao_61,Transferência para resultados operacionais,income,False,
 ao_62111,62111,group_ao_6211,Serviço .....,income,False,Serviço .....,服务……
 ao_62121,62121,group_ao_6212,Mercado africano,income,False,Mercado africano,非洲市场
 ao_62122,62122,group_ao_6212,Outros mercados,income,False,Outros mercados,其他市场
-ao_6221,6221,group_ao_622,Mercado nacional,income,False,Mercado nacional,国内市场
+ao_6221,6221,group_ao_622,Mercado nacional,income,False,Mercado nacional,次要服务
 ao_62221,62221,group_ao_6222,Mercado africano,income,False,Mercado africano,非洲市场
 ao_62222,62222,group_ao_6222,Outros mercados,income,False,Outros mercados,其他市场
-ao_6281,6281,group_ao_628,Mercado nacional,income,False,Mercado nacional,国内市场
+ao_6281,6281,group_ao_628,Mercado nacional,income,False,Mercado nacional,折扣及折让
 ao_62821,62821,group_ao_6282,Mercado africano,income,False,Mercado africano,非洲市场
 ao_62822,62822,group_ao_6282,Outros mercados,income,False,Outros mercados,其他市场
 ao_629,629,group_ao_62,Transferência para resultados operacionais,income,False,Transferência para resultados operacionais,结转经营损益
@@ -917,7 +917,7 @@ ao_728221,728221,group_ao_72822,Indminizações por despedimento,expense,False,I
 ao_728222,728222,group_ao_72822,Ajudas de custo,expense,False,Ajudas de custo,差旅补助
 ao_729,729,group_ao_72,Transferência para resultados operacionais,expense,False,Transferência para resultados operacionais,结转经营损益
 ao_739,739,group_ao_73,Transferência para resultados operacionais,expense,False,Transferência para resultados operacionais,结转经营损益
-ao_7511,7511,group_ao_751,Sc-Nacionais,expense,False,Sc-Nacionais,分包—国内
+ao_7511,7511,group_ao_751,Sc-Nacionais,expense,False,Sc-Nacionais,分包
 ao_75121,75121,group_ao_7512,Sc-Mercado Africano,expense,False,Sc-Mercado Africano,分包—非洲市场
 ao_75122,75122,group_ao_7512,Sc-Outros Mercados,expense,False,Sc-Outros Mercados,分包—其他市场
 ao_75211,75211,group_ao_752,Água,expense,False,Água,水费
@@ -953,10 +953,10 @@ ao_75227,75227,group_ao_752,Vigilância e segurança,expense,False,Vigilância e
 ao_75228,75228,group_ao_752,"Limpeza, higiene e conforto",expense,False,"Limpeza, higiene e conforto",清洁、卫生及舒适设施
 ao_75229,75229,group_ao_752,Publicidade e propaganda,expense,False,Publicidade e propaganda,广告宣传
 ao_75230,75230,group_ao_752,Contencioso e notariado,expense,False,Contencioso e notariado,诉讼及公证
-ao_752311,752311,group_ao_75231,Ci-Nacionais,expense,False,Ci-Nacionais,中介佣金—国内
+ao_752311,752311,group_ao_75231,Ci-Nacionais,expense,False,Ci-Nacionais,中介佣金
 ao_7523121,7523121,group_ao_752312,Ci-Mercado Africano,expense,False,Ci-Mercado Africano,中介佣金—非洲市场
 ao_7523122,7523122,group_ao_752312,Ci-Outros mercados,expense,False,Ci-Outros mercados,中介佣金—其他市场
-ao_752321,752321,group_ao_75232,Nacionais,expense,False,Nacionais,国内
+ao_752321,752321,group_ao_75232,Nacionais,expense,False,Nacionais,技术支持
 ao_7523221,7523221,group_ao_752322,Mercado africano,expense,False,Mercado africano,非洲市场
 ao_7523222,7523222,group_ao_752322,Outros mercados,expense,False,Outros mercados,其他市场
 ao_752331,752331,group_ao_75233,Serviços informaticos,expense,False,Serviços informaticos,信息技术服务
@@ -1085,7 +1085,7 @@ ao_5622,5622,group_ao_562,Realização,equity,False,Realização,实现
 ao_571,571,group_ao_57,Reservas com fins especiais,equity,False,Reservas com fins especiais,专项储备
 ao_572,572,group_ao_57,Reservas estatutárias,equity,False,Reservas estatutárias,章程规定储备
 ao_580,581,group_ao_58,Reservas livres,equity,False,Reservas livres,任意公积
-ao_31121001,31121001,group_ao_31121,Clientes Gerais,asset_receivable,True,Clientes Gerais,一般客户
+ao_31121001,31121001,group_ao_31121,Trade Receivables,asset_receivable,True,Clientes Gerais,应收账款—客户
 ao_31121002,31121002,group_ao_31121,Cliente …..,asset_receivable,True,Cliente …..,客户……
 ao_31121003,31121003,group_ao_31121,Cliente …..,asset_receivable,True,Cliente …..,客户……
 ao_31121004,31121004,group_ao_31121,Cliente …..,asset_receivable,True,Cliente …..,客户……
@@ -1173,7 +1173,7 @@ ao_31211,31211,group_ao_3121,Subsidiárias,asset_non_current,False,Subsidiárias
 ao_31212,31212,group_ao_3121,Associadas,asset_non_current,False,Associadas,联营企业
 ao_31311,31311,group_ao_3131,Subsidiárias,asset_non_current,False,Subsidiárias,子公司
 ao_31312,31312,group_ao_3131,Associadas,asset_non_current,False,Associadas,联营企业
-ao_31321,31321,group_ao_3132,Nacionais,asset_non_current,False,Nacionais,国内
+ao_31321,31321,group_ao_3132,Nacionais,asset_non_current,False,Nacionais,非集团
 ao_31322,31322,group_ao_3132,Estrangeiros,asset_non_current,False,Estrangeiros,国外
 ao_3161,3161,group_ao_316,Retenção Imposto Industrial,asset_non_current,False,Retenção Imposto Industrial,代扣工业税
 ao_3162,3162,group_ao_316,Retenção Imposto Selo,asset_non_current,False,Retenção Imposto Selo,代扣印花税
@@ -1202,61 +1202,61 @@ ao_35233,35233,group_ao_3523,C/Lucros,asset_non_current,False,C/Lucros,利润往
 ao_35234,35234,group_ao_3523,Empréstimos,asset_non_current,False,Empréstimos,借款
 ao_35243,35243,group_ao_3524,C/Lucros,asset_non_current,False,C/Lucros,利润往来
 ao_35244,35244,group_ao_3524,Empréstimos,asset_non_current,False,Empréstimos,借款
-ao_211111,211111,group_ao_21111,Mp.MN-Custo de factura,asset_current,False,Mp.MN-Custo de factura,原材料—国内—发票成本
-ao_211118,211118,group_ao_21111,Mp.MN-imputações,asset_current,False,Mp.MN-imputações,原材料—国内—分摊成本
-ao_211121,211121,group_ao_21112,Mp.MN-Custo de factura,asset_current,False,Mp.MN-Custo de factura,原材料—国内—发票成本
-ao_211128,211128,group_ao_21112,Mp.MN-imputações,asset_current,False,Mp.MN-imputações,原材料—国内—分摊成本
-ao_211211,211211,group_ao_21121,Ms.MN-Custo de factura,asset_current,False,Ms.MN-Custo de factura,辅助材料—国内—发票成本
-ao_211218,211218,group_ao_21121,Ms.MN-imputações,asset_current,False,Ms.MN-imputações,辅助材料—国内—分摊成本
-ao_211221,211221,group_ao_21122,Ms.MN-Custo de factura,asset_current,False,Ms.MN-Custo de factura,辅助材料—国内—发票成本
-ao_211228,211228,group_ao_21122,Ms.MN-imputações,asset_current,False,Ms.MN-imputações,辅助材料—国内—分摊成本
-ao_211311,211311,group_ao_21131,Md.MN-Custo de factura,asset_current,False,Md.MN-Custo de factura,杂项材料—国内—发票成本
-ao_211318,211318,group_ao_21131,Md.MN-imputações,asset_current,False,Md.MN-imputações,杂项材料—国内—分摊成本
-ao_211321,211321,group_ao_21132,Md.MN-Custo de factura,asset_current,False,Md.MN-Custo de factura,杂项材料—国内—发票成本
-ao_211328,211328,group_ao_21132,Md.MN-imputações,asset_current,False,Md.MN-imputações,杂项材料—国内—分摊成本
-ao_211411,211411,group_ao_21141,Ec.MN-Custo de factura,asset_current,False,Ec.MN-Custo de factura,消耗性包装—国内—发票成本
-ao_211418,211418,group_ao_21141,Ec.MN-imputações,asset_current,False,Ec.MN-imputações,消耗性包装—国内—分摊成本
-ao_211421,211421,group_ao_21142,Ec.MN-Custo de factura,asset_current,False,Ec.MN-Custo de factura,消耗性包装—国内—发票成本
-ao_211428,211428,group_ao_21142,Ec.MN-imputações,asset_current,False,Ec.MN-imputações,消耗性包装—国内—分摊成本
-ao_211511,211511,group_ao_21151,Om.MN-Custo de factura,asset_current,False,Om.MN-Custo de factura,其他材料—国内—发票成本
-ao_211518,211518,group_ao_21151,Om.MN-imputações,asset_current,False,Om.MN-imputações,其他材料—国内—分摊成本
-ao_211521,211521,group_ao_21152,Om.MN-Custo de factura,asset_current,False,Om.MN-Custo de factura,其他材料—国内—发票成本
-ao_211528,211528,group_ao_21152,Om.MN-imputações,asset_current,False,Om.MN-imputações,其他材料—国内—分摊成本
-ao_212111,212111,group_ao_21211,Mr.MN-Custo de factura,asset_current,False,Mr.MN-Custo de factura,商品—国内—发票成本
-ao_212118,212118,group_ao_21211,Mr.MN-imputações,asset_current,False,Mr.MN-imputações,商品—国内—分摊成本
-ao_212121,212121,group_ao_21212,Mr.MN-Custo de factura,asset_current,False,Mr.MN-Custo de factura,商品—国内—发票成本
-ao_212128,212128,group_ao_21212,Mr.MN-imputações,asset_current,False,Mr.MN-imputações,商品—国内—分摊成本
-ao_214111,214111,group_ao_21411,Em.MN-Custo de factura,asset_current,False,Em.MN-Custo de factura,包装物—国内—发票成本
-ao_214118,214118,group_ao_21411,Em.MN-imputações,asset_current,False,Em.MN-imputações,包装物—国内—分摊成本
+ao_211111,211111,group_ao_21111,Mp.MN-Custo de factura,asset_current,False,Mp.MN-Custo de factura,原材料—发票成本
+ao_211118,211118,group_ao_21111,Mp.MN-imputações,asset_current,False,Mp.MN-imputações,原材料—分摊成本
+ao_211121,211121,group_ao_21112,Mp.MN-Custo de factura,asset_current,False,Mp.MN-Custo de factura,原材料—发票成本
+ao_211128,211128,group_ao_21112,Mp.MN-imputações,asset_current,False,Mp.MN-imputações,原材料—分摊成本
+ao_211211,211211,group_ao_21121,Ms.MN-Custo de factura,asset_current,False,Ms.MN-Custo de factura,辅助材料—发票成本
+ao_211218,211218,group_ao_21121,Ms.MN-imputações,asset_current,False,Ms.MN-imputações,辅助材料—分摊成本
+ao_211221,211221,group_ao_21122,Ms.MN-Custo de factura,asset_current,False,Ms.MN-Custo de factura,辅助材料—发票成本
+ao_211228,211228,group_ao_21122,Ms.MN-imputações,asset_current,False,Ms.MN-imputações,辅助材料—分摊成本
+ao_211311,211311,group_ao_21131,Md.MN-Custo de factura,asset_current,False,Md.MN-Custo de factura,杂项材料—发票成本
+ao_211318,211318,group_ao_21131,Md.MN-imputações,asset_current,False,Md.MN-imputações,杂项材料—分摊成本
+ao_211321,211321,group_ao_21132,Md.MN-Custo de factura,asset_current,False,Md.MN-Custo de factura,杂项材料—发票成本
+ao_211328,211328,group_ao_21132,Md.MN-imputações,asset_current,False,Md.MN-imputações,杂项材料—分摊成本
+ao_211411,211411,group_ao_21141,Ec.MN-Custo de factura,asset_current,False,Ec.MN-Custo de factura,消耗性包装—发票成本
+ao_211418,211418,group_ao_21141,Ec.MN-imputações,asset_current,False,Ec.MN-imputações,消耗性包装—分摊成本
+ao_211421,211421,group_ao_21142,Ec.MN-Custo de factura,asset_current,False,Ec.MN-Custo de factura,消耗性包装—发票成本
+ao_211428,211428,group_ao_21142,Ec.MN-imputações,asset_current,False,Ec.MN-imputações,消耗性包装—分摊成本
+ao_211511,211511,group_ao_21151,Om.MN-Custo de factura,asset_current,False,Om.MN-Custo de factura,其他材料—发票成本
+ao_211518,211518,group_ao_21151,Om.MN-imputações,asset_current,False,Om.MN-imputações,其他材料—分摊成本
+ao_211521,211521,group_ao_21152,Om.MN-Custo de factura,asset_current,False,Om.MN-Custo de factura,其他材料—发票成本
+ao_211528,211528,group_ao_21152,Om.MN-imputações,asset_current,False,Om.MN-imputações,其他材料—分摊成本
+ao_212111,212111,group_ao_21211,Mr.MN-Custo de factura,asset_current,False,Mr.MN-Custo de factura,商品—发票成本
+ao_212118,212118,group_ao_21211,Mr.MN-imputações,asset_current,False,Mr.MN-imputações,商品—分摊成本
+ao_212121,212121,group_ao_21212,Mr.MN-Custo de factura,asset_current,False,Mr.MN-Custo de factura,商品—发票成本
+ao_212128,212128,group_ao_21212,Mr.MN-imputações,asset_current,False,Mr.MN-imputações,商品—分摊成本
+ao_214111,214111,group_ao_21411,Em.MN-Custo de factura,asset_current,False,Em.MN-Custo de factura,包装物—发票成本
+ao_214118,214118,group_ao_21411,Em.MN-imputações,asset_current,False,Em.MN-imputações,包装物—分摊成本
 ao_214121,214121,group_ao_21412,Em.ME-Custo de factura,asset_current,False,Em.ME-Custo de factura,包装物—国外—发票成本
 ao_214128,214128,group_ao_21412,Em.ME-imputações,asset_current,False,Em.ME-imputações,包装物—国外—分摊成本
-ao_217111,217111,group_ao_21711,Mp.-Mercado Nacional,asset_current,False,Mp.-Mercado Nacional,原材料—国内市场
+ao_217111,217111,group_ao_21711,Mp.-Mercado Nacional,asset_current,False,Mp.-Mercado Nacional,原材料
 ao_217112,217112,group_ao_21711,Mp.-Mercado Estrangeiro,asset_current,False,Mp.-Mercado Estrangeiro,原材料—国外市场
-ao_217121,217121,group_ao_21712,Ms.-Mercado Nacional,asset_current,False,Ms.-Mercado Nacional,辅助材料—国内市场
+ao_217121,217121,group_ao_21712,Ms.-Mercado Nacional,asset_current,False,Ms.-Mercado Nacional,辅助材料
 ao_217122,217122,group_ao_21712,Ms.-Mercado Estrangeiro,asset_current,False,Ms.-Mercado Estrangeiro,辅助材料—国外市场
-ao_217131,217131,group_ao_21713,Md.-Mercado Nacional,asset_current,False,Md.-Mercado Nacional,杂项材料—国内市场
+ao_217131,217131,group_ao_21713,Md.-Mercado Nacional,asset_current,False,Md.-Mercado Nacional,杂项材料
 ao_217132,217132,group_ao_21713,Md.-Mercado Estrangeiro,asset_current,False,Md.-Mercado Estrangeiro,杂项材料—国外市场
-ao_217141,217141,group_ao_21714,Ec.-Mercado Nacional,asset_current,False,Ec.-Mercado Nacional,消耗性包装—国内市场
+ao_217141,217141,group_ao_21714,Ec.-Mercado Nacional,asset_current,False,Ec.-Mercado Nacional,消耗性包装
 ao_217142,217142,group_ao_21714,Ec.-Mercado Estrangeiro,asset_current,False,Ec.-Mercado Estrangeiro,消耗性包装—国外市场
-ao_217151,217151,group_ao_21715,Om.-Mercado Nacional,asset_current,False,Om.-Mercado Nacional,其他材料—国内市场
+ao_217151,217151,group_ao_21715,Om.-Mercado Nacional,asset_current,False,Om.-Mercado Nacional,其他材料
 ao_217152,217152,group_ao_21715,Om.-Mercado Estrangeiro,asset_current,False,Om.-Mercado Estrangeiro,其他材料—国外市场
-ao_217211,217211,group_ao_21721,Mr.-Mercado Nacional,asset_current,False,Mr.-Mercado Nacional,商品—国内市场
+ao_217211,217211,group_ao_21721,Mr.-Mercado Nacional,asset_current,False,Mr.-Mercado Nacional,商品
 ao_217212,217212,group_ao_21721,Mr.-Mercado Estrangeiro,asset_current,False,Mr.-Mercado Estrangeiro,商品—国外市场
-ao_217221,217221,group_ao_21722,Em.-Mercado Nacional,asset_current,False,Em.-Mercado Nacional,包装物—国内市场
+ao_217221,217221,group_ao_21722,Em.-Mercado Nacional,asset_current,False,Em.-Mercado Nacional,包装物
 ao_217222,217222,group_ao_21722,Em.-Mercado Estrangeiro,asset_current,False,Em.-Mercado Estrangeiro,包装物—国外市场
-ao_218111,218111,group_ao_21811,Mp.-Mercado Nacional,asset_current,False,Mp.-Mercado Nacional,原材料—国内市场
+ao_218111,218111,group_ao_21811,Mp.-Mercado Nacional,asset_current,False,Mp.-Mercado Nacional,原材料
 ao_218112,218112,group_ao_21811,Mp.-Mercado Estrangeiro,asset_current,False,Mp.-Mercado Estrangeiro,原材料—国外市场
-ao_218121,218121,group_ao_21812,Ms.-Mercado Nacional,asset_current,False,Ms.-Mercado Nacional,辅助材料—国内市场
+ao_218121,218121,group_ao_21812,Ms.-Mercado Nacional,asset_current,False,Ms.-Mercado Nacional,辅助材料
 ao_218122,218122,group_ao_21812,Ms.-Mercado Estrangeiro,asset_current,False,Ms.-Mercado Estrangeiro,辅助材料—国外市场
-ao_218131,218131,group_ao_21813,Md.-Mercado Nacional,asset_current,False,Md.-Mercado Nacional,杂项材料—国内市场
+ao_218131,218131,group_ao_21813,Md.-Mercado Nacional,asset_current,False,Md.-Mercado Nacional,杂项材料
 ao_218132,218132,group_ao_21813,Md.-Mercado Estrangeiro,asset_current,False,Md.-Mercado Estrangeiro,杂项材料—国外市场
-ao_218141,218141,group_ao_21814,Ec.-Mercado Nacional,asset_current,False,Ec.-Mercado Nacional,消耗性包装—国内市场
+ao_218141,218141,group_ao_21814,Ec.-Mercado Nacional,asset_current,False,Ec.-Mercado Nacional,消耗性包装
 ao_218142,218142,group_ao_21814,Ec.-Mercado Estrangeiro,asset_current,False,Ec.-Mercado Estrangeiro,消耗性包装—国外市场
-ao_218151,218151,group_ao_21815,Om.-Mercado Nacional,asset_current,False,Om.-Mercado Nacional,其他材料—国内市场
+ao_218151,218151,group_ao_21815,Om.-Mercado Nacional,asset_current,False,Om.-Mercado Nacional,其他材料
 ao_218152,218152,group_ao_21815,Om.-Mercado Estrangeiro,asset_current,False,Om.-Mercado Estrangeiro,其他材料—国外市场
-ao_218211,218211,group_ao_21821,Mr.-Mercado Nacional,asset_current,False,Mr.-Mercado Nacional,商品—国内市场
+ao_218211,218211,group_ao_21821,Mr.-Mercado Nacional,asset_current,False,Mr.-Mercado Nacional,商品
 ao_218212,218212,group_ao_21821,Mr.-Mercado Estrangeiro,asset_current,False,Mr.-Mercado Estrangeiro,商品—国外市场
-ao_218241,218241,group_ao_21824,Em.-Mercado Nacional,asset_current,False,Em.-Mercado Nacional,包装物—国内市场
+ao_218241,218241,group_ao_21824,Em.-Mercado Nacional,asset_current,False,Em.-Mercado Nacional,包装物
 ao_218242,218242,group_ao_21824,Em.-Mercado Estrangeiro,asset_current,False,Em.-Mercado Estrangeiro,包装物—国外市场
 ao_2191,2191,group_ao_219,Descontos diversos,asset_current,False,Descontos diversos,其他折扣
 ao_2211,2211,group_ao_221,Mp-Existências,asset_current,False,Mp-Existências,原材料—库存
@@ -1277,20 +1277,20 @@ ao_2421,2421,group_ao_242,Pi-Existências,asset_current,False,Pi-Existências,�
 ao_2491,2491,group_ao_249,Ppt-Existências,asset_current,False,Ppt-Existências,产成品及半成品—库存
 ao_2511,2511,group_ao_251,Sp-Existências,asset_current,False,Sp-Existências,副产品—库存
 ao_2521,2521,group_ao_252,Drr-Existências,asset_current,False,Drr-Existências,废料、残料及次品—库存
-ao_2611,2611,group_ao_261,Mp-Existências,asset_current,False,Mp-Existências,原材料—库存
-ao_2612,2612,group_ao_261,Mp-Ap.Custo exist.vend.e cons.,asset_current,False,Mp-Ap.Custo exist.vend.e cons.,原材料—已售及耗用成本结算
+ao_2611,2611,group_ao_261,Merchandise Inventory,asset_current,False,Mercadorias - Existências,库存商品
+ao_2612,2612,group_ao_261,Goods Delivered - Interim,asset_current,True,Mercadorias expedidas - Conta transitória,发出商品—成本过渡
 ao_2621,2621,group_ao_262,Em-Existências,asset_current,False,Em-Existências,包装物—库存
 ao_2622,2622,group_ao_262,Em-Ap.Custo exist.vend.e cons.,asset_current,False,Em-Ap.Custo exist.vend.e cons.,包装物—已售及耗用成本结算
 ao_2691,2691,group_ao_269,Em poder de terceiros,asset_current,False,Em poder de terceiros,存放于第三方
-ao_2711,2711,group_ao_271,Mp.-Mercado Nacional,asset_current,False,Mp.-Mercado Nacional,原材料—国内市场
+ao_2711,2711,group_ao_271,Mp.-Mercado Nacional,asset_current,False,Mp.-Mercado Nacional,原材料
 ao_2712,2712,group_ao_271,Mp.-Mercado Estrangeiro,asset_current,False,Mp.-Mercado Estrangeiro,原材料—国外市场
-ao_2721,2721,group_ao_272,Om.-Mercado Nacional,asset_current,False,Om.-Mercado Nacional,其他材料—国内市场
+ao_2721,2721,group_ao_272,Om.-Mercado Nacional,asset_current,False,Om.-Mercado Nacional,其他材料
 ao_2722,2722,group_ao_272,Om.-Mercado Estrangeiro,asset_current,False,Om.-Mercado Estrangeiro,其他材料—国外市场
-ao_2731,2731,group_ao_273,Mr.-Mercado Nacional,asset_current,False,Mr.-Mercado Nacional,商品—国内市场
+ao_2731,2731,group_ao_273,Mr.-Mercado Nacional,asset_current,False,Mr.-Mercado Nacional,商品
 ao_2732,2732,group_ao_273,Mr.-Mercado Estrangeiro,asset_current,False,Mr.-Mercado Estrangeiro,商品—国外市场
-ao_2811,2811,group_ao_281,Mp.-Mercado Nacional,asset_current,False,Mp.-Mercado Nacional,原材料—国内市场
+ao_2811,2811,group_ao_281,Mp.-Mercado Nacional,asset_current,False,Mp.-Mercado Nacional,原材料
 ao_2812,2812,group_ao_281,Mp.-Mercado Estrangeiro,asset_current,False,Mp.-Mercado Estrangeiro,原材料—国外市场
-ao_2821,2821,group_ao_282,Mr.-Mercado Nacional,asset_current,False,Mr.-Mercado Nacional,商品—国内市场
+ao_2821,2821,group_ao_282,Mr.-Mercado Nacional,asset_current,False,Mr.-Mercado Nacional,商品
 ao_2822,2822,group_ao_282,Mr.-Mercado Estrangeiro,asset_current,False,Mr.-Mercado Estrangeiro,商品—国外市场
 ao_2911,2911,group_ao_291,........................................,asset_current,False,........................................,........................................
 ao_2921,2921,group_ao_292,"Matérias-primas, subsidiárias e de consumo",asset_current,False,"Matérias-primas, subsidiárias e de consumo",原材料、辅助材料及消耗材料
@@ -1323,11 +1323,11 @@ ao_36311,36311,group_ao_3631,Adiantamentos orgãos sociais,asset_current,False,A
 ao_36321,36321,group_ao_3632,Adiantamentos pessoal,asset_current,False,Adiantamentos pessoal,员工预支款
 ao_36911,36911,group_ao_3691,Órgãos sociais - outros,asset_current,False,Órgãos sociais - outros,治理机构成员—其他
 ao_36921,36921,group_ao_3692,Pessoal - outros,asset_current,False,Pessoal - outros,人员—其他
-ao_372111,372111,group_ao_37211,Nacionais,asset_current,False,Nacionais,国内
+ao_372111,372111,group_ao_37211,Nacionais,asset_current,False,Nacionais,非集团
 ao_372112,372112,group_ao_37211,Estrangeiros,asset_current,False,Estrangeiros,国外
-ao_372211,372211,group_ao_37221,Nacionais,asset_current,False,Nacionais,国内
+ao_372211,372211,group_ao_37221,Nacionais,asset_current,False,Nacionais,非集团
 ao_372212,372212,group_ao_37221,Estrangeiros,asset_current,False,Estrangeiros,国外
-ao_372311,372311,group_ao_37231,Nacionais,asset_current,False,Nacionais,国内
+ao_372311,372311,group_ao_37231,Nacionais,asset_current,False,Nacionais,非集团
 ao_372312,372312,group_ao_37231,Estrangeiros,asset_current,False,Estrangeiros,国外
 ao_3731,3731,group_ao_373,Vendas,asset_current,False,Vendas,销售收入
 ao_3732,3732,group_ao_373,Prestações de serviços,asset_current,False,Prestações de serviços,服务收入
@@ -1361,3 +1361,4 @@ ao_4913,4913,group_ao_491,Títulos da dívida pública,asset_current,False,Títu
 ao_4921,4921,group_ao_492,........................................,asset_current,False,........................................,........................................
 ao_4321,43201,group_ao_432,Banco .....,asset_cash,False,Banco .....,银行……
 ao_4322,43202,group_ao_432,Banco .....,asset_cash,False,Banco .....,银行……
+ao_7161,7161,group_ao_71,Cost of Merchandise Sold,expense,False,Custo das mercadorias vendidas,主营业务成本—商品销售

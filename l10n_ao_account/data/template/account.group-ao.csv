@@ -42,27 +42,27 @@ group_ao_2,2,2,EXISTENCIAS,EXISTENCIAS,存货
 group_ao_21,21,21,COMPRAS,COMPRAS,采购
 group_ao_211,211,211,"Matérias-primas, subsidiárias e de consumo","Matérias-primas, subsidiárias e de consumo",原材料、辅助材料及消耗材料
 group_ao_2111,2111,2111,Matérias-primas,Matérias-primas,原材料
-group_ao_21111,21111,21111,Mp.-Mercado Nacional,Mp.-Mercado Nacional,原材料—国内市场
+group_ao_21111,21111,21111,Mp.-Mercado Nacional,Mp.-Mercado Nacional,原材料
 group_ao_21112,21112,21112,Mp.-Mercado Estrangeiro,Mp.-Mercado Estrangeiro,原材料—国外市场
 group_ao_2112,2112,2112,Matérias subsidiárias,Matérias subsidiárias,辅助材料
-group_ao_21121,21121,21121,Ms.-Mercado Nacional,Ms.-Mercado Nacional,辅助材料—国内市场
+group_ao_21121,21121,21121,Ms.-Mercado Nacional,Ms.-Mercado Nacional,辅助材料
 group_ao_21122,21122,21122,Ms.-Mercado Estrangeiro,Ms.-Mercado Estrangeiro,辅助材料—国外市场
 group_ao_2113,2113,2113,Materiais diversos,Materiais diversos,杂项材料
-group_ao_21131,21131,21131,Md.-Mercado Nacional,Md.-Mercado Nacional,杂项材料—国内市场
+group_ao_21131,21131,21131,Md.-Mercado Nacional,Md.-Mercado Nacional,杂项材料
 group_ao_21132,21132,21132,Md.-Mercado Estrangeiro,Md.-Mercado Estrangeiro,杂项材料—国外市场
 group_ao_2114,2114,2114,Embalagens de consumo,Embalagens de consumo,消耗性包装
-group_ao_21141,21141,21141,Ec.-Mercado Nacional,Ec.-Mercado Nacional,消耗性包装—国内市场
+group_ao_21141,21141,21141,Ec.-Mercado Nacional,Ec.-Mercado Nacional,消耗性包装
 group_ao_21142,21142,21142,Ec.Mercado estrangeiro,Ec.Mercado estrangeiro,消耗性包装—国外市场
 group_ao_2115,2115,2115,Outros materiais,Outros materiais,其他材料
-group_ao_21151,21151,21151,Om.-Mercado Nacional,Om.-Mercado Nacional,其他材料—国内市场
+group_ao_21151,21151,21151,Om.-Mercado Nacional,Om.-Mercado Nacional,其他材料
 group_ao_21152,21152,21152,Om.-Mercado Estrangeiro,Om.-Mercado Estrangeiro,其他材料—国外市场
 group_ao_212,212,212,Mercadorias,Mercadorias,商品
 group_ao_2121,2121,2121,Mercadorias,Mercadorias,商品
-group_ao_21211,21211,21211,Mr.-Mercado Nacional,Mr.-Mercado Nacional,商品—国内市场
+group_ao_21211,21211,21211,Mr.-Mercado Nacional,Mr.-Mercado Nacional,商品
 group_ao_21212,21212,21212,Mr.-Mercado Estrangeiro,Mr.-Mercado Estrangeiro,商品—国外市场
 group_ao_214,214,214,Embalagens,Embalagens,包装物
 group_ao_2141,2141,2141,Embalagens,Embalagens,包装物
-group_ao_21411,21411,21411,Em.-Mercado Nacional,Em.-Mercado Nacional,包装物—国内市场
+group_ao_21411,21411,21411,Em.-Mercado Nacional,Em.-Mercado Nacional,包装物
 group_ao_21412,21412,21412,Em.-Mercado estrangeiro,Em.-Mercado estrangeiro,包装物—国外市场
 group_ao_217,217,217,Devoluções de compras,Devoluções de compras,采购退货
 group_ao_2171,2171,2171,"Materias-primas, súbs.e de consumo","Materias-primas, súbs.e de consumo",原材料、辅助材料及消耗材料
@@ -125,7 +125,7 @@ group_ao_31,31,31,CLIENTES,CLIENTES,客户
 group_ao_311,311,311,Clientes correntes,Clientes correntes,客户往来款
 group_ao_3111,3111,3111,Grupo,Grupo,集团
 group_ao_3112,3112,3112,Não Grupo,Não Grupo,非集团
-group_ao_31121,31121,31121,Nacionais,Nacionais,国内
+group_ao_31121,31121,31121,Nacionais,Nacionais,非集团
 group_ao_31122,31122,31122,Estrangeiros,Estrangeiros,国外
 group_ao_312,312,312,Clientes - títulos a receber,Clientes - títulos a receber,客户—应收票据
 group_ao_3121,3121,3121,Grupo,Grupo,集团
@@ -140,7 +140,7 @@ group_ao_32,32,32,FORNECEDORES,FORNECEDORES,供应商
 group_ao_321,321,321,Fornecedores - correntes,Fornecedores - correntes,供应商—往来款
 group_ao_3211,3211,3211,Grupo,Grupo,集团
 group_ao_3212,3212,3212,Não grupo,Não grupo,非集团
-group_ao_32121,32121,32121,Nacionais,Nacionais,国内
+group_ao_32121,32121,32121,Nacionais,Nacionais,非集团
 group_ao_32122,32122,32122,Estrangeiros,Estrangeiros,国外
 group_ao_322,322,322,Fornecedores - títulos a pagar,Fornecedores - títulos a pagar,供应商—应付票据
 group_ao_3221,3221,3221,Grupo,Grupo,集团
@@ -166,53 +166,53 @@ group_ao_3451,3451,3451,IVA Suportado,IVA Suportado,购入承担的增值税
 group_ao_3452,3452,3452,IVA - Dedutivel,IVA - Dedutivel,可抵扣增值税
 group_ao_34521,34521,34521,IVA Dedutível - Existências,IVA Dedutível - Existências,可抵扣增值税—存货
 group_ao_345211,345211,345211,IVA - Ded. - Existências - 14%,IVA - Ded. - Existências - 14%,可抵扣增值税—存货—14%
-group_ao_3452111,3452111,3452111,IVA - Ded. Exist. - Mercado Interno,IVA - Ded. Exist. - Mercado Interno,可抵扣增值税—存货—国内市场
+group_ao_3452111,3452111,3452111,IVA - Ded. Exist. - Mercado Interno,IVA - Ded. Exist. - Mercado Interno,可抵扣增值税—存货
 group_ao_3452112,3452112,3452112,IVA - Ded. Exist. - M.Externo,IVA - Ded. Exist. - M.Externo,可抵扣增值税—存货—国外市场
 group_ao_345212,345212,345212,IVA - Ded. - Existências - 2%,IVA - Ded. - Existências - 2%,可抵扣增值税—存货—2%
-group_ao_3452121,3452121,3452121,IVA - Ded. Exist. - Mercado Interno,IVA - Ded. Exist. - Mercado Interno,可抵扣增值税—存货—国内市场
+group_ao_3452121,3452121,3452121,IVA - Ded. Exist. - Mercado Interno,IVA - Ded. Exist. - Mercado Interno,可抵扣增值税—存货
 group_ao_345213,345213,345213,IVA - Ded. - Existências - 5%,IVA - Ded. - Existências - 5%,可抵扣增值税—存货—5%
-group_ao_3452131,3452131,3452131,IVA - Ded. Exist. - Mercado Interno,IVA - Ded. Exist. - Mercado Interno,可抵扣增值税—存货—国内市场
+group_ao_3452131,3452131,3452131,IVA - Ded. Exist. - Mercado Interno,IVA - Ded. Exist. - Mercado Interno,可抵扣增值税—存货
 group_ao_345214,345214,345214,IVA - Ded. - Existências - 7%,IVA - Ded. - Existências - 7%,可抵扣增值税—存货—7%
-group_ao_3452141,3452141,3452141,IVA - Ded. Exist. - Mercado Interno,IVA - Ded. Exist. - Mercado Interno,可抵扣增值税—存货—国内市场
+group_ao_3452141,3452141,3452141,IVA - Ded. Exist. - Mercado Interno,IVA - Ded. Exist. - Mercado Interno,可抵扣增值税—存货
 group_ao_34522,34522,34522,Meios Fixos e Investimentos,Meios Fixos e Investimentos,固定资产及投资
 group_ao_345221,345221,345221,IVA - Ded. - Meios Fixos e Inv. - 14%,IVA - Ded. - Meios Fixos e Inv. - 14%,可抵扣增值税—固定资产及投资—14%
-group_ao_3452211,3452211,3452211,IVA - Ded. - Meios Fixos e Inv. - M. Interno,IVA - Ded. - Meios Fixos e Inv. - M. Interno,可抵扣增值税—固定资产及投资—国内市场
+group_ao_3452211,3452211,3452211,IVA - Ded. - Meios Fixos e Inv. - M. Interno,IVA - Ded. - Meios Fixos e Inv. - M. Interno,可抵扣增值税—固定资产及投资
 group_ao_3452212,3452212,3452212,IVA - Ded. - Meios Fixos e Invest. - M. Externo,IVA - Ded. - Meios Fixos e Invest. - M. Externo,可抵扣增值税—固定资产及投资—国外市场
 group_ao_34523,34523,34523,Outros Bens e Serviços,Outros Bens e Serviços,其他货物及服务
 group_ao_345231,345231,345231,IVA - Ded. - Outros Bens - 14%,IVA - Ded. - Outros Bens - 14%,可抵扣增值税—其他货物—14%
-group_ao_3452311,3452311,3452311,IVA - Ded. - Outros Bens - Mercado Interno,IVA - Ded. - Outros Bens - Mercado Interno,可抵扣增值税—其他货物—国内市场
+group_ao_3452311,3452311,3452311,IVA - Ded. - Outros Bens - Mercado Interno,IVA - Ded. - Outros Bens - Mercado Interno,可抵扣增值税—其他货物
 group_ao_3452312,3452312,3452312,IVA - Ded. - Outros Bens - M. Externo,IVA - Ded. - Outros Bens - M. Externo,可抵扣增值税—其他货物—国外市场
 group_ao_345232,345232,345232,IVA - Ded. - Serviços - 14%,IVA - Ded. - Serviços - 14%,可抵扣增值税—服务—14%
-group_ao_3452321,3452321,3452321,IVA - Ded. - Serviços - Mercado Interno,IVA - Ded. - Serviços - Mercado Interno,可抵扣增值税—服务—国内市场
+group_ao_3452321,3452321,3452321,IVA - Ded. - Serviços - Mercado Interno,IVA - Ded. - Serviços - Mercado Interno,可抵扣增值税—服务
 group_ao_345239,345239,345239,IVA - Ded. - Serviços - Autoliquidação,IVA - Ded. - Serviços - Autoliquidação,可抵扣增值税—服务—反向征税
 group_ao_3453,3453,3453,IVA Liquidado,IVA Liquidado,已计提增值税
 group_ao_34531,34531,34531,Operações Gerais,Operações Gerais,一般交易
 group_ao_345311,345311,345311,IVA Liq. - Op. gerais - Vendas,IVA Liq. - Op. gerais - Vendas,已计提增值税—一般交易—销售
 group_ao_3453111,3453111,3453111,IVA Liq. - Op. gerais - Vendas - 14%,IVA Liq. - Op. gerais - Vendas - 14%,已计提增值税—一般交易—销售—14%
-group_ao_34531111,34531111,34531111,IVA Liq. - Op. gerais - Vendas - Mercado Interno,IVA Liq. - Op. gerais - Vendas - Mercado Interno,已计提增值税—一般交易—销售—国内市场
+group_ao_34531111,34531111,34531111,IVA Liq. - Op. gerais - Vendas - Mercado Interno,IVA Liq. - Op. gerais - Vendas - Mercado Interno,已计提增值税—一般交易—销售
 group_ao_3453112,3453112,3453112,IVA Liq. - Op. gerais - Vendas - 5%,IVA Liq. - Op. gerais - Vendas - 5%,已计提增值税—一般交易—销售—5%
-group_ao_34531121,34531121,34531121,IVA Liq. - Op. gerais - Vendas - Mercado Interno,IVA Liq. - Op. gerais - Vendas - Mercado Interno,已计提增值税—一般交易—销售—国内市场
+group_ao_34531121,34531121,34531121,IVA Liq. - Op. gerais - Vendas - Mercado Interno,IVA Liq. - Op. gerais - Vendas - Mercado Interno,已计提增值税—一般交易—销售
 group_ao_3453113,3453113,3453113,IVA Liq. - Op. gerais - Vendas - 7%,IVA Liq. - Op. gerais - Vendas - 7%,已计提增值税—一般交易—销售—7%
-group_ao_34531131,34531131,34531131,IVA Liq. - Op. gerais - Vendas - Mercado Interno,IVA Liq. - Op. gerais - Vendas - Mercado Interno,已计提增值税—一般交易—销售—国内市场
+group_ao_34531131,34531131,34531131,IVA Liq. - Op. gerais - Vendas - Mercado Interno,IVA Liq. - Op. gerais - Vendas - Mercado Interno,已计提增值税—一般交易—销售
 group_ao_3453114,3453114,3453114,IVA Liq. - Op. gerais - Vendas - 2%,IVA Liq. - Op. gerais - Vendas - 2%,已计提增值税—一般交易—销售—2%
-group_ao_34531141,34531141,34531141,IVA Liq. - Op. gerais - Vendas - Mercado Interno/Cabinda,IVA Liq. - Op. gerais - Vendas - Mercado Interno/Cabinda,已计提增值税—一般交易—销售—国内市场/卡宾达
+group_ao_34531141,34531141,34531141,IVA Liq. - Op. gerais - Vendas - Mercado Interno/Cabinda,IVA Liq. - Op. gerais - Vendas - Mercado Interno/Cabinda,已计提增值税—一般交易—销售—/卡宾达
 group_ao_345312,345312,345312,IVA Liq. - Op. gerais - Prest. Serviços,IVA Liq. - Op. gerais - Prest. Serviços,已计提增值税—一般交易—服务
 group_ao_3453121,3453121,3453121,IVA Liq. - Op. gerais - Prest. Serviços - 14%,IVA Liq. - Op. gerais - Prest. Serviços - 14%,已计提增值税—一般交易—服务—14%
-group_ao_34531211,34531211,34531211,IVA Liq. - Op. gerais - Mercado Interno - Prest. Serviços,IVA Liq. - Op. gerais - Mercado Interno - Prest. Serviços,已计提增值税—一般交易—国内市场—服务
+group_ao_34531211,34531211,34531211,IVA Liq. - Op. gerais - Mercado Interno - Prest. Serviços,IVA Liq. - Op. gerais - Mercado Interno - Prest. Serviços,已计提增值税—一般交易—服务
 group_ao_345313,345313,345313,IVA Liq. - Op. Gerais  - Adiantamentos,IVA Liq. - Op. Gerais  - Adiantamentos,已计提增值税—一般交易—预收款
 group_ao_3453131,3453131,3453131,IVA Liq. - Op. Gerais  - Adiant. - 14%,IVA Liq. - Op. Gerais  - Adiant. - 14%,已计提增值税—一般交易—预收款—14%
-group_ao_34531311,34531311,34531311,IVA Liq. - Op. Gerais  - Adiant. - 14% - Mercado Interno,IVA Liq. - Op. Gerais  - Adiant. - 14% - Mercado Interno,已计提增值税—一般交易—预收款—14%—国内市场
+group_ao_34531311,34531311,34531311,IVA Liq. - Op. Gerais  - Adiant. - 14% - Mercado Interno,IVA Liq. - Op. Gerais  - Adiant. - 14% - Mercado Interno,已计提增值税—一般交易—预收款—14%
 group_ao_345319,345319,345319,IVA Liq. - Op. gerais - Autoliq.,IVA Liq. - Op. gerais - Autoliq.,已计提增值税—一般交易—反向征税
 group_ao_3453191,3453191,3453191,IVA Liq. - Op. gerais - Autoliq.- Serv.,IVA Liq. - Op. gerais - Autoliq.- Serv.,已计提增值税—一般交易—反向征税—服务
 group_ao_34532,34532,34532,Operações abrangidas pelo regime de IVA de caixa,Operações abrangidas pelo regime de IVA de caixa,适用收付实现制增值税的交易
 group_ao_345321,345321,345321,IVA Liq. - Regime de IVA de Caixa - 14%,IVA Liq. - Regime de IVA de Caixa - 14%,已计提增值税—收付实现制—14%
-group_ao_3453211,3453211,3453211,IVA Liq. - Regime de IVA de Caixa - Mercado Interno,IVA Liq. - Regime de IVA de Caixa - Mercado Interno,已计提增值税—收付实现制—国内市场
+group_ao_3453211,3453211,3453211,IVA Liq. - Regime de IVA de Caixa - Mercado Interno,IVA Liq. - Regime de IVA de Caixa - Mercado Interno,已计提增值税—收付实现制
 group_ao_34533,34533,34533,Autoconsumo e operações gratuitas,Autoconsumo e operações gratuitas,自用及无偿交易
 group_ao_345331,345331,345331,IVA Liq. - AutoCon. Op. Grat. 14%,IVA Liq. - AutoCon. Op. Grat. 14%,已计提增值税—自用及无偿交易—14%
-group_ao_3453311,3453311,3453311,IVA Liq. - AutoCon. Op. Grat. - Mercado Interno,IVA Liq. - AutoCon. Op. Grat. - Mercado Interno,已计提增值税—自用及无偿交易—国内市场
+group_ao_3453311,3453311,3453311,IVA Liq. - AutoCon. Op. Grat. - Mercado Interno,IVA Liq. - AutoCon. Op. Grat. - Mercado Interno,已计提增值税—自用及无偿交易
 group_ao_34534,34534,34534,Operações especiais,Operações especiais,特殊交易
 group_ao_345341,345341,345341,IVA Liq. - Op. Esp. 14%,IVA Liq. - Op. Esp. 14%,已计提增值税—特殊交易—14%
-group_ao_3453411,3453411,3453411,IVA Liq. - Op. Esp. - Mercado Interno,IVA Liq. - Op. Esp. - Mercado Interno,已计提增值税—特殊交易—国内市场
+group_ao_3453411,3453411,3453411,IVA Liq. - Op. Esp. - Mercado Interno,IVA Liq. - Op. Esp. - Mercado Interno,已计提增值税—特殊交易
 group_ao_3454,3454,3454,IVA Regularizações,IVA Regularizações,增值税调整
 group_ao_34541,34541,34541,IVA Reg. Mensais a favor do sujeito passivo,IVA Reg. Mensais a favor do sujeito passivo,增值税月度调整—纳税人方
 group_ao_345411,345411,345411,IVA Reg. Suj. Passivo -Op.Gerais,IVA Reg. Suj. Passivo -Op.Gerais,纳税人方增值税调整—一般交易
@@ -351,18 +351,18 @@ group_ao_614,614,614,Embalagens de consumo,Embalagens de consumo,消耗性包装
 group_ao_6142,6142,6142,Mercado estrangeiro,Mercado estrangeiro,国外市场
 group_ao_615,615,615,Subsídios a preços,Subsídios a preços,价格补贴
 group_ao_617,617,617,Devoluções,Devoluções,退回
-group_ao_6171,6171,6171,Mercado nacional,Mercado nacional,国内市场
+group_ao_6171,6171,6171,Mercado nacional,Mercado nacional,退回
 group_ao_6172,6172,6172,Mercado estrangeiro,Mercado estrangeiro,国外市场
 group_ao_61721,61721,61721,Mercado africano,Mercado africano,非洲市场
 group_ao_61722,61722,61722,Outros mercados,Outros mercados,其他市场
 group_ao_618,618,618,Descontos e abatimentos,Descontos e abatimentos,折扣及折让
-group_ao_6181,6181,6181,Mercado nacional,Mercado nacional,国内市场
+group_ao_6181,6181,6181,Mercado nacional,Mercado nacional,折扣及折让
 group_ao_6182,6182,6182,Mercado estrangeiro,Mercado estrangeiro,国外市场
 group_ao_61821,61821,61821,Mercado africano,Mercado africano,非洲市场
 group_ao_61822,61822,61822,Outros mercados,Outros mercados,其他市场
 group_ao_62,62,62,PRESTACOES DE SERVICOS,PRESTACOES DE SERVICOS,服务收入
 group_ao_621,621,621,Serviços principais,Serviços principais,主要服务
-group_ao_6211,6211,6211,Mercado nacional,Mercado nacional,国内市场
+group_ao_6211,6211,6211,Mercado nacional,Mercado nacional,主要服务
 group_ao_6212,6212,6212,Mercado estrangeiro,Mercado estrangeiro,国外市场
 group_ao_622,622,622,Serviços secundários,Serviços secundários,次要服务
 group_ao_6222,6222,6222,Mercado estrangeiro,Mercado estrangeiro,国外市场
