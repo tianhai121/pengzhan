@@ -10,8 +10,12 @@ class Action(Action):
     
     @http.route('/web/action/run', type='json', auth="user")
     def run(self, action_id, context=None):
-        # 权限查询只解析模型 ID，避免普通用户关联搜索 ir.model 时触发技术模型 ACL。
+        """先执行原生动作，仅对有模型名的窗口结果应用本人视图限制。"""
         res = super(Action,self).run(action_id, context)
+        # 客户端仪表板、URL、关闭动作不提供业务模型，不能把空值传入模型查询。
+        if (not isinstance(res, dict) or res.get('type') != 'ir.actions.act_window'
+                or not isinstance(res.get('res_model'), str) or not res['res_model'].strip()):
+            return res
         actions_and_prints = []
         if res:
             for access in request.env['remove.action'].search([('access_management_id.company_ids','in',request.env.company.id),('access_management_id','in',request.env.user.access_management_ids.ids),('model_id', '=', request.env['ir.model']._get_id(res.get('res_model')) or 0)]):
@@ -25,9 +29,12 @@ class Action(Action):
     
     @http.route('/web/action/load', type='json', auth="user")
     def load(self, action_id, additional_context=None):
-        # 权限查询只解析模型 ID，避免普通用户关联搜索 ir.model 时触发技术模型 ACL。
-        """在当前已验证公司的权限范围中限制动作视图。"""
+        """先加载原生动作，仅对有模型名的窗口应用当前公司及本人视图限制。"""
         res = super(Action,self).load(action_id, additional_context=additional_context)
+        # 非窗口动作交回原生流程，窗口动作仍使用原有权限查询和视图限制。
+        if (not isinstance(res, dict) or res.get('type') != 'ir.actions.act_window'
+                or not isinstance(res.get('res_model'), str) or not res['res_model'].strip()):
+            return res
         if res:
             cids = request.env.company.id
             for view_data in set(request.env['remove.action'].sudo().search([('view_data_ids','!=',False),('access_management_id.company_ids','in',int(cids)),('access_management_id','in',request.env.user.access_management_ids.ids),('model_id', '=', request.env['ir.model']._get_id(res.get('res_model')) or 0)]).mapped('view_data_ids.techname')):
