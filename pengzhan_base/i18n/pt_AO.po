@@ -127,3 +127,9 @@ msgstr "Custo"
 #: model:ir.model.fields,field_description:pengzhan_base.field_product_product__default_code
 msgid "Internal Reference"
 msgstr "Referência interna"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/res_users.py:0
+msgid "The user cannot have more than one user types."
+msgstr "O utilizador não pode ter mais do que um tipo de utilizador."

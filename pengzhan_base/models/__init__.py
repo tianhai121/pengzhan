@@ -9,3 +9,4 @@ from . import purchase_order
 from . import stock_picking
 from . import mail_tracking_value
 from . import pos_session
+from . import res_users

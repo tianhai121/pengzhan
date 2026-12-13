@@ -126,3 +126,9 @@ msgstr "成本"
 #: model:ir.model.fields,field_description:pengzhan_base.field_product_product__default_code
 msgid "Internal Reference"
 msgstr "内部参考号"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/res_users.py:0
+msgid "The user cannot have more than one user types."
+msgstr "用户不能同时拥有多种用户类型。"
