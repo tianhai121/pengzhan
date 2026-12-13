@@ -1,7 +1,8 @@
+#
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
 "Language: pt_PT\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: pengzhan_base
@@ -18,7 +19,8 @@ msgstr "Nível da categoria"
 #. module: pengzhan_base
 #: model:ir.model.fields,help:pengzhan_base.field_product_category__category_level
 msgid "Root categories are level 1. Each child adds one level."
-msgstr "As categorias de raiz são de nível 1. Cada subcategoria acrescenta um nível."
+msgstr ""
+"As categorias de raiz são de nível 1. Cada subcategoria acrescenta um nível."
 
 #. module: pengzhan_base
 #: model:ir.model.constraint,message:pengzhan_base.constraint_product_category_code_unique
@@ -29,3 +31,99 @@ msgstr "O código da categoria deve ser único."
 #: model_terms:ir.ui.view,arch_db:pengzhan_base.product_category_search
 msgid "Group By"
 msgstr "Agrupar por"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_location_tree_multilang
+msgid "Location"
+msgstr "Localização"
+
+#. module: pengzhan_base
+#: code:addons/pengzhan_base/models/stock_warehouse.py:0
+msgid "The name of the warehouse must be unique per company!"
+msgstr "O nome do armazém deve ser único por empresa!"
+
+#. module: pengzhan_base
+#: model:ir.model.constraint,message:pengzhan_base.constraint_product_product_default_code_unique
+msgid "The internal reference must be unique, including archived products."
+msgstr "A referência interna deve ser única, incluindo produtos arquivados."
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_res_partner__partner_type
+msgid "Partner Type"
+msgstr "Tipo de contacto"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_res_partner__partner_code
+#: model:ir.sequence,name:pengzhan_base.sequence_partner_code
+msgid "Partner Code"
+msgstr "Código do contacto"
+
+#. module: pengzhan_base
+#: model:ir.model.fields.selection,name:pengzhan_base.selection__res_partner__partner_type__customer
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: pengzhan_base
+#: model:ir.model.fields.selection,name:pengzhan_base.selection__res_partner__partner_type__supplier
+msgid "Supplier"
+msgstr "Fornecedor"
+
+#. module: pengzhan_base
+#: model:ir.model.fields.selection,name:pengzhan_base.selection__res_partner__partner_type__other
+msgid "Other Contact"
+msgstr "Outro contacto"
+
+#. module: pengzhan_base
+#: model:ir.model.constraint,message:pengzhan_base.constraint_res_partner_partner_code_unique
+msgid "The partner code must be unique, including archived contacts."
+msgstr "O código do contacto deve ser único, incluindo contactos arquivados."
+
+#. module: pengzhan_base
+#: model:product.template,name:pengzhan_base.product_international_freight
+msgid "International Freight"
+msgstr "Frete internacional"
+
+#. module: pengzhan_base
+#: model:product.template,name:pengzhan_base.product_customs_clearance
+msgid "Customs Clearance Fees"
+msgstr "Despesas de desalfandegamento"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_purchase_order__container_number
+#: model:ir.model.fields,field_description:pengzhan_base.field_stock_picking__container_number
+msgid "Container Number"
+msgstr "Número do contentor"
+
+#. module: pengzhan_base
+#: model:res.groups,name:pengzhan_base.group_product_cost_reader
+msgid "View Product Costs"
+msgstr "Ver custos dos produtos"
+
+#. module: pengzhan_base
+#: model:ir.rule,name:pengzhan_base.rule_product_cost_tracking
+msgid "Product cost tracking visibility"
+msgstr "Visibilidade do histórico de custos dos produtos"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_mail_tracking_value__cost_company_id
+msgid "Cost Company"
+msgstr "Empresa do custo"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_product_template__list_price
+#: model:ir.model.fields,field_description:pengzhan_base.field_product_product__list_price
+#: model:ir.model.fields,field_description:pengzhan_base.field_product_product__lst_price
+msgid "Sales Price"
+msgstr "Preço de venda"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_product_template__standard_price
+#: model:ir.model.fields,field_description:pengzhan_base.field_product_product__standard_price
+msgid "Cost"
+msgstr "Custo"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_product_template__default_code
+#: model:ir.model.fields,field_description:pengzhan_base.field_product_product__default_code
+msgid "Internal Reference"
+msgstr "Referência interna"

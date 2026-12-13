@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="partner_form_identity" model="ir.ui.view">
+        <field name="name">res.partner.form.identity</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='contact_addresses']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='vat']" position="before">
+                <field name="partner_type"/>
+                <field name="partner_code" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="partner_form_hide_phone" model="ir.ui.view">
+        <field name="name">res.partner.form.hide.phone</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="sms.res_partner_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group/group/label[@for='phone']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/div[field[@name='phone']]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="partner_tree_identity" model="ir.ui.view">
+        <field name="name">res.partner.tree.identity</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <field name="display_name" position="after">
+                <field name="partner_code" optional="show"/>
+                <field name="partner_type" optional="show"/>
+            </field>
+        </field>
+    </record>
+    <record id="partner_search_identity" model="ir.ui.view">
+        <field name="name">res.partner.search.identity</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="partner_code"/>
+                <field name="partner_type"/>
+            </field>
+        </field>
+    </record>
+</odoo>

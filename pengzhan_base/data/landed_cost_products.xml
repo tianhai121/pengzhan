@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- 首次安装或升级创建；后续保留用户对产品资料的维护。 -->
+    <record id="product_international_freight" model="product.template">
+        <field name="name">International Freight</field>
+        <field name="default_code">LC-FREIGHT</field>
+        <field name="detailed_type">service</field>
+        <field name="categ_id" ref="product.cat_expense"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="sale_ok" eval="False"/>
+        <field name="available_in_pos" eval="False"/>
+        <field name="landed_cost_ok" eval="True"/>
+        <field name="split_method_landed_cost">by_current_cost_price</field>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="supplier_taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_customs_clearance" model="product.template">
+        <field name="name">Customs Clearance Fees</field>
+        <field name="default_code">LC-CUSTOMS</field>
+        <field name="detailed_type">service</field>
+        <field name="categ_id" ref="product.cat_expense"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="sale_ok" eval="False"/>
+        <field name="available_in_pos" eval="False"/>
+        <field name="landed_cost_ok" eval="True"/>
+        <field name="split_method_landed_cost">by_current_cost_price</field>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="supplier_taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+</odoo>

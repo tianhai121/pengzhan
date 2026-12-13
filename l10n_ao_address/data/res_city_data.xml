@@ -1,0 +1,1633 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo noupdate="1">
+  <record id="city_ao_cabinda_cabinda" model="res.city">
+    <field name="name">Cabinda</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cabinda"/>
+  </record>
+  <record id="city_ao_cabinda_cacongo" model="res.city">
+    <field name="name">Cacongo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cabinda"/>
+  </record>
+  <record id="city_ao_cabinda_buco_zau" model="res.city">
+    <field name="name">Buco Zau</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cabinda"/>
+  </record>
+  <record id="city_ao_cabinda_belize" model="res.city">
+    <field name="name">Belize</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cabinda"/>
+  </record>
+  <record id="city_ao_cabinda_miconje" model="res.city">
+    <field name="name">Miconje</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cabinda"/>
+  </record>
+  <record id="city_ao_cabinda_massabi" model="res.city">
+    <field name="name">Massabi</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cabinda"/>
+  </record>
+  <record id="city_ao_cabinda_necuto" model="res.city">
+    <field name="name">Necuto</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cabinda"/>
+  </record>
+  <record id="city_ao_cabinda_tando_zinze" model="res.city">
+    <field name="name">Tando Zinze</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cabinda"/>
+  </record>
+  <record id="city_ao_cabinda_liambo" model="res.city">
+    <field name="name">Liambo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cabinda"/>
+  </record>
+  <record id="city_ao_cabinda_ngoio" model="res.city">
+    <field name="name">Ngoio</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cabinda"/>
+  </record>
+  <record id="city_ao_zaire_soyo" model="res.city">
+    <field name="name">Soyo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_zaire"/>
+  </record>
+  <record id="city_ao_zaire_mbanza_kongo" model="res.city">
+    <field name="name">Mbanza Kongo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_zaire"/>
+  </record>
+  <record id="city_ao_zaire_nzeto" model="res.city">
+    <field name="name">Nzeto</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_zaire"/>
+  </record>
+  <record id="city_ao_zaire_tomboco" model="res.city">
+    <field name="name">Tomboco</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_zaire"/>
+  </record>
+  <record id="city_ao_zaire_cuimba" model="res.city">
+    <field name="name">Cuimba</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_zaire"/>
+  </record>
+  <record id="city_ao_zaire_noqui" model="res.city">
+    <field name="name">Nóqui</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_zaire"/>
+  </record>
+  <record id="city_ao_zaire_luvo" model="res.city">
+    <field name="name">Luvo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_zaire"/>
+  </record>
+  <record id="city_ao_zaire_lufico" model="res.city">
+    <field name="name">Lufico</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_zaire"/>
+  </record>
+  <record id="city_ao_zaire_quelo" model="res.city">
+    <field name="name">Quêlo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_zaire"/>
+  </record>
+  <record id="city_ao_zaire_serra_de_canda" model="res.city">
+    <field name="name">Serra de Canda</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_zaire"/>
+  </record>
+  <record id="city_ao_zaire_quindeje" model="res.city">
+    <field name="name">Quindeje</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_zaire"/>
+  </record>
+  <record id="city_ao_uige_dange_quitexe" model="res.city">
+    <field name="name">Dange Quitexe</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_uige"/>
+  </record>
+  <record id="city_ao_uige_bungo" model="res.city">
+    <field name="name">Bungo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_uige"/>
+  </record>
+  <record id="city_ao_uige_ambuila" model="res.city">
+    <field name="name">Ambuíla</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_uige"/>
+  </record>
+  <record id="city_ao_uige_negage" model="res.city">
+    <field name="name">Negage</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_uige"/>
+  </record>
+  <record id="city_ao_uige_puri" model="res.city">
+    <field name="name">Puri</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_uige"/>
+  </record>
+  <record id="city_ao_uige_maquela_do_zombo" model="res.city">
+    <field name="name">Maquela do Zombo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_uige"/>
+  </record>
+  <record id="city_ao_uige_damba" model="res.city">
+    <field name="name">Damba</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_uige"/>
+  </record>
+  <record id="city_ao_uige_sanza_pombo" model="res.city">
+    <field name="name">Sanza Pombo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_uige"/>
+  </record>
+  <record id="city_ao_uige_bembe" model="res.city">
+    <field name="name">Bembe</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_uige"/>
+  </record>
+  <record id="city_ao_uige_milunga" model="res.city">
+    <field name="name">Milunga</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_uige"/>
+  </record>
+  <record id="city_ao_uige_songo" model="res.city">
+    <field name="name">Songo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_uige"/>
+  </record>
+  <record id="city_ao_uige_quimbele" model="res.city">
+    <field name="name">Quimbele</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_uige"/>
+  </record>
+  <record id="city_ao_uige_cangola" model="res.city">
+    <field name="name">Cangola</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_uige"/>
+  </record>
+  <record id="city_ao_uige_uige" model="res.city">
+    <field name="name">Uíge</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_uige"/>
+  </record>
+  <record id="city_ao_uige_mucaba" model="res.city">
+    <field name="name">Mucaba</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_uige"/>
+  </record>
+  <record id="city_ao_uige_nova_esperanca" model="res.city">
+    <field name="name">Nova Esperança</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_uige"/>
+  </record>
+  <record id="city_ao_uige_sacandica" model="res.city">
+    <field name="name">Sacandica</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_uige"/>
+  </record>
+  <record id="city_ao_uige_nsosso" model="res.city">
+    <field name="name">Nsosso</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_uige"/>
+  </record>
+  <record id="city_ao_uige_lucunga" model="res.city">
+    <field name="name">Lucunga</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_uige"/>
+  </record>
+  <record id="city_ao_uige_quipedro" model="res.city">
+    <field name="name">Quipedro</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_uige"/>
+  </record>
+  <record id="city_ao_uige_massau" model="res.city">
+    <field name="name">Massau</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_uige"/>
+  </record>
+  <record id="city_ao_uige_vista_alegre" model="res.city">
+    <field name="name">Vista Alegre</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_uige"/>
+  </record>
+  <record id="city_ao_uige_alto_zaza" model="res.city">
+    <field name="name">Alto Zaza</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_uige"/>
+  </record>
+  <record id="city_ao_bengo_dande" model="res.city">
+    <field name="name">Dande</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bengo"/>
+  </record>
+  <record id="city_ao_bengo_quibaxe" model="res.city">
+    <field name="name">Quibaxe</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bengo"/>
+  </record>
+  <record id="city_ao_bengo_muxaluando" model="res.city">
+    <field name="name">Muxaluando</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bengo"/>
+  </record>
+  <record id="city_ao_bengo_bula_atumba" model="res.city">
+    <field name="name">Bula Atumba</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bengo"/>
+  </record>
+  <record id="city_ao_bengo_ambriz" model="res.city">
+    <field name="name">Ambriz</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bengo"/>
+  </record>
+  <record id="city_ao_bengo_pango_aluquem" model="res.city">
+    <field name="name">Pango Aluquém</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bengo"/>
+  </record>
+  <record id="city_ao_bengo_barra_do_dande" model="res.city">
+    <field name="name">Barra do Dande</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bengo"/>
+  </record>
+  <record id="city_ao_bengo_piri" model="res.city">
+    <field name="name">Piri</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bengo"/>
+  </record>
+  <record id="city_ao_bengo_quicunzo" model="res.city">
+    <field name="name">Quicunzo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bengo"/>
+  </record>
+  <record id="city_ao_bengo_nambuangongo" model="res.city">
+    <field name="name">Nambuangongo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bengo"/>
+  </record>
+  <record id="city_ao_bengo_ucua" model="res.city">
+    <field name="name">Úcua</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bengo"/>
+  </record>
+  <record id="city_ao_bengo_panguila" model="res.city">
+    <field name="name">Panguila</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bengo"/>
+  </record>
+  <record id="city_ao_luanda_ingombota" model="res.city">
+    <field name="name">Ingombota</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_luanda"/>
+  </record>
+  <record id="city_ao_luanda_cacuaco" model="res.city">
+    <field name="name">Cacuaco</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_luanda"/>
+  </record>
+  <record id="city_ao_luanda_cazenga" model="res.city">
+    <field name="name">Cazenga</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_luanda"/>
+  </record>
+  <record id="city_ao_luanda_viana" model="res.city">
+    <field name="name">Viana</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_luanda"/>
+  </record>
+  <record id="city_ao_luanda_belas" model="res.city">
+    <field name="name">Belas</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_luanda"/>
+  </record>
+  <record id="city_ao_luanda_kilamba_kiaxi" model="res.city">
+    <field name="name">Kilamba Kiaxi</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_luanda"/>
+  </record>
+  <record id="city_ao_luanda_talatona" model="res.city">
+    <field name="name">Talatona</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_luanda"/>
+  </record>
+  <record id="city_ao_luanda_mussulo" model="res.city">
+    <field name="name">Mussulo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_luanda"/>
+  </record>
+  <record id="city_ao_luanda_sambizanga" model="res.city">
+    <field name="name">Sambizanga</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_luanda"/>
+  </record>
+  <record id="city_ao_luanda_rangel" model="res.city">
+    <field name="name">Rangel</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_luanda"/>
+  </record>
+  <record id="city_ao_luanda_maianga" model="res.city">
+    <field name="name">Maianga</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_luanda"/>
+  </record>
+  <record id="city_ao_luanda_samba" model="res.city">
+    <field name="name">Samba</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_luanda"/>
+  </record>
+  <record id="city_ao_luanda_camama" model="res.city">
+    <field name="name">Camama</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_luanda"/>
+  </record>
+  <record id="city_ao_luanda_mulenvos" model="res.city">
+    <field name="name">Mulenvos</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_luanda"/>
+  </record>
+  <record id="city_ao_luanda_kilamba" model="res.city">
+    <field name="name">Kilamba</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_luanda"/>
+  </record>
+  <record id="city_ao_luanda_hoji_ya_henda" model="res.city">
+    <field name="name">Hoji ya Henda</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_luanda"/>
+  </record>
+  <record id="city_ao_icolo_e_bengo_catete" model="res.city">
+    <field name="name">Catete</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_icolo_e_bengo"/>
+  </record>
+  <record id="city_ao_icolo_e_bengo_quicama" model="res.city">
+    <field name="name">Quiçama</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_icolo_e_bengo"/>
+  </record>
+  <record id="city_ao_icolo_e_bengo_calumbo" model="res.city">
+    <field name="name">Calumbo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_icolo_e_bengo"/>
+  </record>
+  <record id="city_ao_icolo_e_bengo_cabiri" model="res.city">
+    <field name="name">Cabiri</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_icolo_e_bengo"/>
+  </record>
+  <record id="city_ao_icolo_e_bengo_cabo_ledo" model="res.city">
+    <field name="name">Cabo Ledo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_icolo_e_bengo"/>
+  </record>
+  <record id="city_ao_icolo_e_bengo_bom_jesus" model="res.city">
+    <field name="name">Bom Jesus</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_icolo_e_bengo"/>
+  </record>
+  <record id="city_ao_icolo_e_bengo_sequele" model="res.city">
+    <field name="name">Sequele</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_icolo_e_bengo"/>
+  </record>
+  <record id="city_ao_cuanza_norte_cazengo" model="res.city">
+    <field name="name">Cazengo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_norte"/>
+  </record>
+  <record id="city_ao_cuanza_norte_golungo_alto" model="res.city">
+    <field name="name">Golungo Alto</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_norte"/>
+  </record>
+  <record id="city_ao_cuanza_norte_cambambe" model="res.city">
+    <field name="name">Cambambe</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_norte"/>
+  </record>
+  <record id="city_ao_cuanza_norte_samba_caju" model="res.city">
+    <field name="name">Samba Cajú</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_norte"/>
+  </record>
+  <record id="city_ao_cuanza_norte_ambaca" model="res.city">
+    <field name="name">Ambaca</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_norte"/>
+  </record>
+  <record id="city_ao_cuanza_norte_lucala" model="res.city">
+    <field name="name">Lucala</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_norte"/>
+  </record>
+  <record id="city_ao_cuanza_norte_banga" model="res.city">
+    <field name="name">Banga</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_norte"/>
+  </record>
+  <record id="city_ao_cuanza_norte_bolongongo" model="res.city">
+    <field name="name">Bolongongo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_norte"/>
+  </record>
+  <record id="city_ao_cuanza_norte_quiculungo" model="res.city">
+    <field name="name">Quiculungo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_norte"/>
+  </record>
+  <record id="city_ao_cuanza_norte_ngonguembo" model="res.city">
+    <field name="name">Ngonguembo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_norte"/>
+  </record>
+  <record id="city_ao_cuanza_norte_massangano" model="res.city">
+    <field name="name">Massangano</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_norte"/>
+  </record>
+  <record id="city_ao_cuanza_norte_cerca" model="res.city">
+    <field name="name">Cêrca</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_norte"/>
+  </record>
+  <record id="city_ao_cuanza_norte_tango" model="res.city">
+    <field name="name">Tango</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_norte"/>
+  </record>
+  <record id="city_ao_cuanza_norte_terreiro" model="res.city">
+    <field name="name">Terreiro</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_norte"/>
+  </record>
+  <record id="city_ao_cuanza_norte_aldeia_nova" model="res.city">
+    <field name="name">Aldeia Nova</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_norte"/>
+  </record>
+  <record id="city_ao_cuanza_norte_caculo_cabaca" model="res.city">
+    <field name="name">Caculo Cabaça</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_norte"/>
+  </record>
+  <record id="city_ao_cuanza_norte_luinga" model="res.city">
+    <field name="name">Luinga</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_norte"/>
+  </record>
+  <record id="city_ao_cuanza_sul_sumbe" model="res.city">
+    <field name="name">Sumbe</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_sul"/>
+  </record>
+  <record id="city_ao_cuanza_sul_calulo" model="res.city">
+    <field name="name">Calulo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_sul"/>
+  </record>
+  <record id="city_ao_cuanza_sul_gabela" model="res.city">
+    <field name="name">Gabela</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_sul"/>
+  </record>
+  <record id="city_ao_cuanza_sul_cassongue" model="res.city">
+    <field name="name">Cassongue</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_sul"/>
+  </record>
+  <record id="city_ao_cuanza_sul_porto_amboim" model="res.city">
+    <field name="name">Porto Amboím</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_sul"/>
+  </record>
+  <record id="city_ao_cuanza_sul_quibala" model="res.city">
+    <field name="name">Quibala</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_sul"/>
+  </record>
+  <record id="city_ao_cuanza_sul_seles" model="res.city">
+    <field name="name">Seles</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_sul"/>
+  </record>
+  <record id="city_ao_cuanza_sul_waku_kungo" model="res.city">
+    <field name="name">Waku Kungo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_sul"/>
+  </record>
+  <record id="city_ao_cuanza_sul_mussende" model="res.city">
+    <field name="name">Mussende</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_sul"/>
+  </record>
+  <record id="city_ao_cuanza_sul_quilenda" model="res.city">
+    <field name="name">Quilenda</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_sul"/>
+  </record>
+  <record id="city_ao_cuanza_sul_ebo" model="res.city">
+    <field name="name">Ebo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_sul"/>
+  </record>
+  <record id="city_ao_cuanza_sul_conda" model="res.city">
+    <field name="name">Conda</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_sul"/>
+  </record>
+  <record id="city_ao_cuanza_sul_quirimbo" model="res.city">
+    <field name="name">Quirimbo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_sul"/>
+  </record>
+  <record id="city_ao_cuanza_sul_munenga" model="res.city">
+    <field name="name">Munenga</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_sul"/>
+  </record>
+  <record id="city_ao_cuanza_sul_quissongo" model="res.city">
+    <field name="name">Quissongo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_sul"/>
+  </record>
+  <record id="city_ao_cuanza_sul_gungo" model="res.city">
+    <field name="name">Gungo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_sul"/>
+  </record>
+  <record id="city_ao_cuanza_sul_sanga" model="res.city">
+    <field name="name">Sanga</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_sul"/>
+  </record>
+  <record id="city_ao_cuanza_sul_gangula" model="res.city">
+    <field name="name">Gangula</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_sul"/>
+  </record>
+  <record id="city_ao_cuanza_sul_pambangala" model="res.city">
+    <field name="name">Pambangala</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_sul"/>
+  </record>
+  <record id="city_ao_cuanza_sul_conde" model="res.city">
+    <field name="name">Condé</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_sul"/>
+  </record>
+  <record id="city_ao_cuanza_sul_amboiva" model="res.city">
+    <field name="name">Amboiva</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_sul"/>
+  </record>
+  <record id="city_ao_cuanza_sul_lonhe" model="res.city">
+    <field name="name">Lonhe</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_sul"/>
+  </record>
+  <record id="city_ao_cuanza_sul_quenha" model="res.city">
+    <field name="name">Quenha</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_sul"/>
+  </record>
+  <record id="city_ao_cuanza_sul_boa_entrada" model="res.city">
+    <field name="name">Boa Entrada</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuanza_sul"/>
+  </record>
+  <record id="city_ao_malanje_calandula" model="res.city">
+    <field name="name">Calandula</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_malanje"/>
+  </record>
+  <record id="city_ao_malanje_malanje" model="res.city">
+    <field name="name">Malanje</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_malanje"/>
+  </record>
+  <record id="city_ao_malanje_cacuso" model="res.city">
+    <field name="name">Cacuso</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_malanje"/>
+  </record>
+  <record id="city_ao_malanje_massango" model="res.city">
+    <field name="name">Massango</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_malanje"/>
+  </record>
+  <record id="city_ao_malanje_marimba" model="res.city">
+    <field name="name">Marimba</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_malanje"/>
+  </record>
+  <record id="city_ao_malanje_quela" model="res.city">
+    <field name="name">Quela</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_malanje"/>
+  </record>
+  <record id="city_ao_malanje_quirima" model="res.city">
+    <field name="name">Quirima</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_malanje"/>
+  </record>
+  <record id="city_ao_malanje_cangandala" model="res.city">
+    <field name="name">Cangandala</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_malanje"/>
+  </record>
+  <record id="city_ao_malanje_cahombo" model="res.city">
+    <field name="name">Cahombo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_malanje"/>
+  </record>
+  <record id="city_ao_malanje_kunda_dya_baze" model="res.city">
+    <field name="name">Kunda dya Baze</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_malanje"/>
+  </record>
+  <record id="city_ao_malanje_cambundi_catembo" model="res.city">
+    <field name="name">Cambundi Catembo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_malanje"/>
+  </record>
+  <record id="city_ao_malanje_caculama" model="res.city">
+    <field name="name">Caculama</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_malanje"/>
+  </record>
+  <record id="city_ao_malanje_kiwaba_nzoji" model="res.city">
+    <field name="name">Kiwaba Nzoji</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_malanje"/>
+  </record>
+  <record id="city_ao_malanje_luquembo" model="res.city">
+    <field name="name">Luquembo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_malanje"/>
+  </record>
+  <record id="city_ao_malanje_cateco_cangola" model="res.city">
+    <field name="name">Cateco Cangola</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_malanje"/>
+  </record>
+  <record id="city_ao_malanje_mbanji_ya_ngola" model="res.city">
+    <field name="name">Mbanji ya Ngola</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_malanje"/>
+  </record>
+  <record id="city_ao_malanje_cuale" model="res.city">
+    <field name="name">Cuale</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_malanje"/>
+  </record>
+  <record id="city_ao_malanje_pungu_a_ndongo" model="res.city">
+    <field name="name">Pungu a Ndongo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_malanje"/>
+  </record>
+  <record id="city_ao_malanje_ngola_luiji" model="res.city">
+    <field name="name">Ngola Luiji</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_malanje"/>
+  </record>
+  <record id="city_ao_malanje_quihuhu" model="res.city">
+    <field name="name">Quihuhu</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_malanje"/>
+  </record>
+  <record id="city_ao_malanje_xandel" model="res.city">
+    <field name="name">Xandel</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_malanje"/>
+  </record>
+  <record id="city_ao_malanje_cambo_suinginge" model="res.city">
+    <field name="name">Cambo Suinginge</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_malanje"/>
+  </record>
+  <record id="city_ao_malanje_milando" model="res.city">
+    <field name="name">Milando</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_malanje"/>
+  </record>
+  <record id="city_ao_malanje_quitapa" model="res.city">
+    <field name="name">Quitapa</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_malanje"/>
+  </record>
+  <record id="city_ao_malanje_capunda" model="res.city">
+    <field name="name">Capunda</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_malanje"/>
+  </record>
+  <record id="city_ao_malanje_muquixe" model="res.city">
+    <field name="name">Muquixe</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_malanje"/>
+  </record>
+  <record id="city_ao_malanje_quessua" model="res.city">
+    <field name="name">Quêssua</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_malanje"/>
+  </record>
+  <record id="city_ao_lunda_norte_cuilo" model="res.city">
+    <field name="name">Cuilo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_norte"/>
+  </record>
+  <record id="city_ao_lunda_norte_dundo" model="res.city">
+    <field name="name">Dundo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_norte"/>
+  </record>
+  <record id="city_ao_lunda_norte_lubalo" model="res.city">
+    <field name="name">Lubalo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_norte"/>
+  </record>
+  <record id="city_ao_lunda_norte_capenda_camulemba" model="res.city">
+    <field name="name">Capenda Camulemba</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_norte"/>
+  </record>
+  <record id="city_ao_lunda_norte_cuango" model="res.city">
+    <field name="name">Cuango</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_norte"/>
+  </record>
+  <record id="city_ao_lunda_norte_lucapa" model="res.city">
+    <field name="name">Lucapa</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_norte"/>
+  </record>
+  <record id="city_ao_lunda_norte_cambulo" model="res.city">
+    <field name="name">Cambulo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_norte"/>
+  </record>
+  <record id="city_ao_lunda_norte_xa_muteba" model="res.city">
+    <field name="name">Xá Muteba</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_norte"/>
+  </record>
+  <record id="city_ao_lunda_norte_caungula" model="res.city">
+    <field name="name">Caungula</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_norte"/>
+  </record>
+  <record id="city_ao_lunda_norte_lovua" model="res.city">
+    <field name="name">Lóvua</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_norte"/>
+  </record>
+  <record id="city_ao_lunda_norte_chitato" model="res.city">
+    <field name="name">Chitato</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_norte"/>
+  </record>
+  <record id="city_ao_lunda_norte_xa_cassau" model="res.city">
+    <field name="name">Xá Cassau</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_norte"/>
+  </record>
+  <record id="city_ao_lunda_norte_camaxilo" model="res.city">
+    <field name="name">Camaxilo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_norte"/>
+  </record>
+  <record id="city_ao_lunda_norte_luangue" model="res.city">
+    <field name="name">Luangue</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_norte"/>
+  </record>
+  <record id="city_ao_lunda_norte_luremo" model="res.city">
+    <field name="name">Luremo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_norte"/>
+  </record>
+  <record id="city_ao_lunda_norte_canzar" model="res.city">
+    <field name="name">Canzar</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_norte"/>
+  </record>
+  <record id="city_ao_lunda_norte_cassanje_calucala" model="res.city">
+    <field name="name">Cassanje Calucala</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_norte"/>
+  </record>
+  <record id="city_ao_lunda_norte_mussungue" model="res.city">
+    <field name="name">Mussungue</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_norte"/>
+  </record>
+  <record id="city_ao_lunda_norte_cafunfo" model="res.city">
+    <field name="name">Cafunfo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_norte"/>
+  </record>
+  <record id="city_ao_lunda_sul_saurimo" model="res.city">
+    <field name="name">Saurimo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_sul"/>
+  </record>
+  <record id="city_ao_lunda_sul_muconda" model="res.city">
+    <field name="name">Muconda</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_sul"/>
+  </record>
+  <record id="city_ao_lunda_sul_cacolo" model="res.city">
+    <field name="name">Cacolo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_sul"/>
+  </record>
+  <record id="city_ao_lunda_sul_dala" model="res.city">
+    <field name="name">Dala</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_sul"/>
+  </record>
+  <record id="city_ao_lunda_sul_chiluage" model="res.city">
+    <field name="name">Chiluage</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_sul"/>
+  </record>
+  <record id="city_ao_lunda_sul_cassai_sul" model="res.city">
+    <field name="name">Cassai-Sul</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_sul"/>
+  </record>
+  <record id="city_ao_lunda_sul_xassengue" model="res.city">
+    <field name="name">Xassengue</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_sul"/>
+  </record>
+  <record id="city_ao_lunda_sul_alto_chicapa" model="res.city">
+    <field name="name">Alto Chicapa</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_sul"/>
+  </record>
+  <record id="city_ao_lunda_sul_sombo" model="res.city">
+    <field name="name">Sombo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_sul"/>
+  </record>
+  <record id="city_ao_lunda_sul_muriege" model="res.city">
+    <field name="name">Muriege</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_sul"/>
+  </record>
+  <record id="city_ao_lunda_sul_luma_cassai" model="res.city">
+    <field name="name">Luma Cassai</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_sul"/>
+  </record>
+  <record id="city_ao_lunda_sul_cazage" model="res.city">
+    <field name="name">Cazage</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_sul"/>
+  </record>
+  <record id="city_ao_lunda_sul_muangueji" model="res.city">
+    <field name="name">Muangueji</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_sul"/>
+  </record>
+  <record id="city_ao_lunda_sul_cassengo" model="res.city">
+    <field name="name">Cassengo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_lunda_sul"/>
+  </record>
+  <record id="city_ao_moxico_luena" model="res.city">
+    <field name="name">Luena</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_moxico"/>
+  </record>
+  <record id="city_ao_moxico_cangamba" model="res.city">
+    <field name="name">Cangamba</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_moxico"/>
+  </record>
+  <record id="city_ao_moxico_lumbala_nguimbo" model="res.city">
+    <field name="name">Lumbala Nguimbo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_moxico"/>
+  </record>
+  <record id="city_ao_moxico_camanongue" model="res.city">
+    <field name="name">Camanongue</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_moxico"/>
+  </record>
+  <record id="city_ao_moxico_leua" model="res.city">
+    <field name="name">Léua</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_moxico"/>
+  </record>
+  <record id="city_ao_moxico_lutembo" model="res.city">
+    <field name="name">Lutembo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_moxico"/>
+  </record>
+  <record id="city_ao_moxico_lucusse" model="res.city">
+    <field name="name">Lucusse</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_moxico"/>
+  </record>
+  <record id="city_ao_moxico_cangumbe" model="res.city">
+    <field name="name">Cangumbe</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_moxico"/>
+  </record>
+  <record id="city_ao_moxico_chiume" model="res.city">
+    <field name="name">Chiúme</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_moxico"/>
+  </record>
+  <record id="city_ao_moxico_alto_cuito" model="res.city">
+    <field name="name">Alto Cuito</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_moxico"/>
+  </record>
+  <record id="city_ao_moxico_ninda" model="res.city">
+    <field name="name">Ninda</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_moxico"/>
+  </record>
+  <record id="city_ao_moxico_lutuai" model="res.city">
+    <field name="name">Lutuai</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_moxico"/>
+  </record>
+  <record id="city_ao_moxico_leste_cazombo" model="res.city">
+    <field name="name">Cazombo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_moxico_leste"/>
+  </record>
+  <record id="city_ao_moxico_leste_luacano" model="res.city">
+    <field name="name">Luacano</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_moxico_leste"/>
+  </record>
+  <record id="city_ao_moxico_leste_cameia" model="res.city">
+    <field name="name">Cameia</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_moxico_leste"/>
+  </record>
+  <record id="city_ao_moxico_leste_luau" model="res.city">
+    <field name="name">Luau</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_moxico_leste"/>
+  </record>
+  <record id="city_ao_moxico_leste_nana_candundo" model="res.city">
+    <field name="name">Nana Candundo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_moxico_leste"/>
+  </record>
+  <record id="city_ao_moxico_leste_macondo" model="res.city">
+    <field name="name">Macondo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_moxico_leste"/>
+  </record>
+  <record id="city_ao_moxico_leste_caianda" model="res.city">
+    <field name="name">Caianda</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_moxico_leste"/>
+  </record>
+  <record id="city_ao_moxico_leste_lovua_do_zambeze" model="res.city">
+    <field name="name">Lóvua do Zambeze</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_moxico_leste"/>
+  </record>
+  <record id="city_ao_moxico_leste_lago_dilolo" model="res.city">
+    <field name="name">Lago Dilolo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_moxico_leste"/>
+  </record>
+  <record id="city_ao_bie_andulo" model="res.city">
+    <field name="name">Andulo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bie"/>
+  </record>
+  <record id="city_ao_bie_chitembo" model="res.city">
+    <field name="name">Chitembo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bie"/>
+  </record>
+  <record id="city_ao_bie_cuito" model="res.city">
+    <field name="name">Cuito</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bie"/>
+  </record>
+  <record id="city_ao_bie_camacupa" model="res.city">
+    <field name="name">Camacupa</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bie"/>
+  </record>
+  <record id="city_ao_bie_chinguar" model="res.city">
+    <field name="name">Chinguar</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bie"/>
+  </record>
+  <record id="city_ao_bie_catabola" model="res.city">
+    <field name="name">Catabola</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bie"/>
+  </record>
+  <record id="city_ao_bie_cunhinga" model="res.city">
+    <field name="name">Cunhinga</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bie"/>
+  </record>
+  <record id="city_ao_bie_cuemba" model="res.city">
+    <field name="name">Cuemba</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bie"/>
+  </record>
+  <record id="city_ao_bie_nharea" model="res.city">
+    <field name="name">Nharêa</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bie"/>
+  </record>
+  <record id="city_ao_bie_luando" model="res.city">
+    <field name="name">Luando</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bie"/>
+  </record>
+  <record id="city_ao_bie_ringoma" model="res.city">
+    <field name="name">Ringoma</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bie"/>
+  </record>
+  <record id="city_ao_bie_mumbue" model="res.city">
+    <field name="name">Mumbué</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bie"/>
+  </record>
+  <record id="city_ao_bie_calucinga" model="res.city">
+    <field name="name">Calucinga</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bie"/>
+  </record>
+  <record id="city_ao_bie_chicala" model="res.city">
+    <field name="name">Chicala</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bie"/>
+  </record>
+  <record id="city_ao_bie_chipeta" model="res.city">
+    <field name="name">Chipeta</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bie"/>
+  </record>
+  <record id="city_ao_bie_umpulo" model="res.city">
+    <field name="name">Umpulo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bie"/>
+  </record>
+  <record id="city_ao_bie_lubia" model="res.city">
+    <field name="name">Lúbia</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bie"/>
+  </record>
+  <record id="city_ao_bie_cambandua" model="res.city">
+    <field name="name">Cambândua</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bie"/>
+  </record>
+  <record id="city_ao_bie_belo_horizonte" model="res.city">
+    <field name="name">Belo Horizonte</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_bie"/>
+  </record>
+  <record id="city_ao_huambo_bailundo" model="res.city">
+    <field name="name">Bailundo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huambo"/>
+  </record>
+  <record id="city_ao_huambo_huambo" model="res.city">
+    <field name="name">Huambo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huambo"/>
+  </record>
+  <record id="city_ao_huambo_londuimbali" model="res.city">
+    <field name="name">Londuimbali</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huambo"/>
+  </record>
+  <record id="city_ao_huambo_caala" model="res.city">
+    <field name="name">Caála</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huambo"/>
+  </record>
+  <record id="city_ao_huambo_chicala_choloanga" model="res.city">
+    <field name="name">Chicala Choloanga</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huambo"/>
+  </record>
+  <record id="city_ao_huambo_cachiungo" model="res.city">
+    <field name="name">Cachiungo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huambo"/>
+  </record>
+  <record id="city_ao_huambo_mungo" model="res.city">
+    <field name="name">Mungo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huambo"/>
+  </record>
+  <record id="city_ao_huambo_longonjo" model="res.city">
+    <field name="name">Longonjo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huambo"/>
+  </record>
+  <record id="city_ao_huambo_ucuma" model="res.city">
+    <field name="name">Ucuma</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huambo"/>
+  </record>
+  <record id="city_ao_huambo_ecunha" model="res.city">
+    <field name="name">Ecunha</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huambo"/>
+  </record>
+  <record id="city_ao_huambo_chinjenje" model="res.city">
+    <field name="name">Chinjenje</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huambo"/>
+  </record>
+  <record id="city_ao_huambo_bimbe" model="res.city">
+    <field name="name">Bimbe</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huambo"/>
+  </record>
+  <record id="city_ao_huambo_sambo" model="res.city">
+    <field name="name">Sambo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huambo"/>
+  </record>
+  <record id="city_ao_huambo_galanga" model="res.city">
+    <field name="name">Galanga</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huambo"/>
+  </record>
+  <record id="city_ao_huambo_alto_hama" model="res.city">
+    <field name="name">Alto Hama</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huambo"/>
+  </record>
+  <record id="city_ao_huambo_chilata" model="res.city">
+    <field name="name">Chilata</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huambo"/>
+  </record>
+  <record id="city_ao_huambo_cuima" model="res.city">
+    <field name="name">Cuima</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huambo"/>
+  </record>
+  <record id="city_ao_benguela_benguela" model="res.city">
+    <field name="name">Benguela</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_benguela"/>
+  </record>
+  <record id="city_ao_benguela_ganda" model="res.city">
+    <field name="name">Ganda</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_benguela"/>
+  </record>
+  <record id="city_ao_benguela_lobito" model="res.city">
+    <field name="name">Lobito</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_benguela"/>
+  </record>
+  <record id="city_ao_benguela_catumbela" model="res.city">
+    <field name="name">Catumbela</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_benguela"/>
+  </record>
+  <record id="city_ao_benguela_bocoio" model="res.city">
+    <field name="name">Bocoio</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_benguela"/>
+  </record>
+  <record id="city_ao_benguela_balombo" model="res.city">
+    <field name="name">Balombo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_benguela"/>
+  </record>
+  <record id="city_ao_benguela_cubal" model="res.city">
+    <field name="name">Cubal</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_benguela"/>
+  </record>
+  <record id="city_ao_benguela_baia_farta" model="res.city">
+    <field name="name">Baía Farta</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_benguela"/>
+  </record>
+  <record id="city_ao_benguela_caimbambo" model="res.city">
+    <field name="name">Caimbambo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_benguela"/>
+  </record>
+  <record id="city_ao_benguela_chongoroi" model="res.city">
+    <field name="name">Chongorói</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_benguela"/>
+  </record>
+  <record id="city_ao_benguela_egito_praia" model="res.city">
+    <field name="name">Egito Praia</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_benguela"/>
+  </record>
+  <record id="city_ao_benguela_chindumbo" model="res.city">
+    <field name="name">Chindumbo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_benguela"/>
+  </record>
+  <record id="city_ao_benguela_dombe_grande" model="res.city">
+    <field name="name">Dombe Grande</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_benguela"/>
+  </record>
+  <record id="city_ao_benguela_capupa" model="res.city">
+    <field name="name">Capupa</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_benguela"/>
+  </record>
+  <record id="city_ao_benguela_biopio" model="res.city">
+    <field name="name">Biópio</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_benguela"/>
+  </record>
+  <record id="city_ao_benguela_chila" model="res.city">
+    <field name="name">Chila</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_benguela"/>
+  </record>
+  <record id="city_ao_benguela_chicuma" model="res.city">
+    <field name="name">Chicuma</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_benguela"/>
+  </record>
+  <record id="city_ao_benguela_babaera" model="res.city">
+    <field name="name">Babaera</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_benguela"/>
+  </record>
+  <record id="city_ao_benguela_iambala" model="res.city">
+    <field name="name">Iambala</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_benguela"/>
+  </record>
+  <record id="city_ao_benguela_catengue" model="res.city">
+    <field name="name">Catengue</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_benguela"/>
+  </record>
+  <record id="city_ao_benguela_bolonguera" model="res.city">
+    <field name="name">Bolonguera</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_benguela"/>
+  </record>
+  <record id="city_ao_benguela_canhamela" model="res.city">
+    <field name="name">Canhamela</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_benguela"/>
+  </record>
+  <record id="city_ao_benguela_navegantes" model="res.city">
+    <field name="name">Navegantes</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_benguela"/>
+  </record>
+  <record id="city_ao_namibe_mocamedes" model="res.city">
+    <field name="name">Moçâmedes</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_namibe"/>
+  </record>
+  <record id="city_ao_namibe_tombwa" model="res.city">
+    <field name="name">Tômbwa</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_namibe"/>
+  </record>
+  <record id="city_ao_namibe_bibala" model="res.city">
+    <field name="name">Bibala</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_namibe"/>
+  </record>
+  <record id="city_ao_namibe_virei" model="res.city">
+    <field name="name">Virei</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_namibe"/>
+  </record>
+  <record id="city_ao_namibe_camucuio" model="res.city">
+    <field name="name">Camucuio</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_namibe"/>
+  </record>
+  <record id="city_ao_namibe_lucira" model="res.city">
+    <field name="name">Lucira</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_namibe"/>
+  </record>
+  <record id="city_ao_namibe_iona" model="res.city">
+    <field name="name">Iona</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_namibe"/>
+  </record>
+  <record id="city_ao_namibe_sacomar" model="res.city">
+    <field name="name">Sacomar</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_namibe"/>
+  </record>
+  <record id="city_ao_namibe_cacimbas" model="res.city">
+    <field name="name">Cacimbas</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_namibe"/>
+  </record>
+  <record id="city_ao_huila_caconda" model="res.city">
+    <field name="name">Caconda</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huila"/>
+  </record>
+  <record id="city_ao_huila_gambos" model="res.city">
+    <field name="name">Gambos</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huila"/>
+  </record>
+  <record id="city_ao_huila_humpata" model="res.city">
+    <field name="name">Humpata</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huila"/>
+  </record>
+  <record id="city_ao_huila_lubango" model="res.city">
+    <field name="name">Lubango</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huila"/>
+  </record>
+  <record id="city_ao_huila_cuvango" model="res.city">
+    <field name="name">Cuvango</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huila"/>
+  </record>
+  <record id="city_ao_huila_quipungo" model="res.city">
+    <field name="name">Quipungo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huila"/>
+  </record>
+  <record id="city_ao_huila_chibia" model="res.city">
+    <field name="name">Chibia</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huila"/>
+  </record>
+  <record id="city_ao_huila_quilengues" model="res.city">
+    <field name="name">Quilengues</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huila"/>
+  </record>
+  <record id="city_ao_huila_caluquembe" model="res.city">
+    <field name="name">Caluquembe</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huila"/>
+  </record>
+  <record id="city_ao_huila_matala" model="res.city">
+    <field name="name">Matala</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huila"/>
+  </record>
+  <record id="city_ao_huila_jamba_mineira" model="res.city">
+    <field name="name">Jamba Mineira</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huila"/>
+  </record>
+  <record id="city_ao_huila_chipindo" model="res.city">
+    <field name="name">Chipindo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huila"/>
+  </record>
+  <record id="city_ao_huila_chicomba" model="res.city">
+    <field name="name">Chicomba</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huila"/>
+  </record>
+  <record id="city_ao_huila_cacula" model="res.city">
+    <field name="name">Cacula</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huila"/>
+  </record>
+  <record id="city_ao_huila_dongo" model="res.city">
+    <field name="name">Dongo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huila"/>
+  </record>
+  <record id="city_ao_huila_hoque" model="res.city">
+    <field name="name">Hoque</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huila"/>
+  </record>
+  <record id="city_ao_huila_capelongo" model="res.city">
+    <field name="name">Capelongo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huila"/>
+  </record>
+  <record id="city_ao_huila_chituto" model="res.city">
+    <field name="name">Chituto</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huila"/>
+  </record>
+  <record id="city_ao_huila_capunda_cavilongo" model="res.city">
+    <field name="name">Capunda Cavilongo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huila"/>
+  </record>
+  <record id="city_ao_huila_viti_vivali" model="res.city">
+    <field name="name">Viti Vivali</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huila"/>
+  </record>
+  <record id="city_ao_huila_galangue" model="res.city">
+    <field name="name">Galangue</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huila"/>
+  </record>
+  <record id="city_ao_huila_palanca" model="res.city">
+    <field name="name">Palanca</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huila"/>
+  </record>
+  <record id="city_ao_huila_chicungo" model="res.city">
+    <field name="name">Chicungo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_huila"/>
+  </record>
+  <record id="city_ao_cunene_ombadja" model="res.city">
+    <field name="name">Ombadja</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cunene"/>
+  </record>
+  <record id="city_ao_cunene_cuanhama" model="res.city">
+    <field name="name">Cuanhama</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cunene"/>
+  </record>
+  <record id="city_ao_cunene_curoca" model="res.city">
+    <field name="name">Curoca</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cunene"/>
+  </record>
+  <record id="city_ao_cunene_cahama" model="res.city">
+    <field name="name">Cahama</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cunene"/>
+  </record>
+  <record id="city_ao_cunene_cuvelai" model="res.city">
+    <field name="name">Cuvelai</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cunene"/>
+  </record>
+  <record id="city_ao_cunene_namacunde" model="res.city">
+    <field name="name">Namacunde</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cunene"/>
+  </record>
+  <record id="city_ao_cunene_chiede" model="res.city">
+    <field name="name">Chiéde</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cunene"/>
+  </record>
+  <record id="city_ao_cunene_nehone" model="res.city">
+    <field name="name">Nehone</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cunene"/>
+  </record>
+  <record id="city_ao_cunene_humbe" model="res.city">
+    <field name="name">Humbe</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cunene"/>
+  </record>
+  <record id="city_ao_cunene_mupa" model="res.city">
+    <field name="name">Mupa</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cunene"/>
+  </record>
+  <record id="city_ao_cunene_naulila" model="res.city">
+    <field name="name">Naulila</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cunene"/>
+  </record>
+  <record id="city_ao_cunene_chitado" model="res.city">
+    <field name="name">Chitado</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cunene"/>
+  </record>
+  <record id="city_ao_cunene_cafima" model="res.city">
+    <field name="name">Cafima</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cunene"/>
+  </record>
+  <record id="city_ao_cunene_chissuata" model="res.city">
+    <field name="name">Chissuata</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cunene"/>
+  </record>
+  <record id="city_ao_cubango_menongue" model="res.city">
+    <field name="name">Menongue</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cubango"/>
+  </record>
+  <record id="city_ao_cubango_cuchi" model="res.city">
+    <field name="name">Cuchi</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cubango"/>
+  </record>
+  <record id="city_ao_cubango_calai" model="res.city">
+    <field name="name">Calai</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cubango"/>
+  </record>
+  <record id="city_ao_cubango_nancova" model="res.city">
+    <field name="name">Nancova</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cubango"/>
+  </record>
+  <record id="city_ao_cubango_cuangar" model="res.city">
+    <field name="name">Cuangar</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cubango"/>
+  </record>
+  <record id="city_ao_cubango_savate" model="res.city">
+    <field name="name">Savate</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cubango"/>
+  </record>
+  <record id="city_ao_cubango_caiundo" model="res.city">
+    <field name="name">Caiundo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cubango"/>
+  </record>
+  <record id="city_ao_cubango_longa" model="res.city">
+    <field name="name">Longa</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cubango"/>
+  </record>
+  <record id="city_ao_cubango_cutato" model="res.city">
+    <field name="name">Cutato</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cubango"/>
+  </record>
+  <record id="city_ao_cubango_chinguanja" model="res.city">
+    <field name="name">Chinguanja</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cubango"/>
+  </record>
+  <record id="city_ao_cubango_mavengue" model="res.city">
+    <field name="name">Mavengue</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cubango"/>
+  </record>
+  <record id="city_ao_cuando_cuito_cuanavale" model="res.city">
+    <field name="name">Cuito Cuanavale</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuando"/>
+  </record>
+  <record id="city_ao_cuando_dirico" model="res.city">
+    <field name="name">Dirico</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuando"/>
+  </record>
+  <record id="city_ao_cuando_mavinga" model="res.city">
+    <field name="name">Mavinga</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuando"/>
+  </record>
+  <record id="city_ao_cuando_rivungo" model="res.city">
+    <field name="name">Rivungo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuando"/>
+  </record>
+  <record id="city_ao_cuando_xipundo" model="res.city">
+    <field name="name">Xipundo</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuando"/>
+  </record>
+  <record id="city_ao_cuando_dima" model="res.city">
+    <field name="name">Dima</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuando"/>
+  </record>
+  <record id="city_ao_cuando_luiana" model="res.city">
+    <field name="name">Luiana</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuando"/>
+  </record>
+  <record id="city_ao_cuando_mucusso" model="res.city">
+    <field name="name">Mucusso</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuando"/>
+  </record>
+  <record id="city_ao_cuando_luengue" model="res.city">
+    <field name="name">Luengue</field>
+    <field name="country_id" ref="base.ao"/>
+    <field name="state_id" ref="state_ao_cuando"/>
+  </record>
+</odoo>

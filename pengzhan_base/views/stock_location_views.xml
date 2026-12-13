@@ -1,0 +1,22 @@
+<odoo>
+    <record id="stock_location_tree_multilang" model="ir.ui.view">
+        <field name="name">stock.location.tree.multilang</field>
+        <field name="model">stock.location</field>
+        <field name="inherit_id" ref="stock.view_location_tree2"/>
+        <field name="arch" type="xml">
+            <field name="complete_name" position="replace">
+                <field name="display_name" string="Location"/>
+            </field>
+        </field>
+    </record>
+    <record id="stock_location_search_multilang" model="ir.ui.view">
+        <field name="name">stock.location.search.multilang</field>
+        <field name="model">stock.location</field>
+        <field name="inherit_id" ref="stock.view_location_search"/>
+        <field name="arch" type="xml">
+            <field name="complete_name" position="attributes">
+                <attribute name="filter_domain">['|', ('name', 'ilike', self), ('complete_name', 'ilike', self)]</attribute>
+            </field>
+        </field>
+    </record>
+</odoo>

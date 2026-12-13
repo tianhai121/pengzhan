@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+    <record id="view_partner_form_ao_address" model="ir.ui.view">
+        <field name="name">res.partner.form.ao.address</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base_address_extended.address_street_extended_city_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group/group/div[hasclass('o_address_format')]" position="replace">
+                <div class="o_ao_address_format">
+                    <field name="country_code" invisible="1"/>
+                    <field name="country_enforce_cities" invisible="1"/>
+                    <field name="street2" invisible="1"/>
+                    <div class="row gx-3">
+                        <div class="col-12 col-lg-8">
+                            <group col="2">
+                                <field name="country_id" string="Country" readonly="type == 'contact' and parent_id" options="{'no_create': True, 'no_open': True}"/>
+                                <field name="state_id" string="Province" domain="[('country_id', '=', country_id)]" readonly="type == 'contact' and parent_id" options="{'no_create': True, 'no_open': True}"/>
+                                <field name="city_id" string="City" domain="[('country_id', '=', country_id), ('state_id', '=', state_id)]" invisible="country_code != 'AO'" readonly="(not state_id) or type == 'contact' and parent_id" options="{'no_create': True, 'no_open': True}"/>
+                                <field name="city" string="City" invisible="country_code == 'AO' and (city_id or not city)" readonly="type == 'contact' and parent_id"/>
+                                <field name="commune_id" string="District" domain="[('city_id', '=', city_id)]" invisible="country_code != 'AO'" readonly="(not city_id) or type == 'contact' and parent_id" options="{'no_create': True, 'no_open': True}"/>
+                                <field name="street" string="Detailed Address" readonly="type == 'contact' and parent_id"/>
+                            </group>
+                        </div>
+                        <div class="col-12 col-lg-4">
+                            <group col="2">
+                                <field name="zip" string="ZIP" readonly="type == 'contact' and parent_id"/>
+                            </group>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='child_ids']//form//div[hasclass('o_address_format')]" position="replace">
+                <div class="o_ao_address_format">
+                    <field name="country_code" invisible="1"/>
+                    <field name="country_enforce_cities" invisible="1"/>
+                    <field name="street2" invisible="1"/>
+                    <div class="row gx-3">
+                        <div class="col-12 col-lg-8">
+                            <group col="2">
+                                <field name="country_id" string="Country" options="{'no_create': True, 'no_open': True}"/>
+                                <field name="state_id" string="Province" domain="[('country_id', '=', country_id)]" options="{'no_create': True, 'no_open': True}"/>
+                                <field name="city_id" string="City" domain="[('country_id', '=', country_id), ('state_id', '=', state_id)]" invisible="country_code != 'AO'" readonly="not state_id" options="{'no_create': True, 'no_open': True}"/>
+                                <field name="city" string="City" invisible="country_code == 'AO' and (city_id or not city)"/>
+                                <field name="commune_id" string="District" domain="[('city_id', '=', city_id)]" invisible="country_code != 'AO'" readonly="not city_id" options="{'no_create': True, 'no_open': True}"/>
+                                <field name="street" string="Detailed Address"/>
+                            </group>
+                        </div>
+                        <div class="col-12 col-lg-4">
+                            <group col="2">
+                                <field name="zip" string="ZIP"/>
+                            </group>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

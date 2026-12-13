@@ -1,7 +1,8 @@
+#
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
 "Language: zh_CN\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: pengzhan_base
@@ -29,3 +30,99 @@ msgstr "类别编码必须唯一。"
 #: model_terms:ir.ui.view,arch_db:pengzhan_base.product_category_search
 msgid "Group By"
 msgstr "分组"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_location_tree_multilang
+msgid "Location"
+msgstr "位置"
+
+#. module: pengzhan_base
+#: code:addons/pengzhan_base/models/stock_warehouse.py:0
+msgid "The name of the warehouse must be unique per company!"
+msgstr "同一公司的仓库名称必须唯一！"
+
+#. module: pengzhan_base
+#: model:ir.model.constraint,message:pengzhan_base.constraint_product_product_default_code_unique
+msgid "The internal reference must be unique, including archived products."
+msgstr "内部参考号必须唯一，包括已归档产品。"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_res_partner__partner_type
+msgid "Partner Type"
+msgstr "联系人类型"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_res_partner__partner_code
+#: model:ir.sequence,name:pengzhan_base.sequence_partner_code
+msgid "Partner Code"
+msgstr "联系人编码"
+
+#. module: pengzhan_base
+#: model:ir.model.fields.selection,name:pengzhan_base.selection__res_partner__partner_type__customer
+msgid "Customer"
+msgstr "客户"
+
+#. module: pengzhan_base
+#: model:ir.model.fields.selection,name:pengzhan_base.selection__res_partner__partner_type__supplier
+msgid "Supplier"
+msgstr "供应商"
+
+#. module: pengzhan_base
+#: model:ir.model.fields.selection,name:pengzhan_base.selection__res_partner__partner_type__other
+msgid "Other Contact"
+msgstr "其他联系人"
+
+#. module: pengzhan_base
+#: model:ir.model.constraint,message:pengzhan_base.constraint_res_partner_partner_code_unique
+msgid "The partner code must be unique, including archived contacts."
+msgstr "联系人编码必须唯一，包括已归档联系人。"
+
+#. module: pengzhan_base
+#: model:product.template,name:pengzhan_base.product_international_freight
+msgid "International Freight"
+msgstr "国际运费"
+
+#. module: pengzhan_base
+#: model:product.template,name:pengzhan_base.product_customs_clearance
+msgid "Customs Clearance Fees"
+msgstr "清关费"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_purchase_order__container_number
+#: model:ir.model.fields,field_description:pengzhan_base.field_stock_picking__container_number
+msgid "Container Number"
+msgstr "货柜号"
+
+#. module: pengzhan_base
+#: model:res.groups,name:pengzhan_base.group_product_cost_reader
+msgid "View Product Costs"
+msgstr "查看产品成本"
+
+#. module: pengzhan_base
+#: model:ir.rule,name:pengzhan_base.rule_product_cost_tracking
+msgid "Product cost tracking visibility"
+msgstr "产品成本变化记录可见性"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_mail_tracking_value__cost_company_id
+msgid "Cost Company"
+msgstr "成本所属公司"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_product_template__list_price
+#: model:ir.model.fields,field_description:pengzhan_base.field_product_product__list_price
+#: model:ir.model.fields,field_description:pengzhan_base.field_product_product__lst_price
+msgid "Sales Price"
+msgstr "销售价格"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_product_template__standard_price
+#: model:ir.model.fields,field_description:pengzhan_base.field_product_product__standard_price
+msgid "Cost"
+msgstr "成本"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_product_template__default_code
+#: model:ir.model.fields,field_description:pengzhan_base.field_product_product__default_code
+msgid "Internal Reference"
+msgstr "内部参考号"

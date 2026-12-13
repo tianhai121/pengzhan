@@ -1,0 +1,4 @@
+// 可选 Enterprise 订阅面板的邮件确认链接；不引入 Enterprise 强依赖。
+.oe_contract_send_mail {
+    display: none !important;
+}

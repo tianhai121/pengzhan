@@ -55,7 +55,7 @@ class TestProductCategory(TransactionCase):
         self.assertEqual(self.leaf.with_context(lang='en_US').display_name, 'Test Root / Test Child / Test Leaf')
 
     def test_leaf_domain_without_orm_restriction(self):
-        # 页面仅能选择叶节点，但保留接口写入父类别及按父类别搜索的旧行为。
+        # 页面仅能选择叶节点；接口显式指定类型后仍能写入父类别，搜索行为不变。
         for model, view in [('product.template', 'product.product_template_only_form_view'),
                             ('product.product', 'product.product_normal_form_view')]:
             arch = self.env[model].get_view(self.env.ref(view).id, 'form')['arch']
@@ -64,5 +64,8 @@ class TestProductCategory(TransactionCase):
             self.assertTrue(all(n.get('domain') == "[('child_id', '=', False)]" for n in nodes))
         self.assertNotIn(self.root, self.Category.search([('child_id', '=', False)]))
         self.assertIn(self.leaf, self.Category.search([('child_id', '=', False)]))
-        product = self.env['product.template'].create({'name': 'Parent Category Allowed', 'categ_id': self.root.id})
+        product = self.env['product.template'].create({
+            'name': 'Parent Category Allowed', 'categ_id': self.root.id,
+            'detailed_type': 'consu',
+        })
         self.assertEqual(product.categ_id, self.root)

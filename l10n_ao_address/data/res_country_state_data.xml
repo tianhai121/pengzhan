@@ -1,0 +1,108 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo noupdate="1">
+  <record id="state_ao_cabinda" model="res.country.state">
+    <field name="name">Cabinda</field>
+    <field name="code">CABINDA</field>
+    <field name="country_id" ref="base.ao"/>
+  </record>
+  <record id="state_ao_zaire" model="res.country.state">
+    <field name="name">Zaire</field>
+    <field name="code">ZAIRE</field>
+    <field name="country_id" ref="base.ao"/>
+  </record>
+  <record id="state_ao_uige" model="res.country.state">
+    <field name="name">Uíge</field>
+    <field name="code">UIGE</field>
+    <field name="country_id" ref="base.ao"/>
+  </record>
+  <record id="state_ao_bengo" model="res.country.state">
+    <field name="name">Bengo</field>
+    <field name="code">BENGO</field>
+    <field name="country_id" ref="base.ao"/>
+  </record>
+  <record id="state_ao_luanda" model="res.country.state">
+    <field name="name">Luanda</field>
+    <field name="code">LUANDA</field>
+    <field name="country_id" ref="base.ao"/>
+  </record>
+  <record id="state_ao_icolo_e_bengo" model="res.country.state">
+    <field name="name">Icolo e Bengo</field>
+    <field name="code">ICOLO_E_BENGO</field>
+    <field name="country_id" ref="base.ao"/>
+  </record>
+  <record id="state_ao_cuanza_norte" model="res.country.state">
+    <field name="name">Cuanza-Norte</field>
+    <field name="code">CUANZA_NORTE</field>
+    <field name="country_id" ref="base.ao"/>
+  </record>
+  <record id="state_ao_cuanza_sul" model="res.country.state">
+    <field name="name">Cuanza-Sul</field>
+    <field name="code">CUANZA_SUL</field>
+    <field name="country_id" ref="base.ao"/>
+  </record>
+  <record id="state_ao_malanje" model="res.country.state">
+    <field name="name">Malanje</field>
+    <field name="code">MALANJE</field>
+    <field name="country_id" ref="base.ao"/>
+  </record>
+  <record id="state_ao_lunda_norte" model="res.country.state">
+    <field name="name">Lunda-Norte</field>
+    <field name="code">LUNDA_NORTE</field>
+    <field name="country_id" ref="base.ao"/>
+  </record>
+  <record id="state_ao_lunda_sul" model="res.country.state">
+    <field name="name">Lunda-Sul</field>
+    <field name="code">LUNDA_SUL</field>
+    <field name="country_id" ref="base.ao"/>
+  </record>
+  <record id="state_ao_moxico" model="res.country.state">
+    <field name="name">Moxico</field>
+    <field name="code">MOXICO</field>
+    <field name="country_id" ref="base.ao"/>
+  </record>
+  <record id="state_ao_moxico_leste" model="res.country.state">
+    <field name="name">Moxico Leste</field>
+    <field name="code">MOXICO_LESTE</field>
+    <field name="country_id" ref="base.ao"/>
+  </record>
+  <record id="state_ao_bie" model="res.country.state">
+    <field name="name">Bié</field>
+    <field name="code">BIE</field>
+    <field name="country_id" ref="base.ao"/>
+  </record>
+  <record id="state_ao_huambo" model="res.country.state">
+    <field name="name">Huambo</field>
+    <field name="code">HUAMBO</field>
+    <field name="country_id" ref="base.ao"/>
+  </record>
+  <record id="state_ao_benguela" model="res.country.state">
+    <field name="name">Benguela</field>
+    <field name="code">BENGUELA</field>
+    <field name="country_id" ref="base.ao"/>
+  </record>
+  <record id="state_ao_namibe" model="res.country.state">
+    <field name="name">Namibe</field>
+    <field name="code">NAMIBE</field>
+    <field name="country_id" ref="base.ao"/>
+  </record>
+  <record id="state_ao_huila" model="res.country.state">
+    <field name="name">Huíla</field>
+    <field name="code">HUILA</field>
+    <field name="country_id" ref="base.ao"/>
+  </record>
+  <record id="state_ao_cunene" model="res.country.state">
+    <field name="name">Cunene</field>
+    <field name="code">CUNENE</field>
+    <field name="country_id" ref="base.ao"/>
+  </record>
+  <record id="state_ao_cubango" model="res.country.state">
+    <field name="name">Cubango</field>
+    <field name="code">CUBANGO</field>
+    <field name="country_id" ref="base.ao"/>
+  </record>
+  <record id="state_ao_cuando" model="res.country.state">
+    <field name="name">Cuando</field>
+    <field name="code">CUANDO</field>
+    <field name="country_id" ref="base.ao"/>
+  </record>
+</odoo>

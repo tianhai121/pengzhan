@@ -1,0 +1,54 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Language: zh_CN\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: l10n_ao_address
+#: model_terms:ir.ui.view,arch_db:l10n_ao_address.view_partner_form_ao_address
+msgid "Country"
+msgstr "国家"
+
+#. module: l10n_ao_address
+#: model_terms:ir.ui.view,arch_db:l10n_ao_address.view_partner_form_ao_address
+msgid "Province"
+msgstr "省"
+
+#. module: l10n_ao_address
+#: model:ir.model.fields,field_description:l10n_ao_address.field_res_city_commune__city_id
+msgid "Municipality"
+msgstr "市镇"
+
+#. module: l10n_ao_address
+#: model_terms:ir.ui.view,arch_db:l10n_ao_address.view_partner_form_ao_address
+msgid "City"
+msgstr "市"
+
+#. module: l10n_ao_address
+#: model_terms:ir.ui.view,arch_db:l10n_ao_address.view_partner_form_ao_address
+msgid "Detailed Address"
+msgstr "详细地址"
+
+#. module: l10n_ao_address
+#: model_terms:ir.ui.view,arch_db:l10n_ao_address.view_partner_form_ao_address
+msgid "ZIP"
+msgstr "邮编"
+
+#. module: l10n_ao_address
+#: model_terms:ir.ui.view,arch_db:l10n_ao_address.view_partner_form_ao_address
+#: model:ir.model.fields,field_description:l10n_ao_address.field_res_partner__commune_id
+msgid "District"
+msgstr "区"
+
+#. module: l10n_ao_address
+#: model:ir.model,name:l10n_ao_address.model_res_city_commune
+msgid "Commune"
+msgstr "区"
+
+#. module: l10n_ao_address
+#: model:ir.model.fields,field_description:l10n_ao_address.field_res_city_commune__name
+msgid "Name"
+msgstr "名称"

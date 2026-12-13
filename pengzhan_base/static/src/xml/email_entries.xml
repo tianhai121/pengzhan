@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="pengzhan_base.ChatterEmailEntries" t-inherit="mail.Chatter" t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('o-mail-Chatter-sendMessage')]" position="attributes">
+            <attribute name="t-if">false</attribute>
+        </xpath>
+        <xpath expr="//t[@t-if='state.composerType']" position="attributes">
+            <attribute name="t-if">state.composerType === 'note'</attribute>
+        </xpath>
+    </t>
+    <t t-name="pengzhan_base.ActivityEmailEntries" t-inherit="mail.ActivityMailTemplate" t-inherit-mode="extension">
+        <!-- 预览也可进入邮件编辑器，因此一起隐藏；活动本身仍可完成。 -->
+        <xpath expr="//div[@class='d-flex align-items-baseline']" position="attributes">
+            <attribute name="t-if">false</attribute>
+        </xpath>
+    </t>
+    <t t-name="pengzhan_base.ActivityViewEmailEntries" t-inherit="mail.ActivityViewHeader" t-inherit-mode="extension">
+        <xpath expr="//span[@t-if='type.template_ids.length > 0']" position="attributes">
+            <attribute name="t-if">false</attribute>
+        </xpath>
+    </t>
+    <t t-name="pengzhan_base.EmailFieldLink" t-inherit="web.EmailField" t-inherit-mode="extension">
+        <!-- 邮箱仍显示并可编辑，仅去掉启动外部邮件客户端的入口。 -->
+        <xpath expr="//a[@t-att-href]" position="attributes">
+            <attribute name="t-att-href">undefined</attribute>
+        </xpath>
+    </t>
+    <t t-name="pengzhan_base.FormEmailFieldLink" t-inherit="web.FormEmailField" t-inherit-mode="extension">
+        <xpath expr="//a[i]" position="attributes">
+            <attribute name="t-if">false</attribute>
+        </xpath>
+    </t>
+</templates>

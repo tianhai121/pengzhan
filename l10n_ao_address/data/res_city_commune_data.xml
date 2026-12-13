@@ -1,0 +1,1515 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo noupdate="1">
+  <record id="commune_ao_cabinda_cacongo_landana" model="res.city.commune">
+    <field name="name">Lândana</field>
+    <field name="city_id" ref="city_ao_cabinda_cacongo"/>
+  </record>
+  <record id="commune_ao_cabinda_cacongo_dinge" model="res.city.commune">
+    <field name="name">Dinge</field>
+    <field name="city_id" ref="city_ao_cabinda_cacongo"/>
+  </record>
+  <record id="commune_ao_cabinda_belize_belize" model="res.city.commune">
+    <field name="name">Belize</field>
+    <field name="city_id" ref="city_ao_cabinda_belize"/>
+  </record>
+  <record id="commune_ao_cabinda_belize_luali" model="res.city.commune">
+    <field name="name">Luali</field>
+    <field name="city_id" ref="city_ao_cabinda_belize"/>
+  </record>
+  <record id="commune_ao_cabinda_necuto_necuto" model="res.city.commune">
+    <field name="name">Necuto</field>
+    <field name="city_id" ref="city_ao_cabinda_necuto"/>
+  </record>
+  <record id="commune_ao_cabinda_necuto_inhuca" model="res.city.commune">
+    <field name="name">Inhuca</field>
+    <field name="city_id" ref="city_ao_cabinda_necuto"/>
+  </record>
+  <record id="commune_ao_cabinda_tando_zinze_tando_zinze" model="res.city.commune">
+    <field name="name">Tando Zinze</field>
+    <field name="city_id" ref="city_ao_cabinda_tando_zinze"/>
+  </record>
+  <record id="commune_ao_cabinda_tando_zinze_malembo" model="res.city.commune">
+    <field name="name">Malembo</field>
+    <field name="city_id" ref="city_ao_cabinda_tando_zinze"/>
+  </record>
+  <record id="commune_ao_zaire_soyo_soyo" model="res.city.commune">
+    <field name="name">Soyo</field>
+    <field name="city_id" ref="city_ao_zaire_soyo"/>
+  </record>
+  <record id="commune_ao_zaire_soyo_pedra_de_feitico" model="res.city.commune">
+    <field name="name">Pedra de Feitiço</field>
+    <field name="city_id" ref="city_ao_zaire_soyo"/>
+  </record>
+  <record id="commune_ao_zaire_mbanza_kongo_mbanza_kongo" model="res.city.commune">
+    <field name="name">Mbanza Kongo</field>
+    <field name="city_id" ref="city_ao_zaire_mbanza_kongo"/>
+  </record>
+  <record id="commune_ao_zaire_mbanza_kongo_madimba" model="res.city.commune">
+    <field name="name">Madimba</field>
+    <field name="city_id" ref="city_ao_zaire_mbanza_kongo"/>
+  </record>
+  <record id="commune_ao_zaire_mbanza_kongo_caluca" model="res.city.commune">
+    <field name="name">Caluca</field>
+    <field name="city_id" ref="city_ao_zaire_mbanza_kongo"/>
+  </record>
+  <record id="commune_ao_zaire_mbanza_kongo_quiende" model="res.city.commune">
+    <field name="name">Quiende</field>
+    <field name="city_id" ref="city_ao_zaire_mbanza_kongo"/>
+  </record>
+  <record id="commune_ao_zaire_nzeto_nzeto" model="res.city.commune">
+    <field name="name">Nzeto</field>
+    <field name="city_id" ref="city_ao_zaire_nzeto"/>
+  </record>
+  <record id="commune_ao_zaire_nzeto_musserra" model="res.city.commune">
+    <field name="name">Musserra</field>
+    <field name="city_id" ref="city_ao_zaire_nzeto"/>
+  </record>
+  <record id="commune_ao_zaire_tomboco_tomboco" model="res.city.commune">
+    <field name="name">Tomboco</field>
+    <field name="city_id" ref="city_ao_zaire_tomboco"/>
+  </record>
+  <record id="commune_ao_zaire_tomboco_quinsimba" model="res.city.commune">
+    <field name="name">Quinsimba</field>
+    <field name="city_id" ref="city_ao_zaire_tomboco"/>
+  </record>
+  <record id="commune_ao_zaire_tomboco_quinzau" model="res.city.commune">
+    <field name="name">Quinzau</field>
+    <field name="city_id" ref="city_ao_zaire_tomboco"/>
+  </record>
+  <record id="commune_ao_zaire_cuimba_cuimba" model="res.city.commune">
+    <field name="name">Cuimba</field>
+    <field name="city_id" ref="city_ao_zaire_cuimba"/>
+  </record>
+  <record id="commune_ao_zaire_cuimba_buela" model="res.city.commune">
+    <field name="name">Buela</field>
+    <field name="city_id" ref="city_ao_zaire_cuimba"/>
+  </record>
+  <record id="commune_ao_zaire_cuimba_luvaca" model="res.city.commune">
+    <field name="name">Luvaca</field>
+    <field name="city_id" ref="city_ao_zaire_cuimba"/>
+  </record>
+  <record id="commune_ao_zaire_lufico_lufico" model="res.city.commune">
+    <field name="name">Lufico</field>
+    <field name="city_id" ref="city_ao_zaire_lufico"/>
+  </record>
+  <record id="commune_ao_zaire_lufico_mpala" model="res.city.commune">
+    <field name="name">Mpala</field>
+    <field name="city_id" ref="city_ao_zaire_lufico"/>
+  </record>
+  <record id="commune_ao_zaire_quindeje_quibala_norte" model="res.city.commune">
+    <field name="name">Quibala - Norte</field>
+    <field name="city_id" ref="city_ao_zaire_quindeje"/>
+  </record>
+  <record id="commune_ao_zaire_quindeje_quindeje" model="res.city.commune">
+    <field name="name">Quindeje</field>
+    <field name="city_id" ref="city_ao_zaire_quindeje"/>
+  </record>
+  <record id="commune_ao_uige_dange_quitexe_quitexe" model="res.city.commune">
+    <field name="name">Quitexe</field>
+    <field name="city_id" ref="city_ao_uige_dange_quitexe"/>
+  </record>
+  <record id="commune_ao_uige_dange_quitexe_aldeia_vicosa" model="res.city.commune">
+    <field name="name">Aldeia Viçosa</field>
+    <field name="city_id" ref="city_ao_uige_dange_quitexe"/>
+  </record>
+  <record id="commune_ao_uige_negage_negage" model="res.city.commune">
+    <field name="name">Negage</field>
+    <field name="city_id" ref="city_ao_uige_negage"/>
+  </record>
+  <record id="commune_ao_uige_negage_dimuca" model="res.city.commune">
+    <field name="name">Dimuca</field>
+    <field name="city_id" ref="city_ao_uige_negage"/>
+  </record>
+  <record id="commune_ao_uige_negage_quisseque" model="res.city.commune">
+    <field name="name">Quisseque</field>
+    <field name="city_id" ref="city_ao_uige_negage"/>
+  </record>
+  <record id="commune_ao_uige_maquela_do_zombo_maquela_do_zombo" model="res.city.commune">
+    <field name="name">Maquela do Zombo</field>
+    <field name="city_id" ref="city_ao_uige_maquela_do_zombo"/>
+  </record>
+  <record id="commune_ao_uige_maquela_do_zombo_quibocolo" model="res.city.commune">
+    <field name="name">Quibocolo</field>
+    <field name="city_id" ref="city_ao_uige_maquela_do_zombo"/>
+  </record>
+  <record id="commune_ao_uige_damba_damba" model="res.city.commune">
+    <field name="name">Damba</field>
+    <field name="city_id" ref="city_ao_uige_damba"/>
+  </record>
+  <record id="commune_ao_uige_damba_petecusso" model="res.city.commune">
+    <field name="name">Petecusso</field>
+    <field name="city_id" ref="city_ao_uige_damba"/>
+  </record>
+  <record id="commune_ao_uige_damba_camatambo" model="res.city.commune">
+    <field name="name">Camatambo</field>
+    <field name="city_id" ref="city_ao_uige_damba"/>
+  </record>
+  <record id="commune_ao_uige_damba_lemboa" model="res.city.commune">
+    <field name="name">Lêmboa</field>
+    <field name="city_id" ref="city_ao_uige_damba"/>
+  </record>
+  <record id="commune_ao_uige_sanza_pombo_sanza_pombo" model="res.city.commune">
+    <field name="name">Sanza Pombo</field>
+    <field name="city_id" ref="city_ao_uige_sanza_pombo"/>
+  </record>
+  <record id="commune_ao_uige_sanza_pombo_uamba" model="res.city.commune">
+    <field name="name">Uamba</field>
+    <field name="city_id" ref="city_ao_uige_sanza_pombo"/>
+  </record>
+  <record id="commune_ao_uige_sanza_pombo_cuilo_pombo" model="res.city.commune">
+    <field name="name">Cuilo Pombo</field>
+    <field name="city_id" ref="city_ao_uige_sanza_pombo"/>
+  </record>
+  <record id="commune_ao_uige_sanza_pombo_alfandega" model="res.city.commune">
+    <field name="name">Alfândega</field>
+    <field name="city_id" ref="city_ao_uige_sanza_pombo"/>
+  </record>
+  <record id="commune_ao_uige_bembe_bembe" model="res.city.commune">
+    <field name="name">Bembe</field>
+    <field name="city_id" ref="city_ao_uige_bembe"/>
+  </record>
+  <record id="commune_ao_uige_bembe_mabaia" model="res.city.commune">
+    <field name="name">Mabaia</field>
+    <field name="city_id" ref="city_ao_uige_bembe"/>
+  </record>
+  <record id="commune_ao_uige_milunga_milunga" model="res.city.commune">
+    <field name="name">Milunga</field>
+    <field name="city_id" ref="city_ao_uige_milunga"/>
+  </record>
+  <record id="commune_ao_uige_milunga_macocola" model="res.city.commune">
+    <field name="name">Macocola</field>
+    <field name="city_id" ref="city_ao_uige_milunga"/>
+  </record>
+  <record id="commune_ao_uige_songo_songo" model="res.city.commune">
+    <field name="name">Songo</field>
+    <field name="city_id" ref="city_ao_uige_songo"/>
+  </record>
+  <record id="commune_ao_uige_songo_quivuenga" model="res.city.commune">
+    <field name="name">Quivuenga</field>
+    <field name="city_id" ref="city_ao_uige_songo"/>
+  </record>
+  <record id="commune_ao_uige_quimbele_quimbele" model="res.city.commune">
+    <field name="name">Quimbele</field>
+    <field name="city_id" ref="city_ao_uige_quimbele"/>
+  </record>
+  <record id="commune_ao_uige_quimbele_icoca" model="res.city.commune">
+    <field name="name">Icoca</field>
+    <field name="city_id" ref="city_ao_uige_quimbele"/>
+  </record>
+  <record id="commune_ao_uige_cangola_cangola" model="res.city.commune">
+    <field name="name">Cangola</field>
+    <field name="city_id" ref="city_ao_uige_cangola"/>
+  </record>
+  <record id="commune_ao_uige_cangola_bengo" model="res.city.commune">
+    <field name="name">Bengo</field>
+    <field name="city_id" ref="city_ao_uige_cangola"/>
+  </record>
+  <record id="commune_ao_uige_cangola_caiongo" model="res.city.commune">
+    <field name="name">Caiongo</field>
+    <field name="city_id" ref="city_ao_uige_cangola"/>
+  </record>
+  <record id="commune_ao_uige_uige_uige" model="res.city.commune">
+    <field name="name">Uíge</field>
+    <field name="city_id" ref="city_ao_uige_uige"/>
+  </record>
+  <record id="commune_ao_uige_uige_luanga" model="res.city.commune">
+    <field name="name">Luanga</field>
+    <field name="city_id" ref="city_ao_uige_uige"/>
+  </record>
+  <record id="commune_ao_uige_uige_casseche" model="res.city.commune">
+    <field name="name">Casseche</field>
+    <field name="city_id" ref="city_ao_uige_uige"/>
+  </record>
+  <record id="commune_ao_uige_uige_cancungo" model="res.city.commune">
+    <field name="name">Cancungo</field>
+    <field name="city_id" ref="city_ao_uige_uige"/>
+  </record>
+  <record id="commune_ao_uige_mucaba_mucaba" model="res.city.commune">
+    <field name="name">Mucaba</field>
+    <field name="city_id" ref="city_ao_uige_mucaba"/>
+  </record>
+  <record id="commune_ao_uige_mucaba_uando_mucaba" model="res.city.commune">
+    <field name="name">Uando Mucaba</field>
+    <field name="city_id" ref="city_ao_uige_mucaba"/>
+  </record>
+  <record id="commune_ao_uige_nova_esperanca_nova_esperanca" model="res.city.commune">
+    <field name="name">Nova Esperança</field>
+    <field name="city_id" ref="city_ao_uige_nova_esperanca"/>
+  </record>
+  <record id="commune_ao_uige_nova_esperanca_buenga_sul" model="res.city.commune">
+    <field name="name">Buenga - Sul</field>
+    <field name="city_id" ref="city_ao_uige_nova_esperanca"/>
+  </record>
+  <record id="commune_ao_uige_nova_esperanca_cuilo_camboso" model="res.city.commune">
+    <field name="name">Cuilo Camboso</field>
+    <field name="city_id" ref="city_ao_uige_nova_esperanca"/>
+  </record>
+  <record id="commune_ao_uige_sacandica_sacandica" model="res.city.commune">
+    <field name="name">Sacandica</field>
+    <field name="city_id" ref="city_ao_uige_sacandica"/>
+  </record>
+  <record id="commune_ao_uige_sacandica_cuilo_futa" model="res.city.commune">
+    <field name="name">Cuilo Futa</field>
+    <field name="city_id" ref="city_ao_uige_sacandica"/>
+  </record>
+  <record id="commune_ao_uige_sacandica_beu" model="res.city.commune">
+    <field name="name">Béu</field>
+    <field name="city_id" ref="city_ao_uige_sacandica"/>
+  </record>
+  <record id="commune_ao_uige_massau_massau" model="res.city.commune">
+    <field name="name">Massau</field>
+    <field name="city_id" ref="city_ao_uige_massau"/>
+  </record>
+  <record id="commune_ao_uige_massau_macolo" model="res.city.commune">
+    <field name="name">Macolo</field>
+    <field name="city_id" ref="city_ao_uige_massau"/>
+  </record>
+  <record id="commune_ao_uige_vista_alegre_vista_alegre" model="res.city.commune">
+    <field name="name">Vista Alegre</field>
+    <field name="city_id" ref="city_ao_uige_vista_alegre"/>
+  </record>
+  <record id="commune_ao_uige_vista_alegre_cambamba" model="res.city.commune">
+    <field name="name">Cambamba</field>
+    <field name="city_id" ref="city_ao_uige_vista_alegre"/>
+  </record>
+  <record id="commune_ao_uige_alto_zaza_alto_zaza" model="res.city.commune">
+    <field name="name">Alto Zaza</field>
+    <field name="city_id" ref="city_ao_uige_alto_zaza"/>
+  </record>
+  <record id="commune_ao_uige_alto_zaza_cuango_calumbo" model="res.city.commune">
+    <field name="name">Cuango Calumbo</field>
+    <field name="city_id" ref="city_ao_uige_alto_zaza"/>
+  </record>
+  <record id="commune_ao_bengo_dande_caxito" model="res.city.commune">
+    <field name="name">Caxito</field>
+    <field name="city_id" ref="city_ao_bengo_dande"/>
+  </record>
+  <record id="commune_ao_bengo_dande_mabubas" model="res.city.commune">
+    <field name="name">Mabubas</field>
+    <field name="city_id" ref="city_ao_bengo_dande"/>
+  </record>
+  <record id="commune_ao_bengo_dande_quicabo" model="res.city.commune">
+    <field name="name">Quicabo</field>
+    <field name="city_id" ref="city_ao_bengo_dande"/>
+  </record>
+  <record id="commune_ao_bengo_quibaxe_quibaxe" model="res.city.commune">
+    <field name="name">Quibaxe</field>
+    <field name="city_id" ref="city_ao_bengo_quibaxe"/>
+  </record>
+  <record id="commune_ao_bengo_quibaxe_paredes" model="res.city.commune">
+    <field name="name">Paredes</field>
+    <field name="city_id" ref="city_ao_bengo_quibaxe"/>
+  </record>
+  <record id="commune_ao_bengo_quibaxe_coxe" model="res.city.commune">
+    <field name="name">Coxe</field>
+    <field name="city_id" ref="city_ao_bengo_quibaxe"/>
+  </record>
+  <record id="commune_ao_bengo_muxaluando_muxaluando" model="res.city.commune">
+    <field name="name">Muxaluando</field>
+    <field name="city_id" ref="city_ao_bengo_muxaluando"/>
+  </record>
+  <record id="commune_ao_bengo_muxaluando_quixico" model="res.city.commune">
+    <field name="name">Quixico</field>
+    <field name="city_id" ref="city_ao_bengo_muxaluando"/>
+  </record>
+  <record id="commune_ao_bengo_muxaluando_cage_mazumbo" model="res.city.commune">
+    <field name="name">Cage Mazumbo</field>
+    <field name="city_id" ref="city_ao_bengo_muxaluando"/>
+  </record>
+  <record id="commune_ao_bengo_bula_atumba_bula_atumba" model="res.city.commune">
+    <field name="name">Bula Atumba</field>
+    <field name="city_id" ref="city_ao_bengo_bula_atumba"/>
+  </record>
+  <record id="commune_ao_bengo_bula_atumba_quiage" model="res.city.commune">
+    <field name="name">Quiage</field>
+    <field name="city_id" ref="city_ao_bengo_bula_atumba"/>
+  </record>
+  <record id="commune_ao_bengo_ambriz_ambriz" model="res.city.commune">
+    <field name="name">Ambriz</field>
+    <field name="city_id" ref="city_ao_bengo_ambriz"/>
+  </record>
+  <record id="commune_ao_bengo_ambriz_bela_vista" model="res.city.commune">
+    <field name="name">Bela Vista</field>
+    <field name="city_id" ref="city_ao_bengo_ambriz"/>
+  </record>
+  <record id="commune_ao_bengo_ambriz_tabi" model="res.city.commune">
+    <field name="name">Tabi</field>
+    <field name="city_id" ref="city_ao_bengo_ambriz"/>
+  </record>
+  <record id="commune_ao_bengo_pango_aluquem_pango_aluquem" model="res.city.commune">
+    <field name="name">Pango Aluquém</field>
+    <field name="city_id" ref="city_ao_bengo_pango_aluquem"/>
+  </record>
+  <record id="commune_ao_bengo_pango_aluquem_cazuangongo" model="res.city.commune">
+    <field name="name">Cazuangongo</field>
+    <field name="city_id" ref="city_ao_bengo_pango_aluquem"/>
+  </record>
+  <record id="commune_ao_bengo_nambuangongo_gombe" model="res.city.commune">
+    <field name="name">Gombe</field>
+    <field name="city_id" ref="city_ao_bengo_nambuangongo"/>
+  </record>
+  <record id="commune_ao_bengo_nambuangongo_canacassala" model="res.city.commune">
+    <field name="name">Canacassala</field>
+    <field name="city_id" ref="city_ao_bengo_nambuangongo"/>
+  </record>
+  <record id="commune_ao_bengo_nambuangongo_zala" model="res.city.commune">
+    <field name="name">Zala</field>
+    <field name="city_id" ref="city_ao_bengo_nambuangongo"/>
+  </record>
+  <record id="commune_ao_luanda_cacuaco_cacuaco" model="res.city.commune">
+    <field name="name">Cacuaco</field>
+    <field name="city_id" ref="city_ao_luanda_cacuaco"/>
+  </record>
+  <record id="commune_ao_luanda_cacuaco_kikolo" model="res.city.commune">
+    <field name="name">Kikolo</field>
+    <field name="city_id" ref="city_ao_luanda_cacuaco"/>
+  </record>
+  <record id="commune_ao_luanda_cazenga_cazenga" model="res.city.commune">
+    <field name="name">Cazenga</field>
+    <field name="city_id" ref="city_ao_luanda_cazenga"/>
+  </record>
+  <record id="commune_ao_luanda_cazenga_kima_kieza" model="res.city.commune">
+    <field name="name">Kima Kieza</field>
+    <field name="city_id" ref="city_ao_luanda_cazenga"/>
+  </record>
+  <record id="commune_ao_luanda_belas_barra_do_cuanza" model="res.city.commune">
+    <field name="name">Barra do Cuanza</field>
+    <field name="city_id" ref="city_ao_luanda_belas"/>
+  </record>
+  <record id="commune_ao_luanda_belas_cabolombo" model="res.city.commune">
+    <field name="name">Cabolombo</field>
+    <field name="city_id" ref="city_ao_luanda_belas"/>
+  </record>
+  <record id="commune_ao_luanda_belas_ramiros" model="res.city.commune">
+    <field name="name">Ramiros</field>
+    <field name="city_id" ref="city_ao_luanda_belas"/>
+  </record>
+  <record id="commune_ao_luanda_kilamba_kiaxi_golfe" model="res.city.commune">
+    <field name="name">Golfe</field>
+    <field name="city_id" ref="city_ao_luanda_kilamba_kiaxi"/>
+  </record>
+  <record id="commune_ao_luanda_kilamba_kiaxi_nova_vida" model="res.city.commune">
+    <field name="name">Nova Vida</field>
+    <field name="city_id" ref="city_ao_luanda_kilamba_kiaxi"/>
+  </record>
+  <record id="commune_ao_luanda_talatona_benfica" model="res.city.commune">
+    <field name="name">Benfica</field>
+    <field name="city_id" ref="city_ao_luanda_talatona"/>
+  </record>
+  <record id="commune_ao_luanda_talatona_talatona" model="res.city.commune">
+    <field name="name">Talatona</field>
+    <field name="city_id" ref="city_ao_luanda_talatona"/>
+  </record>
+  <record id="commune_ao_luanda_kilamba_kilamba" model="res.city.commune">
+    <field name="name">Kilamba</field>
+    <field name="city_id" ref="city_ao_luanda_kilamba"/>
+  </record>
+  <record id="commune_ao_luanda_kilamba_vila_flor" model="res.city.commune">
+    <field name="name">Vila Flôr</field>
+    <field name="city_id" ref="city_ao_luanda_kilamba"/>
+  </record>
+  <record id="commune_ao_icolo_e_bengo_catete_catete" model="res.city.commune">
+    <field name="name">Catete</field>
+    <field name="city_id" ref="city_ao_icolo_e_bengo_catete"/>
+  </record>
+  <record id="commune_ao_icolo_e_bengo_catete_cassoneca" model="res.city.commune">
+    <field name="name">Cassoneca</field>
+    <field name="city_id" ref="city_ao_icolo_e_bengo_catete"/>
+  </record>
+  <record id="commune_ao_icolo_e_bengo_catete_caculo_cahango" model="res.city.commune">
+    <field name="name">Caculo Cahango</field>
+    <field name="city_id" ref="city_ao_icolo_e_bengo_catete"/>
+  </record>
+  <record id="commune_ao_icolo_e_bengo_catete_caxicane" model="res.city.commune">
+    <field name="name">Caxicane</field>
+    <field name="city_id" ref="city_ao_icolo_e_bengo_catete"/>
+  </record>
+  <record id="commune_ao_icolo_e_bengo_quicama_muxima" model="res.city.commune">
+    <field name="name">Muxima</field>
+    <field name="city_id" ref="city_ao_icolo_e_bengo_quicama"/>
+  </record>
+  <record id="commune_ao_icolo_e_bengo_quicama_quixinge" model="res.city.commune">
+    <field name="name">Quixinge</field>
+    <field name="city_id" ref="city_ao_icolo_e_bengo_quicama"/>
+  </record>
+  <record id="commune_ao_icolo_e_bengo_quicama_demba_chio" model="res.city.commune">
+    <field name="name">Demba Chio</field>
+    <field name="city_id" ref="city_ao_icolo_e_bengo_quicama"/>
+  </record>
+  <record id="commune_ao_icolo_e_bengo_quicama_mumbondo" model="res.city.commune">
+    <field name="name">Mumbondo</field>
+    <field name="city_id" ref="city_ao_icolo_e_bengo_quicama"/>
+  </record>
+  <record id="commune_ao_icolo_e_bengo_sequele_funda" model="res.city.commune">
+    <field name="name">Funda</field>
+    <field name="city_id" ref="city_ao_icolo_e_bengo_sequele"/>
+  </record>
+  <record id="commune_ao_icolo_e_bengo_sequele_quifangondo" model="res.city.commune">
+    <field name="name">Quifangondo</field>
+    <field name="city_id" ref="city_ao_icolo_e_bengo_sequele"/>
+  </record>
+  <record id="commune_ao_icolo_e_bengo_sequele_sequele" model="res.city.commune">
+    <field name="name">Sequele</field>
+    <field name="city_id" ref="city_ao_icolo_e_bengo_sequele"/>
+  </record>
+  <record id="commune_ao_cuanza_norte_cazengo_ndalatando" model="res.city.commune">
+    <field name="name">Ndalatando</field>
+    <field name="city_id" ref="city_ao_cuanza_norte_cazengo"/>
+  </record>
+  <record id="commune_ao_cuanza_norte_cazengo_caculo_camuiza" model="res.city.commune">
+    <field name="name">Caculo Camuiza</field>
+    <field name="city_id" ref="city_ao_cuanza_norte_cazengo"/>
+  </record>
+  <record id="commune_ao_cuanza_norte_golungo_alto_golungo_alto" model="res.city.commune">
+    <field name="name">Golungo Alto</field>
+    <field name="city_id" ref="city_ao_cuanza_norte_golungo_alto"/>
+  </record>
+  <record id="commune_ao_cuanza_norte_golungo_alto_cambondo" model="res.city.commune">
+    <field name="name">Cambondo</field>
+    <field name="city_id" ref="city_ao_cuanza_norte_golungo_alto"/>
+  </record>
+  <record id="commune_ao_cuanza_norte_golungo_alto_quilombo_quia_puto" model="res.city.commune">
+    <field name="name">Quilombo quía Puto</field>
+    <field name="city_id" ref="city_ao_cuanza_norte_golungo_alto"/>
+  </record>
+  <record id="commune_ao_cuanza_norte_cambambe_dondo" model="res.city.commune">
+    <field name="name">Dondo</field>
+    <field name="city_id" ref="city_ao_cuanza_norte_cambambe"/>
+  </record>
+  <record id="commune_ao_cuanza_norte_cambambe_dange_ya_menha" model="res.city.commune">
+    <field name="name">Dange ya Menha</field>
+    <field name="city_id" ref="city_ao_cuanza_norte_cambambe"/>
+  </record>
+  <record id="commune_ao_cuanza_norte_cambambe_sao_pedro_da_quilemba" model="res.city.commune">
+    <field name="name">São Pedro da Quilemba</field>
+    <field name="city_id" ref="city_ao_cuanza_norte_cambambe"/>
+  </record>
+  <record id="commune_ao_cuanza_norte_samba_caju_samba_caju" model="res.city.commune">
+    <field name="name">Samba Cajú</field>
+    <field name="city_id" ref="city_ao_cuanza_norte_samba_caju"/>
+  </record>
+  <record id="commune_ao_cuanza_norte_samba_caju_samba_lucala" model="res.city.commune">
+    <field name="name">Samba Lucala</field>
+    <field name="city_id" ref="city_ao_cuanza_norte_samba_caju"/>
+  </record>
+  <record id="commune_ao_cuanza_norte_ambaca_camabatela" model="res.city.commune">
+    <field name="name">Camabatela</field>
+    <field name="city_id" ref="city_ao_cuanza_norte_ambaca"/>
+  </record>
+  <record id="commune_ao_cuanza_norte_ambaca_maua" model="res.city.commune">
+    <field name="name">Máua</field>
+    <field name="city_id" ref="city_ao_cuanza_norte_ambaca"/>
+  </record>
+  <record id="commune_ao_cuanza_norte_ambaca_bindo" model="res.city.commune">
+    <field name="name">Bindo</field>
+    <field name="city_id" ref="city_ao_cuanza_norte_ambaca"/>
+  </record>
+  <record id="commune_ao_cuanza_norte_lucala_lucala" model="res.city.commune">
+    <field name="name">Lucala</field>
+    <field name="city_id" ref="city_ao_cuanza_norte_lucala"/>
+  </record>
+  <record id="commune_ao_cuanza_norte_lucala_quiangombe" model="res.city.commune">
+    <field name="name">Quiangombe</field>
+    <field name="city_id" ref="city_ao_cuanza_norte_lucala"/>
+  </record>
+  <record id="commune_ao_cuanza_norte_banga_banga" model="res.city.commune">
+    <field name="name">Banga</field>
+    <field name="city_id" ref="city_ao_cuanza_norte_banga"/>
+  </record>
+  <record id="commune_ao_cuanza_norte_banga_cariamba" model="res.city.commune">
+    <field name="name">Cariamba</field>
+    <field name="city_id" ref="city_ao_cuanza_norte_banga"/>
+  </record>
+  <record id="commune_ao_cuanza_norte_ngonguembo_quilombo_dos_dembos" model="res.city.commune">
+    <field name="name">Quilombo dos Dembos</field>
+    <field name="city_id" ref="city_ao_cuanza_norte_ngonguembo"/>
+  </record>
+  <record id="commune_ao_cuanza_norte_ngonguembo_camame" model="res.city.commune">
+    <field name="name">Camame</field>
+    <field name="city_id" ref="city_ao_cuanza_norte_ngonguembo"/>
+  </record>
+  <record id="commune_ao_cuanza_norte_ngonguembo_cavunga" model="res.city.commune">
+    <field name="name">Cavunga</field>
+    <field name="city_id" ref="city_ao_cuanza_norte_ngonguembo"/>
+  </record>
+  <record id="commune_ao_cuanza_norte_massangano_massangano" model="res.city.commune">
+    <field name="name">Massangano</field>
+    <field name="city_id" ref="city_ao_cuanza_norte_massangano"/>
+  </record>
+  <record id="commune_ao_cuanza_norte_massangano_zenza_do_itombe" model="res.city.commune">
+    <field name="name">Zenza do Itombe</field>
+    <field name="city_id" ref="city_ao_cuanza_norte_massangano"/>
+  </record>
+  <record id="commune_ao_cuanza_norte_terreiro_terreiro" model="res.city.commune">
+    <field name="name">Terreiro</field>
+    <field name="city_id" ref="city_ao_cuanza_norte_terreiro"/>
+  </record>
+  <record id="commune_ao_cuanza_norte_terreiro_quiquiemba" model="res.city.commune">
+    <field name="name">Quiquiemba</field>
+    <field name="city_id" ref="city_ao_cuanza_norte_terreiro"/>
+  </record>
+  <record id="commune_ao_cuanza_sul_sumbe_sumbe" model="res.city.commune">
+    <field name="name">Sumbe</field>
+    <field name="city_id" ref="city_ao_cuanza_sul_sumbe"/>
+  </record>
+  <record id="commune_ao_cuanza_sul_sumbe_quicombo" model="res.city.commune">
+    <field name="name">Quicombo</field>
+    <field name="city_id" ref="city_ao_cuanza_sul_sumbe"/>
+  </record>
+  <record id="commune_ao_cuanza_sul_calulo_calulo" model="res.city.commune">
+    <field name="name">Calulo</field>
+    <field name="city_id" ref="city_ao_cuanza_sul_calulo"/>
+  </record>
+  <record id="commune_ao_cuanza_sul_calulo_cabuta" model="res.city.commune">
+    <field name="name">Cabuta</field>
+    <field name="city_id" ref="city_ao_cuanza_sul_calulo"/>
+  </record>
+  <record id="commune_ao_cuanza_sul_gabela_gabela" model="res.city.commune">
+    <field name="name">Gabela</field>
+    <field name="city_id" ref="city_ao_cuanza_sul_gabela"/>
+  </record>
+  <record id="commune_ao_cuanza_sul_gabela_assango" model="res.city.commune">
+    <field name="name">Assango</field>
+    <field name="city_id" ref="city_ao_cuanza_sul_gabela"/>
+  </record>
+  <record id="commune_ao_cuanza_sul_cassongue_cassongue" model="res.city.commune">
+    <field name="name">Cassongue</field>
+    <field name="city_id" ref="city_ao_cuanza_sul_cassongue"/>
+  </record>
+  <record id="commune_ao_cuanza_sul_cassongue_atome" model="res.city.commune">
+    <field name="name">Atóme</field>
+    <field name="city_id" ref="city_ao_cuanza_sul_cassongue"/>
+  </record>
+  <record id="commune_ao_cuanza_sul_cassongue_dumbi" model="res.city.commune">
+    <field name="name">Dumbi</field>
+    <field name="city_id" ref="city_ao_cuanza_sul_cassongue"/>
+  </record>
+  <record id="commune_ao_cuanza_sul_porto_amboim_porto_amboim" model="res.city.commune">
+    <field name="name">Porto Amboím</field>
+    <field name="city_id" ref="city_ao_cuanza_sul_porto_amboim"/>
+  </record>
+  <record id="commune_ao_cuanza_sul_porto_amboim_capolo" model="res.city.commune">
+    <field name="name">Capolo</field>
+    <field name="city_id" ref="city_ao_cuanza_sul_porto_amboim"/>
+  </record>
+  <record id="commune_ao_cuanza_sul_quibala_quibala" model="res.city.commune">
+    <field name="name">Quibala</field>
+    <field name="city_id" ref="city_ao_cuanza_sul_quibala"/>
+  </record>
+  <record id="commune_ao_cuanza_sul_quibala_dala_cachibo" model="res.city.commune">
+    <field name="name">Dala Cachibo</field>
+    <field name="city_id" ref="city_ao_cuanza_sul_quibala"/>
+  </record>
+  <record id="commune_ao_cuanza_sul_seles_seles" model="res.city.commune">
+    <field name="name">Seles</field>
+    <field name="city_id" ref="city_ao_cuanza_sul_seles"/>
+  </record>
+  <record id="commune_ao_cuanza_sul_seles_botera" model="res.city.commune">
+    <field name="name">Botera</field>
+    <field name="city_id" ref="city_ao_cuanza_sul_seles"/>
+  </record>
+  <record id="commune_ao_cuanza_sul_mussende_mussende" model="res.city.commune">
+    <field name="name">Mussende</field>
+    <field name="city_id" ref="city_ao_cuanza_sul_mussende"/>
+  </record>
+  <record id="commune_ao_cuanza_sul_mussende_quipaxi" model="res.city.commune">
+    <field name="name">Quipaxi</field>
+    <field name="city_id" ref="city_ao_cuanza_sul_mussende"/>
+  </record>
+  <record id="commune_ao_cuanza_sul_ebo_ebo" model="res.city.commune">
+    <field name="name">Ebo</field>
+    <field name="city_id" ref="city_ao_cuanza_sul_ebo"/>
+  </record>
+  <record id="commune_ao_cuanza_sul_ebo_cassanje" model="res.city.commune">
+    <field name="name">Cassanje</field>
+    <field name="city_id" ref="city_ao_cuanza_sul_ebo"/>
+  </record>
+  <record id="commune_ao_cuanza_sul_conda_conda" model="res.city.commune">
+    <field name="name">Conda</field>
+    <field name="city_id" ref="city_ao_cuanza_sul_conda"/>
+  </record>
+  <record id="commune_ao_cuanza_sul_conda_cunjo" model="res.city.commune">
+    <field name="name">Cunjo</field>
+    <field name="city_id" ref="city_ao_cuanza_sul_conda"/>
+  </record>
+  <record id="commune_ao_cuanza_sul_lonhe_lonhe" model="res.city.commune">
+    <field name="name">Lonhe</field>
+    <field name="city_id" ref="city_ao_cuanza_sul_lonhe"/>
+  </record>
+  <record id="commune_ao_cuanza_sul_lonhe_cariango" model="res.city.commune">
+    <field name="name">Cariango</field>
+    <field name="city_id" ref="city_ao_cuanza_sul_lonhe"/>
+  </record>
+  <record id="commune_ao_malanje_calandula_calandula" model="res.city.commune">
+    <field name="name">Calandula</field>
+    <field name="city_id" ref="city_ao_malanje_calandula"/>
+  </record>
+  <record id="commune_ao_malanje_calandula_cota" model="res.city.commune">
+    <field name="name">Cota</field>
+    <field name="city_id" ref="city_ao_malanje_calandula"/>
+  </record>
+  <record id="commune_ao_malanje_malanje_malanje" model="res.city.commune">
+    <field name="name">Malanje</field>
+    <field name="city_id" ref="city_ao_malanje_malanje"/>
+  </record>
+  <record id="commune_ao_malanje_malanje_lombe" model="res.city.commune">
+    <field name="name">Lombe</field>
+    <field name="city_id" ref="city_ao_malanje_malanje"/>
+  </record>
+  <record id="commune_ao_malanje_cacuso_cacuso" model="res.city.commune">
+    <field name="name">Cacuso</field>
+    <field name="city_id" ref="city_ao_malanje_cacuso"/>
+  </record>
+  <record id="commune_ao_malanje_cacuso_soqueco" model="res.city.commune">
+    <field name="name">Soqueco</field>
+    <field name="city_id" ref="city_ao_malanje_cacuso"/>
+  </record>
+  <record id="commune_ao_malanje_marimba_marimba" model="res.city.commune">
+    <field name="name">Marimba</field>
+    <field name="city_id" ref="city_ao_malanje_marimba"/>
+  </record>
+  <record id="commune_ao_malanje_marimba_mangando" model="res.city.commune">
+    <field name="name">Mangando</field>
+    <field name="city_id" ref="city_ao_malanje_marimba"/>
+  </record>
+  <record id="commune_ao_malanje_quela_quela" model="res.city.commune">
+    <field name="name">Quela</field>
+    <field name="city_id" ref="city_ao_malanje_quela"/>
+  </record>
+  <record id="commune_ao_malanje_quela_bangalas" model="res.city.commune">
+    <field name="name">Bângalas</field>
+    <field name="city_id" ref="city_ao_malanje_quela"/>
+  </record>
+  <record id="commune_ao_malanje_quirima_quirima" model="res.city.commune">
+    <field name="name">Quirima</field>
+    <field name="city_id" ref="city_ao_malanje_quirima"/>
+  </record>
+  <record id="commune_ao_malanje_quirima_sautar" model="res.city.commune">
+    <field name="name">Sautar</field>
+    <field name="city_id" ref="city_ao_malanje_quirima"/>
+  </record>
+  <record id="commune_ao_malanje_cangandala_cangandala" model="res.city.commune">
+    <field name="name">Cangandala</field>
+    <field name="city_id" ref="city_ao_malanje_cangandala"/>
+  </record>
+  <record id="commune_ao_malanje_cangandala_caribo" model="res.city.commune">
+    <field name="name">Caribo</field>
+    <field name="city_id" ref="city_ao_malanje_cangandala"/>
+  </record>
+  <record id="commune_ao_malanje_cangandala_culamagia" model="res.city.commune">
+    <field name="name">Culamagia</field>
+    <field name="city_id" ref="city_ao_malanje_cangandala"/>
+  </record>
+  <record id="commune_ao_malanje_cahombo_cahombo" model="res.city.commune">
+    <field name="name">Cahombo</field>
+    <field name="city_id" ref="city_ao_malanje_cahombo"/>
+  </record>
+  <record id="commune_ao_malanje_cahombo_micanda" model="res.city.commune">
+    <field name="name">Micanda</field>
+    <field name="city_id" ref="city_ao_malanje_cahombo"/>
+  </record>
+  <record id="commune_ao_malanje_kunda_dya_baze_kunda_dya_baze" model="res.city.commune">
+    <field name="name">Kunda dya Baze</field>
+    <field name="city_id" ref="city_ao_malanje_kunda_dya_baze"/>
+  </record>
+  <record id="commune_ao_malanje_kunda_dya_baze_lemba" model="res.city.commune">
+    <field name="name">Lemba</field>
+    <field name="city_id" ref="city_ao_malanje_kunda_dya_baze"/>
+  </record>
+  <record id="commune_ao_malanje_cambundi_catembo_cambundi_catembo" model="res.city.commune">
+    <field name="name">Cambundi Catembo</field>
+    <field name="city_id" ref="city_ao_malanje_cambundi_catembo"/>
+  </record>
+  <record id="commune_ao_malanje_cambundi_catembo_dumba_cambango" model="res.city.commune">
+    <field name="name">Dumba Cambango</field>
+    <field name="city_id" ref="city_ao_malanje_cambundi_catembo"/>
+  </record>
+  <record id="commune_ao_malanje_caculama_caculama" model="res.city.commune">
+    <field name="name">Caculama</field>
+    <field name="city_id" ref="city_ao_malanje_caculama"/>
+  </record>
+  <record id="commune_ao_malanje_caculama_caxinga" model="res.city.commune">
+    <field name="name">Caxinga</field>
+    <field name="city_id" ref="city_ao_malanje_caculama"/>
+  </record>
+  <record id="commune_ao_malanje_kiwaba_nzoji_kiwaba_nzoji" model="res.city.commune">
+    <field name="name">Kiwaba Nzoji</field>
+    <field name="city_id" ref="city_ao_malanje_kiwaba_nzoji"/>
+  </record>
+  <record id="commune_ao_malanje_kiwaba_nzoji_mufuma" model="res.city.commune">
+    <field name="name">Mufuma</field>
+    <field name="city_id" ref="city_ao_malanje_kiwaba_nzoji"/>
+  </record>
+  <record id="commune_ao_malanje_luquembo_luquembo" model="res.city.commune">
+    <field name="name">Luquembo</field>
+    <field name="city_id" ref="city_ao_malanje_luquembo"/>
+  </record>
+  <record id="commune_ao_malanje_luquembo_dombo_wa_zanga" model="res.city.commune">
+    <field name="name">Dombo wa Zanga</field>
+    <field name="city_id" ref="city_ao_malanje_luquembo"/>
+  </record>
+  <record id="commune_ao_malanje_mbanji_ya_ngola_mbanji_ya_ngola" model="res.city.commune">
+    <field name="name">Mbanji ya Ngola</field>
+    <field name="city_id" ref="city_ao_malanje_mbanji_ya_ngola"/>
+  </record>
+  <record id="commune_ao_malanje_mbanji_ya_ngola_cabombo" model="res.city.commune">
+    <field name="name">Cabombo</field>
+    <field name="city_id" ref="city_ao_malanje_mbanji_ya_ngola"/>
+  </record>
+  <record id="commune_ao_malanje_ngola_luiji_ngola_luiji" model="res.city.commune">
+    <field name="name">Ngola Luiji</field>
+    <field name="city_id" ref="city_ao_malanje_ngola_luiji"/>
+  </record>
+  <record id="commune_ao_malanje_ngola_luiji_cambaxe" model="res.city.commune">
+    <field name="name">Cambaxe</field>
+    <field name="city_id" ref="city_ao_malanje_ngola_luiji"/>
+  </record>
+  <record id="commune_ao_malanje_quihuhu_quihuhu" model="res.city.commune">
+    <field name="name">Quihuhu</field>
+    <field name="city_id" ref="city_ao_malanje_quihuhu"/>
+  </record>
+  <record id="commune_ao_malanje_quihuhu_quinguengue" model="res.city.commune">
+    <field name="name">Quinguengue</field>
+    <field name="city_id" ref="city_ao_malanje_quihuhu"/>
+  </record>
+  <record id="commune_ao_malanje_xandel_xandel" model="res.city.commune">
+    <field name="name">Xandel</field>
+    <field name="city_id" ref="city_ao_malanje_xandel"/>
+  </record>
+  <record id="commune_ao_malanje_xandel_moma" model="res.city.commune">
+    <field name="name">Moma</field>
+    <field name="city_id" ref="city_ao_malanje_xandel"/>
+  </record>
+  <record id="commune_ao_malanje_capunda_capunda" model="res.city.commune">
+    <field name="name">Capunda</field>
+    <field name="city_id" ref="city_ao_malanje_capunda"/>
+  </record>
+  <record id="commune_ao_malanje_capunda_quimbango" model="res.city.commune">
+    <field name="name">Quimbango</field>
+    <field name="city_id" ref="city_ao_malanje_capunda"/>
+  </record>
+  <record id="commune_ao_malanje_capunda_cunga_palanga" model="res.city.commune">
+    <field name="name">Cunga Palanga</field>
+    <field name="city_id" ref="city_ao_malanje_capunda"/>
+  </record>
+  <record id="commune_ao_lunda_norte_cuilo_cuilo" model="res.city.commune">
+    <field name="name">Cuilo</field>
+    <field name="city_id" ref="city_ao_lunda_norte_cuilo"/>
+  </record>
+  <record id="commune_ao_lunda_norte_cuilo_caluango" model="res.city.commune">
+    <field name="name">Caluango</field>
+    <field name="city_id" ref="city_ao_lunda_norte_cuilo"/>
+  </record>
+  <record id="commune_ao_lunda_norte_dundo_dundo" model="res.city.commune">
+    <field name="name">Dundo</field>
+    <field name="city_id" ref="city_ao_lunda_norte_dundo"/>
+  </record>
+  <record id="commune_ao_lunda_norte_dundo_luachimo" model="res.city.commune">
+    <field name="name">Luachimo</field>
+    <field name="city_id" ref="city_ao_lunda_norte_dundo"/>
+  </record>
+  <record id="commune_ao_lunda_norte_lubalo_lubalo" model="res.city.commune">
+    <field name="name">Lubalo</field>
+    <field name="city_id" ref="city_ao_lunda_norte_lubalo"/>
+  </record>
+  <record id="commune_ao_lunda_norte_lubalo_muvuluege" model="res.city.commune">
+    <field name="name">Muvuluege</field>
+    <field name="city_id" ref="city_ao_lunda_norte_lubalo"/>
+  </record>
+  <record id="commune_ao_lunda_norte_capenda_camulemba_capenda_camulemba" model="res.city.commune">
+    <field name="name">Capenda Camulemba</field>
+    <field name="city_id" ref="city_ao_lunda_norte_capenda_camulemba"/>
+  </record>
+  <record id="commune_ao_lunda_norte_capenda_camulemba_xinge" model="res.city.commune">
+    <field name="name">Xinge</field>
+    <field name="city_id" ref="city_ao_lunda_norte_capenda_camulemba"/>
+  </record>
+  <record id="commune_ao_lunda_norte_lucapa_lucapa" model="res.city.commune">
+    <field name="name">Lucapa</field>
+    <field name="city_id" ref="city_ao_lunda_norte_lucapa"/>
+  </record>
+  <record id="commune_ao_lunda_norte_lucapa_camissombo" model="res.city.commune">
+    <field name="name">Camissombo</field>
+    <field name="city_id" ref="city_ao_lunda_norte_lucapa"/>
+  </record>
+  <record id="commune_ao_lunda_norte_cambulo_nzage" model="res.city.commune">
+    <field name="name">Nzage</field>
+    <field name="city_id" ref="city_ao_lunda_norte_cambulo"/>
+  </record>
+  <record id="commune_ao_lunda_norte_cambulo_cachimo" model="res.city.commune">
+    <field name="name">Cachimo</field>
+    <field name="city_id" ref="city_ao_lunda_norte_cambulo"/>
+  </record>
+  <record id="commune_ao_lunda_norte_xa_cassau_xa_cassau" model="res.city.commune">
+    <field name="name">Xá Cassau</field>
+    <field name="city_id" ref="city_ao_lunda_norte_xa_cassau"/>
+  </record>
+  <record id="commune_ao_lunda_norte_xa_cassau_capaia" model="res.city.commune">
+    <field name="name">Capaia</field>
+    <field name="city_id" ref="city_ao_lunda_norte_xa_cassau"/>
+  </record>
+  <record id="commune_ao_lunda_norte_canzar_canzar" model="res.city.commune">
+    <field name="name">Canzar</field>
+    <field name="city_id" ref="city_ao_lunda_norte_canzar"/>
+  </record>
+  <record id="commune_ao_lunda_norte_canzar_luia" model="res.city.commune">
+    <field name="name">Luia</field>
+    <field name="city_id" ref="city_ao_lunda_norte_canzar"/>
+  </record>
+  <record id="commune_ao_lunda_norte_cassanje_calucala_cassanje_calucala" model="res.city.commune">
+    <field name="name">Cassanje Calucala</field>
+    <field name="city_id" ref="city_ao_lunda_norte_cassanje_calucala"/>
+  </record>
+  <record id="commune_ao_lunda_norte_cassanje_calucala_iongo" model="res.city.commune">
+    <field name="name">Iongo</field>
+    <field name="city_id" ref="city_ao_lunda_norte_cassanje_calucala"/>
+  </record>
+  <record id="commune_ao_lunda_norte_mussungue_mussungue" model="res.city.commune">
+    <field name="name">Mussungue</field>
+    <field name="city_id" ref="city_ao_lunda_norte_mussungue"/>
+  </record>
+  <record id="commune_ao_lunda_norte_mussungue_caita" model="res.city.commune">
+    <field name="name">Caíta</field>
+    <field name="city_id" ref="city_ao_lunda_norte_mussungue"/>
+  </record>
+  <record id="commune_ao_lunda_sul_saurimo_saurimo" model="res.city.commune">
+    <field name="name">Saurimo</field>
+    <field name="city_id" ref="city_ao_lunda_sul_saurimo"/>
+  </record>
+  <record id="commune_ao_lunda_sul_saurimo_mona_quimbundo" model="res.city.commune">
+    <field name="name">Mona Quimbundo</field>
+    <field name="city_id" ref="city_ao_lunda_sul_saurimo"/>
+  </record>
+  <record id="commune_ao_lunda_sul_xassengue_xassengue" model="res.city.commune">
+    <field name="name">Xassengue</field>
+    <field name="city_id" ref="city_ao_lunda_sul_xassengue"/>
+  </record>
+  <record id="commune_ao_lunda_sul_xassengue_cucumbi" model="res.city.commune">
+    <field name="name">Cucumbi</field>
+    <field name="city_id" ref="city_ao_lunda_sul_xassengue"/>
+  </record>
+  <record id="commune_ao_moxico_luena_luena" model="res.city.commune">
+    <field name="name">Luena</field>
+    <field name="city_id" ref="city_ao_moxico_luena"/>
+  </record>
+  <record id="commune_ao_moxico_luena_cassongo" model="res.city.commune">
+    <field name="name">Cassongo</field>
+    <field name="city_id" ref="city_ao_moxico_luena"/>
+  </record>
+  <record id="commune_ao_moxico_cangamba_cangombe" model="res.city.commune">
+    <field name="name">Cangombe</field>
+    <field name="city_id" ref="city_ao_moxico_cangamba"/>
+  </record>
+  <record id="commune_ao_moxico_cangamba_cassamba" model="res.city.commune">
+    <field name="name">Cassamba</field>
+    <field name="city_id" ref="city_ao_moxico_cangamba"/>
+  </record>
+  <record id="commune_ao_moxico_cangamba_cangamba" model="res.city.commune">
+    <field name="name">Cangamba</field>
+    <field name="city_id" ref="city_ao_moxico_cangamba"/>
+  </record>
+  <record id="commune_ao_moxico_cangamba_muie" model="res.city.commune">
+    <field name="name">Muié</field>
+    <field name="city_id" ref="city_ao_moxico_cangamba"/>
+  </record>
+  <record id="commune_ao_moxico_lumbala_nguimbo_lumbala_nguimbo" model="res.city.commune">
+    <field name="name">Lumbala Nguimbo</field>
+    <field name="city_id" ref="city_ao_moxico_lumbala_nguimbo"/>
+  </record>
+  <record id="commune_ao_moxico_lumbala_nguimbo_mussuma_mitete" model="res.city.commune">
+    <field name="name">Mussuma Mitete</field>
+    <field name="city_id" ref="city_ao_moxico_lumbala_nguimbo"/>
+  </record>
+  <record id="commune_ao_moxico_lumbala_nguimbo_sessa" model="res.city.commune">
+    <field name="name">Sessa</field>
+    <field name="city_id" ref="city_ao_moxico_lumbala_nguimbo"/>
+  </record>
+  <record id="commune_ao_moxico_leua_leua" model="res.city.commune">
+    <field name="name">Léua</field>
+    <field name="city_id" ref="city_ao_moxico_leua"/>
+  </record>
+  <record id="commune_ao_moxico_leua_liangongo" model="res.city.commune">
+    <field name="name">Liangongo</field>
+    <field name="city_id" ref="city_ao_moxico_leua"/>
+  </record>
+  <record id="commune_ao_moxico_lutembo_lutembo" model="res.city.commune">
+    <field name="name">Lutembo</field>
+    <field name="city_id" ref="city_ao_moxico_lutembo"/>
+  </record>
+  <record id="commune_ao_moxico_lutembo_luvuei" model="res.city.commune">
+    <field name="name">Luvuei</field>
+    <field name="city_id" ref="city_ao_moxico_lutembo"/>
+  </record>
+  <record id="commune_ao_moxico_leste_cazombo_cazombo" model="res.city.commune">
+    <field name="name">Cazombo</field>
+    <field name="city_id" ref="city_ao_moxico_leste_cazombo"/>
+  </record>
+  <record id="commune_ao_moxico_leste_cazombo_lumbala_caquengue" model="res.city.commune">
+    <field name="name">Lumbala Caquengue</field>
+    <field name="city_id" ref="city_ao_moxico_leste_cazombo"/>
+  </record>
+  <record id="commune_ao_moxico_leste_macondo_macondo" model="res.city.commune">
+    <field name="name">Macondo</field>
+    <field name="city_id" ref="city_ao_moxico_leste_macondo"/>
+  </record>
+  <record id="commune_ao_moxico_leste_macondo_calunda" model="res.city.commune">
+    <field name="name">Calunda</field>
+    <field name="city_id" ref="city_ao_moxico_leste_macondo"/>
+  </record>
+  <record id="commune_ao_bie_andulo_andulo" model="res.city.commune">
+    <field name="name">Andulo</field>
+    <field name="city_id" ref="city_ao_bie_andulo"/>
+  </record>
+  <record id="commune_ao_bie_andulo_cassumbe" model="res.city.commune">
+    <field name="name">Cassumbe</field>
+    <field name="city_id" ref="city_ao_bie_andulo"/>
+  </record>
+  <record id="commune_ao_bie_andulo_chivaulo" model="res.city.commune">
+    <field name="name">Chivaúlo</field>
+    <field name="city_id" ref="city_ao_bie_andulo"/>
+  </record>
+  <record id="commune_ao_bie_chitembo_chitembo" model="res.city.commune">
+    <field name="name">Chitembo</field>
+    <field name="city_id" ref="city_ao_bie_chitembo"/>
+  </record>
+  <record id="commune_ao_bie_chitembo_cachingues" model="res.city.commune">
+    <field name="name">Cachingues</field>
+    <field name="city_id" ref="city_ao_bie_chitembo"/>
+  </record>
+  <record id="commune_ao_bie_chitembo_malengue" model="res.city.commune">
+    <field name="name">Malengue</field>
+    <field name="city_id" ref="city_ao_bie_chitembo"/>
+  </record>
+  <record id="commune_ao_bie_cuito_cuito" model="res.city.commune">
+    <field name="name">Cuito</field>
+    <field name="city_id" ref="city_ao_bie_cuito"/>
+  </record>
+  <record id="commune_ao_bie_cuito_cunje" model="res.city.commune">
+    <field name="name">Cunje</field>
+    <field name="city_id" ref="city_ao_bie_cuito"/>
+  </record>
+  <record id="commune_ao_bie_camacupa_camacupa" model="res.city.commune">
+    <field name="name">Camacupa</field>
+    <field name="city_id" ref="city_ao_bie_camacupa"/>
+  </record>
+  <record id="commune_ao_bie_camacupa_cuanza" model="res.city.commune">
+    <field name="name">Cuanza</field>
+    <field name="city_id" ref="city_ao_bie_camacupa"/>
+  </record>
+  <record id="commune_ao_bie_camacupa_muinha" model="res.city.commune">
+    <field name="name">Muinha</field>
+    <field name="city_id" ref="city_ao_bie_camacupa"/>
+  </record>
+  <record id="commune_ao_bie_chinguar_chinguar" model="res.city.commune">
+    <field name="name">Chinguar</field>
+    <field name="city_id" ref="city_ao_bie_chinguar"/>
+  </record>
+  <record id="commune_ao_bie_chinguar_cutato" model="res.city.commune">
+    <field name="name">Cutato</field>
+    <field name="city_id" ref="city_ao_bie_chinguar"/>
+  </record>
+  <record id="commune_ao_bie_chinguar_cangote" model="res.city.commune">
+    <field name="name">Cangote</field>
+    <field name="city_id" ref="city_ao_bie_chinguar"/>
+  </record>
+  <record id="commune_ao_bie_catabola_catabola" model="res.city.commune">
+    <field name="name">Catabola</field>
+    <field name="city_id" ref="city_ao_bie_catabola"/>
+  </record>
+  <record id="commune_ao_bie_catabola_caiuera" model="res.city.commune">
+    <field name="name">Caiuera</field>
+    <field name="city_id" ref="city_ao_bie_catabola"/>
+  </record>
+  <record id="commune_ao_bie_catabola_sande" model="res.city.commune">
+    <field name="name">Sande</field>
+    <field name="city_id" ref="city_ao_bie_catabola"/>
+  </record>
+  <record id="commune_ao_bie_cuemba_cuemba" model="res.city.commune">
+    <field name="name">Cuemba</field>
+    <field name="city_id" ref="city_ao_bie_cuemba"/>
+  </record>
+  <record id="commune_ao_bie_cuemba_munhango" model="res.city.commune">
+    <field name="name">Munhango</field>
+    <field name="city_id" ref="city_ao_bie_cuemba"/>
+  </record>
+  <record id="commune_ao_bie_cuemba_sachinemuna" model="res.city.commune">
+    <field name="name">Sachinemuna</field>
+    <field name="city_id" ref="city_ao_bie_cuemba"/>
+  </record>
+  <record id="commune_ao_bie_nharea_nharea" model="res.city.commune">
+    <field name="name">Nharêa</field>
+    <field name="city_id" ref="city_ao_bie_nharea"/>
+  </record>
+  <record id="commune_ao_bie_nharea_gamba" model="res.city.commune">
+    <field name="name">Gamba</field>
+    <field name="city_id" ref="city_ao_bie_nharea"/>
+  </record>
+  <record id="commune_ao_bie_nharea_caieie" model="res.city.commune">
+    <field name="name">Caieie</field>
+    <field name="city_id" ref="city_ao_bie_nharea"/>
+  </record>
+  <record id="commune_ao_bie_mumbue_mumbue" model="res.city.commune">
+    <field name="name">Mumbué</field>
+    <field name="city_id" ref="city_ao_bie_mumbue"/>
+  </record>
+  <record id="commune_ao_bie_mumbue_mutumbo" model="res.city.commune">
+    <field name="name">Mutumbo</field>
+    <field name="city_id" ref="city_ao_bie_mumbue"/>
+  </record>
+  <record id="commune_ao_bie_mumbue_soma_cuanza" model="res.city.commune">
+    <field name="name">Soma Cuanza</field>
+    <field name="city_id" ref="city_ao_bie_mumbue"/>
+  </record>
+  <record id="commune_ao_bie_chipeta_chipeta" model="res.city.commune">
+    <field name="name">Chipeta</field>
+    <field name="city_id" ref="city_ao_bie_chipeta"/>
+  </record>
+  <record id="commune_ao_bie_chipeta_chiuca" model="res.city.commune">
+    <field name="name">Chiuca</field>
+    <field name="city_id" ref="city_ao_bie_chipeta"/>
+  </record>
+  <record id="commune_ao_bie_lubia_lubia" model="res.city.commune">
+    <field name="name">Lúbia</field>
+    <field name="city_id" ref="city_ao_bie_lubia"/>
+  </record>
+  <record id="commune_ao_bie_lubia_dando" model="res.city.commune">
+    <field name="name">Dando</field>
+    <field name="city_id" ref="city_ao_bie_lubia"/>
+  </record>
+  <record id="commune_ao_huambo_bailundo_bailundo" model="res.city.commune">
+    <field name="name">Bailundo</field>
+    <field name="city_id" ref="city_ao_huambo_bailundo"/>
+  </record>
+  <record id="commune_ao_huambo_bailundo_lunge" model="res.city.commune">
+    <field name="name">Lunge</field>
+    <field name="city_id" ref="city_ao_huambo_bailundo"/>
+  </record>
+  <record id="commune_ao_huambo_bailundo_luvemba" model="res.city.commune">
+    <field name="name">Luvemba</field>
+    <field name="city_id" ref="city_ao_huambo_bailundo"/>
+  </record>
+  <record id="commune_ao_huambo_huambo_huambo" model="res.city.commune">
+    <field name="name">Huambo</field>
+    <field name="city_id" ref="city_ao_huambo_huambo"/>
+  </record>
+  <record id="commune_ao_huambo_huambo_calima" model="res.city.commune">
+    <field name="name">Calima</field>
+    <field name="city_id" ref="city_ao_huambo_huambo"/>
+  </record>
+  <record id="commune_ao_huambo_londuimbali_londuimbali" model="res.city.commune">
+    <field name="name">Londuimbali</field>
+    <field name="city_id" ref="city_ao_huambo_londuimbali"/>
+  </record>
+  <record id="commune_ao_huambo_londuimbali_ussoque" model="res.city.commune">
+    <field name="name">Ussoque</field>
+    <field name="city_id" ref="city_ao_huambo_londuimbali"/>
+  </record>
+  <record id="commune_ao_huambo_chicala_choloanga_chicala" model="res.city.commune">
+    <field name="name">Chicala</field>
+    <field name="city_id" ref="city_ao_huambo_chicala_choloanga"/>
+  </record>
+  <record id="commune_ao_huambo_chicala_choloanga_mbave" model="res.city.commune">
+    <field name="name">Mbave</field>
+    <field name="city_id" ref="city_ao_huambo_chicala_choloanga"/>
+  </record>
+  <record id="commune_ao_huambo_cachiungo_cachiungo" model="res.city.commune">
+    <field name="name">Cachiungo</field>
+    <field name="city_id" ref="city_ao_huambo_cachiungo"/>
+  </record>
+  <record id="commune_ao_huambo_cachiungo_chinhama" model="res.city.commune">
+    <field name="name">Chinhama</field>
+    <field name="city_id" ref="city_ao_huambo_cachiungo"/>
+  </record>
+  <record id="commune_ao_huambo_mungo_mungo" model="res.city.commune">
+    <field name="name">Mungo</field>
+    <field name="city_id" ref="city_ao_huambo_mungo"/>
+  </record>
+  <record id="commune_ao_huambo_mungo_cambuengo" model="res.city.commune">
+    <field name="name">Cambuengo</field>
+    <field name="city_id" ref="city_ao_huambo_mungo"/>
+  </record>
+  <record id="commune_ao_huambo_longonjo_longonjo" model="res.city.commune">
+    <field name="name">Longonjo</field>
+    <field name="city_id" ref="city_ao_huambo_longonjo"/>
+  </record>
+  <record id="commune_ao_huambo_longonjo_lepi" model="res.city.commune">
+    <field name="name">Lépi</field>
+    <field name="city_id" ref="city_ao_huambo_longonjo"/>
+  </record>
+  <record id="commune_ao_huambo_ucuma_ucuma" model="res.city.commune">
+    <field name="name">Ucuma</field>
+    <field name="city_id" ref="city_ao_huambo_ucuma"/>
+  </record>
+  <record id="commune_ao_huambo_ucuma_cacoma" model="res.city.commune">
+    <field name="name">Cacoma</field>
+    <field name="city_id" ref="city_ao_huambo_ucuma"/>
+  </record>
+  <record id="commune_ao_huambo_ucuma_mundundo" model="res.city.commune">
+    <field name="name">Mundundo</field>
+    <field name="city_id" ref="city_ao_huambo_ucuma"/>
+  </record>
+  <record id="commune_ao_huambo_ecunha_ecunha" model="res.city.commune">
+    <field name="name">Ecunha</field>
+    <field name="city_id" ref="city_ao_huambo_ecunha"/>
+  </record>
+  <record id="commune_ao_huambo_ecunha_quipeio" model="res.city.commune">
+    <field name="name">Quipeio</field>
+    <field name="city_id" ref="city_ao_huambo_ecunha"/>
+  </record>
+  <record id="commune_ao_huambo_chinjenje_chinjenje" model="res.city.commune">
+    <field name="name">Chinjenje</field>
+    <field name="city_id" ref="city_ao_huambo_chinjenje"/>
+  </record>
+  <record id="commune_ao_huambo_chinjenje_chiaca" model="res.city.commune">
+    <field name="name">Chiaca</field>
+    <field name="city_id" ref="city_ao_huambo_chinjenje"/>
+  </record>
+  <record id="commune_ao_huambo_bimbe_bimbe" model="res.city.commune">
+    <field name="name">Bimbe</field>
+    <field name="city_id" ref="city_ao_huambo_bimbe"/>
+  </record>
+  <record id="commune_ao_huambo_bimbe_hengue" model="res.city.commune">
+    <field name="name">Hengue</field>
+    <field name="city_id" ref="city_ao_huambo_bimbe"/>
+  </record>
+  <record id="commune_ao_huambo_sambo_sambo" model="res.city.commune">
+    <field name="name">Sambo</field>
+    <field name="city_id" ref="city_ao_huambo_sambo"/>
+  </record>
+  <record id="commune_ao_huambo_sambo_samboto" model="res.city.commune">
+    <field name="name">Samboto</field>
+    <field name="city_id" ref="city_ao_huambo_sambo"/>
+  </record>
+  <record id="commune_ao_huambo_galanga_galanga" model="res.city.commune">
+    <field name="name">Galanga</field>
+    <field name="city_id" ref="city_ao_huambo_galanga"/>
+  </record>
+  <record id="commune_ao_huambo_galanga_cumbira" model="res.city.commune">
+    <field name="name">Cumbira</field>
+    <field name="city_id" ref="city_ao_huambo_galanga"/>
+  </record>
+  <record id="commune_ao_huambo_cuima_cuima" model="res.city.commune">
+    <field name="name">Cuima</field>
+    <field name="city_id" ref="city_ao_huambo_cuima"/>
+  </record>
+  <record id="commune_ao_huambo_cuima_catata" model="res.city.commune">
+    <field name="name">Catata</field>
+    <field name="city_id" ref="city_ao_huambo_cuima"/>
+  </record>
+  <record id="commune_ao_benguela_bocoio_bocoio" model="res.city.commune">
+    <field name="name">Bocoio</field>
+    <field name="city_id" ref="city_ao_benguela_bocoio"/>
+  </record>
+  <record id="commune_ao_benguela_bocoio_cubal_do_lumbo" model="res.city.commune">
+    <field name="name">Cubal do Lumbo</field>
+    <field name="city_id" ref="city_ao_benguela_bocoio"/>
+  </record>
+  <record id="commune_ao_benguela_bocoio_monte_belo" model="res.city.commune">
+    <field name="name">Monte Belo</field>
+    <field name="city_id" ref="city_ao_benguela_bocoio"/>
+  </record>
+  <record id="commune_ao_benguela_balombo_balombo" model="res.city.commune">
+    <field name="name">Balombo</field>
+    <field name="city_id" ref="city_ao_benguela_balombo"/>
+  </record>
+  <record id="commune_ao_benguela_balombo_maca_mombolo" model="res.city.commune">
+    <field name="name">Maca Mombolo</field>
+    <field name="city_id" ref="city_ao_benguela_balombo"/>
+  </record>
+  <record id="commune_ao_benguela_caimbambo_caimbambo" model="res.city.commune">
+    <field name="name">Caimbambo</field>
+    <field name="city_id" ref="city_ao_benguela_caimbambo"/>
+  </record>
+  <record id="commune_ao_benguela_caimbambo_caiave" model="res.city.commune">
+    <field name="name">Caiave</field>
+    <field name="city_id" ref="city_ao_benguela_caimbambo"/>
+  </record>
+  <record id="commune_ao_benguela_caimbambo_viangombe" model="res.city.commune">
+    <field name="name">Viangombe</field>
+    <field name="city_id" ref="city_ao_benguela_caimbambo"/>
+  </record>
+  <record id="commune_ao_benguela_chongoroi_chongoroi" model="res.city.commune">
+    <field name="name">Chongorói</field>
+    <field name="city_id" ref="city_ao_benguela_chongoroi"/>
+  </record>
+  <record id="commune_ao_benguela_chongoroi_camuine" model="res.city.commune">
+    <field name="name">Camuine</field>
+    <field name="city_id" ref="city_ao_benguela_chongoroi"/>
+  </record>
+  <record id="commune_ao_benguela_egito_praia_egito_praia" model="res.city.commune">
+    <field name="name">Egito Praia</field>
+    <field name="city_id" ref="city_ao_benguela_egito_praia"/>
+  </record>
+  <record id="commune_ao_benguela_egito_praia_canjala" model="res.city.commune">
+    <field name="name">Canjala</field>
+    <field name="city_id" ref="city_ao_benguela_egito_praia"/>
+  </record>
+  <record id="commune_ao_namibe_bibala_bibala" model="res.city.commune">
+    <field name="name">Bibala</field>
+    <field name="city_id" ref="city_ao_namibe_bibala"/>
+  </record>
+  <record id="commune_ao_namibe_bibala_capangombe" model="res.city.commune">
+    <field name="name">Capangombe</field>
+    <field name="city_id" ref="city_ao_namibe_bibala"/>
+  </record>
+  <record id="commune_ao_namibe_bibala_caitou" model="res.city.commune">
+    <field name="name">Caitou</field>
+    <field name="city_id" ref="city_ao_namibe_bibala"/>
+  </record>
+  <record id="commune_ao_namibe_bibala_lola" model="res.city.commune">
+    <field name="name">Lola</field>
+    <field name="city_id" ref="city_ao_namibe_bibala"/>
+  </record>
+  <record id="commune_ao_namibe_virei_virei" model="res.city.commune">
+    <field name="name">Virei</field>
+    <field name="city_id" ref="city_ao_namibe_virei"/>
+  </record>
+  <record id="commune_ao_namibe_virei_cainde" model="res.city.commune">
+    <field name="name">Cainde</field>
+    <field name="city_id" ref="city_ao_namibe_virei"/>
+  </record>
+  <record id="commune_ao_namibe_camucuio_camucuio" model="res.city.commune">
+    <field name="name">Camucuio</field>
+    <field name="city_id" ref="city_ao_namibe_camucuio"/>
+  </record>
+  <record id="commune_ao_namibe_camucuio_mamue" model="res.city.commune">
+    <field name="name">Mamué</field>
+    <field name="city_id" ref="city_ao_namibe_camucuio"/>
+  </record>
+  <record id="commune_ao_namibe_camucuio_chingo" model="res.city.commune">
+    <field name="name">Chingo</field>
+    <field name="city_id" ref="city_ao_namibe_camucuio"/>
+  </record>
+  <record id="commune_ao_namibe_lucira_lucira" model="res.city.commune">
+    <field name="name">Lucira</field>
+    <field name="city_id" ref="city_ao_namibe_lucira"/>
+  </record>
+  <record id="commune_ao_namibe_lucira_bentiaba" model="res.city.commune">
+    <field name="name">Bentiaba</field>
+    <field name="city_id" ref="city_ao_namibe_lucira"/>
+  </record>
+  <record id="commune_ao_huila_caconda_caconda" model="res.city.commune">
+    <field name="name">Caconda</field>
+    <field name="city_id" ref="city_ao_huila_caconda"/>
+  </record>
+  <record id="commune_ao_huila_caconda_gungue" model="res.city.commune">
+    <field name="name">Gungue</field>
+    <field name="city_id" ref="city_ao_huila_caconda"/>
+  </record>
+  <record id="commune_ao_huila_caconda_uaba" model="res.city.commune">
+    <field name="name">Uaba</field>
+    <field name="city_id" ref="city_ao_huila_caconda"/>
+  </record>
+  <record id="commune_ao_huila_caconda_cusse" model="res.city.commune">
+    <field name="name">Cusse</field>
+    <field name="city_id" ref="city_ao_huila_caconda"/>
+  </record>
+  <record id="commune_ao_huila_gambos_chiange" model="res.city.commune">
+    <field name="name">Chiange</field>
+    <field name="city_id" ref="city_ao_huila_gambos"/>
+  </record>
+  <record id="commune_ao_huila_gambos_chimbemba" model="res.city.commune">
+    <field name="name">Chimbemba</field>
+    <field name="city_id" ref="city_ao_huila_gambos"/>
+  </record>
+  <record id="commune_ao_huila_lubango_lubango" model="res.city.commune">
+    <field name="name">Lubango</field>
+    <field name="city_id" ref="city_ao_huila_lubango"/>
+  </record>
+  <record id="commune_ao_huila_lubango_huila" model="res.city.commune">
+    <field name="name">Huíla</field>
+    <field name="city_id" ref="city_ao_huila_lubango"/>
+  </record>
+  <record id="commune_ao_huila_chibia_chibia" model="res.city.commune">
+    <field name="name">Chibia</field>
+    <field name="city_id" ref="city_ao_huila_chibia"/>
+  </record>
+  <record id="commune_ao_huila_chibia_jau" model="res.city.commune">
+    <field name="name">Jau</field>
+    <field name="city_id" ref="city_ao_huila_chibia"/>
+  </record>
+  <record id="commune_ao_huila_quilengues_quilengues" model="res.city.commune">
+    <field name="name">Quilengues</field>
+    <field name="city_id" ref="city_ao_huila_quilengues"/>
+  </record>
+  <record id="commune_ao_huila_quilengues_impulo" model="res.city.commune">
+    <field name="name">Impulo</field>
+    <field name="city_id" ref="city_ao_huila_quilengues"/>
+  </record>
+  <record id="commune_ao_huila_quilengues_dinde" model="res.city.commune">
+    <field name="name">Dinde</field>
+    <field name="city_id" ref="city_ao_huila_quilengues"/>
+  </record>
+  <record id="commune_ao_huila_caluquembe_caluquembe" model="res.city.commune">
+    <field name="name">Caluquembe</field>
+    <field name="city_id" ref="city_ao_huila_caluquembe"/>
+  </record>
+  <record id="commune_ao_huila_caluquembe_calepi" model="res.city.commune">
+    <field name="name">Calepi</field>
+    <field name="city_id" ref="city_ao_huila_caluquembe"/>
+  </record>
+  <record id="commune_ao_huila_caluquembe_negola" model="res.city.commune">
+    <field name="name">Negola</field>
+    <field name="city_id" ref="city_ao_huila_caluquembe"/>
+  </record>
+  <record id="commune_ao_huila_jamba_mineira_jamba_mineira" model="res.city.commune">
+    <field name="name">Jamba Mineira</field>
+    <field name="city_id" ref="city_ao_huila_jamba_mineira"/>
+  </record>
+  <record id="commune_ao_huila_jamba_mineira_cassinga" model="res.city.commune">
+    <field name="name">Cassinga</field>
+    <field name="city_id" ref="city_ao_huila_jamba_mineira"/>
+  </record>
+  <record id="commune_ao_huila_chipindo_chipindo" model="res.city.commune">
+    <field name="name">Chipindo</field>
+    <field name="city_id" ref="city_ao_huila_chipindo"/>
+  </record>
+  <record id="commune_ao_huila_chipindo_bambi" model="res.city.commune">
+    <field name="name">Bambi</field>
+    <field name="city_id" ref="city_ao_huila_chipindo"/>
+  </record>
+  <record id="commune_ao_huila_chicomba_chicomba" model="res.city.commune">
+    <field name="name">Chicomba</field>
+    <field name="city_id" ref="city_ao_huila_chicomba"/>
+  </record>
+  <record id="commune_ao_huila_chicomba_cutenda" model="res.city.commune">
+    <field name="name">Cutenda</field>
+    <field name="city_id" ref="city_ao_huila_chicomba"/>
+  </record>
+  <record id="commune_ao_huila_cacula_cacula" model="res.city.commune">
+    <field name="name">Cacula</field>
+    <field name="city_id" ref="city_ao_huila_cacula"/>
+  </record>
+  <record id="commune_ao_huila_cacula_tchicuaqueia" model="res.city.commune">
+    <field name="name">Tchicuaqueia</field>
+    <field name="city_id" ref="city_ao_huila_cacula"/>
+  </record>
+  <record id="commune_ao_huila_capelongo_capelongo" model="res.city.commune">
+    <field name="name">Capelongo</field>
+    <field name="city_id" ref="city_ao_huila_capelongo"/>
+  </record>
+  <record id="commune_ao_huila_capelongo_mulondo" model="res.city.commune">
+    <field name="name">Mulondo</field>
+    <field name="city_id" ref="city_ao_huila_capelongo"/>
+  </record>
+  <record id="commune_ao_huila_capunda_cavilongo_capunda_cavilongo" model="res.city.commune">
+    <field name="name">Capunda Cavilongo</field>
+    <field name="city_id" ref="city_ao_huila_capunda_cavilongo"/>
+  </record>
+  <record id="commune_ao_huila_capunda_cavilongo_quihita" model="res.city.commune">
+    <field name="name">Quihita</field>
+    <field name="city_id" ref="city_ao_huila_capunda_cavilongo"/>
+  </record>
+  <record id="commune_ao_cunene_ombadja_xangongo" model="res.city.commune">
+    <field name="name">Xangongo</field>
+    <field name="city_id" ref="city_ao_cunene_ombadja"/>
+  </record>
+  <record id="commune_ao_cunene_ombadja_ombala_yo_mungu" model="res.city.commune">
+    <field name="name">Ombala yo Mungu</field>
+    <field name="city_id" ref="city_ao_cunene_ombadja"/>
+  </record>
+  <record id="commune_ao_cunene_cuanhama_ondjiva" model="res.city.commune">
+    <field name="name">Ondjiva</field>
+    <field name="city_id" ref="city_ao_cunene_cuanhama"/>
+  </record>
+  <record id="commune_ao_cunene_cuanhama_mongua" model="res.city.commune">
+    <field name="name">Môngua</field>
+    <field name="city_id" ref="city_ao_cunene_cuanhama"/>
+  </record>
+  <record id="commune_ao_cunene_cahama_cahama" model="res.city.commune">
+    <field name="name">Cahama</field>
+    <field name="city_id" ref="city_ao_cunene_cahama"/>
+  </record>
+  <record id="commune_ao_cunene_cahama_otchinjau" model="res.city.commune">
+    <field name="name">Otchinjau</field>
+    <field name="city_id" ref="city_ao_cunene_cahama"/>
+  </record>
+  <record id="commune_ao_cunene_nehone_nehone" model="res.city.commune">
+    <field name="name">Nehone</field>
+    <field name="city_id" ref="city_ao_cunene_nehone"/>
+  </record>
+  <record id="commune_ao_cunene_nehone_evale" model="res.city.commune">
+    <field name="name">Evale</field>
+    <field name="city_id" ref="city_ao_cunene_nehone"/>
+  </record>
+  <record id="commune_ao_cunene_humbe_mucope" model="res.city.commune">
+    <field name="name">Mucope</field>
+    <field name="city_id" ref="city_ao_cunene_humbe"/>
+  </record>
+  <record id="commune_ao_cunene_humbe_humbe" model="res.city.commune">
+    <field name="name">Humbe</field>
+    <field name="city_id" ref="city_ao_cunene_humbe"/>
+  </record>
+  <record id="commune_ao_cubango_nancova_nancova" model="res.city.commune">
+    <field name="name">Nancova</field>
+    <field name="city_id" ref="city_ao_cubango_nancova"/>
+  </record>
+  <record id="commune_ao_cubango_nancova_rito" model="res.city.commune">
+    <field name="name">Rito</field>
+    <field name="city_id" ref="city_ao_cubango_nancova"/>
+  </record>
+  <record id="commune_ao_cubango_savate_savate" model="res.city.commune">
+    <field name="name">Savate</field>
+    <field name="city_id" ref="city_ao_cubango_savate"/>
+  </record>
+  <record id="commune_ao_cubango_savate_bondo_caila" model="res.city.commune">
+    <field name="name">Bondo Caíla</field>
+    <field name="city_id" ref="city_ao_cubango_savate"/>
+  </record>
+  <record id="commune_ao_cubango_caiundo_caiundo" model="res.city.commune">
+    <field name="name">Caiundo</field>
+    <field name="city_id" ref="city_ao_cubango_caiundo"/>
+  </record>
+  <record id="commune_ao_cubango_caiundo_jamba_cueio" model="res.city.commune">
+    <field name="name">Jamba Cueio</field>
+    <field name="city_id" ref="city_ao_cubango_caiundo"/>
+  </record>
+  <record id="commune_ao_cubango_longa_longa" model="res.city.commune">
+    <field name="name">Longa</field>
+    <field name="city_id" ref="city_ao_cubango_longa"/>
+  </record>
+  <record id="commune_ao_cubango_longa_baixo_longa" model="res.city.commune">
+    <field name="name">Baixo Longa</field>
+    <field name="city_id" ref="city_ao_cubango_longa"/>
+  </record>
+  <record id="commune_ao_cubango_cutato_cutato" model="res.city.commune">
+    <field name="name">Cutato</field>
+    <field name="city_id" ref="city_ao_cubango_cutato"/>
+  </record>
+  <record id="commune_ao_cubango_cutato_vissati" model="res.city.commune">
+    <field name="name">Vissati</field>
+    <field name="city_id" ref="city_ao_cubango_cutato"/>
+  </record>
+  <record id="commune_ao_cubango_mavengue_mavengue" model="res.city.commune">
+    <field name="name">Mavengue</field>
+    <field name="city_id" ref="city_ao_cubango_mavengue"/>
+  </record>
+  <record id="commune_ao_cubango_mavengue_maue" model="res.city.commune">
+    <field name="name">Maué</field>
+    <field name="city_id" ref="city_ao_cubango_mavengue"/>
+  </record>
+  <record id="commune_ao_cuando_cuito_cuanavale_cuito_cuanavale" model="res.city.commune">
+    <field name="name">Cuito Cuanavale</field>
+    <field name="city_id" ref="city_ao_cuando_cuito_cuanavale"/>
+  </record>
+  <record id="commune_ao_cuando_cuito_cuanavale_lupire" model="res.city.commune">
+    <field name="name">Lupire</field>
+    <field name="city_id" ref="city_ao_cuando_cuito_cuanavale"/>
+  </record>
+  <record id="commune_ao_cuando_dirico_dirico" model="res.city.commune">
+    <field name="name">Dirico</field>
+    <field name="city_id" ref="city_ao_cuando_dirico"/>
+  </record>
+  <record id="commune_ao_cuando_dirico_xamavera" model="res.city.commune">
+    <field name="name">Xamavera</field>
+    <field name="city_id" ref="city_ao_cuando_dirico"/>
+  </record>
+  <record id="commune_ao_cuando_dima_cunjamba" model="res.city.commune">
+    <field name="name">Cunjamba</field>
+    <field name="city_id" ref="city_ao_cuando_dima"/>
+  </record>
+  <record id="commune_ao_cuando_dima_cutuile" model="res.city.commune">
+    <field name="name">Cutuile</field>
+    <field name="city_id" ref="city_ao_cuando_dima"/>
+  </record>
+</odoo>

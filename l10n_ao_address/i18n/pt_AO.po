@@ -1,0 +1,54 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Language: pt_AO\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_ao_address
+#: model_terms:ir.ui.view,arch_db:l10n_ao_address.view_partner_form_ao_address
+msgid "Country"
+msgstr "País"
+
+#. module: l10n_ao_address
+#: model_terms:ir.ui.view,arch_db:l10n_ao_address.view_partner_form_ao_address
+msgid "Province"
+msgstr "Província"
+
+#. module: l10n_ao_address
+#: model:ir.model.fields,field_description:l10n_ao_address.field_res_city_commune__city_id
+msgid "Municipality"
+msgstr "Município"
+
+#. module: l10n_ao_address
+#: model_terms:ir.ui.view,arch_db:l10n_ao_address.view_partner_form_ao_address
+msgid "City"
+msgstr "Cidade"
+
+#. module: l10n_ao_address
+#: model_terms:ir.ui.view,arch_db:l10n_ao_address.view_partner_form_ao_address
+msgid "Detailed Address"
+msgstr "Endereço detalhado"
+
+#. module: l10n_ao_address
+#: model_terms:ir.ui.view,arch_db:l10n_ao_address.view_partner_form_ao_address
+msgid "ZIP"
+msgstr "Código postal"
+
+#. module: l10n_ao_address
+#: model_terms:ir.ui.view,arch_db:l10n_ao_address.view_partner_form_ao_address
+#: model:ir.model.fields,field_description:l10n_ao_address.field_res_partner__commune_id
+msgid "District"
+msgstr "Comuna"
+
+#. module: l10n_ao_address
+#: model:ir.model,name:l10n_ao_address.model_res_city_commune
+msgid "Commune"
+msgstr "Comuna"
+
+#. module: l10n_ao_address
+#: model:ir.model.fields,field_description:l10n_ao_address.field_res_city_commune__name
+msgid "Name"
+msgstr "Nome"

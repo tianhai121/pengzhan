@@ -1,0 +1,84 @@
+from lxml import etree
+from psycopg2 import IntegrityError
+
+from odoo.tests import TransactionCase, tagged
+from odoo.tools import mute_logger
+
+
+@tagged('post_install', '-at_install')
+class TestProductRules(TransactionCase):
+
+    @classmethod
+    def setUpClass(cls):
+        # 使用事务内末级类别，测试产品不会保留到业务数据库。
+        super().setUpClass()
+        cls.category = cls.env['product.category'].create({'name': 'Product Rule Leaf'})
+
+    def _product(self, code, **extra):
+        # 显式提供页面要求的业务字段，便于针对唯一性及归档行为构造样本。
+        return self.env['product.product'].create({
+            'name': code or 'Uncoded Test Product', 'default_code': code,
+            'detailed_type': 'product', 'categ_id': self.category.id, **extra,
+        })
+
+    def test_creation_defaults_and_form_requirements(self):
+        # 普通创建默认可库存，显式类型仍保留；非末级类别清空且页面必填。
+        parent = self.env['product.category'].create({'name': 'Product Rule Parent'})
+        self.category.parent_id = parent
+        for model, view in [('product.template', 'product.product_template_only_form_view'),
+                            ('product.product', 'product.product_normal_form_view')]:
+            Product = self.env[model]
+            values = Product.with_context(default_categ_id=parent.id).default_get(
+                ['detailed_type', 'categ_id', 'available_in_pos'])
+            self.assertEqual(values['detailed_type'], 'product')
+            self.assertEqual(Product.with_context(default_detailed_type='product').default_get(
+                ['detailed_type'])['detailed_type'], 'product')
+            self.assertEqual(Product.with_context(default_detailed_type='service').default_get(
+                ['detailed_type'])['detailed_type'], 'service')
+            self.assertFalse(values['categ_id'])
+            self.assertTrue(values['available_in_pos'])
+            self.assertEqual(Product.with_context(default_categ_id=self.category.id).default_get(['categ_id'])['categ_id'], self.category.id)
+            arch = etree.fromstring(Product.get_view(self.env.ref(view).id, 'form')['arch'])
+            for field in ('detailed_type', 'categ_id'):
+                self.assertTrue(all(n.get('required') == '1' for n in arch.xpath('//field[@name="%s"]' % field)))
+            reference = arch.xpath('//field[@name="default_code"]')
+            self.assertTrue(reference)
+            expected = 'product_variant_count <= 1' if model == 'product.template' else '1'
+            self.assertTrue(all(n.get('required') == expected for n in reference))
+        explicit = self._product('PZ-RULE-EXPLICIT', detailed_type='service', available_in_pos=False)
+        self.assertEqual(explicit.detailed_type, 'service')
+        self.assertFalse(explicit.available_in_pos)
+
+    def test_reference_unique_including_archived_and_write(self):
+        # 数据库约束覆盖创建、修改、归档记录和模板对变体编号的反向写入。
+        first = self._product('PZ-RULE-UNIQUE')
+        second = self._product('PZ-RULE-SECOND')
+        for operation in (
+            lambda: self._product(first.default_code),
+            lambda: second.write({'default_code': first.default_code}),
+            lambda: second.product_tmpl_id.write({'default_code': first.default_code}),
+        ):
+            with self.assertRaises(IntegrityError), self.cr.savepoint(), mute_logger('odoo.sql_db'):
+                operation()
+                self.env.flush_all()
+        first.action_archive()
+        with self.assertRaises(IntegrityError), self.cr.savepoint(), mute_logger('odoo.sql_db'):
+            self._product(first.default_code)
+            self.env.flush_all()
+        self.assertFalse(second.copy().default_code)
+
+    def test_archive_collision_restore_and_template(self):
+        # 模板归档联动编号；冲突加序号，原编号可复用，恢复不抢回原编号。
+        product = self._product('PZ-RULE-ARCHIVE')
+        self._product('PZ-RULE-ARCHIVE-deactivated', active=False)
+        product.product_tmpl_id.action_archive()
+        self.assertEqual(product.default_code, 'PZ-RULE-ARCHIVE-deactivated-2')
+        product.write({'active': False})
+        self.assertEqual(product.default_code, 'PZ-RULE-ARCHIVE-deactivated-2')
+        replacement = self._product('PZ-RULE-ARCHIVE')
+        product.action_unarchive()
+        self.assertEqual(product.default_code, 'PZ-RULE-ARCHIVE-deactivated-2')
+        self.assertEqual(replacement.default_code, 'PZ-RULE-ARCHIVE')
+        uncoded = self._product(False)
+        uncoded.action_archive()
+        self.assertFalse(uncoded.default_code)

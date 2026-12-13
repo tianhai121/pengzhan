@@ -7,6 +7,22 @@ import ast
 class ir_ui_view(models.Model):
     _inherit = 'ir.ui.view'
 
+    def _postprocess_access_rights(self, tree):
+        """仅内置管理员保留关联创建入口；独立页面及原生数据权限不变。"""
+        # 在父方法移除标记前定位多对一/多对多字段，避免影响一对多业务明细。
+        relation_nodes = tree.xpath('.//field[@model_access_rights]')
+        result = super()._postprocess_access_rights(tree)
+        if self.env.uid == self.env.ref('base.user_admin').id:
+            return result
+        for node in relation_nodes:
+            node.set('can_create', 'False')
+            # 仅覆盖创建选项，保留打开、编辑、关联已有记录等原有设置。
+            options = ast.literal_eval(node.get('options', '{}'))
+            options.update(no_create=True, no_quick_create=True,
+                           no_create_edit=True, create=False)
+            node.set('options', str(options))
+        return result
+
     def _postprocess_tag_field(self, node, name_manager, node_info):
         # 权限查询只解析模型 ID，避免普通用户关联搜索 ir.model 时触发技术模型 ACL。
         super()._postprocess_tag_field(node, name_manager, node_info)
