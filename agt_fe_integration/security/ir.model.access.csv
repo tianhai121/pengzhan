@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_config_system,AGT configuration system,model_agt_config,base.group_system,1,1,1,0
+access_config_manager,AGT configuration read,model_agt_config,account.group_account_manager,1,0,0,0
+access_submission_manager,AGT submission read,model_agt_submission,account.group_account_manager,1,0,0,0
+access_attempt_manager,AGT attempt read,model_agt_submission_attempt,account.group_account_manager,1,0,0,0
+access_series_manager,AGT series manager,model_agt_series,account.group_account_manager,1,1,1,0
+access_exemption_read,AGT exemption read,model_agt_exemption_reason,base.group_user,1,0,0,0
+access_exemption_manager,AGT exemption manager,model_agt_exemption_reason,account.group_account_manager,1,1,1,0
+

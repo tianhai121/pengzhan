@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="view_agt_submission_tree" model="ir.ui.view">
+        <field name="name">agt.submission.tree</field>
+        <field name="model">agt.submission</field>
+        <field name="arch" type="xml">
+            <tree create="0" delete="0" decoration-success="state == 'accepted'" decoration-danger="state in ('rejected', 'manual_review')">
+                <field name="move_id"/><field name="company_id" groups="base.group_multi_company"/>
+                <field name="environment"/>
+                <field name="request_id"/>
+                <field name="state"/>
+                <field name="validation_status"/>
+                <field name="attempt_count"/>
+                <field name="query_count"/>
+                <field name="failure_count" optional="show"/>
+                <field name="last_attempt_at"/>
+                <field name="error_message" optional="show"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_agt_submission_form" model="ir.ui.view">
+        <field name="name">agt.submission.form</field>
+        <field name="model">agt.submission</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0" edit="0">
+                <header>
+                    <button name="action_process_now" type="object" string="Process / Retry" invisible="state != 'queued'" groups="account.group_account_manager"/>
+                    <button name="action_query_document" type="object" string="Check AGT Status" groups="account.group_account_manager"/>
+                    <button name="action_resubmit" type="object" string="Resubmit" groups="account.group_account_manager" invisible="state != 'manual_review'"/>
+                    <button name="action_resume_recovery" type="object" string="Resume Recovery" groups="account.group_account_manager" invisible="state not in ('manual_review', 'blocked')"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="move_id"/><field name="company_id"/>
+                            <field name="config_id"/>
+                            <field name="environment"/>
+                        </group>
+                        <group>
+                            <field name="submission_uuid"/>
+                            <field name="request_id"/>
+                            <field name="validation_status"/>
+                            <field name="attempt_count"/>
+                <field name="query_count"/>
+                            <field name="failure_count"/>
+                            <field name="next_attempt_at"/>
+                            <field name="round_submission_count"/>
+                            <field name="round_query_count"/>
+                            <field name="recovery_started_at"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="error_code"/>
+                        <field name="error_message"/>
+                    </group>
+                    <notebook>
+                        <page string="Attempt History">
+                            <field name="attempt_log_ids">
+                                <tree create="0" edit="0" delete="0">
+                                    <field name="create_date"/>
+                                    <field name="operation"/>
+                                    <field name="elapsed_seconds"/>
+                                    <field name="error_code"/>
+                                    <field name="error_message"/>
+                                </tree>
+                                <form create="0" edit="0" delete="0"><group>
+                                    <field name="create_date"/><field name="operation"/>
+                                    <field name="elapsed_seconds"/><field name="error_code"/>
+                                    <field name="error_message"/><field name="response_json"/>
+                                </group></form>
+                            </field>
+                        </page>
+                        <page string="Frozen Request"><field name="payload_json" widget="text"/></page>
+                        <page string="Latest Response"><field name="response_json" widget="text"/></page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_agt_submission" model="ir.actions.act_window">
+        <field name="name">Upload Records</field>
+        <field name="res_model">agt.submission</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_enqueue_pending_submissions" model="ir.actions.server">
+        <field name="name">Queue Pending Validation</field>
+        <field name="model_id" ref="model_agt_submission"/>
+        <field name="binding_model_id" ref="model_agt_submission"/>
+        <field name="binding_view_types">list</field>
+        <field name="groups_id" eval="[(4, ref('account.group_account_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">records.action_enqueue_pending()</field>
+    </record>
+</odoo>

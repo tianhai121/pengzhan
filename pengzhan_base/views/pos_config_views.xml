@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="pos_config_kanban_balance_label" model="ir.ui.view">
+        <field name="name">pos.config.kanban.balance.label</field>
+        <field name="model">pos.config</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_config_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='last_session_closing_cash']/ancestor::div[2]/div[1]/span" position="replace">
+                <span>Balance</span>
+            </xpath>
+        </field>
+    </record>
+</odoo>

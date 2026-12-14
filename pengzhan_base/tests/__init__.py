@@ -6,3 +6,6 @@ from . import test_email_entries
 from . import test_container_number
 from . import test_product_cost_access
 from . import test_user_type_constraint
+from . import test_customer_tax
+from . import test_delivery_note
+from . import test_pos_invoice_required

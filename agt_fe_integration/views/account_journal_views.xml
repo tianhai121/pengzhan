@@ -1,0 +1,15 @@
+<odoo>
+    <record id="view_account_journal_agt" model="ir.ui.view">
+        <field name="name">account.journal.agt</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account.view_account_journal_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="AGT Authorized Series" invisible="type != 'sale'">
+                    <field name="agt_sequence_id" domain="[('company_id', '=', company_id), ('agt_series_id.document_type', 'in', ['FT', 'FR']), ('agt_series_id.state', '=', 'approved')]" options="{'no_create': True}"/>
+                    <field name="agt_refund_sequence_id" domain="[('company_id', '=', company_id), ('agt_series_id.document_type', '=', 'NC'), ('agt_series_id.state', '=', 'approved')]" options="{'no_create': True}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="pengzhan_base.ReceiptDocuments" t-inherit="point_of_sale.ReceiptScreen" t-inherit-mode="extension">
+        <xpath expr="//button[@t-on-click='printReceipt']" position="replace">
+            <button class="button btn btn-lg btn-primary w-100 py-3 mt-2" t-att-disabled="deliveryDocuments.busy" t-on-click="() => this.printDeliveryDocument('delivery')">
+                <i class="fa fa-print ms-2"/> Print Delivery Note
+            </button>
+            <button class="button btn btn-lg btn-secondary w-100 py-3 mt-2" t-att-disabled="deliveryDocuments.busy" t-on-click="() => this.printDeliveryDocument('invoice')">
+                <i class="fa fa-file-text-o ms-2"/> Print Invoice
+            </button>
+        </xpath>
+    </t>
+</templates>

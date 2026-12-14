@@ -1,0 +1,8 @@
+<odoo>
+    <menuitem id="menu_agt_einvoice_root" name="Electronic Invoicing" sequence="66" web_icon="agt_fe_integration,static/description/icon.png" groups="account.group_account_manager"/>
+    <menuitem id="menu_agt_register_invoice" name="Electronic Invoices" parent="menu_agt_einvoice_root" action="action_agt_register_invoice" sequence="10"/>
+    <menuitem id="menu_agt_submission" name="Upload Records" parent="menu_agt_einvoice_root" action="action_agt_submission" sequence="20"/>
+    <menuitem id="menu_agt_series" name="Invoice Series" parent="menu_agt_einvoice_root" action="action_agt_series" sequence="30"/>
+    <menuitem id="menu_agt_exemption" name="Exemption Reasons" parent="menu_agt_einvoice_root" action="action_agt_exemption" sequence="40" active="False"/>
+    <menuitem id="menu_agt_config" name="AGT Configuration" parent="menu_agt_einvoice_root" action="action_agt_config" sequence="90" groups="base.group_system"/>
+</odoo>

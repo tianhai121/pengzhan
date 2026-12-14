@@ -1,0 +1,23 @@
+<odoo>
+    <record id="journal_sequences" model="ir.ui.view">
+        <field name="name">account.journal.standard.sequences</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="agt_fe_integration.view_account_journal_agt"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='agt_sequence_id']/.." position="after">
+                <group string="Standard Sequences" invisible="type != 'sale'">
+                    <field name="invoice_sequence_id" string="Standard Invoice Sequence"
+                           readonly="agt_sequence_id != False"
+                           domain="[('company_id', '=', company_id), ('agt_series_id', '=', False)]"
+                           context="{'default_company_id': company_id, 'default_implementation': 'no_gap', 'default_padding': 5}"
+                           options="{'no_quick_create': True}"/>
+                    <field name="credit_sequence_id" string="Standard Credit Note Sequence"
+                           readonly="agt_refund_sequence_id != False"
+                           domain="[('company_id', '=', company_id), ('agt_series_id', '=', False)]"
+                           context="{'default_company_id': company_id, 'default_implementation': 'no_gap', 'default_padding': 5}"
+                           options="{'no_quick_create': True}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

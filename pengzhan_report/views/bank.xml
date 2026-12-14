@@ -1,0 +1,35 @@
+<odoo>
+    <record id="bank_form" model="ir.ui.view">
+        <field name="name">pengzhan.base.view_partner_bank_form</field>
+        <field name="model">res.partner.bank</field>
+        <field name="inherit_id" ref="base.view_partner_bank_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='acc_number']" position="after">
+                <field name="conta"/>
+                <field name="show_on_invoice"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="bank_tree" model="ir.ui.view">
+        <field name="name">pengzhan.base.view_partner_bank_tree</field>
+        <field name="model">res.partner.bank</field>
+        <field name="inherit_id" ref="base.view_partner_bank_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='acc_number']" position="after">
+                <field name="conta"/>
+                <field name="show_on_invoice"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="bank_partner" model="ir.ui.view">
+        <field name="name">pengzhan.account.view_partner_property_form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="account.view_partner_property_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='bank_ids']/tree/field[@name='acc_number']" position="after">
+                <field name="conta"/>
+                <field name="show_on_invoice"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

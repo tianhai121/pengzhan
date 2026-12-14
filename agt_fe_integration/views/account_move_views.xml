@@ -1,0 +1,34 @@
+<odoo>
+    <record id="view_move_form_agt" model="ir.ui.view">
+        <field name="name">account.move.agt</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_upload_to_agt" type="object" string="Queue AGT Upload" groups="account.group_account_manager" invisible="state != 'posted' or move_type not in ['out_invoice', 'out_refund'] or agt_submission_state == 'accepted'"/>
+                <button name="action_check_agt_status" type="object" string="Query AGT Status" groups="account.group_account_manager" invisible="agt_submission_state == 'not_uploaded'"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Electronic Invoicing" invisible="move_type not in ['out_invoice', 'out_refund']">
+                    <group>
+                        <field name="agt_series_id" readonly="1"/>
+                        <field name="agt_environment"/>
+                        <field name="agt_submission_state"/>
+                        <field name="agt_validation_status"/>
+                        <field name="agt_accepted_at"/>
+                        <field name="agt_response_message"/>
+                        <field name="agt_original_document_no" invisible="move_type != 'out_refund'"/>
+                        <field name="reason_cancel" invisible="move_type != 'out_refund'"/>
+                        <field name="rejected_document_no"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_agt_register_invoice" model="ir.actions.act_window">
+        <field name="name">Electronic Invoices</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('move_type', 'in', ['out_invoice', 'out_refund']), ('state', '=', 'posted')]</field>
+    </record>
+</odoo>

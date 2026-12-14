@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_delivery_note" model="report.paperformat">
+        <field name="name">Sales Delivery Note A5</field>
+        <field name="format">A5</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">7</field>
+        <field name="margin_bottom">7</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="header_spacing">0</field>
+        <field name="dpi">96</field>
+        <field name="disable_shrinking" eval="True"/>
+    </record>
+    <!-- 由原交货单动作定向调用，不增加重复打印菜单。 -->
+    <record id="action_report_delivery_note" model="ir.actions.report">
+        <field name="name">Sales Delivery Note</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">pengzhan_base.report_delivery_note</field>
+        <field name="report_file">pengzhan_base.report_delivery_note</field>
+        <field name="paperformat_id" ref="paperformat_delivery_note"/>
+        <field name="print_report_name">'Delivery - %s' % object.name</field>
+    </record>
+    <template id="report_delivery_note">
+        <html>
+            <head>
+                <meta charset="utf-8"/>
+                <style>
+                    * { box-sizing: border-box; }
+                    body { margin: 0; color: #111; font: 9pt Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', SimSun, sans-serif; }
+                    .sheet { page-break-after: always; }
+                    .sheet:last-child { page-break-after: auto; }
+                    h1 { font-size: 17pt; text-align: center; margin: 0 0 2mm; }
+                    h2 { font-size: 12pt; text-align: center; margin: 0 0 4mm; }
+                    .meta { width: 100%; border-top: .3mm solid #222; padding-top: 2mm; margin-bottom: 3mm; table-layout: fixed; }
+                    .meta td { vertical-align: top; padding: 1mm 0; font-size: 8pt; overflow-wrap: break-word; word-wrap: break-word; }
+                    .meta td:first-child { width: 56%; padding-right: 3mm; }
+                    .items { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 7.5pt; }
+                    .items th, .items td { border: .2mm solid #222; padding: 1mm .7mm; vertical-align: middle; overflow-wrap: break-word; word-wrap: break-word; }
+                    .items th { font-size: 7pt; }
+                    .items tbody tr { height: 7mm; }
+                    .center { text-align: center; }
+                    .number { text-align: right; }
+                    .total { text-align: right; font-weight: bold; font-size: 11pt; margin: 4mm 0 3mm; }
+                    .words { font-size: 8pt; margin-bottom: 4mm; }
+                    .signatures { border-top: .3mm solid #222; padding-top: 6mm; width: 100%; font-size: 8pt; page-break-inside: avoid; }
+                    .signatures td { width: 33.33%; vertical-align: top; padding-bottom: 3mm; }
+                    .signatures td > span:first-child { display: inline-block; margin-bottom: 4mm; }
+                    .carry { font-size: 8pt; text-align: right; margin-top: 4mm; }
+                </style>
+            </head>
+            <body><main>
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="pengzhan_base.delivery_note_document" t-lang="user.lang or 'en_US'"/>
+                </t>
+            </main></body>
+        </html>
+    </template>
+    <template id="delivery_note_document">
+        <t t-set="o" t-value="o.with_context(lang=user.lang or 'en_US')"/>
+        <t t-set="info" t-value="o._get_delivery_note_values()"/>
+        <div class="article" data-oe-model="stock.picking" t-att-data-oe-id="o.id">
+            <div class="sheet" t-foreach="info['pages']" t-as="page">
+                <h1 t-out="info['title']"/>
+                <h2>Sales Delivery Note</h2>
+                <table class="meta">
+                    <tr><td><span>Warehouse:</span> <span t-out="info['warehouse']"/></td><td><span>Delivery No.:</span> <span t-field="o.name"/></td></tr>
+                    <tr><td><span>Customer:</span> <span t-out="info['customer']"/></td><td><span>Delivery Date:</span> <span t-out="info['delivery_date']"/></td></tr>
+                    <tr><td><span>Phone:</span> <span t-out="info['phone']"/></td><td><span>Order:</span> <span t-out="info['order']"/></td></tr>
+                    <tr><td><span>Address:</span> <span t-out="info['address']"/></td><td><span>Currency:</span> <span t-out="info['currency']"/></td></tr>
+                    <tr><td><span>Print Time:</span> <span t-out="info['print_time']"/></td><td><span>Page:</span> <span t-out="page_index + 1"/> / <span t-out="len(info['pages'])"/></td></tr>
+                </table>
+                <table class="items">
+                    <colgroup><col style="width:5%"/><col style="width:12%"/><col style="width:25%"/><col style="width:6%"/><col style="width:9%"/><col style="width:14%"/><col style="width:15%"/><col style="width:14%"/></colgroup>
+                    <thead><tr><th>No.</th><th>Item Code</th><th>Product</th><th>Unit</th><th>Quantity</th><th>Unit Price</th><th>Amount</th><th>Remarks</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="page" t-as="line" t-att-style="'height: %smm' % (7 * line['units'])">
+                            <td class="center"><span t-out="line['number']"/></td>
+                            <td><span t-out="line['code']"/></td>
+                            <td><span t-out="line['name']"/></td>
+                            <td class="center"><span t-out="line['uom']"/></td>
+                            <td class="number"><span t-out="line['quantity']"/></td>
+                            <td class="number"><span t-out="line['unit_price']"/></td>
+                            <td class="number"><span t-out="line['amount']"/></td>
+                            <td><span t-out="line['remark']"/></td>
+                        </tr>
+                        <tr t-foreach="range(max(0, 12-sum(line['units'] for line in page)))" t-as="blank"><td colspan="1">&#160;</td><td/><td/><td/><td/><td/><td/><td/></tr>
+                    </tbody>
+                </table>
+                <t t-if="page_last">
+                    <div class="total"><span>Total:</span> <span t-out="info['total']"/></div>
+                    <div class="words"><span>Amount in Words:</span> <span t-out="info['words']"/></div>
+                    <table class="signatures"><tr><td><span>Prepared by:</span><br/><span t-field="o.create_uid.name"/></td><td><span>Delivered by:</span><br/>____________</td><td><span>Customer Signature:</span><br/>____________</td></tr></table>
+                </t>
+                <div t-else="" class="carry">Continued on next page</div>
+            </div>
+        </div>
+    </template>
+</odoo>

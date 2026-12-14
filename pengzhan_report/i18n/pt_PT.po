@@ -1,0 +1,299 @@
+#
+msgid ""
+msgstr ""
+"Language: pt_PT\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Invoice"
+msgstr "Factura"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Invoice-Receipt"
+msgstr "Factura-Recibo"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Credit Note"
+msgstr "Nota de Crédito"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Quotation"
+msgstr "Orçamento"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "ORIGINAL"
+msgstr "ORIGINAL"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "COMPANY"
+msgstr "EMPRESA"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "CUSTOMER"
+msgstr "CLIENTE"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Tax ID"
+msgstr "NIF"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Tel."
+msgstr "Tel."
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Issue date and time"
+msgstr "Data e hora de emissão"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Issue date"
+msgstr "Data de emissão"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Valid until"
+msgstr "Válido até"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Source"
+msgstr "Origem"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Currency"
+msgstr "Moeda"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "This document is not an invoice."
+msgstr "Este documento não serve de factura."
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Correction"
+msgstr "Rectificação"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Code"
+msgstr "Código"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Description"
+msgstr "Descrição"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Qty. / Unit"
+msgstr "Qtd. / Un."
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Unit price"
+msgstr "Preço unit."
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Disc."
+msgstr "Desc."
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "VAT"
+msgstr "IVA"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Net"
+msgstr "Líquido"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "VAT SUMMARY"
+msgstr "RESUMO DO IVA"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Rate"
+msgstr "Taxa"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Taxable base"
+msgstr "Base tributável"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Tax"
+msgstr "Imposto"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "IN WORDS"
+msgstr "POR EXTENSO"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Goods"
+msgstr "Mercadorias"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Discounts"
+msgstr "Descontos"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Total excl. VAT"
+msgstr "Total sem IVA"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Quoted total"
+msgstr "Total proposto"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Credit amount"
+msgstr "A creditar"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Received"
+msgstr "Recebido"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Total"
+msgstr "Total"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Customer acknowledgment"
+msgstr "Tomada de conhecimento pelo cliente"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Name and signature"
+msgstr "Nome e assinatura"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Date"
+msgstr "Data"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Bank details"
+msgstr "Dados bancários"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Bank"
+msgstr "Banco"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Local account"
+msgstr "Conta"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "IBAN"
+msgstr "IBAN"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Invoicing software"
+msgstr "Software de facturação"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Software"
+msgstr "Software"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "AGT software validation no."
+msgstr "N.º de validação do software pela AGT"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Page"
+msgstr "Pág."
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Preview"
+msgstr "Pré-visualização"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Payment received"
+msgstr "Pagamento recebido"
+
+#. module: pengzhan_report
+#: model:ir.model.fields,field_description:pengzhan_report.field_res_partner_bank__conta
+msgid "Local Account Number"
+msgstr "Conta"
+
+#. module: pengzhan_report
+#: model:ir.model.fields,field_description:pengzhan_report.field_res_partner_bank__show_on_invoice
+msgid "Show on Invoice"
+msgstr "Mostrar na factura"
+
+#. module: pengzhan_report
+#: model:ir.model.fields,field_description:pengzhan_report.field_account_move__pz_first_posted_at
+msgid "First Posting Time"
+msgstr "Data e hora do primeiro lançamento"
+
+#. module: pengzhan_report
+#: model:ir.model.fields,help:pengzhan_report.field_res_partner_bank__show_on_invoice
+msgid "Print this company account on invoices and quotations."
+msgstr "Imprimir esta conta da empresa nas facturas e nos orçamentos."
+
+#. module: pengzhan_report
+#. odoo-python
+#: code:addons/pengzhan_report/models.py:0
+msgid "Posting time is managed automatically."
+msgstr "A hora de lançamento é gerida automaticamente."
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.journal_sequences
+msgid "Standard Sequences"
+msgstr "Sequências normais"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.journal_sequences
+msgid "Standard Invoice Sequence"
+msgstr "Sequência normal de facturas"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.journal_sequences
+msgid "Standard Credit Note Sequence"
+msgstr "Sequência normal de notas de crédito"
+
+#. module: pengzhan_report
+#. odoo-python
+#: code:addons/pengzhan_report/models.py:0
+msgid "Select an active non-AGT sequence belonging to the journal company."
+msgstr "Seleccione uma sequência activa da empresa do diário que não seja da AGT."
+
+#. module: pengzhan_report
+#. odoo-python
+#: code:addons/pengzhan_report/models.py:0
+msgid "The standard sequence did not generate a valid number."
+msgstr "A sequência normal não gerou um número válido."

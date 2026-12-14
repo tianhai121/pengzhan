@@ -1,0 +1,2250 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Electronic Invoicing 17.0\n"
+"Language: zh_CN\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid ""
+"%(field)s is %(signed)s in the signature but %(current)s in the current "
+"configuration"
+msgstr "签名中的 %(field)s 为 %(signed)s，当前配置为 %(current)s"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "A credit note must provide an original document number."
+msgstr "贷项通知单必须填写原单号。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "A new AGT series must use the current or next year."
+msgstr "新 AGT 系列必须使用当前年份或下一年份。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "A software signature or software private key is required."
+msgstr "软件签名和软件私钥必须至少填写一项。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid ""
+"A unique original invoice accepted by AGT is required before uploading a "
+"credit note."
+msgstr "上传退款单前，必须找到唯一且已获 AGT 接受的原销售发票。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "AGT API addresses must use HTTPS."
+msgstr "AGT API 地址必须使用 HTTPS。"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_bank_statement_line__agt_accepted_at
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_move__agt_accepted_at
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_payment__agt_accepted_at
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__accepted_at
+msgid "AGT Accepted At"
+msgstr "AGT 验证通过时间"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_bank_statement_line__agt_series_id
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_move__agt_series_id
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_payment__agt_series_id
+#: model:ir.model.fields,field_description:agt_fe_integration.field_ir_sequence__agt_series_id
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_account_journal_agt
+msgid "AGT Authorized Series"
+msgstr "AGT 授权系列"
+
+#. module: agt_fe_integration
+#: model:ir.actions.act_window,name:agt_fe_integration.action_agt_config
+#: model:ir.ui.menu,name:agt_fe_integration.menu_agt_config
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_config_form
+msgid "AGT Configuration"
+msgstr "AGT 配置"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "AGT Connection Verified"
+msgstr "AGT 连接验证成功"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_journal__agt_refund_sequence_id
+msgid "AGT Credit Note Sequence"
+msgstr "AGT 贷项通知单序列"
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_agt_config
+msgid "AGT Electronic Invoice Configuration"
+msgstr "AGT 电子发票配置"
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_agt_series
+msgid "AGT Electronic Invoice Series"
+msgstr "AGT 电子发票系列"
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_agt_submission
+msgid "AGT Electronic Invoice Submission"
+msgstr "AGT 电子发票上传任务"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "AGT Electronic Invoicing"
+msgstr "AGT 电子发票"
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_agt_exemption_reason
+msgid "AGT Exemption Reason"
+msgstr "AGT免税原因"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_journal__agt_sequence_id
+msgid "AGT Invoice Sequence"
+msgstr "AGT 发票序列"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_bank_statement_line__agt_response_message
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_move__agt_response_message
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_payment__agt_response_message
+msgid "AGT Message"
+msgstr "AGT 消息"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_product_product__agt_operation_type
+msgid "AGT Operation Type"
+msgstr "AGT 业务类型"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_move.py:0
+#, python-format
+msgid "AGT Query Result"
+msgstr "AGT查询结果"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_move.py:0
+#, python-format
+msgid "AGT Result"
+msgstr "AGT处理结果"
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_agt_submission_attempt
+msgid "AGT Submission Attempt"
+msgstr "AGT 上传与查询历史"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_move.py:0
+#, python-format
+msgid "AGT Upload Result"
+msgstr "AGT上传结果"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_bank_statement_line__agt_submission_state
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_move__agt_submission_state
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_payment__agt_submission_state
+msgid "AGT Upload State"
+msgstr "AGT 上传状态"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_bank_statement_line__agt_validation_status
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_move__agt_validation_status
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_payment__agt_validation_status
+msgid "AGT Validation Status"
+msgstr "AGT 验证状态"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "AGT accepted the signed series query in %(environment)s."
+msgstr "AGT 已接受 %(environment)s 环境的签名序列查询。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "AGT allocation difference exceeds 100 Kz."
+msgstr "AGT分摊差额超过100 Kz。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "AGT authorization fields are maintained by the service response."
+msgstr "AGT授权字段由服务响应维护。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "AGT could not find the invoice; waiting for a second confirmation."
+msgstr "AGT未找到该发票，等待第二次确认。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid ""
+"AGT credit note line %(line)s requires a positive original invoice line "
+"number."
+msgstr "AGT 贷项通知单第 %(line)s 行必须提供正整数原发票行号。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "AGT did not return the requested invoice."
+msgstr "AGT 未返回所查询的发票。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "AGT did not return the requested series."
+msgstr "AGT 未返回所查询的系列。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid ""
+"AGT has not confirmed the invoice; document reconciliation is required."
+msgstr "AGT尚未确认该发票，需要核对单据。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "AGT invoice line %(line)s must have a non-zero quantity."
+msgstr "AGT 发票第 %(line)s 行的数量不能为零。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "AGT invoice line quantity must be non-zero."
+msgstr "AGT发票行数量不能为零。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "AGT invoice lines require positive quantities and non-negative prices."
+msgstr "AGT发票行要求数量为正且单价不能为负。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "AGT line gross total does not match the posted invoice."
+msgstr "AGT 明细含税总额与已过账发票不一致。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "AGT line net total does not match the posted invoice."
+msgstr "AGT 明细净额合计与已过账发票不一致。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/agt_client.py:0
+#, python-format
+msgid "AGT production access is disabled by PENGZHAN_AGT_UPLOAD_ENABLED."
+msgstr "PENGZHAN_AGT_UPLOAD_ENABLED 未启用，禁止访问 AGT 正式环境。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/agt_client.py:0
+#, python-format
+msgid "AGT production access requires ODOO_ENV=production."
+msgstr "访问 AGT 正式环境需要设置 ODOO_ENV=production。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#: code:addons/agt_fe_integration/services/refund_balance.py:0
+#, python-format
+msgid ""
+"AGT refund balance exceeded for original line %(line)s; check earlier "
+"refunds and discount reversals."
+msgstr "原销售行 %(line)s 的 AGT 可退余额不足，请检查历史退货和折扣冲回。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "AGT rejected the invoice without error details."
+msgstr "AGT 拒绝了发票，但未返回错误详情。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "AGT rejected the invoice."
+msgstr "AGT已拒绝该发票。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "AGT rejected the request without details."
+msgstr "AGT 拒绝了请求，但未返回详细信息。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "AGT reported a duplicate invoice, but its document query failed: %s"
+msgstr "AGT 返回发票重复，但查询该单据失败：%s"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid ""
+"AGT reported duplicate error %(code)s (%(message)s), but the invoice could "
+"not be confirmed: %(detail)s"
+msgstr "AGT 返回重复错误 %(code)s（%(message)s），但无法确认该发票：%(detail)s"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "AGT returned no request ID; reconcile before retrying."
+msgstr "AGT未返回请求编号，请核对结果后再重试。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "AGT series"
+msgstr "AGT 系列"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/ir_sequence.py:0
+#, python-format
+msgid "AGT series %(series)s is exhausted at document number %(limit)s."
+msgstr "AGT 系列 %(series)s 已在单据号 %(limit)s 用尽。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "AGT series request failed"
+msgstr "AGT 系列申请失败"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "AGT series request failed: %s"
+msgstr "AGT 系列申请失败：%s"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "AGT still cannot find the invoice after three resubmissions."
+msgstr "三次重传后AGT仍未找到该发票。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "AGT submission records can only be changed by the background workflow."
+msgstr "AGT上传记录只能由后台流程更新。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid ""
+"AGT unit price precision cannot reproduce line amount %(amount)s for "
+"quantity %(quantity)s."
+msgstr "AGT单价精度无法在数量 %(quantity)s 下还原行金额 %(amount)s。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "AGT upload supports non-negative percentage taxes only."
+msgstr "AGT上传仅支持非负百分比税率。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "AGT upload: %s"
+msgstr "AGT上传：%s"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "AGT username and password are required."
+msgstr "必须填写 AGT 用户名和密码。"
+
+#. module: agt_fe_integration
+#: model:ir.actions.server,name:agt_fe_integration.cron_process_due_ir_actions_server
+msgid "AGT: Recover Due Invoice Jobs"
+msgstr "AGT：恢复到期发票任务"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission_attempt__response_json
+msgid "API Response"
+msgstr "接口响应"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__account_move__agt_submission_state__accepted
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_submission__state__accepted
+msgid "Accepted"
+msgstr "已接受"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__active
+msgid "Active"
+msgstr "启用"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_res_company__agt_config_ids
+msgid "Agt Config"
+msgstr "AGT配置"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_bank_statement_line__agt_submission_ids
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_move__agt_submission_ids
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_payment__agt_submission_ids
+msgid "Agt Submission"
+msgstr "AGT 上传任务"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_product_product__agt_discount_allocation
+msgid "Allocate Negative Discount"
+msgstr "分摊负数折扣"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,help:agt_fe_integration.field_product_product__agt_discount_allocation
+msgid ""
+"Allocate negative points or sales discount lines to eligible goods with the "
+"same taxes for AGT only."
+msgstr "仅在AGT上传时，将负数积分或销售折扣行分摊至相同税项的适用商品。"
+
+#. module: agt_fe_integration
+#: model:ir.model.constraint,message:agt_fe_integration.constraint_ir_sequence_agt_series_unique
+msgid "An AGT authorized series can only control one Odoo sequence."
+msgstr "一个 AGT 授权系列只能控制一个 Odoo 序列。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "An AGT exemption reason is required on tax %(tax)s."
+msgstr "税种 %(tax)s 必须配置 AGT 免税原因。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/ir_sequence.py:0
+#, python-format
+msgid "An AGT sequence must keep the authorized name and prefix: %(name)s."
+msgstr "AGT 序列必须保留授权名称和前缀：%(name)s。"
+
+#. module: agt_fe_integration
+#: model:ir.model.constraint,message:agt_fe_integration.constraint_agt_series_company_environment_series_unique
+msgid "An AGT series can only be registered once per company and environment."
+msgstr "每家公司在每个环境中只能登记一次同一 AGT 系列。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid ""
+"An allocated discount cannot be referenced as a separate AGT refund line."
+msgstr "已分摊折扣不能作为独立AGT退货行引用。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "An approved AGT series cannot be requested again."
+msgstr "已批准的 AGT 系列不能重复申请。"
+
+#. module: agt_fe_integration
+#: model:ir.model.constraint,message:agt_fe_integration.constraint_agt_submission_move_environment_unique
+msgid "An invoice can only have one AGT submission per environment."
+msgstr "一张发票在每个环境中只能有一个 AGT 上传任务。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_move.py:0
+#, python-format
+msgid "An invoice with a frozen AGT payload cannot be edited or reset."
+msgstr "已冻结AGT报文的发票不能修改或重置为草稿。"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__state__approved
+msgid "Approved"
+msgstr "已批准"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__attempt_log_ids
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_submission_form
+msgid "Attempt History"
+msgstr "处理历史"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__authorized_quantity
+msgid "Authorized Quantity"
+msgstr "授权数量"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "Automatic recovery exceeded its query or time limit."
+msgstr "自动恢复已超过查询次数或时间限制。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_move.py:0
+#, python-format
+msgid "Batch AGT Upload"
+msgstr "批量上传 AGT"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__binding_type
+msgid "Binding Type"
+msgstr "绑定类型"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__account_move__agt_submission_state__blocked
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_submission__state__blocked
+msgid "Blocked"
+msgstr "已阻断"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_submission_form
+msgid "Check AGT Status"
+msgstr "查询 AGT 状态"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__series_status__f
+msgid "Closed"
+msgstr "已关闭"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_exemption_reason__code
+msgid "Code"
+msgstr "代码"
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_res_company
+msgid "Companies"
+msgstr "公司"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__company_id
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__company_id
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission_attempt__company_id
+msgid "Company"
+msgstr "公司"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__config_id
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__config_id
+msgid "Config"
+msgstr "配置"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_journal.py:0
+#, python-format
+msgid "Configure an active AGT environment before binding an AGT sequence."
+msgstr "绑定 AGT 序列前，请先配置并启用 AGT 环境。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#: code:addons/agt_fe_integration/models/res_company.py:0
+#, python-format
+msgid "Configure an active AGT environment for this issuer company first."
+msgstr "请先为该开票公司配置一个活动的 AGT 环境。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid ""
+"Configure the negative product as an AGT sales discount before uploading."
+msgstr "上传前请将负数商品配置为AGT销售折扣。"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__failure_count
+msgid "Consecutive Failures"
+msgstr "连续失败次数"
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_res_partner
+msgid "Contact"
+msgstr "联系人"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__contingency_indicator__c
+msgid "Contingency"
+msgstr "应急"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__contingency_indicator
+msgid "Contingency Indicator"
+msgstr "应急标识"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__create_uid
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_exemption_reason__create_uid
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__create_uid
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__create_uid
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission_attempt__create_uid
+msgid "Created by"
+msgstr "创建人"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__create_date
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_exemption_reason__create_date
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__create_date
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__create_date
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission_attempt__create_date
+msgid "Created on"
+msgstr "创建时间"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__document_type__nc
+msgid "Credit Note NC"
+msgstr "贷项通知单 NC"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__default_eac_code
+msgid "Default EAC Code"
+msgstr "默认 EAC 代码"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__default_establishment_number
+msgid "Default Establishment"
+msgstr "默认营业场所"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "Discount exceeds eligible goods or has no matching tax group."
+msgstr "折扣超过适用商品金额或没有匹配税组。"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__display_name
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_exemption_reason__display_name
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__display_name
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__display_name
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission_attempt__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__document_type
+msgid "Document Type"
+msgstr "单据类型"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__state__draft
+msgid "Draft"
+msgstr "草稿"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__duplicate_seen
+msgid "Duplicate Seen"
+msgstr "已发现重复证据"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__se
+msgid "Education service"
+msgstr "教育服务"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission_attempt__elapsed_seconds
+msgid "Elapsed Seconds"
+msgstr "耗时（秒）"
+
+#. module: agt_fe_integration
+#: model:ir.actions.act_window,name:agt_fe_integration.action_agt_register_invoice
+#: model:ir.ui.menu,name:agt_fe_integration.menu_agt_register_invoice
+msgid "Electronic Invoices"
+msgstr "电子发票"
+
+#. module: agt_fe_integration
+#: model:ir.ui.menu,name:agt_fe_integration.menu_agt_einvoice_root
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_move_form_agt
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_pos_config_agt
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_tax_agt
+msgid "Electronic Invoicing"
+msgstr "电子发票"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,help:agt_fe_integration.field_product_product__agt_operation_type
+msgid "Electronic-invoice operation classification sent for this product."
+msgstr "为此产品上传电子发票时发送的业务分类。"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_product_product__agt_discount_product_ids
+msgid "Eligible Discount Products"
+msgstr "适用折扣商品"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_config_form
+msgid "Endpoints"
+msgstr "接口地址"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_bank_statement_line__agt_environment
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_move__agt_environment
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_payment__agt_environment
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__environment
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__environment
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__environment
+msgid "Environment"
+msgstr "环境"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__state__error
+msgid "Error"
+msgstr "错误"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__error_code
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission_attempt__error_code
+msgid "Error Code"
+msgstr "错误代码"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission_attempt__error_message
+msgid "Error Details"
+msgstr "错误详情"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__error_message
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__error_message
+msgid "Error Message"
+msgstr "错误信息"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__establishment_number
+msgid "Establishment Number"
+msgstr "营业场所编号"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "Every AGT invoice line must have a configured tax."
+msgstr "每条 AGT 发票明细都必须配置税种。"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_tax__exemption_reason
+msgid "Exemption Reason"
+msgstr "免税原因"
+
+#. module: agt_fe_integration
+#: model:ir.actions.act_window,name:agt_fe_integration.action_agt_exemption
+#: model:ir.ui.menu,name:agt_fe_integration.menu_agt_exemption
+msgid "Exemption Reasons"
+msgstr "免税原因"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__rd
+msgid "Expense recharge"
+msgstr "费用转付"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__sif
+msgid "Financial or insurance intermediation"
+msgstr "金融或保险中介服务"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__first_document_created
+msgid "First Document Created"
+msgstr "首个已开具单据"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__first_document_no
+msgid "First Document No"
+msgstr "首个单据号"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_submission_form
+msgid "Frozen Request"
+msgstr "已冻结请求"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__sg
+msgid "General service"
+msgstr "一般服务"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_config_form
+msgid "Generate Software Signature"
+msgstr "生成软件签名"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "Generate and approve the AGT series before refreshing it."
+msgstr "请先生成并批准 AGT 系列，再执行刷新。"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__tb
+msgid "Goods transfer"
+msgstr "货物转让"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__ss
+msgid "Health service"
+msgstr "医疗服务"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__hml_api_base_url
+msgid "Hml Api Base Url"
+msgstr "HML API 基础地址"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__account_move__agt_environment__hml
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_config__environment__hml
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_submission__environment__hml
+msgid "Homologation (HML)"
+msgstr "测试环境（HML）"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__shs
+msgid "Hotel and similar service"
+msgstr "酒店及类似服务"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__id
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_exemption_reason__id
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__id
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__id
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission_attempt__id
+msgid "ID"
+msgstr "编号"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__series_status__u
+msgid "In use"
+msgstr "使用中"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid ""
+"Invalid tax ID.\n"
+"Company: 10 digits starting with 5, e.g. 5001234567.\n"
+"Individual: 9 digits + 2 letters + 3 digits, e.g. 000123456LA045."
+msgstr ""
+"税号格式不正确。\n"
+"公司税号：5开头的10位数字，例如 5001234567。\n"
+"个人税号：9位数字+2位字母+3位数字，例如 000123456LA045。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/customer_nif.py:0
+#, python-format
+msgid ""
+"Invalid tax ID. Company: 10 digits starting with 5. Individual: 9 digits, 2 "
+"letters and 3 digits."
+msgstr "税号格式无效。企业税号为以 5 开头的 10 位数字；个人税号为 9 位数字、2 位字母和 3 位数字。"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__document_type__ft
+msgid "Invoice FT"
+msgstr "发票 FT"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__document_type__fr
+msgid "Invoice Receipt FR"
+msgstr "发票收据 FR"
+
+#. module: agt_fe_integration
+#: model:ir.ui.menu,name:agt_fe_integration.menu_agt_series
+msgid "Invoice Series"
+msgstr "发票序列"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__ir_sequence_id
+msgid "Ir Sequence"
+msgstr "Odoo 序列"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_config_form
+msgid "Issuer"
+msgstr "开票方"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__company_id
+msgid "Issuer Company"
+msgstr "开票公司"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_config_form
+msgid "Issuer Information"
+msgstr "开票方信息"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__document_private_key
+msgid "Issuer Private Key"
+msgstr "开票方私钥"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__document_private_key_filename
+msgid "Issuer Private Key Filename"
+msgstr "开票方私钥文件名"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__issuer_tax_id
+msgid "Issuer Tax Number"
+msgstr "开票方税号"
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_account_journal
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__journal_id
+msgid "Journal"
+msgstr "日记账"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_journal.py:0
+#, python-format
+msgid ""
+"Journal %(journal)s already uses an AGT sequence and cannot return to a "
+"temporary sequence."
+msgstr "日记账“%(journal)s”已使用 AGT 序列，不能退回普通临时序列。"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_series_form
+msgid "Journal Binding"
+msgstr "日记账绑定"
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_account_move
+msgid "Journal Entry"
+msgstr "会计凭证"
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_account_move_line
+msgid "Journal Item"
+msgstr "会计分录行"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__last_attempt_at
+msgid "Last Attempt At"
+msgstr "上次尝试时间"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__last_document_created
+msgid "Last Document Created"
+msgstr "最后已开具单据"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__last_document_no
+msgid "Last Document No"
+msgstr "最后单据号"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__last_missing_at
+msgid "Last Missing At"
+msgstr "上次未找到时间"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__last_status_at
+msgid "Last Status At"
+msgstr "上次状态查询时间"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__write_uid
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_exemption_reason__write_uid
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__write_uid
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__write_uid
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission_attempt__write_uid
+msgid "Last Updated by"
+msgstr "最后更新人"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__write_date
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_exemption_reason__write_date
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__write_date
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__write_date
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission_attempt__write_date
+msgid "Last Updated on"
+msgstr "最后更新时间"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,help:agt_fe_integration.field_account_bank_statement_line__agt_response_message
+#: model:ir.model.fields,help:agt_fe_integration.field_account_move__agt_response_message
+#: model:ir.model.fields,help:agt_fe_integration.field_account_payment__agt_response_message
+msgid "Latest AGT upload or query result, including communication errors."
+msgstr "最近一次提交或查验的 AGT 返回信息；通信失败时显示本次异常。"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_submission_form
+msgid "Latest Response"
+msgstr "最新响应"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__as
+msgid "Lease or sublease"
+msgstr "租赁或转租"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,help:agt_fe_integration.field_product_product__agt_discount_product_ids
+msgid ""
+"Leave empty for all positive lines with the same taxes. Select products for "
+"a restricted promotion."
+msgstr "留空适用于所有相同税项的正数行；限定促销请选择对应商品。"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,help:agt_fe_integration.field_agt_config__software_company_name
+msgid "Legal name of the software producer registered with AGT."
+msgstr "在 AGT 登记的软件生产商法定名称。"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__journal_ids
+msgid "Linked Journals"
+msgstr "关联日记账"
+
+#. module: agt_fe_integration
+#: model:ir.actions.act_window,name:agt_fe_integration.action_agt_series
+msgid "List AGT Series"
+msgstr "AGT 系列列表"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__account_move__agt_submission_state__manual_review
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_submission__state__manual_review
+msgid "Manual review required"
+msgstr "需要人工核对"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__missing_count
+msgid "Missing Count"
+msgstr "未找到确认次数"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__move_id
+msgid "Move"
+msgstr "会计凭证"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__name
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__name
+msgid "Name"
+msgstr "名称"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "Negative discount allocation requires an AOA invoice or credit note."
+msgstr "负数折扣分摊仅支持 AOA 发票或退款单。"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__next_attempt_at
+msgid "Next Attempt At"
+msgstr "下次尝试时间"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_move.py:0
+#: code:addons/agt_fe_integration/models/account_move.py:0
+#, python-format
+msgid "No AGT submission exists for the selected invoice."
+msgstr "所选发票没有 AGT 上传任务。"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__contingency_indicator__n
+msgid "Normal"
+msgstr "正常"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__account_move__agt_submission_state__not_uploaded
+msgid "Not uploaded"
+msgstr "未上传"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,help:agt_fe_integration.field_agt_config__company_id
+msgid ""
+"Odoo company that issues the invoices and supplies the taxpayer number in "
+"AGT requests."
+msgstr "实际开具发票并向 AGT 请求提供纳税人税号的 Odoo 公司。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "Only accounting administrators can manage AGT series."
+msgstr "仅会计管理员可以管理AGT系列。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "Only accounting administrators can manage AGT submissions."
+msgstr "只有会计管理员可以管理 AGT 上传任务。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_journal.py:0
+#, python-format
+msgid "Only an approved AGT series can be selected on a journal."
+msgstr "日记账只能选择已批准的 AGT 系列。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "Only an approved AGT series can create an Odoo sequence."
+msgstr "只有已批准的 AGT 系列才能创建 Odoo 序列。"
+
+#. module: agt_fe_integration
+#: model:ir.model.constraint,message:agt_fe_integration.constraint_agt_config_company_environment_unique
+msgid ""
+"Only one AGT configuration is allowed for each company and environment."
+msgstr "每家公司在每个环境中只能有一条 AGT 配置。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#: code:addons/agt_fe_integration/models/res_company.py:0
+#, python-format
+msgid "Only one active AGT configuration is allowed for each issuer company."
+msgstr "每个开票公司只能有一条活动的 AGT 配置。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_move.py:0
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "Only posted customer invoices and credit notes can be uploaded."
+msgstr "只能上传已过账的客户发票和贷项通知单。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "Only the background worker can process AGT jobs."
+msgstr "仅后台任务可以执行AGT上传作业。"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__series_status__a
+msgid "Open"
+msgstr "开放"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission_attempt__operation
+msgid "Operation"
+msgstr "操作"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,help:agt_fe_integration.field_agt_config__software_signature
+msgid ""
+"Optional pre-generated JWS. When set, it is used before the software private"
+" key."
+msgstr "可选的预生成 JWS。填写后优先于软件私钥使用。"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_bank_statement_line__agt_original_document_no
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_move__agt_original_document_no
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_payment__agt_original_document_no
+msgid "Original Document Number"
+msgstr "原单据号"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_move_line__agt_reference_item_line_no
+msgid "Original Invoice Line Number"
+msgstr "原发票行号"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__stp
+msgid "Passenger transport service"
+msgstr "客运服务"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__password
+msgid "Password"
+msgstr "密码"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__payload_digest
+msgid "Payload Digest"
+msgstr "报文摘要"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__payload_json
+msgid "Payload Json"
+msgstr "请求报文 JSON"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__payload_line_map
+msgid "Payload Line Map"
+msgstr "上传报文明细映射"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__account_move__agt_submission_state__pending
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_submission__state__pending
+msgid "Pending validation"
+msgstr "等待验证"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "Please wait %(seconds)s seconds before querying AGT again."
+msgstr "请等待 %(seconds)s 秒后再查询 AGT。"
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr "收银台配置"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__prd_api_base_url
+msgid "Prd Api Base Url"
+msgstr "PRD API 基础地址"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_submission_form
+msgid "Process / Retry"
+msgstr "处理 / 重试"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__product_id
+msgid "Product"
+msgstr "产品"
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_product_product
+msgid "Product Variant"
+msgstr "产品变体"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__product_version
+msgid "Product Version"
+msgstr "产品版本"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__account_move__agt_environment__prd
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_config__environment__prd
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_submission__environment__prd
+msgid "Production (PRD)"
+msgstr "正式环境（PRD）"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_move_form_agt
+msgid "Query AGT Status"
+msgstr "查询 AGT 状态"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__query_count
+msgid "Query Count"
+msgstr "累计查询次数"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_move_form_agt
+msgid "Queue AGT Upload"
+msgstr "加入 AGT 上传队列"
+
+#. module: agt_fe_integration
+#: model:ir.actions.server,name:agt_fe_integration.action_enqueue_pending_submissions
+msgid "Queue Pending Validation"
+msgstr "补入验证队列"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,help:agt_fe_integration.field_pos_config__agt_upload_enabled
+msgid ""
+"Queue posted invoices and credit notes from this point of sale for AGT "
+"upload."
+msgstr "将此收银台已过账的发票和贷项通知单加入 AGT 上传队列。"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__account_move__agt_submission_state__queued
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_submission__state__queued
+msgid "Queued"
+msgstr "已排队"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_move.py:0
+#, python-format
+msgid ""
+"Queued: %(queued)s. Skipped: %(existing)s accepted or processing, "
+"%(disabled)s with inactive configuration."
+msgstr "已排队：%(queued)s。已跳过：%(existing)s 张已接受或处理中，%(disabled)s 张配置未启用。"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__qt
+msgid "Quota"
+msgstr "配额"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,help:agt_fe_integration.field_agt_config__document_private_key
+msgid ""
+"RSA private key issued or registered for the invoice issuer. PEM content is "
+"required; both .pem and .txt file extensions are accepted."
+msgstr "用于开票方且已由 AGT 签发或登记的 RSA 私钥。文件内容必须是 PEM；.pem 和 .txt 扩展名均可。"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_exemption_reason__name
+msgid "Reason"
+msgstr "原因"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__reconcile_required
+msgid "Reconcile Required"
+msgstr "需要核对单据"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__recovery_started_at
+msgid "Recovery Started At"
+msgstr "本轮开始时间"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_series_form
+msgid "Refresh AGT Series"
+msgstr "刷新 AGT 系列"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__refresh_error_message
+msgid "Refresh Error"
+msgstr "刷新错误"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__refresh_request_payload
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_series_form
+msgid "Refresh Request"
+msgstr "刷新请求"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__refresh_response_payload
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_series_form
+msgid "Refresh Response"
+msgstr "刷新响应"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__account_move__agt_submission_state__rejected
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_submission__state__rejected
+msgid "Rejected"
+msgstr "已拒绝"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_bank_statement_line__rejected_document_no
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_move__rejected_document_no
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_payment__rejected_document_no
+msgid "Rejected AGT Document No"
+msgstr "原被拒绝发票号"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__request_id
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_series_form
+msgid "Request"
+msgstr "请求"
+
+#. module: agt_fe_integration
+#: model:ir.actions.act_window,name:agt_fe_integration.action_agt_series_request
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_series_form
+msgid "Request AGT Series"
+msgstr "申请 AGT 系列"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__request_payload
+msgid "Request Payload"
+msgstr "请求报文"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,help:agt_fe_integration.field_account_bank_statement_line__rejected_document_no
+#: model:ir.model.fields,help:agt_fe_integration.field_account_move__rejected_document_no
+#: model:ir.model.fields,help:agt_fe_integration.field_account_payment__rejected_document_no
+msgid "Required only for a new correction document after an AGT rejection."
+msgstr "仅在 AGT 拒绝后新建更正单据时填写。"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_series_form
+msgid "Response"
+msgstr "响应"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__response_json
+msgid "Response Json"
+msgstr "响应报文 JSON"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__response_payload
+msgid "Response Payload"
+msgstr "响应报文"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_submission_form
+msgid "Resubmit"
+msgstr "重新上传"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_submission_form
+msgid "Resume Recovery"
+msgstr "恢复自动处理"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__account_move__agt_submission_state__retry_wait
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_submission__state__retry_wait
+msgid "Retry waiting"
+msgstr "等待重试"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__binding_type__refund
+msgid "Return Invoice"
+msgstr "退货发票"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_bank_statement_line__reason_cancel
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_move__reason_cancel
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_payment__reason_cancel
+msgid "Return Reason"
+msgstr "退货原因"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__round_query_count
+msgid "Round Query Count"
+msgstr "本轮查询次数"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__round_submission_count
+msgid "Round Upload Count"
+msgstr "本轮上传计数"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__sr
+msgid "Royalty service"
+msgstr "特许权使用费服务"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__binding_type__invoice
+msgid "Sales Invoice"
+msgstr "销售发票"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_journal.py:0
+#, python-format
+msgid "Select an approved AGT %(label)s sequence on journal %(journal)s."
+msgstr "请在日记账“%(journal)s”上选择已批准的 AGT %(label)s序列。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/pos_config.py:0
+#, python-format
+msgid "Select an invoice journal belonging to this POS company."
+msgstr "请选择属于该收银台公司的发票日记账。"
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_ir_sequence
+msgid "Sequence"
+msgstr "序列"
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_ir_sequence_date_range
+msgid "Sequence Date Range"
+msgstr "序列日期范围"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__series_code
+msgid "Series Code"
+msgstr "系列代码"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__series_creation_date
+msgid "Series Creation Date"
+msgstr "系列创建日期"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__series_status
+msgid "Series Status"
+msgstr "系列状态"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_config_form
+msgid "Software"
+msgstr "软件"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_config_form
+msgid "Software Company Information"
+msgstr "软件公司信息"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__software_company_name
+msgid "Software Company Name"
+msgstr "软件公司名称"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_config_form
+msgid "Software Identity and Signature"
+msgstr "软件身份与签名"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__software_private_key
+msgid "Software Private Key"
+msgstr "软件私钥"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__software_private_key_filename
+msgid "Software Private Key Filename"
+msgstr "软件私钥文件名"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__software_signature
+#, python-format
+msgid "Software Signature"
+msgstr "软件签名"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__software_validation_number
+msgid "Software Validation Number"
+msgstr "软件验证编号"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__state
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__state
+msgid "State"
+msgstr "状态"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_move.py:0
+#, python-format
+msgid ""
+"Status: %(status)s\n"
+"Request ID: %(request)s\n"
+"%(message)s"
+msgstr ""
+"状态：%(status)s\n"
+"请求编号：%(request)s\n"
+"%(message)s"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission_attempt__submission_id
+msgid "Submission"
+msgstr "上传任务"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__submission_uuid
+msgid "Submission Uuid"
+msgstr "提交 UUID"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__account_move__agt_submission_state__submitting
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_submission__state__submitting
+msgid "Submitting"
+msgstr "提交中"
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_account_tax
+msgid "Tax"
+msgstr "税"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/customer_nif.py:0
+#, python-format
+msgid "Tax ID does not exist. Please verify the customer tax ID."
+msgstr "税号不存在，请核实客户税号。"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,help:agt_fe_integration.field_agt_config__issuer_tax_id
+msgid ""
+"Tax number of the actual company using the system and issuing the invoice."
+msgstr "实际使用本系统并开具发票的公司税号。"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__st
+msgid "Telecommunication service"
+msgstr "电信服务"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_config_form
+msgid "Test AGT Connection"
+msgstr "测试 AGT 连接"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "The AGT %(purpose)s private key is invalid."
+msgstr "AGT %(purpose)s私钥无效。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "The AGT %(purpose)s private key must be RSA."
+msgstr "AGT %(purpose)s私钥必须为 RSA 密钥。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/agt_client.py:0
+#, python-format
+msgid "The AGT HML address must use the official HML host."
+msgstr "AGT HML 地址必须使用官方 HML 主机。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "The AGT configuration does not match the task company and environment."
+msgstr "AGT 配置与任务的公司及环境不匹配。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "The AGT configuration is inactive."
+msgstr "当前 AGT 配置已停用。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "The AGT establishment number is required."
+msgstr "必须填写 AGT 营业场所编号。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "The AGT first document number is invalid."
+msgstr "AGT 首个单据号无效。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "The AGT invoice must contain at least one product line."
+msgstr "AGT 发票必须至少包含一条产品明细。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/ir_sequence.py:0
+#, python-format
+msgid "The AGT series and Odoo sequence must belong to the same company."
+msgstr "AGT 系列和 Odoo 序列必须属于同一公司。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_journal.py:0
+#, python-format
+msgid "The AGT series and journal must belong to the same company."
+msgstr "AGT 系列与日记账必须属于同一公司。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "The AGT series configuration belongs to another company."
+msgstr "AGT 系列配置属于其他公司。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_journal.py:0
+#, python-format
+msgid "The AGT series does not belong to the company's active environment."
+msgstr "该 AGT 系列不属于公司当前启用的环境。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/ir_sequence.py:0
+#, python-format
+msgid "The AGT series has no valid authorized upper limit."
+msgstr "AGT 系列没有有效的授权上限。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "The AGT series was refreshed."
+msgstr "AGT 系列已刷新。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "The AGT series year must be positive."
+msgstr "AGT 系列年份必须为正数。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_move.py:0
+#, python-format
+msgid "The AGT series year must match the invoice date."
+msgstr "AGT 系列年份必须与发票日期一致。"
+
+#. module: agt_fe_integration
+#: model:ir.model.constraint,message:agt_fe_integration.constraint_agt_submission_submission_uuid_unique
+msgid "The AGT submission UUID must be unique."
+msgstr "AGT 上传任务 UUID 必须唯一。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "The AGT submission outcome is unknown: %s"
+msgstr "AGT 上传结果不确定：%s"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "The AGT timeout must be between 10 and 300 seconds."
+msgstr "AGT 超时时间必须在 10 到 300 秒之间。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "The company and environment cannot change after AGT records exist."
+msgstr "已有AGT记录后不能更改公司或环境。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "The company must have a numeric AGT tax number."
+msgstr "公司必须填写纯数字的 AGT 税号。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/agt_client.py:0
+#, python-format
+msgid "The configured AGT runtime environment is invalid."
+msgstr "配置的 AGT 运行环境无效。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "The configured software signature is not a valid JWS."
+msgstr "配置的软件签名不是有效的 JWS。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "The configured software signature must use JWS compact serialization."
+msgstr "配置的软件签名必须使用 JWS 紧凑序列化格式。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "The configured software signature must use RS256."
+msgstr "配置的软件签名必须使用 RS256。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid ""
+"The configured software signature payload does not match the software "
+"information: %(details)s."
+msgstr "配置的软件签名载荷与当前软件资料不一致：%(details)s。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#: code:addons/agt_fe_integration/services/refund_balance.py:0
+#, python-format
+msgid "The credit note reference does not match the original AGT invoice."
+msgstr "退款单引用与原 AGT 发票不一致。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#: code:addons/agt_fe_integration/services/refund_balance.py:0
+#, python-format
+msgid "The credit note tax group does not match the original AGT invoice."
+msgstr "退款单税组与原 AGT 发票不一致。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "The default EAC code must contain five digits."
+msgstr "默认 EAC 代码必须由 5 位数字组成。"
+
+#. module: agt_fe_integration
+#: model:ir.model.constraint,message:agt_fe_integration.constraint_agt_exemption_reason_code_unique
+msgid "The exemption code must be unique."
+msgstr "免税代码必须唯一。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "The existing Odoo sequence is linked to another AGT series."
+msgstr "现有 Odoo 序列已关联其他 AGT 系列。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_move.py:0
+#, python-format
+msgid "The existing invoice number is not bound to this AGT series."
+msgstr "现有发票号码未绑定此 AGT 系列。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "The frozen AGT payload integrity check failed."
+msgstr "冻结AGT报文完整性校验失败。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_move.py:0
+#, python-format
+msgid "The invoice number does not match the selected AGT authorized series."
+msgstr "发票号码与所选AGT授权系列不一致。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "The invoice number no longer matches the frozen AGT payload."
+msgstr "发票号码与冻结AGT报文不一致。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#: code:addons/agt_fe_integration/services/refund_balance.py:0
+#, python-format
+msgid "The original AGT invoice line could not be mapped."
+msgstr "无法映射原AGT发票行。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "The original document number cannot exceed 60 characters."
+msgstr "原单号不能超过60个字符。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "The original invoice and credit note must belong to the same company."
+msgstr "原发票与退款单必须属于同一公司。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid ""
+"The original submitted payload is missing; automatic resubmission is not "
+"allowed."
+msgstr "缺少原始上传报文，禁止自动重传。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid ""
+"The previous series request has an unknown result; reconcile it with AGT "
+"before requesting again."
+msgstr "上次系列申请结果未知，请先向AGT核对后再申请。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_journal.py:0
+#, python-format
+msgid "The return invoice sequence must use AGT document type NC."
+msgstr "退货发票序列必须使用 AGT 的 NC 单据类型。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_journal.py:0
+#, python-format
+msgid "The sales invoice sequence must use AGT document type FT or FR."
+msgstr "销售发票序列必须使用 FT 或 FR 类型。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "The software signature was generated and replaced."
+msgstr "软件签名已生成并覆盖原值。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "The submission limit for this recovery round was reached."
+msgstr "本轮恢复已达到上传次数上限。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid ""
+"This invoice has already been accepted by AGT and cannot be submitted again."
+msgstr "该发票已被AGT接受，不能再次提交。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "This task has no AGT request ID."
+msgstr "此任务没有 AGT 请求编号。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/customer_nif.py:0
+#, python-format
+msgid "This tax ID has been suspended. Please verify the customer tax ID."
+msgstr "该税号已被停用，请核实客户税号。"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,help:agt_fe_integration.field_account_bank_statement_line__agt_accepted_at
+#: model:ir.model.fields,help:agt_fe_integration.field_account_move__agt_accepted_at
+#: model:ir.model.fields,help:agt_fe_integration.field_account_payment__agt_accepted_at
+#: model:ir.model.fields,help:agt_fe_integration.field_agt_submission__accepted_at
+msgid ""
+"Time when this system first confirmed AGT acceptance. Historical accepted "
+"invoices use their last query time at upgrade; missing times remain empty."
+msgstr "本系统首次确认 AGT 接受的时间。历史已接受发票使用升级时的最后查询时间回填；缺失时间保持为空。"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__timeout_seconds
+msgid "Timeout Seconds"
+msgstr "超时秒数"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__attempt_count
+msgid "Upload Count"
+msgstr "累计上传次数"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_pos_config__agt_upload_enabled
+msgid "Upload Invoices to AGT"
+msgstr "上传发票到 AGT"
+
+#. module: agt_fe_integration
+#: model:ir.actions.act_window,name:agt_fe_integration.action_agt_submission
+#: model:ir.ui.menu,name:agt_fe_integration.menu_agt_submission
+msgid "Upload Records"
+msgstr "上传记录"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__username
+msgid "Username"
+msgstr "用户名"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__validation_status
+msgid "Validation Status"
+msgstr "验证状态"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__verify_ssl
+msgid "Verify Ssl"
+msgstr "验证 SSL 证书"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__year
+msgid "Year"
+msgstr "年份"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "document"
+msgstr "单据"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_journal.py:0
+#, python-format
+msgid "return invoice"
+msgstr "退货发票"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_journal.py:0
+#, python-format
+msgid "sales invoice"
+msgstr "销售发票"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "software"
+msgstr "软件"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "the signature contains an extra %(field)s (value: %(value)s)"
+msgstr "签名中多出 %(field)s（值：%(value)s）"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "the signature is missing %(field)s (current value: %(value)s)"
+msgstr "签名中缺少 %(field)s（当前值：%(value)s）"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__auto_rollover
+msgid "Automatic AGT Series Rollover"
+msgstr "AGT 系列自动跨年"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__rollover_owner_id
+msgid "Rollover Officer"
+msgstr "跨年异常负责人"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__next_series_id
+msgid "Next Series"
+msgstr "下一年度系列"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__previous_series_ids
+msgid "Previous Series"
+msgstr "上一年度系列"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__rollover_year
+msgid "Target Year"
+msgstr "目标年度"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__rollover_state
+msgid "Rollover Status"
+msgstr "跨年状态"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__rollover_due
+msgid "Next Rollover Check"
+msgstr "下次跨年检查"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__rollover_error
+msgid "Rollover Error"
+msgstr "跨年异常"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__rollover_attempts
+msgid "Rollover Attempts"
+msgstr "跨年重试次数"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__rollover_code
+msgid "Confirmed AGT Series Code"
+msgstr "已核实的 AGT 系列代码"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__rollover_uuid
+msgid "Rollover Request UUID"
+msgstr "跨年申请 UUID"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__rollover_state__pending
+msgid "Scheduled"
+msgstr "待申请"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__rollover_state__retry
+msgid "Retry Scheduled"
+msgstr "等待重试"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__rollover_state__unknown
+msgid "Reconciling"
+msgstr "正在核对"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__rollover_state__received
+msgid "Approval Received"
+msgstr "已收到批准回执"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__rollover_state__ready
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.search_agt_rollover
+msgid "Ready"
+msgstr "已就绪"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__rollover_state__blocked
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.search_agt_rollover
+msgid "Needs Attention"
+msgstr "需要处理"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.search_agt_rollover
+msgid "Pending Rollover"
+msgstr "待完成跨年"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_series_form
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_config_form
+msgid "Annual Rollover"
+msgstr "年度跨年管理"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_series_form
+msgid "Resume Rollover"
+msgstr "恢复跨年处理"
+
+#. module: agt_fe_integration
+#: model:ir.actions.server,name:agt_fe_integration.cron_series_rollover_ir_actions_server
+msgid "AGT: Annual Series Rollover"
+msgstr "AGT 系列自动跨年检查"
+
+#. module: agt_fe_integration
+#: model:ir.model.constraint,message:agt_fe_integration.constraint_agt_series_one_predecessor
+msgid "An AGT series can have only one predecessor."
+msgstr "一个 AGT 系列只能关联一个前序系列。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/series_rollover.py:0
+msgid "Choose an active accounting manager for the issuer company."
+msgstr "请选择开票公司已启用的会计管理员。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/series_rollover.py:0
+msgid "Refresh the rollover status before continuing."
+msgstr "请先刷新跨年状态。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/series_rollover.py:0
+msgid "No linked AGT series is available for the document year."
+msgstr "该单据年度尚无关联的 AGT 系列。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/series_rollover.py:0
+msgid "The linked AGT sequence is unavailable."
+msgstr "关联的 AGT 序列不可用。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/series_rollover.py:0
+#, python-format
+msgid "Check AGT rollover: %(series)s / %(year)s"
+msgstr "请检查 AGT 系列跨年 %(series)s / %(year)s"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/series_rollover.py:0
+msgid "Resolve the previous AGT request before changing the year."
+msgstr "请先核实上次 AGT 申请结果再变更年度。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/series_rollover.py:0
+msgid "Check the AGT establishment and sequence."
+msgstr "请检查 AGT 营业场所及序列配置。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/series_rollover.py:0
+msgid "Waiting for AGT to confirm the previous request."
+msgstr "正在等待 AGT 确认上次申请结果。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/series_rollover.py:0
+msgid "Confirm the matching AGT series code before continuing."
+msgstr "请核实对应的 AGT 系列代码后再继续。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/series_rollover.py:0
+msgid "The selected AGT series is closed or already in use."
+msgstr "所选 AGT 系列已关闭或已使用。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/series_rollover.py:0
+msgid "Check the AGT authorization and number range."
+msgstr "请核实 AGT 授权及号码范围。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/series_rollover.py:0
+msgid "AGT connection error."
+msgstr "AGT 连接异常。"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/series_rollover.py:0
+#, python-format
+msgid "AGT rollover: %s"
+msgstr "AGT 系列跨年 %s"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/series_rollover.py:0
+msgid "Enable automatic rollover for this company first."
+msgstr "请先启用该公司的系列自动跨年。"

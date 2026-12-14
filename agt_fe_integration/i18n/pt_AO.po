@@ -1,0 +1,2325 @@
+#
+msgid ""
+msgstr ""
+"Language: pt_AO\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid ""
+"%(field)s is %(signed)s in the signature but %(current)s in the current "
+"configuration"
+msgstr ""
+"%(field)s contém %(signed)s na assinatura, mas %(current)s na configuração "
+"atual"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "A credit note must provide an original document number."
+msgstr "A nota de crédito deve indicar o número do documento original."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "A new AGT series must use the current or next year."
+msgstr "Uma nova série AGT deve usar o ano atual ou o seguinte."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "A software signature or software private key is required."
+msgstr "É necessária uma assinatura ou chave privada do software."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid ""
+"A unique original invoice accepted by AGT is required before uploading a "
+"credit note."
+msgstr ""
+"É necessária uma factura original única aceite pela AGT antes de enviar a "
+"nota de crédito."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "AGT API addresses must use HTTPS."
+msgstr "Os endereços da API AGT devem usar HTTPS."
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_bank_statement_line__agt_accepted_at
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_move__agt_accepted_at
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_payment__agt_accepted_at
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__accepted_at
+msgid "AGT Accepted At"
+msgstr "Data de aceitação pela AGT"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_bank_statement_line__agt_series_id
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_move__agt_series_id
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_payment__agt_series_id
+#: model:ir.model.fields,field_description:agt_fe_integration.field_ir_sequence__agt_series_id
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_account_journal_agt
+msgid "AGT Authorized Series"
+msgstr "Série autorizada pela AGT"
+
+#. module: agt_fe_integration
+#: model:ir.actions.act_window,name:agt_fe_integration.action_agt_config
+#: model:ir.ui.menu,name:agt_fe_integration.menu_agt_config
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_config_form
+msgid "AGT Configuration"
+msgstr "Configuração AGT"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "AGT Connection Verified"
+msgstr "Ligação à AGT verificada"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_journal__agt_refund_sequence_id
+msgid "AGT Credit Note Sequence"
+msgstr "Sequência de notas de crédito AGT"
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_agt_config
+msgid "AGT Electronic Invoice Configuration"
+msgstr "Configuração de faturação eletrónica AGT"
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_agt_series
+msgid "AGT Electronic Invoice Series"
+msgstr "Série de faturas eletrónicas AGT"
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_agt_submission
+msgid "AGT Electronic Invoice Submission"
+msgstr "Submissão de fatura eletrónica AGT"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "AGT Electronic Invoicing"
+msgstr "Faturação eletrónica AGT"
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_agt_exemption_reason
+msgid "AGT Exemption Reason"
+msgstr "Motivo de isenção AGT"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_journal__agt_sequence_id
+msgid "AGT Invoice Sequence"
+msgstr "Sequência de faturas AGT"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_bank_statement_line__agt_response_message
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_move__agt_response_message
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_payment__agt_response_message
+msgid "AGT Message"
+msgstr "Mensagem AGT"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_product_product__agt_operation_type
+msgid "AGT Operation Type"
+msgstr "Tipo de operação AGT"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_move.py:0
+#, python-format
+msgid "AGT Query Result"
+msgstr "Resultado da consulta à AGT"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_move.py:0
+#, python-format
+msgid "AGT Result"
+msgstr "Resultado AGT"
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_agt_submission_attempt
+msgid "AGT Submission Attempt"
+msgstr "Tentativa de submissão AGT"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_move.py:0
+#, python-format
+msgid "AGT Upload Result"
+msgstr "Resultado do envio à AGT"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_bank_statement_line__agt_submission_state
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_move__agt_submission_state
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_payment__agt_submission_state
+msgid "AGT Upload State"
+msgstr "Estado do envio à AGT"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_bank_statement_line__agt_validation_status
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_move__agt_validation_status
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_payment__agt_validation_status
+msgid "AGT Validation Status"
+msgstr "Estado de validação AGT"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "AGT accepted the signed series query in %(environment)s."
+msgstr ""
+"A AGT aceitou a consulta de séries assinada no ambiente %(environment)s."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "AGT allocation difference exceeds 100 Kz."
+msgstr "A diferença de repartição AGT excede 100 Kz."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "AGT authorization fields are maintained by the service response."
+msgstr ""
+"Os campos de autorização AGT são atualizados pela resposta do serviço."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "AGT could not find the invoice; waiting for a second confirmation."
+msgstr "A AGT não encontrou a fatura; a aguardar uma segunda confirmação."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid ""
+"AGT credit note line %(line)s requires a positive original invoice line "
+"number."
+msgstr ""
+"A linha %(line)s da nota de crédito exige um número positivo da linha da "
+"fatura original."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "AGT did not return the requested invoice."
+msgstr "A AGT não devolveu a fatura solicitada."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "AGT did not return the requested series."
+msgstr "A AGT não devolveu a série solicitada."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid ""
+"AGT has not confirmed the invoice; document reconciliation is required."
+msgstr ""
+"A AGT ainda não confirmou a fatura; é necessário verificar o documento."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "AGT invoice line %(line)s must have a non-zero quantity."
+msgstr "A quantidade da linha %(line)s da fatura AGT não pode ser zero."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "AGT invoice line quantity must be non-zero."
+msgstr "A quantidade da linha da fatura AGT não pode ser zero."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "AGT invoice lines require positive quantities and non-negative prices."
+msgstr ""
+"As linhas da fatura AGT exigem quantidades positivas e preços não negativos."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "AGT line gross total does not match the posted invoice."
+msgstr ""
+"O total com impostos das linhas AGT não corresponde à fatura contabilizada."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "AGT line net total does not match the posted invoice."
+msgstr ""
+"O total líquido das linhas AGT não corresponde à fatura contabilizada."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/agt_client.py:0
+#, python-format
+msgid "AGT production access is disabled by PENGZHAN_AGT_UPLOAD_ENABLED."
+msgstr ""
+"O acesso ao ambiente de produção AGT está desativado por "
+"PENGZHAN_AGT_UPLOAD_ENABLED."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/agt_client.py:0
+#, python-format
+msgid "AGT production access requires ODOO_ENV=production."
+msgstr "O acesso ao ambiente de produção da AGT requer ODOO_ENV=production."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#: code:addons/agt_fe_integration/services/refund_balance.py:0
+#, python-format
+msgid ""
+"AGT refund balance exceeded for original line %(line)s; check earlier "
+"refunds and discount reversals."
+msgstr ""
+"Saldo reembolsável AGT excedido na linha original %(line)s; verifique as "
+"devoluções anteriores e as reversões de descontos."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "AGT rejected the invoice without error details."
+msgstr "A AGT rejeitou a fatura sem detalhes do erro."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "AGT rejected the invoice."
+msgstr "A AGT rejeitou a fatura."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "AGT rejected the request without details."
+msgstr "A AGT rejeitou o pedido sem detalhes."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "AGT reported a duplicate invoice, but its document query failed: %s"
+msgstr ""
+"A AGT indicou uma fatura duplicada, mas a consulta do documento falhou: %s"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid ""
+"AGT reported duplicate error %(code)s (%(message)s), but the invoice could "
+"not be confirmed: %(detail)s"
+msgstr ""
+"A AGT indicou o erro de duplicação %(code)s (%(message)s), mas não foi "
+"possível confirmar a fatura: %(detail)s"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "AGT returned no request ID; reconcile before retrying."
+msgstr ""
+"A AGT não devolveu o identificador do pedido; verifique o resultado antes de"
+" tentar novamente."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "AGT series"
+msgstr "Série AGT"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/ir_sequence.py:0
+#, python-format
+msgid "AGT series %(series)s is exhausted at document number %(limit)s."
+msgstr "A série AGT %(series)s esgotou-se no número de documento %(limit)s."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "AGT series request failed"
+msgstr "Falha no pedido de série AGT"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "AGT series request failed: %s"
+msgstr "Falha no pedido de série AGT: %s"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "AGT still cannot find the invoice after three resubmissions."
+msgstr "A AGT continua sem encontrar a fatura após três reenvios."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "AGT submission records can only be changed by the background workflow."
+msgstr ""
+"Os registos de submissão AGT só podem ser alterados pelo processamento em "
+"segundo plano."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid ""
+"AGT unit price precision cannot reproduce line amount %(amount)s for "
+"quantity %(quantity)s."
+msgstr ""
+"A precisão do preço unitário AGT não permite reproduzir o valor %(amount)s "
+"para a quantidade %(quantity)s."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "AGT upload supports non-negative percentage taxes only."
+msgstr "O envio à AGT suporta apenas impostos percentuais não negativos."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "AGT upload: %s"
+msgstr "Envio à AGT: %s"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "AGT username and password are required."
+msgstr "São necessários o utilizador e a palavra-passe da AGT."
+
+#. module: agt_fe_integration
+#: model:ir.actions.server,name:agt_fe_integration.cron_process_due_ir_actions_server
+msgid "AGT: Recover Due Invoice Jobs"
+msgstr "AGT: Recuperar tarefas de faturas pendentes"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission_attempt__response_json
+msgid "API Response"
+msgstr "Resposta da API"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__account_move__agt_submission_state__accepted
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_submission__state__accepted
+msgid "Accepted"
+msgstr "Aceite"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__active
+msgid "Active"
+msgstr "Ativo"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_res_company__agt_config_ids
+msgid "Agt Config"
+msgstr "Configuração AGT"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_bank_statement_line__agt_submission_ids
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_move__agt_submission_ids
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_payment__agt_submission_ids
+msgid "Agt Submission"
+msgstr "Submissão AGT"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_product_product__agt_discount_allocation
+msgid "Allocate Negative Discount"
+msgstr "Repartir desconto negativo"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,help:agt_fe_integration.field_product_product__agt_discount_allocation
+msgid ""
+"Allocate negative points or sales discount lines to eligible goods with the "
+"same taxes for AGT only."
+msgstr ""
+"Repartir linhas negativas de pontos ou descontos por produtos elegíveis com "
+"os mesmos impostos, apenas no envio à AGT."
+
+#. module: agt_fe_integration
+#: model:ir.model.constraint,message:agt_fe_integration.constraint_ir_sequence_agt_series_unique
+msgid "An AGT authorized series can only control one Odoo sequence."
+msgstr "Uma série autorizada pela AGT só pode controlar uma sequência Odoo."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "An AGT exemption reason is required on tax %(tax)s."
+msgstr "É necessário um motivo de isenção AGT no imposto %(tax)s."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/ir_sequence.py:0
+#, python-format
+msgid "An AGT sequence must keep the authorized name and prefix: %(name)s."
+msgstr ""
+"Uma sequência AGT deve manter o nome e o prefixo autorizados: %(name)s."
+
+#. module: agt_fe_integration
+#: model:ir.model.constraint,message:agt_fe_integration.constraint_agt_series_company_environment_series_unique
+msgid "An AGT series can only be registered once per company and environment."
+msgstr "Uma série AGT só pode ser registada uma vez por empresa e ambiente."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid ""
+"An allocated discount cannot be referenced as a separate AGT refund line."
+msgstr ""
+"Um desconto repartido não pode ser referenciado como linha de devolução AGT "
+"independente."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "An approved AGT series cannot be requested again."
+msgstr "Uma série AGT aprovada não pode ser solicitada novamente."
+
+#. module: agt_fe_integration
+#: model:ir.model.constraint,message:agt_fe_integration.constraint_agt_submission_move_environment_unique
+msgid "An invoice can only have one AGT submission per environment."
+msgstr "Uma fatura só pode ter uma submissão AGT por ambiente."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_move.py:0
+#, python-format
+msgid "An invoice with a frozen AGT payload cannot be edited or reset."
+msgstr ""
+"Uma fatura com dados AGT congelados não pode ser editada nem reposta em "
+"rascunho."
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__state__approved
+msgid "Approved"
+msgstr "Aprovada"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__attempt_log_ids
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_submission_form
+msgid "Attempt History"
+msgstr "Histórico de tentativas"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__authorized_quantity
+msgid "Authorized Quantity"
+msgstr "Quantidade autorizada"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "Automatic recovery exceeded its query or time limit."
+msgstr "A recuperação automática excedeu o limite de consultas ou de tempo."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_move.py:0
+#, python-format
+msgid "Batch AGT Upload"
+msgstr "Envio em lote à AGT"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__binding_type
+msgid "Binding Type"
+msgstr "Tipo de associação"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__account_move__agt_submission_state__blocked
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_submission__state__blocked
+msgid "Blocked"
+msgstr "Bloqueado"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_submission_form
+msgid "Check AGT Status"
+msgstr "Consultar estado AGT"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__series_status__f
+msgid "Closed"
+msgstr "Fechada"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_exemption_reason__code
+msgid "Code"
+msgstr "Código"
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_res_company
+msgid "Companies"
+msgstr "Empresas"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__company_id
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__company_id
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission_attempt__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__config_id
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__config_id
+msgid "Config"
+msgstr "Configuração AGT"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_journal.py:0
+#, python-format
+msgid "Configure an active AGT environment before binding an AGT sequence."
+msgstr "Configure um ambiente AGT ativo antes de associar uma sequência AGT."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#: code:addons/agt_fe_integration/models/res_company.py:0
+#, python-format
+msgid "Configure an active AGT environment for this issuer company first."
+msgstr "Configure primeiro um ambiente AGT ativo para esta empresa emissora."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid ""
+"Configure the negative product as an AGT sales discount before uploading."
+msgstr ""
+"Configure o produto negativo como desconto de venda AGT antes do envio."
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__failure_count
+msgid "Consecutive Failures"
+msgstr "Falhas consecutivas"
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_res_partner
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__contingency_indicator__c
+msgid "Contingency"
+msgstr "Contingência"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__contingency_indicator
+msgid "Contingency Indicator"
+msgstr "Indicador de contingência"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__create_uid
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_exemption_reason__create_uid
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__create_uid
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__create_uid
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission_attempt__create_uid
+msgid "Created by"
+msgstr "Criado por"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__create_date
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_exemption_reason__create_date
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__create_date
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__create_date
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission_attempt__create_date
+msgid "Created on"
+msgstr "Criado em"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__document_type__nc
+msgid "Credit Note NC"
+msgstr "Nota de crédito NC"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__default_eac_code
+msgid "Default EAC Code"
+msgstr "Código de atividade predefinido"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__default_establishment_number
+msgid "Default Establishment"
+msgstr "Estabelecimento predefinido"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "Discount exceeds eligible goods or has no matching tax group."
+msgstr ""
+"O desconto excede os produtos elegíveis ou não existe grupo fiscal "
+"correspondente."
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__display_name
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_exemption_reason__display_name
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__display_name
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__display_name
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission_attempt__display_name
+msgid "Display Name"
+msgstr "Nome de apresentação"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__document_type
+msgid "Document Type"
+msgstr "Tipo de documento"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__state__draft
+msgid "Draft"
+msgstr "Rascunho"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__duplicate_seen
+msgid "Duplicate Seen"
+msgstr "Duplicação detetada"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__se
+msgid "Education service"
+msgstr "Serviço de educação"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission_attempt__elapsed_seconds
+msgid "Elapsed Seconds"
+msgstr "Duração em segundos"
+
+#. module: agt_fe_integration
+#: model:ir.actions.act_window,name:agt_fe_integration.action_agt_register_invoice
+#: model:ir.ui.menu,name:agt_fe_integration.menu_agt_register_invoice
+msgid "Electronic Invoices"
+msgstr "Faturas Eletrónicas"
+
+#. module: agt_fe_integration
+#: model:ir.ui.menu,name:agt_fe_integration.menu_agt_einvoice_root
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_move_form_agt
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_pos_config_agt
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_tax_agt
+msgid "Electronic Invoicing"
+msgstr "Faturação eletrónica"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,help:agt_fe_integration.field_product_product__agt_operation_type
+msgid "Electronic-invoice operation classification sent for this product."
+msgstr ""
+"Classificação da operação enviada na fatura eletrónica para este produto."
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_product_product__agt_discount_product_ids
+msgid "Eligible Discount Products"
+msgstr "Produtos elegíveis para desconto"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_config_form
+msgid "Endpoints"
+msgstr "Endereços dos serviços"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_bank_statement_line__agt_environment
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_move__agt_environment
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_payment__agt_environment
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__environment
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__environment
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__environment
+msgid "Environment"
+msgstr "Ambiente"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__state__error
+msgid "Error"
+msgstr "Erro"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__error_code
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission_attempt__error_code
+msgid "Error Code"
+msgstr "Código do erro"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission_attempt__error_message
+msgid "Error Details"
+msgstr "Detalhes do erro"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__error_message
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__error_message
+msgid "Error Message"
+msgstr "Mensagem de erro"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__establishment_number
+msgid "Establishment Number"
+msgstr "Número do estabelecimento"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "Every AGT invoice line must have a configured tax."
+msgstr "Cada linha da fatura AGT deve ter um imposto configurado."
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_tax__exemption_reason
+msgid "Exemption Reason"
+msgstr "Motivo de isenção"
+
+#. module: agt_fe_integration
+#: model:ir.actions.act_window,name:agt_fe_integration.action_agt_exemption
+#: model:ir.ui.menu,name:agt_fe_integration.menu_agt_exemption
+msgid "Exemption Reasons"
+msgstr "Motivos de isenção"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__rd
+msgid "Expense recharge"
+msgstr "Redébito de despesas"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__sif
+msgid "Financial or insurance intermediation"
+msgstr "Intermediação financeira ou de seguros"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__first_document_created
+msgid "First Document Created"
+msgstr "Primeiro documento criado"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__first_document_no
+msgid "First Document No"
+msgstr "Número do primeiro documento"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_submission_form
+msgid "Frozen Request"
+msgstr "Pedido congelado"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__sg
+msgid "General service"
+msgstr "Serviço geral"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_config_form
+msgid "Generate Software Signature"
+msgstr "Gerar assinatura do software"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "Generate and approve the AGT series before refreshing it."
+msgstr "Gere e aprove a série AGT antes de a atualizar."
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__tb
+msgid "Goods transfer"
+msgstr "Transmissão de bens"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__ss
+msgid "Health service"
+msgstr "Serviço de saúde"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__hml_api_base_url
+msgid "Hml Api Base Url"
+msgstr "URL base da API HML"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__account_move__agt_environment__hml
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_config__environment__hml
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_submission__environment__hml
+msgid "Homologation (HML)"
+msgstr "Homologação (HML)"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__shs
+msgid "Hotel and similar service"
+msgstr "Serviço hoteleiro e similar"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__id
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_exemption_reason__id
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__id
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__id
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission_attempt__id
+msgid "ID"
+msgstr "ID"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__series_status__u
+msgid "In use"
+msgstr "Em utilização"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid ""
+"Invalid tax ID.\n"
+"Company: 10 digits starting with 5, e.g. 5001234567.\n"
+"Individual: 9 digits + 2 letters + 3 digits, e.g. 000123456LA045."
+msgstr ""
+"NIF inválido.\n"
+"Empresa: 10 algarismos começados por 5, exemplo: 5001234567.\n"
+"Pessoa singular: 9 algarismos + 2 letras + 3 algarismos, exemplo: 000123456LA045."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/customer_nif.py:0
+#, python-format
+msgid ""
+"Invalid tax ID. Company: 10 digits starting with 5. Individual: 9 digits, 2 "
+"letters and 3 digits."
+msgstr ""
+"NIF inválido. Empresa: 10 dígitos começando por 5. Pessoa singular: 9 "
+"dígitos, 2 letras e 3 dígitos."
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__document_type__ft
+msgid "Invoice FT"
+msgstr "Fatura FT"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__document_type__fr
+msgid "Invoice Receipt FR"
+msgstr "Fatura/recibo FR"
+
+#. module: agt_fe_integration
+#: model:ir.ui.menu,name:agt_fe_integration.menu_agt_series
+msgid "Invoice Series"
+msgstr "Séries de faturas"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__ir_sequence_id
+msgid "Ir Sequence"
+msgstr "Sequência Odoo"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_config_form
+msgid "Issuer"
+msgstr "Emissor"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__company_id
+msgid "Issuer Company"
+msgstr "Empresa emissora"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_config_form
+msgid "Issuer Information"
+msgstr "Dados do emissor"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__document_private_key
+msgid "Issuer Private Key"
+msgstr "Chave privada do emissor"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__document_private_key_filename
+msgid "Issuer Private Key Filename"
+msgstr "Ficheiro da chave privada do emissor"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__issuer_tax_id
+msgid "Issuer Tax Number"
+msgstr "NIF do emissor"
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_account_journal
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__journal_id
+msgid "Journal"
+msgstr "Diário"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_journal.py:0
+#, python-format
+msgid ""
+"Journal %(journal)s already uses an AGT sequence and cannot return to a "
+"temporary sequence."
+msgstr ""
+"O diário %(journal)s já usa uma sequência AGT e não pode voltar a uma "
+"sequência temporária."
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_series_form
+msgid "Journal Binding"
+msgstr "Associação ao diário"
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_account_move
+msgid "Journal Entry"
+msgstr "Lançamento contabilístico"
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_account_move_line
+msgid "Journal Item"
+msgstr "Linha de lançamento"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__last_attempt_at
+msgid "Last Attempt At"
+msgstr "Última tentativa em"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__last_document_created
+msgid "Last Document Created"
+msgstr "Último documento criado"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__last_document_no
+msgid "Last Document No"
+msgstr "Número do último documento"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__last_missing_at
+msgid "Last Missing At"
+msgstr "Última confirmação de ausência em"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__last_status_at
+msgid "Last Status At"
+msgstr "Última consulta de estado em"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__write_uid
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_exemption_reason__write_uid
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__write_uid
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__write_uid
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission_attempt__write_uid
+msgid "Last Updated by"
+msgstr "Última atualização por"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__write_date
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_exemption_reason__write_date
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__write_date
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__write_date
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission_attempt__write_date
+msgid "Last Updated on"
+msgstr "Última atualização em"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,help:agt_fe_integration.field_account_bank_statement_line__agt_response_message
+#: model:ir.model.fields,help:agt_fe_integration.field_account_move__agt_response_message
+#: model:ir.model.fields,help:agt_fe_integration.field_account_payment__agt_response_message
+msgid "Latest AGT upload or query result, including communication errors."
+msgstr ""
+"Último resultado de envio ou consulta AGT, incluindo erros de comunicação."
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_submission_form
+msgid "Latest Response"
+msgstr "Última resposta"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__as
+msgid "Lease or sublease"
+msgstr "Locação ou sublocação"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,help:agt_fe_integration.field_product_product__agt_discount_product_ids
+msgid ""
+"Leave empty for all positive lines with the same taxes. Select products for "
+"a restricted promotion."
+msgstr ""
+"Deixar vazio para todas as linhas positivas com os mesmos impostos. "
+"Selecionar produtos para uma promoção restrita."
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,help:agt_fe_integration.field_agt_config__software_company_name
+msgid "Legal name of the software producer registered with AGT."
+msgstr "Nome legal do produtor do software registado na AGT."
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__journal_ids
+msgid "Linked Journals"
+msgstr "Diários associados"
+
+#. module: agt_fe_integration
+#: model:ir.actions.act_window,name:agt_fe_integration.action_agt_series
+msgid "List AGT Series"
+msgstr "Listar séries AGT"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__account_move__agt_submission_state__manual_review
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_submission__state__manual_review
+msgid "Manual review required"
+msgstr "Revisão manual necessária"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__missing_count
+msgid "Missing Count"
+msgstr "Número de confirmações de ausência"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__move_id
+msgid "Move"
+msgstr "Lançamento"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__name
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__name
+msgid "Name"
+msgstr "Nome"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "Negative discount allocation requires an AOA invoice or credit note."
+msgstr ""
+"A repartição de descontos negativos exige uma factura ou nota de crédito em "
+"AOA."
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__next_attempt_at
+msgid "Next Attempt At"
+msgstr "Próxima tentativa em"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_move.py:0
+#: code:addons/agt_fe_integration/models/account_move.py:0
+#, python-format
+msgid "No AGT submission exists for the selected invoice."
+msgstr "Não existe submissão AGT para a fatura selecionada."
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__contingency_indicator__n
+msgid "Normal"
+msgstr "Normal"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__account_move__agt_submission_state__not_uploaded
+msgid "Not uploaded"
+msgstr "Não enviado"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,help:agt_fe_integration.field_agt_config__company_id
+msgid ""
+"Odoo company that issues the invoices and supplies the taxpayer number in "
+"AGT requests."
+msgstr "Empresa Odoo que emite as faturas e fornece o NIF nos pedidos à AGT."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "Only accounting administrators can manage AGT series."
+msgstr "Apenas administradores de contabilidade podem gerir séries AGT."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "Only accounting administrators can manage AGT submissions."
+msgstr "Apenas administradores de contabilidade podem gerir submissões AGT."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_journal.py:0
+#, python-format
+msgid "Only an approved AGT series can be selected on a journal."
+msgstr "Apenas uma série AGT aprovada pode ser selecionada num diário."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "Only an approved AGT series can create an Odoo sequence."
+msgstr "Apenas uma série AGT aprovada pode criar uma sequência Odoo."
+
+#. module: agt_fe_integration
+#: model:ir.model.constraint,message:agt_fe_integration.constraint_agt_config_company_environment_unique
+msgid ""
+"Only one AGT configuration is allowed for each company and environment."
+msgstr "Só é permitida uma configuração AGT por empresa e ambiente."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#: code:addons/agt_fe_integration/models/res_company.py:0
+#, python-format
+msgid "Only one active AGT configuration is allowed for each issuer company."
+msgstr "Só é permitida uma configuração AGT ativa por empresa emissora."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_move.py:0
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "Only posted customer invoices and credit notes can be uploaded."
+msgstr ""
+"Só podem ser enviadas faturas de clientes e notas de crédito contabilizadas."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "Only the background worker can process AGT jobs."
+msgstr "Apenas o processo em segundo plano pode executar tarefas AGT."
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__series_status__a
+msgid "Open"
+msgstr "Aberta"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission_attempt__operation
+msgid "Operation"
+msgstr "Operação"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,help:agt_fe_integration.field_agt_config__software_signature
+msgid ""
+"Optional pre-generated JWS. When set, it is used before the software private"
+" key."
+msgstr ""
+"JWS pré-gerada opcional. Quando definida, tem prioridade sobre a chave "
+"privada do software."
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_bank_statement_line__agt_original_document_no
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_move__agt_original_document_no
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_payment__agt_original_document_no
+msgid "Original Document Number"
+msgstr "Número do documento original"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_move_line__agt_reference_item_line_no
+msgid "Original Invoice Line Number"
+msgstr "Número da linha da fatura original"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__stp
+msgid "Passenger transport service"
+msgstr "Serviço de transporte de passageiros"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__password
+msgid "Password"
+msgstr "Palavra-passe"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__payload_digest
+msgid "Payload Digest"
+msgstr "Resumo criptográfico dos dados"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__payload_json
+msgid "Payload Json"
+msgstr "Dados JSON"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__payload_line_map
+msgid "Payload Line Map"
+msgstr "Mapeamento das linhas enviadas"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__account_move__agt_submission_state__pending
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_submission__state__pending
+msgid "Pending validation"
+msgstr "A aguardar validação"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "Please wait %(seconds)s seconds before querying AGT again."
+msgstr "Aguarde %(seconds)s segundos antes de consultar novamente a AGT."
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr "Configuração do ponto de venda"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__prd_api_base_url
+msgid "Prd Api Base Url"
+msgstr "URL base da API PRD"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_submission_form
+msgid "Process / Retry"
+msgstr "Processar / Repetir"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__product_id
+msgid "Product"
+msgstr "Produto"
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_product_product
+msgid "Product Variant"
+msgstr "Variante de produto"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__product_version
+msgid "Product Version"
+msgstr "Versão do produto"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__account_move__agt_environment__prd
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_config__environment__prd
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_submission__environment__prd
+msgid "Production (PRD)"
+msgstr "Produção (PRD)"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_move_form_agt
+msgid "Query AGT Status"
+msgstr "Consultar estado AGT"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__query_count
+msgid "Query Count"
+msgstr "Número de consultas"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_move_form_agt
+msgid "Queue AGT Upload"
+msgstr "Colocar na fila de envio AGT"
+
+#. module: agt_fe_integration
+#: model:ir.actions.server,name:agt_fe_integration.action_enqueue_pending_submissions
+msgid "Queue Pending Validation"
+msgstr "Colocar validações pendentes na fila"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,help:agt_fe_integration.field_pos_config__agt_upload_enabled
+msgid ""
+"Queue posted invoices and credit notes from this point of sale for AGT "
+"upload."
+msgstr ""
+"Colocar as faturas e notas de crédito lançadas neste ponto de venda na fila "
+"de envio para a AGT."
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__account_move__agt_submission_state__queued
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_submission__state__queued
+msgid "Queued"
+msgstr "Em fila"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_move.py:0
+#, python-format
+msgid ""
+"Queued: %(queued)s. Skipped: %(existing)s accepted or processing, "
+"%(disabled)s with inactive configuration."
+msgstr ""
+"Em fila: %(queued)s. Ignoradas: %(existing)s aceites ou em processamento, "
+"%(disabled)s com configuração inactiva."
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__qt
+msgid "Quota"
+msgstr "Quota"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,help:agt_fe_integration.field_agt_config__document_private_key
+msgid ""
+"RSA private key issued or registered for the invoice issuer. PEM content is "
+"required; both .pem and .txt file extensions are accepted."
+msgstr ""
+"Chave privada RSA emitida ou registada para o emissor da fatura. É "
+"obrigatório conteúdo PEM; são aceites as extensões .pem e .txt."
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_exemption_reason__name
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__reconcile_required
+msgid "Reconcile Required"
+msgstr "Verificação do documento necessária"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__recovery_started_at
+msgid "Recovery Started At"
+msgstr "Início da recuperação"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_series_form
+msgid "Refresh AGT Series"
+msgstr "Atualizar série AGT"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__refresh_error_message
+msgid "Refresh Error"
+msgstr "Erro de atualização"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__refresh_request_payload
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_series_form
+msgid "Refresh Request"
+msgstr "Pedido de atualização"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__refresh_response_payload
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_series_form
+msgid "Refresh Response"
+msgstr "Resposta da atualização"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__account_move__agt_submission_state__rejected
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_submission__state__rejected
+msgid "Rejected"
+msgstr "Rejeitada"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_bank_statement_line__rejected_document_no
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_move__rejected_document_no
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_payment__rejected_document_no
+msgid "Rejected AGT Document No"
+msgstr "Número do documento rejeitado pela AGT"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__request_id
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_series_form
+msgid "Request"
+msgstr "Pedido"
+
+#. module: agt_fe_integration
+#: model:ir.actions.act_window,name:agt_fe_integration.action_agt_series_request
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_series_form
+msgid "Request AGT Series"
+msgstr "Solicitar série AGT"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__request_payload
+msgid "Request Payload"
+msgstr "Dados do pedido"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,help:agt_fe_integration.field_account_bank_statement_line__rejected_document_no
+#: model:ir.model.fields,help:agt_fe_integration.field_account_move__rejected_document_no
+#: model:ir.model.fields,help:agt_fe_integration.field_account_payment__rejected_document_no
+msgid "Required only for a new correction document after an AGT rejection."
+msgstr ""
+"Obrigatório apenas numa nova fatura de correção após rejeição pela AGT."
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_series_form
+msgid "Response"
+msgstr "Resposta"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__response_json
+msgid "Response Json"
+msgstr "Resposta JSON"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__response_payload
+msgid "Response Payload"
+msgstr "Dados da resposta"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_submission_form
+msgid "Resubmit"
+msgstr "Reenviar"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_submission_form
+msgid "Resume Recovery"
+msgstr "Retomar recuperação"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__account_move__agt_submission_state__retry_wait
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_submission__state__retry_wait
+msgid "Retry waiting"
+msgstr "A aguardar nova tentativa"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__binding_type__refund
+msgid "Return Invoice"
+msgstr "Fatura de devolução"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_bank_statement_line__reason_cancel
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_move__reason_cancel
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_payment__reason_cancel
+msgid "Return Reason"
+msgstr "Motivo da devolução"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__round_query_count
+msgid "Round Query Count"
+msgstr "Consultas nesta ronda"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__round_submission_count
+msgid "Round Upload Count"
+msgstr "Envios nesta ronda"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__sr
+msgid "Royalty service"
+msgstr "Serviço de royalties"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__binding_type__invoice
+msgid "Sales Invoice"
+msgstr "Fatura de venda"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_journal.py:0
+#, python-format
+msgid "Select an approved AGT %(label)s sequence on journal %(journal)s."
+msgstr ""
+"Selecione uma sequência AGT aprovada de %(label)s no diário %(journal)s."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/pos_config.py:0
+#, python-format
+msgid "Select an invoice journal belonging to this POS company."
+msgstr ""
+"Selecione um diário de faturação pertencente à empresa deste ponto de venda."
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_ir_sequence
+msgid "Sequence"
+msgstr "Sequência"
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_ir_sequence_date_range
+msgid "Sequence Date Range"
+msgstr "Intervalo de datas da sequência"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__series_code
+msgid "Series Code"
+msgstr "Código da série"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__series_creation_date
+msgid "Series Creation Date"
+msgstr "Data de criação da série"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__series_status
+msgid "Series Status"
+msgstr "Estado da série"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_config_form
+msgid "Software"
+msgstr "Software"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_config_form
+msgid "Software Company Information"
+msgstr "Dados da empresa de software"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__software_company_name
+msgid "Software Company Name"
+msgstr "Nome da empresa de software"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_config_form
+msgid "Software Identity and Signature"
+msgstr "Identificação e assinatura do software"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__software_private_key
+msgid "Software Private Key"
+msgstr "Chave privada do software"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__software_private_key_filename
+msgid "Software Private Key Filename"
+msgstr "Ficheiro da chave privada do software"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__software_signature
+#, python-format
+msgid "Software Signature"
+msgstr "Assinatura do software"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__software_validation_number
+msgid "Software Validation Number"
+msgstr "Número de validação do software"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__state
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__state
+msgid "State"
+msgstr "Estado"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_move.py:0
+#, python-format
+msgid ""
+"Status: %(status)s\n"
+"Request ID: %(request)s\n"
+"%(message)s"
+msgstr ""
+"Estado: %(status)s\n"
+"ID do pedido: %(request)s\n"
+"%(message)s"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission_attempt__submission_id
+msgid "Submission"
+msgstr "Submissão"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__submission_uuid
+msgid "Submission Uuid"
+msgstr "UUID da submissão"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__account_move__agt_submission_state__submitting
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_submission__state__submitting
+msgid "Submitting"
+msgstr "A enviar"
+
+#. module: agt_fe_integration
+#: model:ir.model,name:agt_fe_integration.model_account_tax
+msgid "Tax"
+msgstr "Imposto"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/customer_nif.py:0
+#, python-format
+msgid "Tax ID does not exist. Please verify the customer tax ID."
+msgstr "O NIF não existe. Verifique o NIF do cliente."
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,help:agt_fe_integration.field_agt_config__issuer_tax_id
+msgid ""
+"Tax number of the actual company using the system and issuing the invoice."
+msgstr "NIF da empresa que utiliza o sistema e emite a fatura."
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__st
+msgid "Telecommunication service"
+msgstr "Serviço de telecomunicações"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_config_form
+msgid "Test AGT Connection"
+msgstr "Testar ligação à AGT"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "The AGT %(purpose)s private key is invalid."
+msgstr "A chave privada AGT de %(purpose)s é inválida."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "The AGT %(purpose)s private key must be RSA."
+msgstr "A chave privada AGT de %(purpose)s deve ser RSA."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/agt_client.py:0
+#, python-format
+msgid "The AGT HML address must use the official HML host."
+msgstr ""
+"O endereço HML da AGT deve utilizar o servidor oficial de homologação."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "The AGT configuration does not match the task company and environment."
+msgstr "A configuração AGT não corresponde à empresa e ao ambiente da tarefa."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "The AGT configuration is inactive."
+msgstr "A configuração AGT está inativa."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "The AGT establishment number is required."
+msgstr "O número do estabelecimento AGT é obrigatório."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "The AGT first document number is invalid."
+msgstr "O número do primeiro documento AGT é inválido."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "The AGT invoice must contain at least one product line."
+msgstr "A fatura AGT deve conter pelo menos uma linha de produto."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/ir_sequence.py:0
+#, python-format
+msgid "The AGT series and Odoo sequence must belong to the same company."
+msgstr "A série AGT e a sequência Odoo devem pertencer à mesma empresa."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_journal.py:0
+#, python-format
+msgid "The AGT series and journal must belong to the same company."
+msgstr "A série AGT e o diário devem pertencer à mesma empresa."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "The AGT series configuration belongs to another company."
+msgstr "A configuração da série AGT pertence a outra empresa."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_journal.py:0
+#, python-format
+msgid "The AGT series does not belong to the company's active environment."
+msgstr "A série AGT não pertence ao ambiente ativo da empresa."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/ir_sequence.py:0
+#, python-format
+msgid "The AGT series has no valid authorized upper limit."
+msgstr "A série AGT não tem um limite superior autorizado válido."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "The AGT series was refreshed."
+msgstr "A série AGT foi atualizada."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "The AGT series year must be positive."
+msgstr "O ano da série AGT deve ser positivo."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_move.py:0
+#, python-format
+msgid "The AGT series year must match the invoice date."
+msgstr "O ano da série AGT deve corresponder à data da fatura."
+
+#. module: agt_fe_integration
+#: model:ir.model.constraint,message:agt_fe_integration.constraint_agt_submission_submission_uuid_unique
+msgid "The AGT submission UUID must be unique."
+msgstr "O UUID da submissão AGT deve ser único."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "The AGT submission outcome is unknown: %s"
+msgstr "O resultado da submissão AGT é desconhecido: %s"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "The AGT timeout must be between 10 and 300 seconds."
+msgstr "O tempo limite AGT deve estar entre 10 e 300 segundos."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "The company and environment cannot change after AGT records exist."
+msgstr ""
+"A empresa e o ambiente não podem mudar após a existência de registos AGT."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "The company must have a numeric AGT tax number."
+msgstr "A empresa deve ter um NIF AGT numérico."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/agt_client.py:0
+#, python-format
+msgid "The configured AGT runtime environment is invalid."
+msgstr "O ambiente de execução AGT configurado é inválido."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "The configured software signature is not a valid JWS."
+msgstr "A assinatura de software configurada não é uma JWS válida."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "The configured software signature must use JWS compact serialization."
+msgstr ""
+"A assinatura de software configurada deve usar serialização compacta JWS."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "The configured software signature must use RS256."
+msgstr "A assinatura de software configurada deve usar RS256."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid ""
+"The configured software signature payload does not match the software "
+"information: %(details)s."
+msgstr ""
+"Os dados da assinatura de software não correspondem às informações do "
+"software: %(details)s."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#: code:addons/agt_fe_integration/services/refund_balance.py:0
+#, python-format
+msgid "The credit note reference does not match the original AGT invoice."
+msgstr ""
+"A referência da nota de crédito não corresponde à factura original da AGT."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#: code:addons/agt_fe_integration/services/refund_balance.py:0
+#, python-format
+msgid "The credit note tax group does not match the original AGT invoice."
+msgstr ""
+"O grupo de impostos da nota de crédito não corresponde à factura original da"
+" AGT."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "The default EAC code must contain five digits."
+msgstr "O código de atividade predefinido deve conter cinco algarismos."
+
+#. module: agt_fe_integration
+#: model:ir.model.constraint,message:agt_fe_integration.constraint_agt_exemption_reason_code_unique
+msgid "The exemption code must be unique."
+msgstr "O código de isenção deve ser único."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid "The existing Odoo sequence is linked to another AGT series."
+msgstr "A sequência Odoo existente está associada a outra série AGT."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_move.py:0
+#, python-format
+msgid "The existing invoice number is not bound to this AGT series."
+msgstr "O número de fatura existente não está associado a esta série AGT."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "The frozen AGT payload integrity check failed."
+msgstr "Falhou a verificação de integridade dos dados AGT congelados."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_move.py:0
+#, python-format
+msgid "The invoice number does not match the selected AGT authorized series."
+msgstr ""
+"O número da fatura não corresponde à série autorizada AGT selecionada."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "The invoice number no longer matches the frozen AGT payload."
+msgstr "O número da fatura já não corresponde aos dados AGT congelados."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#: code:addons/agt_fe_integration/services/refund_balance.py:0
+#, python-format
+msgid "The original AGT invoice line could not be mapped."
+msgstr "Não foi possível mapear a linha da factura AGT original."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "The original document number cannot exceed 60 characters."
+msgstr "O número do documento original não pode exceder 60 caracteres."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+#, python-format
+msgid "The original invoice and credit note must belong to the same company."
+msgstr ""
+"A fatura original e a nota de crédito devem pertencer à mesma empresa."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid ""
+"The original submitted payload is missing; automatic resubmission is not "
+"allowed."
+msgstr ""
+"Os dados da submissão original estão em falta; o reenvio automático não é "
+"permitido."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_series.py:0
+#, python-format
+msgid ""
+"The previous series request has an unknown result; reconcile it with AGT "
+"before requesting again."
+msgstr ""
+"O resultado do pedido anterior de série é desconhecido; confirme-o com a AGT"
+" antes de solicitar novamente."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_journal.py:0
+#, python-format
+msgid "The return invoice sequence must use AGT document type NC."
+msgstr "A sequência de devoluções deve usar o tipo de documento AGT NC."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_journal.py:0
+#, python-format
+msgid "The sales invoice sequence must use AGT document type FT or FR."
+msgstr ""
+"A sequência de faturas de venda deve utilizar o tipo de documento AGT FT ou "
+"FR."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "The software signature was generated and replaced."
+msgstr "A assinatura do software foi gerada e substituída."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "The submission limit for this recovery round was reached."
+msgstr "Foi atingido o limite de submissões desta ronda de recuperação."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid ""
+"This invoice has already been accepted by AGT and cannot be submitted again."
+msgstr ""
+"Esta fatura já foi aceite pela AGT e não pode ser submetida novamente."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_submission.py:0
+#, python-format
+msgid "This task has no AGT request ID."
+msgstr "Esta tarefa não tem identificador de pedido AGT."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/customer_nif.py:0
+#, python-format
+msgid "This tax ID has been suspended. Please verify the customer tax ID."
+msgstr "Este NIF encontra-se suspenso. Verifique o NIF do cliente."
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,help:agt_fe_integration.field_account_bank_statement_line__agt_accepted_at
+#: model:ir.model.fields,help:agt_fe_integration.field_account_move__agt_accepted_at
+#: model:ir.model.fields,help:agt_fe_integration.field_account_payment__agt_accepted_at
+#: model:ir.model.fields,help:agt_fe_integration.field_agt_submission__accepted_at
+msgid ""
+"Time when this system first confirmed AGT acceptance. Historical accepted "
+"invoices use their last query time at upgrade; missing times remain empty."
+msgstr ""
+"Data em que este sistema confirmou pela primeira vez a aceitação pela AGT. "
+"As faturas históricas aceites usam a data da última consulta na atualização;"
+" as datas em falta permanecem vazias."
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__timeout_seconds
+msgid "Timeout Seconds"
+msgstr "Tempo limite em segundos"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__attempt_count
+msgid "Upload Count"
+msgstr "Número de envios"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_pos_config__agt_upload_enabled
+msgid "Upload Invoices to AGT"
+msgstr "Enviar faturas para a AGT"
+
+#. module: agt_fe_integration
+#: model:ir.actions.act_window,name:agt_fe_integration.action_agt_submission
+#: model:ir.ui.menu,name:agt_fe_integration.menu_agt_submission
+msgid "Upload Records"
+msgstr "Registos de envio"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__username
+msgid "Username"
+msgstr "Utilizador"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__validation_status
+msgid "Validation Status"
+msgstr "Estado de validação"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__verify_ssl
+msgid "Verify Ssl"
+msgstr "Verificar SSL"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__year
+msgid "Year"
+msgstr "Ano"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "document"
+msgstr "documento"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_journal.py:0
+#, python-format
+msgid "return invoice"
+msgstr "fatura de devolução"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/account_journal.py:0
+#, python-format
+msgid "sales invoice"
+msgstr "fatura de venda"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "software"
+msgstr "software"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "the signature contains an extra %(field)s (value: %(value)s)"
+msgstr "a assinatura contém um campo adicional %(field)s (valor: %(value)s)"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/agt_config.py:0
+#, python-format
+msgid "the signature is missing %(field)s (current value: %(value)s)"
+msgstr "falta o campo %(field)s na assinatura (valor atual: %(value)s)"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__auto_rollover
+msgid "Automatic AGT Series Rollover"
+msgstr "Renovação anual automática das séries AGT"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__rollover_owner_id
+msgid "Rollover Officer"
+msgstr "Responsável pela renovação"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__next_series_id
+msgid "Next Series"
+msgstr "Série seguinte"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__previous_series_ids
+msgid "Previous Series"
+msgstr "Série anterior"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__rollover_year
+msgid "Target Year"
+msgstr "Ano de destino"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__rollover_state
+msgid "Rollover Status"
+msgstr "Estado da renovação"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__rollover_due
+msgid "Next Rollover Check"
+msgstr "Próxima verificação"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__rollover_error
+msgid "Rollover Error"
+msgstr "Erro de renovação"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__rollover_attempts
+msgid "Rollover Attempts"
+msgstr "Tentativas de renovação"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__rollover_code
+msgid "Confirmed AGT Series Code"
+msgstr "Código de série confirmado na AGT"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__rollover_uuid
+msgid "Rollover Request UUID"
+msgstr "UUID do pedido de renovação"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__rollover_state__pending
+msgid "Scheduled"
+msgstr "Agendado"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__rollover_state__retry
+msgid "Retry Scheduled"
+msgstr "Nova tentativa agendada"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__rollover_state__unknown
+msgid "Reconciling"
+msgstr "Em reconciliação"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__rollover_state__received
+msgid "Approval Received"
+msgstr "Aprovação recebida"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__rollover_state__ready
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.search_agt_rollover
+msgid "Ready"
+msgstr "Pronto"
+
+#. module: agt_fe_integration
+#: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__rollover_state__blocked
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.search_agt_rollover
+msgid "Needs Attention"
+msgstr "Requer atenção"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.search_agt_rollover
+msgid "Pending Rollover"
+msgstr "Renovação pendente"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_series_form
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_config_form
+msgid "Annual Rollover"
+msgstr "Renovação anual"
+
+#. module: agt_fe_integration
+#: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_series_form
+msgid "Resume Rollover"
+msgstr "Retomar renovação"
+
+#. module: agt_fe_integration
+#: model:ir.actions.server,name:agt_fe_integration.cron_series_rollover_ir_actions_server
+msgid "AGT: Annual Series Rollover"
+msgstr "AGT: Renovação anual de séries"
+
+#. module: agt_fe_integration
+#: model:ir.model.constraint,message:agt_fe_integration.constraint_agt_series_one_predecessor
+msgid "An AGT series can have only one predecessor."
+msgstr "Uma série AGT só pode ter uma série anterior."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/series_rollover.py:0
+msgid "Choose an active accounting manager for the issuer company."
+msgstr "Seleccione um gestor de contabilidade activo da empresa emissora."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/series_rollover.py:0
+msgid "Refresh the rollover status before continuing."
+msgstr "Actualize o estado da renovação antes de continuar."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/series_rollover.py:0
+msgid "No linked AGT series is available for the document year."
+msgstr "Não existe série AGT associada ao ano do documento."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/series_rollover.py:0
+msgid "The linked AGT sequence is unavailable."
+msgstr "A sequência AGT associada está indisponível."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/series_rollover.py:0
+#, python-format
+msgid "Check AGT rollover: %(series)s / %(year)s"
+msgstr "Verificar renovação AGT %(series)s / %(year)s"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/series_rollover.py:0
+msgid "Resolve the previous AGT request before changing the year."
+msgstr "Confirme o pedido AGT anterior antes de alterar o ano."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/series_rollover.py:0
+msgid "Check the AGT establishment and sequence."
+msgstr "Verifique o estabelecimento e a sequência AGT."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/series_rollover.py:0
+msgid "Waiting for AGT to confirm the previous request."
+msgstr "A aguardar confirmação do pedido anterior pela AGT."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/series_rollover.py:0
+msgid "Confirm the matching AGT series code before continuing."
+msgstr "Confirme o código da série AGT correspondente antes de continuar."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/series_rollover.py:0
+msgid "The selected AGT series is closed or already in use."
+msgstr "A série AGT seleccionada está encerrada ou em uso."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/series_rollover.py:0
+msgid "Check the AGT authorization and number range."
+msgstr "Verifique a autorização e o intervalo de números da AGT."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/series_rollover.py:0
+msgid "AGT connection error."
+msgstr "Erro de ligação à AGT."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/series_rollover.py:0
+#, python-format
+msgid "AGT rollover: %s"
+msgstr "Renovação AGT %s"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/models/series_rollover.py:0
+msgid "Enable automatic rollover for this company first."
+msgstr "Active primeiro a renovação automática desta empresa."

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+<record id="rule_agt_config_company" model="ir.rule"><field name="name">AGT: allowed companies</field><field name="model_id" ref="model_agt_config"/><field name="domain_force">[('company_id', 'in', company_ids)]</field></record>
+<record id="rule_agt_submission_company" model="ir.rule"><field name="name">AGT: allowed companies</field><field name="model_id" ref="model_agt_submission"/><field name="domain_force">[('company_id', 'in', company_ids)]</field></record>
+<record id="rule_agt_submission_attempt_company" model="ir.rule"><field name="name">AGT: allowed companies</field><field name="model_id" ref="model_agt_submission_attempt"/><field name="domain_force">[('company_id', 'in', company_ids)]</field></record>
+<record id="rule_agt_series_company" model="ir.rule"><field name="name">AGT: allowed companies</field><field name="model_id" ref="model_agt_series"/><field name="domain_force">[('company_id', 'in', company_ids)]</field></record>
+</odoo>

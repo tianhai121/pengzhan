@@ -1,0 +1,229 @@
+<odoo>
+    <record id="a4" model="report.paperformat">
+        <field name="name">Pengzhan A4</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">37</field>
+        <field name="header_spacing">28</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">12</field>
+        <field name="margin_right">12</field>
+        <field name="dpi">96</field>
+        <field name="disable_shrinking" eval="True"/>
+    </record>
+    <record id="quotation_a4" model="report.paperformat">
+        <field name="name">Pengzhan Quotation A4</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">37</field>
+        <field name="header_spacing">28</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">12</field>
+        <field name="margin_right">12</field>
+        <field name="dpi">96</field>
+        <field name="disable_shrinking" eval="True"/>
+    </record>
+    <!-- 按每张单据分流，混合打印保留非目标单据的原始模板。 -->
+    <template id="invoice" inherit_id="account.report_invoice">
+        <xpath expr="//t[@t-call='account.report_invoice_document']" position="before">
+            <t t-if="pz_docs and o.id in pz_docs" t-call="pengzhan_report.document" t-lang="'pt_AO'">
+                <t t-set="p" t-value="pz_docs[o.id]"/>
+            </t>
+        </xpath>
+        <xpath expr="//t[@t-call='account.report_invoice_document']" position="attributes">
+            <attribute name="t-if">not (pz_docs and o.id in pz_docs) and o._get_name_invoice_report() == 'account.report_invoice_document'</attribute>
+        </xpath>
+    </template>
+    <template id="quotation" inherit_id="sale.report_saleorder_raw">
+        <xpath expr="//t[@t-call='sale.report_saleorder_document']" position="before">
+            <t t-if="pz_docs and doc.id in pz_docs" t-call="pengzhan_report.document" t-lang="'pt_AO'">
+                <t t-set="p" t-value="pz_docs[doc.id]"/>
+            </t>
+        </xpath>
+        <xpath expr="//t[@t-call='sale.report_saleorder_document']" position="attributes">
+            <attribute name="t-if">not (pz_docs and doc.id in pz_docs)</attribute>
+        </xpath>
+    </template>
+    <template id="document">
+        <t t-set="d" t-value="p['doc']"/>
+        <t t-set="kind" t-value="p['kind']"/>
+        <t t-set="money" t-value="p['money']"/>
+        <t t-set="digits" t-value="p['places']"/>
+        <t t-set="accent" t-value="{'OR':'#2957a0','NC':'#953f28'}.get(kind, '#006c68')"/>
+        <div class="article pz" t-att-data-oe-model="d._name" t-att-data-oe-id="d.id" data-oe-lang="pt_AO">
+            <style>
+                .pz {font: 10pt Arial,sans-serif;color:#142b40;}
+                .pz table {width:100%;border-collapse:collapse;table-layout:fixed;border:none;}
+                .pz tr,.pz tbody,.pz thead {border:0!important;}
+                .pz td,.pz th {padding:2.7mm 1mm;border:none;vertical-align:top;word-wrap:break-word;}
+                .pz th {font-size:9pt;text-align:left;background:#e4f3f0;}
+                .pz .OR th,.pz .OR .client {background:#e8effb;}
+                .pz .NC th,.pz .NC .client {background:#faede6;}
+                .pz .client {background:#e4f3f0;}
+                .pz .right {text-align:right;}
+                .pz tr,.pz .keep {page-break-inside:avoid;}
+                .pz thead {display:table-header-group;}
+                .pz .grid td,.pz .grid th,.pz .summary td {border-bottom:1px solid #66717b;}
+                .pz .party td {padding:3mm;line-height:1.45;}
+                .pz .section {font-weight:bold;margin:4mm 0 2mm;}
+                .pz .total td {border-top:1px solid #142b40;border-bottom:2px solid #142b40;font-size:13pt;color:black;font-weight:bold;}
+            </style>
+            <!-- PDF 页眉由 Odoo 单独提取，预览时仍随正文显示。 -->
+            <div t-att-class="'header' if report_type == 'pdf' else ''"
+                 t-attf-style="border-top:3px solid #{accent};font:10pt Arial,sans-serif;color:#142b40">
+                <div style="display:table;width:100%;table-layout:fixed">
+                    <div style="display:table-cell;padding:2.7mm 1mm;vertical-align:top;width:55%;word-wrap:break-word">
+                        <img t-if="d.company_id.logo and not d.company_id.uses_default_logo" t-att-src="image_data_uri(d.company_id.logo)" style="max-height:19mm;max-width:72mm"/>
+                        <strong t-else="" style="font-size:17pt" t-out="d.company_id.name"/>
+                    </div>
+                    <div style="display:table-cell;padding:2.7mm 1mm;vertical-align:top;text-align:right;word-wrap:break-word">
+                        <div t-attf-style="font-size:21pt;font-weight:bold;color:#{accent}">
+                            <span t-if="kind == 'FT'">Invoice</span>
+                            <span t-elif="kind == 'FR'">Invoice-Receipt</span>
+                            <span t-elif="kind == 'NC'">Credit Note</span>
+                            <span t-else="">Quotation</span>
+                        </div>
+                        <strong t-out="d.name"/>
+                        <div t-if="kind != 'OR'">
+                            <b t-if="report_type != 'pdf'">Preview</b>
+                            <b t-else="">ORIGINAL</b>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div t-att-class="kind">
+                <table class="party keep" style="margin:2mm 0"><tr>
+                    <t t-foreach="[d.company_id.partner_id, p['customer']]" t-as="party">
+                        <td t-if="party_index" style="width:3%;padding:0"/>
+                        <td t-att-class="'client' if party_index else ''" t-att-style="'' if party_index else 'background:#f0f4f7'">
+                            <div t-attf-style="color:#{accent};font-weight:bold;font-size:9pt">
+                                <span t-if="party_index">CUSTOMER</span><span t-else="">COMPANY</span>
+                            </div>
+                            <strong style="font-size:11pt" t-out="party.name"/>
+                            <div t-if="party.vat"><t>Tax ID</t> <span t-out="party.vat"/></div>
+                            <div t-out="p['addresses'][party_index]"/>
+                            <div t-if="party.phone"><t>Tel.</t> <span t-out="party.phone"/></div>
+                            <div t-if="party.email" t-out="party.email"/>
+                        </td>
+                    </t>
+                </tr></table>
+                <table class="keep"><tr>
+                    <td style="width:49%">
+                        <span t-if="p.get('time')">Issue date and time</span>
+                        <span t-else="">Issue date</span>
+                        <b t-out="p.get('time') or p['date']"/>
+                    </td>
+                    <td style="width:31%">
+                        <t t-if="p['valid']"><t>Valid until</t> <b t-out="p['valid']"/></t>
+                        <t t-if="kind == 'NC'"><t>Source</t> <b t-out="p['reference']"/></t>
+                    </td>
+                    <td class="right"><t>Currency</t> <b t-out="d.currency_id.name"/>
+                        <t t-if="p['unit'] != d.currency_id.name"> / <b t-out="p['unit']"/></t>
+                    </td>
+                </tr></table>
+                <div t-if="kind == 'OR'" t-attf-style="margin-bottom:3mm;color:#{accent}">This document is not an invoice.</div>
+                <div t-if="kind == 'NC'" t-attf-style="margin-bottom:3mm;color:#{accent}">
+                    <t>Correction</t> <span t-out="p['reason']"/>
+                </div>
+                <table class="grid" t-attf-style="border-top:2px solid #{accent}">
+                    <thead><tr>
+                        <th style="width:13%">Code</th><th style="width:27%">Description</th>
+                        <th class="right" style="width:12%">Qty. / Unit</th>
+                        <th class="right" style="width:14%">Unit price</th>
+                        <th class="right" style="width:8%">Disc.</th>
+                        <th class="right" style="width:9%">VAT</th>
+                        <th class="right"><t>Net</t> (<span t-out="p['unit']"/>)</th>
+                    </tr></thead>
+                    <tbody><tr t-foreach="p['rows']" t-as="row">
+                        <td t-if="'note' in row" colspan="7" t-out="row['note']"/>
+                        <t t-else="">
+                            <td t-out="row['code']"/><td t-out="row['name']"/>
+                            <td class="right" t-out="row['quantity']"/>
+                            <td class="right" t-out="row['unit']"/>
+                            <td class="right" t-out="row['discount']"/>
+                            <td class="right" t-out="row['rates']"/>
+                            <td class="right"><b t-out="row['net']"/></td>
+                        </t>
+                    </tr></tbody>
+                </table>
+                <table class="keep" style="margin-top:6mm"><tr>
+                    <td style="width:49%;padding-right:7mm">
+                        <b t-attf-style="color:#{accent}">VAT SUMMARY</b>
+                        <table class="summary">
+                            <tr><td>Rate</td><td class="right">Taxable base</td><td class="right">Tax</td></tr>
+                            <t t-foreach="p['groups']" t-as="key">
+                                <tr>
+                                    <td t-out="key[0]"/>
+                                    <td class="right" t-out="money(key_value[0], digits)"/>
+                                    <td class="right" t-out="money(key_value[1], digits)"/>
+                                </tr>
+                                <tr t-if="key[1]"><td colspan="3" t-out="key[1]"/></tr>
+                            </t>
+                        </table>
+                    </td>
+                    <td><table class="summary">
+                        <tr><td style="width:43%">Goods</td><td class="right" t-out="money(p['gross'], digits)"/></tr>
+                        <tr><td>Discounts</td><td class="right" t-out="money(p['discount'], digits)"/></tr>
+                        <tr><td>Total excl. VAT</td><td class="right" t-out="money(d.amount_untaxed, digits)"/></tr>
+                        <tr><td>VAT</td><td class="right" t-out="money(d.amount_tax, digits)"/></tr>
+                        <tr class="total"><td style="width:40%">
+                            <span t-if="kind == 'OR'">Quoted total</span>
+                            <span t-elif="kind == 'NC'">Credit amount</span>
+                            <span t-elif="kind == 'FR' and not d.amount_residual">Received</span>
+                            <span t-else="">Total</span>
+                        </td><td class="right"><span t-out="money(d.amount_total, digits)"/> <span t-out="p['unit']"/></td></tr>
+                    </table>
+                        <div class="section" t-attf-style="color:#{accent}">IN WORDS</div>
+                        <b t-out="p['words']"/>
+                    </td>
+                </tr></table>
+                <div t-if="kind == 'NC'" class="keep">
+                    <div class="section">Customer acknowledgment</div>
+                    <t>Name and signature</t> ______________________
+                    <t>Tax ID</t> ______________ <t>Date</t> ____ / ____ / ______
+                </div>
+                <div t-if="kind == 'FR' and not d.amount_residual" class="keep" style="margin-top:3mm">
+                    <t>Payment received</t>
+                    <div t-foreach="p['payments']" t-as="payment">
+                        <span t-out="payment[0]"/> · <span t-out="payment[1]"/> ·
+                        <b t-out="payment[2]"/> <span t-out="p['unit']"/>
+                    </div>
+                    <t t-if="not p['payments']">
+                        <span t-out="money(d.amount_total, digits)"/> <span t-out="p['unit']"/>
+                    </t>
+                </div>
+                <div t-if="p['banks']" class="keep">
+                    <div class="section" t-attf-style="color:#{accent};font-size:12pt">Bank details</div>
+                    <table class="grid" t-attf-style="border-top:1px solid #{accent}">
+                        <thead><tr><th style="width:28%">Bank</th><th style="width:24%">Local account</th><th>IBAN</th></tr></thead>
+                        <tbody><tr t-foreach="p['banks']" t-as="bank">
+                            <td><b t-out="bank.bank_id.name"/></td><td t-out="bank.conta"/><td t-out="bank.acc_number"/>
+                        </tr></tbody>
+                    </table>
+                </div>
+            </div>
+            <!-- 每张发票仅在正文末尾展示一次，空间不足时整行换页。 -->
+            <table t-if="p.get('software') or p.get('qr')" class="keep"
+                   t-attf-style="margin-top:4mm;border-top:1px solid #{accent};font-size:9pt">
+                <tr>
+                    <td style="padding:5mm 0 0">
+                        <t t-if="p['software']">
+                            <b t-attf-style="color:#{accent};font-size:11pt">Invoicing software</b>
+                            <div style="margin:2mm 0"><t>Software</t>: <span t-out="p['software']"/></div>
+                            <t>AGT software validation no.</t> <span t-out="p['validation']"/>
+                        </t>
+                    </td>
+                    <td t-if="p['qr']" style="width:34mm;padding:0">
+                        <img t-att-src="p['qr']" style="display:block;width:34mm;height:34mm"/>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="footer" style="font:9pt Arial,sans-serif;color:#142b40">
+            <div t-attf-style="clear:both;border-top:1px solid #{accent};padding-top:2mm">
+                <div style="float:right"><t>Page</t> <span class="page"/> / <span class="topage"/></div>
+                <b t-out="d.company_id.name"/> / <span t-out="d.name"/>
+            </div>
+        </div>
+    </template>
+</odoo>

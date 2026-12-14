@@ -12,6 +12,9 @@
                 <field name="partner_type"/>
                 <field name="partner_code" readonly="1"/>
             </xpath>
+            <xpath expr="//sheet/group/group/field[@name='vat']" position="attributes">
+                <attribute name="required">partner_type in ['customer', 'customer_supplier']</attribute>
+            </xpath>
         </field>
     </record>
     <record id="partner_form_hide_phone" model="ir.ui.view">

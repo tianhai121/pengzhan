@@ -1,0 +1,5 @@
+<odoo>
+<record id="view_tax_agt" model="ir.ui.view"><field name="name">account.tax.agt</field><field name="model">account.tax</field><field name="inherit_id" ref="account.view_tax_form"/><field name="arch" type="xml"><xpath expr="//sheet" position="inside"><group string="Electronic Invoicing"><field name="saft_tax_type"/><field name="saft_tax_code"/><field name="exemption_reason" invisible="saft_tax_code != 'ISE' and saft_tax_type != 'NS'"/></group></xpath></field></record>
+<record id="view_exemption_tree" model="ir.ui.view"><field name="name">agt.exemption.reason.tree</field><field name="model">agt.exemption.reason</field><field name="arch" type="xml"><tree editable="bottom"><field name="code"/><field name="name"/></tree></field></record>
+<record id="action_agt_exemption" model="ir.actions.act_window"><field name="name">Exemption Reasons</field><field name="res_model">agt.exemption.reason</field><field name="view_mode">tree,form</field></record>
+</odoo>

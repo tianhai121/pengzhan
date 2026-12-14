@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="bank_ao_bic" model="res.bank">
+        <field name="name">BIC</field>
+        <field name="country" ref="base.ao"/>
+    </record>
+    <record id="bank_ao_bai" model="res.bank">
+        <field name="name">BAI</field>
+        <field name="country" ref="base.ao"/>
+    </record>
+    <!-- African Bank of Oman -->
+    <record id="bank_ao_abo" model="res.bank">
+        <field name="name">ABO</field>
+        <field name="country" ref="base.ao"/>
+    </record>
+    <!-- Access Bank Angola -->
+    <record id="bank_ao_acb" model="res.bank">
+        <field name="name">ACB</field>
+        <field name="country" ref="base.ao"/>
+    </record>
+    <!-- Banco Millennium Atlântico -->
+    <record id="bank_ao_atl" model="res.bank">
+        <field name="name">ATL</field>
+        <field name="country" ref="base.ao"/>
+    </record>
+    <!-- Banco Comercial Angolano -->
+    <record id="bank_ao_bca" model="res.bank">
+        <field name="name">BCA</field>
+        <field name="country" ref="base.ao"/>
+    </record>
+    <!-- Banco Caixa Geral Angola -->
+    <record id="bank_ao_bcga" model="res.bank">
+        <field name="name">BCGA</field>
+        <field name="country" ref="base.ao"/>
+    </record>
+    <!-- Banco Comercial do Huambo -->
+    <record id="bank_ao_bch" model="res.bank">
+        <field name="name">BCH</field>
+        <field name="country" ref="base.ao"/>
+    </record>
+    <!-- Banco de Comércio e Indústria -->
+    <record id="bank_ao_bci" model="res.bank">
+        <field name="name">BCI</field>
+        <field name="country" ref="base.ao"/>
+    </record>
+    <!-- Credisul – Banco de Crédito do Sul -->
+    <record id="bank_ao_bcs" model="res.bank">
+        <field name="name">BCS</field>
+        <field name="country" ref="base.ao"/>
+    </record>
+    <!-- Banco de Desenvolvimento de Angola -->
+    <record id="bank_ao_bda" model="res.bank">
+        <field name="name">BDA</field>
+        <field name="country" ref="base.ao"/>
+    </record>
+    <!-- Banco Económico -->
+    <record id="bank_ao_be" model="res.bank">
+        <field name="name">BE</field>
+        <field name="country" ref="base.ao"/>
+    </record>
+    <!-- Banco de Fomento Angola -->
+    <record id="bank_ao_bfa" model="res.bank">
+        <field name="name">BFA</field>
+        <field name="country" ref="base.ao"/>
+    </record>
+    <!-- Banco de Investimento Rural -->
+    <record id="bank_ao_bir" model="res.bank">
+        <field name="name">BIR</field>
+        <field name="country" ref="base.ao"/>
+    </record>
+    <!-- Banco de Negócios Internacional -->
+    <record id="bank_ao_bni" model="res.bank">
+        <field name="name">BNI</field>
+        <field name="country" ref="base.ao"/>
+    </record>
+    <!-- Banco da China -->
+    <record id="bank_ao_boc" model="res.bank">
+        <field name="name">BOC</field>
+        <field name="country" ref="base.ao"/>
+    </record>
+    <!-- Banco de Poupança e Crédito -->
+    <record id="bank_ao_bpc" model="res.bank">
+        <field name="name">BPC</field>
+        <field name="country" ref="base.ao"/>
+    </record>
+    <!-- Banco Valor -->
+    <record id="bank_ao_bvb" model="res.bank">
+        <field name="name">BVB</field>
+        <field name="country" ref="base.ao"/>
+    </record>
+    <!-- Banco Keve -->
+    <record id="bank_ao_keve" model="res.bank">
+        <field name="name">KEVE</field>
+        <field name="country" ref="base.ao"/>
+    </record>
+    <!-- Standard Bank de Angola -->
+    <record id="bank_ao_sba" model="res.bank">
+        <field name="name">SBA</field>
+        <field name="country" ref="base.ao"/>
+    </record>
+    <!-- Banco Sol -->
+    <record id="bank_ao_sol" model="res.bank">
+        <field name="name">SOL</field>
+        <field name="country" ref="base.ao"/>
+    </record>
+    <!-- Banco Yetu -->
+    <record id="bank_ao_yetu" model="res.bank">
+        <field name="name">YETU</field>
+        <field name="country" ref="base.ao"/>
+    </record>
+</odoo>

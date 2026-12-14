@@ -69,8 +69,8 @@ msgstr "供应商"
 
 #. module: pengzhan_base
 #: model:ir.model.fields.selection,name:pengzhan_base.selection__res_partner__partner_type__other
-msgid "Other Contact"
-msgstr "其他联系人"
+msgid "Other"
+msgstr "其他"
 
 #. module: pengzhan_base
 #: model:ir.model.constraint,message:pengzhan_base.constraint_res_partner_partner_code_unique
@@ -132,3 +132,269 @@ msgstr "内部参考号"
 #: code:addons/pengzhan_base/models/res_users.py:0
 msgid "The user cannot have more than one user types."
 msgstr "用户不能同时拥有多种用户类型。"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.pos_config_kanban_balance_label
+msgid "<span>Balance</span>"
+msgstr "<span>余额</span>"
+
+#. module: pengzhan_base
+#: model:ir.model.fields.selection,name:pengzhan_base.selection__res_partner__partner_type__customer_supplier
+msgid "Customer/Supplier"
+msgstr "客户/供应商"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_res_partner__vat_unique_key
+msgid "Normalized Tax ID"
+msgstr "标准化税号"
+
+#. module: pengzhan_base
+#: model:ir.model.constraint,message:pengzhan_base.constraint_res_partner_vat_unique
+msgid "The Tax ID must be unique, including archived contacts."
+msgstr "税号必须唯一，包括已归档联系人。"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/res_partner.py:0
+msgid "A Tax ID is required for customers and customer/suppliers."
+msgstr "客户及客户/供应商必须填写税号。"
+
+#. module: pengzhan_base
+#: model:report.paperformat,name:pengzhan_base.paperformat_delivery_note
+msgid "Sales Delivery Note A5"
+msgstr "销售出库单 A5"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+#: model:ir.actions.report,name:pengzhan_base.action_report_delivery_note
+msgid "Sales Delivery Note"
+msgstr "销售出库单"
+
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Warehouse:</span>"
+msgstr "<span>出库仓库：</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Delivery No.:</span>"
+msgstr "<span>出库单号：</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Customer:</span>"
+msgstr "<span>客户：</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Delivery Date:</span>"
+msgstr "<span>出库日期：</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Phone:</span>"
+msgstr "<span>客户电话：</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Order:</span>"
+msgstr "<span>销售订单：</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Address:</span>"
+msgstr "<span>客户地址：</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Currency:</span>"
+msgstr "<span>币种：</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Print Time:</span>"
+msgstr "<span>打印时间：</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Page:</span>"
+msgstr "<span>页码：</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "No."
+msgstr "序号"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "Item Code"
+msgstr "物料编码"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "Product"
+msgstr "商品名称"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "Unit"
+msgstr "单位"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "Quantity"
+msgstr "数量"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "Unit Price"
+msgstr "单价"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "Amount"
+msgstr "金额"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "Remarks"
+msgstr "备注"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Total:</span>"
+msgstr "<span>合计：</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Amount in Words:</span>"
+msgstr "<span>金额大写：</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Prepared by:</span><br/>"
+msgstr "<span>制单人：</span><br/>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Delivered by:</span><br/>____________"
+msgstr "<span>经手人：</span><br/>____________"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Customer Signature:</span><br/>____________"
+msgstr "<span>客户签字：</span><br/>____________"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "Continued on next page"
+msgstr "续下页"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/stock_picking_report.py:0
+msgid "No sale price"
+msgstr "无成交价"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/stock_picking_report.py:0
+msgid "Ambiguous POS price"
+msgstr "无法对应 POS 成交价"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/stock_picking_report.py:0
+msgid "Kwanzas"
+msgstr "宽扎"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/stock_picking_report.py:0
+msgid "Cents"
+msgstr "分"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/stock_picking_report.py:0
+msgid "Only"
+msgstr "整"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/stock_picking_report.py:0
+msgid "Negative"
+msgstr "负"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/stock_picking_report.py:0
+msgid "Point"
+msgstr "点"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/stock_picking_report.py:0
+msgid "This delivery note requires a completed outgoing transfer."
+msgstr "此出库单须在出库完成后打印。"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/pos_order.py:0
+msgid "The POS order must be paid before printing these documents."
+msgstr "POS 订单付款后才能打印这些单据。"
+
+#. module: pengzhan_base
+#. odoo-javascript
+#: code:addons/pengzhan_base/static/src/xml/receipt_documents.xml:0
+msgid "Print Delivery Note"
+msgstr "打印出库单"
+
+#. module: pengzhan_base
+#. odoo-javascript
+#: code:addons/pengzhan_base/static/src/xml/receipt_documents.xml:0
+msgid "Print Invoice"
+msgstr "打印发票"
+
+#. module: pengzhan_base
+#. odoo-javascript
+#: code:addons/pengzhan_base/static/src/js/receipt_documents.js:0
+msgid "Order Not Synced"
+msgstr "订单未同步"
+
+#. module: pengzhan_base
+#. odoo-javascript
+#: code:addons/pengzhan_base/static/src/js/receipt_documents.js:0
+msgid "Sync this order before printing delivery notes or invoices."
+msgstr "请先同步订单，再打印出库单或发票。"
+
+#. module: pengzhan_base
+#. odoo-javascript
+#: code:addons/pengzhan_base/static/src/js/receipt_documents.js:0
+msgid "Document Not Available"
+msgstr "单据尚未生成"
+
+#. module: pengzhan_base
+#. odoo-javascript
+#: code:addons/pengzhan_base/static/src/js/receipt_documents.js:0
+msgid "No completed delivery is linked to this order."
+msgstr "此订单尚无已完成的出库单。"
+
+#. module: pengzhan_base
+#. odoo-javascript
+#: code:addons/pengzhan_base/static/src/js/receipt_documents.js:0
+msgid "No invoice has been generated for this order."
+msgstr "此订单尚未生成发票。"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/pos_order.py:0
+msgid "Select a customer before completing the POS payment."
+msgstr "完成 POS 付款前，请先选择客户。"
+
+#. module: pengzhan_base
+#: code:addons/pengzhan_base/models/stock_picking_report.py:0
+#, python-format
+msgid "Tengfei Building Materials and Cables"
+msgstr "腾飞建材线缆"

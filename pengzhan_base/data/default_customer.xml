@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="partner_client_final" model="res.partner">
+        <field name="name">Client Final</field>
+        <field name="is_company" eval="True"/>
+        <field name="partner_type">customer</field>
+        <field name="customer_rank">1</field>
+        <field name="lang">pt_AO</field>
+        <field name="vat">999999999</field>
+        <field name="country_id" ref="base.ao"/>
+        <field name="street">Luanda</field>
+        <field name="city">Luanda</field>
+        <field name="zip">0000</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

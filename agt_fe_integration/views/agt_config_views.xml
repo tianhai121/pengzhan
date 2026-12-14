@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="view_agt_config_tree" model="ir.ui.view">
+        <field name="name">agt.config.tree</field>
+        <field name="model">agt.config</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="software_company_name"/>
+                <field name="environment"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_agt_config_form" model="ir.ui.view">
+        <field name="name">agt.config.form</field>
+        <field name="model">agt.config</field>
+        <field name="arch" type="xml">
+            <form string="AGT Configuration">
+                <header>
+                    <button name="action_generate_software_signature" type="object" string="Generate Software Signature" class="btn-secondary"/>
+                    <button name="action_test_agt_connection" type="object" string="Test AGT Connection" class="btn-secondary" groups="base.group_system"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="environment"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="timeout_seconds"/>
+                            <field name="verify_ssl"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Annual Rollover">
+                            <group>
+                                <field name="auto_rollover" groups="base.group_system"/>
+                                <field name="rollover_owner_id" groups="base.group_system"
+                                       domain="[('share', '=', False), ('company_ids', 'in', [company_id])]"
+                                       options="{'no_create': True}"/>
+                            </group>
+                        </page>
+                        <page string="Software">
+                            <group string="Software Company Information">
+                                <group>
+                                    <field name="software_company_name"/>
+                                    <field name="username"/>
+                                    <field name="password" password="True"/>
+                                </group>
+                            </group>
+                            <group string="Software Identity and Signature">
+                                <group>
+                                    <field name="product_id"/>
+                                    <field name="product_version"/>
+                                    <field name="software_validation_number"/>
+                                    <field name="software_private_key" filename="software_private_key_filename"/>
+                                    <field name="software_private_key_filename" invisible="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Issuer">
+                            <group string="Issuer Information">
+                                <group>
+                                    <field name="company_id"/>
+                                    <field name="issuer_tax_id" readonly="1"/>
+                                    <field name="default_eac_code"/>
+                                    <field name="default_establishment_number"/>
+                                    <field name="document_private_key" filename="document_private_key_filename"/>
+                                    <field name="document_private_key_filename" invisible="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Endpoints">
+                            <group>
+                                <field name="hml_api_base_url"/>
+                                <field name="prd_api_base_url"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_agt_config" model="ir.actions.act_window">
+        <field name="name">AGT Configuration</field>
+        <field name="res_model">agt.config</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!-- 独立入口编辑现有配置的 ND 序列，不新增配置或改变原配置表单。 -->
+    </odoo>

@@ -70,8 +70,8 @@ msgstr "Fornecedor"
 
 #. module: pengzhan_base
 #: model:ir.model.fields.selection,name:pengzhan_base.selection__res_partner__partner_type__other
-msgid "Other Contact"
-msgstr "Outro contacto"
+msgid "Other"
+msgstr "Outro"
 
 #. module: pengzhan_base
 #: model:ir.model.constraint,message:pengzhan_base.constraint_res_partner_partner_code_unique
@@ -133,3 +133,269 @@ msgstr "Referência interna"
 #: code:addons/pengzhan_base/models/res_users.py:0
 msgid "The user cannot have more than one user types."
 msgstr "O utilizador não pode ter mais do que um tipo de utilizador."
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.pos_config_kanban_balance_label
+msgid "<span>Balance</span>"
+msgstr "<span>Saldo</span>"
+
+#. module: pengzhan_base
+#: model:ir.model.fields.selection,name:pengzhan_base.selection__res_partner__partner_type__customer_supplier
+msgid "Customer/Supplier"
+msgstr "Cliente/Fornecedor"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_res_partner__vat_unique_key
+msgid "Normalized Tax ID"
+msgstr "NIF normalizado"
+
+#. module: pengzhan_base
+#: model:ir.model.constraint,message:pengzhan_base.constraint_res_partner_vat_unique
+msgid "The Tax ID must be unique, including archived contacts."
+msgstr "O NIF deve ser único, incluindo contactos arquivados."
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/res_partner.py:0
+msgid "A Tax ID is required for customers and customer/suppliers."
+msgstr "O NIF é obrigatório para clientes e clientes/fornecedores."
+
+#. module: pengzhan_base
+#: model:report.paperformat,name:pengzhan_base.paperformat_delivery_note
+msgid "Sales Delivery Note A5"
+msgstr "Guia de entrega A5"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+#: model:ir.actions.report,name:pengzhan_base.action_report_delivery_note
+msgid "Sales Delivery Note"
+msgstr "Guia de entrega"
+
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Warehouse:</span>"
+msgstr "<span>Armazém:</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Delivery No.:</span>"
+msgstr "<span>N.º de entrega:</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Customer:</span>"
+msgstr "<span>Cliente:</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Delivery Date:</span>"
+msgstr "<span>Data de entrega:</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Phone:</span>"
+msgstr "<span>Contacto:</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Order:</span>"
+msgstr "<span>Pedido:</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Address:</span>"
+msgstr "<span>Endereço:</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Currency:</span>"
+msgstr "<span>Moeda:</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Print Time:</span>"
+msgstr "<span>Data e hora de impressão:</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Page:</span>"
+msgstr "<span>Página:</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "No."
+msgstr "N.º"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "Item Code"
+msgstr "Código"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "Product"
+msgstr "Descrição"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "Unit"
+msgstr "Un."
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "Quantity"
+msgstr "Qtd."
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "Unit Price"
+msgstr "Preço unit."
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "Amount"
+msgstr "Valor"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "Remarks"
+msgstr "Observações"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Total:</span>"
+msgstr "<span>Total:</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Amount in Words:</span>"
+msgstr "<span>Total por extenso:</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Prepared by:</span><br/>"
+msgstr "<span>Emitido por:</span><br/>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Delivered by:</span><br/>____________"
+msgstr "<span>Entregue por:</span><br/>____________"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Customer Signature:</span><br/>____________"
+msgstr "<span>Assinatura do cliente:</span><br/>____________"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "Continued on next page"
+msgstr "Continua na página seguinte"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/stock_picking_report.py:0
+msgid "No sale price"
+msgstr "Sem preço de venda"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/stock_picking_report.py:0
+msgid "Ambiguous POS price"
+msgstr "Preço POS não identificável"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/stock_picking_report.py:0
+msgid "Kwanzas"
+msgstr "Kwanzas"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/stock_picking_report.py:0
+msgid "Cents"
+msgstr "Cêntimos"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/stock_picking_report.py:0
+msgid "Only"
+msgstr "Exactos"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/stock_picking_report.py:0
+msgid "Negative"
+msgstr "Menos"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/stock_picking_report.py:0
+msgid "Point"
+msgstr "Vírgula"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/stock_picking_report.py:0
+msgid "This delivery note requires a completed outgoing transfer."
+msgstr "Esta guia requer uma transferência de saída concluída."
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/pos_order.py:0
+msgid "The POS order must be paid before printing these documents."
+msgstr "A encomenda POS deve estar paga antes de imprimir estes documentos."
+
+#. module: pengzhan_base
+#. odoo-javascript
+#: code:addons/pengzhan_base/static/src/xml/receipt_documents.xml:0
+msgid "Print Delivery Note"
+msgstr "Imprimir guia de entrega"
+
+#. module: pengzhan_base
+#. odoo-javascript
+#: code:addons/pengzhan_base/static/src/xml/receipt_documents.xml:0
+msgid "Print Invoice"
+msgstr "Imprimir factura"
+
+#. module: pengzhan_base
+#. odoo-javascript
+#: code:addons/pengzhan_base/static/src/js/receipt_documents.js:0
+msgid "Order Not Synced"
+msgstr "Encomenda não sincronizada"
+
+#. module: pengzhan_base
+#. odoo-javascript
+#: code:addons/pengzhan_base/static/src/js/receipt_documents.js:0
+msgid "Sync this order before printing delivery notes or invoices."
+msgstr "Sincronize a encomenda antes de imprimir guias ou facturas."
+
+#. module: pengzhan_base
+#. odoo-javascript
+#: code:addons/pengzhan_base/static/src/js/receipt_documents.js:0
+msgid "Document Not Available"
+msgstr "Documento indisponível"
+
+#. module: pengzhan_base
+#. odoo-javascript
+#: code:addons/pengzhan_base/static/src/js/receipt_documents.js:0
+msgid "No completed delivery is linked to this order."
+msgstr "Esta encomenda não tem uma entrega concluída."
+
+#. module: pengzhan_base
+#. odoo-javascript
+#: code:addons/pengzhan_base/static/src/js/receipt_documents.js:0
+msgid "No invoice has been generated for this order."
+msgstr "Ainda não foi gerada uma factura para esta encomenda."
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/pos_order.py:0
+msgid "Select a customer before completing the POS payment."
+msgstr "Selecione um cliente antes de concluir o pagamento no POS."
+
+#. module: pengzhan_base
+#: code:addons/pengzhan_base/models/stock_picking_report.py:0
+#, python-format
+msgid "Tengfei Building Materials and Cables"
+msgstr "Tengfei Materiais de Construção e Cabos"

@@ -1,0 +1,299 @@
+#
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Invoice"
+msgstr "发票"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Invoice-Receipt"
+msgstr "收款发票"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Credit Note"
+msgstr "贷项通知单"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Quotation"
+msgstr "报价单"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "ORIGINAL"
+msgstr "原件"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "COMPANY"
+msgstr "公司"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "CUSTOMER"
+msgstr "客户"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Tax ID"
+msgstr "税号"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Tel."
+msgstr "电话"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Issue date and time"
+msgstr "开票时间"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Issue date"
+msgstr "开具日期"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Valid until"
+msgstr "有效期至"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Source"
+msgstr "原票"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Currency"
+msgstr "币种"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "This document is not an invoice."
+msgstr "本文件不能作为发票使用。"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Correction"
+msgstr "更正"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Code"
+msgstr "编码"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Description"
+msgstr "说明"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Qty. / Unit"
+msgstr "数量 / 单位"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Unit price"
+msgstr "单价"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Disc."
+msgstr "折扣"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "VAT"
+msgstr "增值税"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Net"
+msgstr "未税金额"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "VAT SUMMARY"
+msgstr "增值税汇总"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Rate"
+msgstr "税率"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Taxable base"
+msgstr "计税基础"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Tax"
+msgstr "税额"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "IN WORDS"
+msgstr "金额大写"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Goods"
+msgstr "商品金额"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Discounts"
+msgstr "折扣金额"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Total excl. VAT"
+msgstr "未税合计"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Quoted total"
+msgstr "报价总额"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Credit amount"
+msgstr "贷项金额"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Received"
+msgstr "已收金额"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Total"
+msgstr "合计"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Customer acknowledgment"
+msgstr "客户知悉确认"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Name and signature"
+msgstr "姓名及签字"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Date"
+msgstr "日期"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Bank details"
+msgstr "银行信息"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Bank"
+msgstr "银行"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Local account"
+msgstr "短号"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "IBAN"
+msgstr "银行账号"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Invoicing software"
+msgstr "开票软件"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Software"
+msgstr "软件"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "AGT software validation no."
+msgstr "AGT 软件认证编号"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Page"
+msgstr "页码"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Preview"
+msgstr "预览"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Payment received"
+msgstr "已收款"
+
+#. module: pengzhan_report
+#: model:ir.model.fields,field_description:pengzhan_report.field_res_partner_bank__conta
+msgid "Local Account Number"
+msgstr "短号"
+
+#. module: pengzhan_report
+#: model:ir.model.fields,field_description:pengzhan_report.field_res_partner_bank__show_on_invoice
+msgid "Show on Invoice"
+msgstr "是否发票显示"
+
+#. module: pengzhan_report
+#: model:ir.model.fields,field_description:pengzhan_report.field_account_move__pz_first_posted_at
+msgid "First Posting Time"
+msgstr "首次过账时间"
+
+#. module: pengzhan_report
+#: model:ir.model.fields,help:pengzhan_report.field_res_partner_bank__show_on_invoice
+msgid "Print this company account on invoices and quotations."
+msgstr "在发票和报价单上打印此公司银行账号。"
+
+#. module: pengzhan_report
+#. odoo-python
+#: code:addons/pengzhan_report/models.py:0
+msgid "Posting time is managed automatically."
+msgstr "过账时间由系统自动维护。"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.journal_sequences
+msgid "Standard Sequences"
+msgstr "普通序列"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.journal_sequences
+msgid "Standard Invoice Sequence"
+msgstr "普通发票序列"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.journal_sequences
+msgid "Standard Credit Note Sequence"
+msgstr "普通贷项通知单序列"
+
+#. module: pengzhan_report
+#. odoo-python
+#: code:addons/pengzhan_report/models.py:0
+msgid "Select an active non-AGT sequence belonging to the journal company."
+msgstr "请选择日记账所属公司已启用的非 AGT 序列。"
+
+#. module: pengzhan_report
+#. odoo-python
+#: code:addons/pengzhan_report/models.py:0
+msgid "The standard sequence did not generate a valid number."
+msgstr "普通序列未生成有效编号。"

@@ -1,0 +1,22 @@
+<odoo noupdate="1">
+    <record id="cron_process_due" model="ir.cron">
+        <field name="name">AGT: Recover Due Invoice Jobs</field>
+        <field name="model_id" ref="model_agt_submission"/>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_process_due()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+        <field name="numbercall">-1</field>
+    </record>
+    <record id="cron_series_rollover" model="ir.cron">
+        <field name="name">AGT: Annual Series Rollover</field>
+        <field name="model_id" ref="model_agt_series"/>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_rollover()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+        <field name="numbercall">-1</field>
+    </record>
+</odoo>
