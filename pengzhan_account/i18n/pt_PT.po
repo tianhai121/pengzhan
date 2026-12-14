@@ -6,6 +6,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. module: pengzhan_account
+#: model:ir.model.fields,field_description:pengzhan_account.field_res_config_settings__pz_defer_pos_defaults
+msgid "Validate POS defaults after chart installation"
+msgstr "Validar as predefinições do ponto de venda após instalar o plano de contas"
+
+#. module: pengzhan_account
+#. odoo-python
+#: code:addons/pengzhan_account/models/res_config_settings.py:0
+msgid "POS payment methods and journals could not be initialized."
+msgstr "Não foi possível inicializar os métodos de pagamento e os diários do ponto de venda."
+
+#. module: pengzhan_account
 #. odoo-python
 #: code:addons/pengzhan_account/models/chart.py:0
 msgid "Switching to Large Business requires a company without journal items."

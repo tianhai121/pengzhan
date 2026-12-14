@@ -1,6 +1,6 @@
 {
     'name': 'Pengzhan Accounting',
-    'version': '17.0.1.0.0',
+    'version': '17.0.1.0.1',
     'license': 'LGPL-3',
     'category': 'Accounting/Accounting',
     'depends': ['l10n_cn', 'stock_account', 'account_reports'],
