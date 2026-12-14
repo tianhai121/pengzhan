@@ -43,9 +43,12 @@ class TestPosSwitch(HttpCase):
 
     def test_browser_save(self):
         """从会计设置选择中国大企业并点击保存，检查原生初始化和保存后的必填条件。"""
+        groups = 'base.group_system,account.group_account_manager,point_of_sale.group_pos_manager'
+        # 安装工资会计时，原生模板会写入薪资结构的日记账。
+        if 'hr.payroll.structure' in self.env:
+            groups += ',hr_payroll.group_hr_payroll_user'
         user = new_test_user(
-            self.env, login='pz_switch_test', company_id=self.company.id,
-            groups='base.group_system,account.group_account_manager,point_of_sale.group_pos_manager',
+            self.env, login='pz_switch_test', company_id=self.company.id, groups=groups,
             context={'default_partner_type': 'other', 'no_reset_password': True},
         )
         action = self.env.ref('account.action_account_config')
@@ -56,7 +59,7 @@ class TestPosSwitch(HttpCase):
             if (JSON.parse(chart.value) !== 'ao') throw Error('Unexpected initial chart');
             chart.value = JSON.stringify('cn_large_bis');
             chart.dispatchEvent(new Event('change', {bubbles: true}));
-            window.addEventListener('pagehide', () => console.log('test successful'), {once: true});
+            window.addEventListener('beforeunload', () => console.log('test successful'), {once: true});
             let clicked = false;
             const check = setInterval(() => {
                 const problem = document.querySelector('.o_notification_content, .modal-body');
