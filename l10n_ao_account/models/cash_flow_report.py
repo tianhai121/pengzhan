@@ -46,7 +46,8 @@ class CashFlowReportHandler(models.AbstractModel):
                   FROM payments
                   JOIN account_move_line pay ON pay.move_id = payments.id
                   JOIN account_partial_reconcile part
-                    ON part.credit_move_id = pay.id OR part.debit_move_id = pay.id
+                    ON (part.credit_move_id = pay.id AND pay.credit > 0)
+                    OR (part.debit_move_id = pay.id AND pay.debit > 0)
                   JOIN account_move_line other ON other.id = CASE
                        WHEN part.credit_move_id = pay.id THEN part.debit_move_id ELSE part.credit_move_id END
                   JOIN res_company company ON company.id = other.company_id
