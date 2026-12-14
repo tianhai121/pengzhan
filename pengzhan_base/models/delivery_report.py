@@ -17,13 +17,13 @@ class IrActionsReport(models.Model):
         return arguments
 
     def _pz_stock_report(self, picking, report_name):
-        # 两个入口各自保留原明细；已完成销售出库仅在交货条入口使用 A5。
+        # 已完成销售出库及 POS 退货用 A5 交货条，仓库作业单和普通入库保持原格式。
+        if report_name == 'stock.report_deliveryslip' and picking._is_completed_delivery_note():
+            return 'pengzhan_base.action_report_delivery_note'
         if picking.picking_type_code in ('incoming', 'internal'):
             if report_name == 'stock.report_picking':
                 return 'pengzhan_base.action_stock_operations'
             return 'pengzhan_base.action_stock_slip'
-        if report_name == 'stock.report_deliveryslip' and picking.picking_type_code == 'outgoing' and picking.state == 'done':
-            return 'pengzhan_base.action_report_delivery_note'
         return report_name
 
     def _render_qweb_pdf(self, report_ref, res_ids=None, data=None):

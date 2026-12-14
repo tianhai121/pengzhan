@@ -24,7 +24,7 @@ class PosOrder(models.Model):
         self.partner_id._check_customer_tax_id()
 
     def get_receipt_document_ids(self):
-        # 付款完成页只查询当前用户可读的已有单据，不开票、不确认库存，也不提升权限。
+        # 付款完成页只返回可读的已完成销售及退款单据，不开票、不确认库存，也不提升权限。
         self.ensure_one()
         self.check_access_rights('read')
         self.check_access_rule('read')
@@ -34,6 +34,6 @@ class PosOrder(models.Model):
         pickings.check_access_rights('read')
         pickings.check_access_rule('read')
         return {
-            'delivery_ids': pickings.filtered(lambda p: p.state == 'done' and p.picking_type_code == 'outgoing').ids,
+            'delivery_ids': pickings.filtered(lambda p: p._is_completed_delivery_note()).ids,
             'invoice_id': self.account_move.id or False,
         }

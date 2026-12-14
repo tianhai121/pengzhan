@@ -60,20 +60,23 @@
     <template id="delivery_note_document">
         <t t-set="o" t-value="o.with_context(lang=user.lang or 'en_US')"/>
         <t t-set="info" t-value="o._get_delivery_note_values()"/>
+        <t t-set="show_prices" t-value="info['show_prices']"/>
         <div class="article" data-oe-model="stock.picking" t-att-data-oe-id="o.id">
             <div class="sheet" t-foreach="info['pages']" t-as="page">
                 <h1 t-out="info['title']"/>
-                <h2>Sales Delivery Note</h2>
+                <h2 t-if="show_prices">Sales Delivery Note</h2>
+                <h2 t-else="" t-field="o.picking_type_id.name"/>
                 <table class="meta">
                     <tr><td><span>Warehouse:</span> <span t-out="info['warehouse']"/></td><td><span>Delivery No.:</span> <span t-field="o.name"/></td></tr>
                     <tr><td><span>Customer:</span> <span t-out="info['customer']"/></td><td><span>Delivery Date:</span> <span t-out="info['delivery_date']"/></td></tr>
                     <tr><td><span>Phone:</span> <span t-out="info['phone']"/></td><td><span>Order:</span> <span t-out="info['order']"/></td></tr>
-                    <tr><td><span>Address:</span> <span t-out="info['address']"/></td><td><span>Currency:</span> <span t-out="info['currency']"/></td></tr>
+                    <tr><td t-att-colspan="1 if show_prices else 2"><span>Address:</span> <span t-out="info['address']"/></td><td t-if="show_prices"><span>Currency:</span> <span t-out="info['currency']"/></td></tr>
                     <tr><td><span>Print Time:</span> <span t-out="info['print_time']"/></td><td><span>Page:</span> <span t-out="page_index + 1"/> / <span t-out="len(info['pages'])"/></td></tr>
                 </table>
                 <table class="items">
-                    <colgroup><col style="width:5%"/><col style="width:12%"/><col style="width:25%"/><col style="width:6%"/><col style="width:9%"/><col style="width:14%"/><col style="width:15%"/><col style="width:14%"/></colgroup>
-                    <thead><tr><th>No.</th><th>Item Code</th><th>Product</th><th>Unit</th><th>Quantity</th><th>Unit Price</th><th>Amount</th><th>Remarks</th></tr></thead>
+                    <colgroup t-if="show_prices"><col style="width:5%"/><col style="width:12%"/><col style="width:25%"/><col style="width:6%"/><col style="width:9%"/><col style="width:14%"/><col style="width:15%"/><col style="width:14%"/></colgroup>
+                    <colgroup t-else=""><col style="width:5%"/><col style="width:18%"/><col style="width:36%"/><col style="width:9%"/><col style="width:12%"/><col style="width:20%"/></colgroup>
+                    <thead><tr><th>No.</th><th>Item Code</th><th>Product</th><th>Unit</th><th>Quantity</th><th t-if="show_prices">Unit Price</th><th t-if="show_prices">Amount</th><th>Remarks</th></tr></thead>
                     <tbody>
                         <tr t-foreach="page" t-as="line" t-att-style="'height: %smm' % (7 * line['units'])">
                             <td class="center"><span t-out="line['number']"/></td>
@@ -81,16 +84,16 @@
                             <td><span t-out="line['name']"/></td>
                             <td class="center"><span t-out="line['uom']"/></td>
                             <td class="number"><span t-out="line['quantity']"/></td>
-                            <td class="number"><span t-out="line['unit_price']"/></td>
-                            <td class="number"><span t-out="line['amount']"/></td>
+                            <td t-if="show_prices" class="number"><span t-out="line['unit_price']"/></td>
+                            <td t-if="show_prices" class="number"><span t-out="line['amount']"/></td>
                             <td><span t-out="line['remark']"/></td>
                         </tr>
-                        <tr t-foreach="range(max(0, 12-sum(line['units'] for line in page)))" t-as="blank"><td colspan="1">&#160;</td><td/><td/><td/><td/><td/><td/><td/></tr>
+                        <tr t-foreach="range(max(0, 12-sum(line['units'] for line in page)))" t-as="blank"><td>&#160;</td><td/><td/><td/><td/><td t-if="show_prices"/><td t-if="show_prices"/><td/></tr>
                     </tbody>
                 </table>
                 <t t-if="page_last">
-                    <div class="total"><span>Total:</span> <span t-out="info['total']"/></div>
-                    <div class="words"><span>Amount in Words:</span> <span t-out="info['words']"/></div>
+                    <div t-if="show_prices" class="total"><span>Total:</span> <span t-out="info['total']"/></div>
+                    <div t-if="show_prices" class="words"><span>Amount in Words:</span> <span t-out="info['words']"/></div>
                     <table class="signatures"><tr><td><span>Prepared by:</span><br/><span t-field="o.create_uid.name"/></td><td><span>Delivered by:</span><br/>____________</td><td><span>Customer Signature:</span><br/>____________</td></tr></table>
                 </t>
                 <div t-else="" class="carry">Continued on next page</div>

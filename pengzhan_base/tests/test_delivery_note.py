@@ -102,6 +102,74 @@ class TestDeliveryNote(TransactionCase):
         rows = picking._get_pos_delivery_lines(move, order.currency_id)
         self.assertAlmostEqual(rows[0]['amount'], 102.6)
 
+    def test_pos_refund_delivery_price_and_direction(self):
+        """同商品换货时分开取价，退款按本次折后含税价打印负数，不回查原销售价。"""
+        original, _picking = self._pos_delivery()
+        order = self.env['pos.order'].create({
+            'session_id': original.session_id.id, 'partner_id': self.customer.id,
+            'amount_total': 45.6, 'amount_tax': 5.6, 'amount_paid': 45.6, 'amount_return': 0,
+            'lines': [Command.create({
+                'product_id': self.product.id, 'qty': qty, 'price_unit': price,
+                'discount': discount, 'price_subtotal': subtotal, 'price_subtotal_incl': subtotal * 1.14,
+                'tax_ids': [Command.set(self.tax.ids)],
+                'refunded_orderline_id': original.lines[0].id if qty < 0 else False,
+            }) for qty, price, discount, subtotal in [(1, 120, 0, 120), (-1, 100, 20, -80)]],
+        })
+        self.warehouse.out_type_id.return_picking_type_id = self.warehouse.in_type_id
+        pickings = self.env['stock.picking']._create_picking_from_pos_order_lines(
+            self.customer.property_stock_customer.id, order.lines, self.warehouse.out_type_id, self.customer)
+        pickings.write({'pos_order_id': order.id, 'pos_session_id': order.session_id.id})
+        order.state = 'paid'
+        self.assertCountEqual(order.get_receipt_document_ids()['delivery_ids'], pickings.ids)
+        refund = pickings.filtered(lambda p: p.picking_type_code == 'incoming')
+        sale = pickings - refund
+        self.assertEqual(refund.move_ids.quantity, 1)
+        row = refund._get_pos_delivery_lines(refund.move_ids, order.currency_id)[0]
+        self.assertEqual(row['quantity'], -1)
+        self.assertAlmostEqual(row['unit_price'], 91.2)
+        self.assertAlmostEqual(row['amount'], -91.2)
+        sale_row = sale._get_pos_delivery_lines(sale.move_ids, order.currency_id)[0]
+        self.assertEqual(sale_row['quantity'], 1)
+        self.assertAlmostEqual(sale_row['unit_price'], 136.8)
+        report = self.env['ir.actions.report']
+        self.assertEqual(report._pz_stock_report(refund, 'stock.report_deliveryslip'),
+                         'pengzhan_base.action_report_delivery_note')
+        self.assertEqual(report._pz_stock_report(refund, 'stock.report_picking'),
+                         'pengzhan_base.action_stock_operations')
+        self.assertEqual(refund._get_delivery_note_values()['total'], order.currency_id.format(-91.2))
+
+    def test_manual_delivery_hides_prices_in_mixed_batch(self):
+        """手工出库即使填写销售单号，也不能在混打时继承销售单的价格列和金额汇总。"""
+        sale = self._sale_delivery()
+        manual = self.env['stock.picking'].create({
+            'picking_type_id': sale.picking_type_id.id, 'partner_id': self.customer.id,
+            'location_id': sale.location_id.id, 'location_dest_id': sale.location_dest_id.id,
+            'origin': sale.sale_id.name,
+            'move_ids': [Command.create({
+                'name': self.product.name, 'product_id': self.product.id,
+                'product_uom': self.product.uom_id.id, 'product_uom_qty': 2,
+                'location_id': sale.location_id.id, 'location_dest_id': sale.location_dest_id.id,
+            })],
+        })
+        manual.action_confirm()
+        manual.move_ids.write({'quantity': 2, 'picked': True})
+        manual._action_done()
+        info = manual._get_delivery_note_values()
+        self.assertFalse(info['show_prices'])
+        self.assertFalse(info['pages'][0][0]['remark'])
+        content, _kind = self.env['ir.actions.report']._render_qweb_html(
+            'pengzhan_base.action_report_delivery_note', [sale.id, manual.id])
+        priced, plain = html.fromstring(content).xpath('//div[@class="sheet"]')
+        for sheet, columns in ((priced, 8), (plain, 6)):
+            table = sheet.xpath('.//table[@class="items"]')[0]
+            self.assertEqual(len(table.xpath('colgroup/col')), columns)
+            self.assertEqual(len(table.xpath('thead/tr/th')), columns)
+            self.assertTrue(all(len(row.xpath('td')) == columns for row in table.xpath('tbody/tr')))
+            self.assertIn('TEST-DN', sheet.text_content())
+            self.assertEqual(len(sheet.xpath('.//div[@class="total" or @class="words"]')), 2 if columns == 8 else 0)
+        self.assertEqual(len(plain.xpath('.//table[@class="items"]/tbody/tr[1]/td[@class="number"]')), 1)
+        self.assertNotIn(sale.sale_id.currency_id.name, plain.text_content())
+
     def test_missing_and_free_prices(self):
         # 未关联成交单据留空且总额未知；明确免费商品的单价和合计仍为零。
         picking = self._sale_delivery(free=True)

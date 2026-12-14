@@ -36,27 +36,41 @@ class StockPicking(models.Model):
                                             move.quantity, unit, currency.round(amount)))
         return lines
 
+    def _is_pos_refund_delivery(self):
+        """POS 可能复用出库操作类型处理退货，按客户退回仓库的实际方向识别。"""
+        self.ensure_one()
+        return bool(self.pos_order_id and self.location_id.usage == 'customer'
+                    and self.location_dest_id.usage == 'internal')
+
+    def _is_completed_delivery_note(self):
+        """收银打印和库存交货单入口共用范围，普通采购入库仍使用原报表。"""
+        self.ensure_one()
+        return self.state == 'done' and (self.picking_type_code == 'outgoing' or self._is_pos_refund_delivery())
+
     def _get_pos_delivery_lines(self, moves, currency):
-        # POS 库存按商品合并，完整出库时还原原销售明细价格；部分出库多价格不猜测分配。
+        """同单销售和退款分别匹配，数量带方向，折后含税单价取本次 POS 明细。"""
+        direction = -1 if self._is_pos_refund_delivery() else 1
         lines = []
         for product in moves.product_id:
             product_moves = moves.filtered(lambda move: move.product_id == product)
-            quantity = sum(move.product_uom._compute_quantity(
+            quantity = direction * sum(move.product_uom._compute_quantity(
                 move.quantity, product.uom_id, round=False) for move in product_moves)
-            sold = self.pos_order_id.lines.filtered(lambda line: line.product_id == product and line.qty > 0)
-            sold_quantity = sum(sold.mapped('qty'))
-            if sold and not float_compare(quantity, sold_quantity, precision_rounding=product.uom_id.rounding):
-                for line in sold.sorted('id'):
+            matched = self.pos_order_id.lines.filtered(
+                lambda line: line.product_id == product and line.qty * direction > 0)
+            if matched and not float_compare(quantity, sum(matched.mapped('qty')),
+                                             precision_rounding=product.uom_id.rounding):
+                for line in matched.sorted('id'):
                     lines.append(self._delivery_line(product, product.uom_id, line.qty,
                                                     line.price_subtotal_incl / line.qty,
                                                     currency.round(line.price_subtotal_incl)))
-            elif sold and all(abs(line.price_subtotal_incl / line.qty -
-                                  sold[0].price_subtotal_incl / sold[0].qty) < 1e-8 for line in sold):
-                unit = sold[0].price_subtotal_incl / sold[0].qty
+            elif matched and all(abs(line.price_subtotal_incl / line.qty -
+                                     matched[0].price_subtotal_incl / matched[0].qty) < 1e-8 for line in matched):
+                # 部分退货只在单价唯一时按实退数量计算，避免套用其他行的价格。
+                unit = matched[0].price_subtotal_incl / matched[0].qty
                 lines.append(self._delivery_line(product, product.uom_id, quantity,
                                                 unit, currency.round(unit * quantity)))
             else:
-                remark = _('Ambiguous POS price') if sold else _('No sale price')
+                remark = _('Ambiguous POS price') if matched else _('No sale price')
                 lines.append(self._delivery_line(product, product.uom_id, quantity, remark=remark))
         return lines
 
@@ -97,15 +111,23 @@ class StockPicking(models.Model):
         return words
 
     def _get_delivery_note_values(self):
-        # 只读取已完成移动；文案使用报表传入的打印用户语言，时间使用当前用户时区。
+        """按每张单据的销售来源和交货方向决定是否计价，普通出库只打印实物明细。"""
         self.ensure_one()
-        if self.picking_type_code != 'outgoing' or self.state != 'done':
+        if not self._is_completed_delivery_note():
             raise UserError(_('This delivery note requires a completed outgoing transfer.'))
         moves = self.move_ids.filtered(lambda move: move.state == 'done' and move.quantity > 0)
         currency = (self.pos_order_id.currency_id or self.sale_id.currency_id or self.company_id.currency_id)
-        raw = (self._get_pos_delivery_lines(moves, currency) if self.pos_order_id
-               else self._get_sale_delivery_lines(moves, currency))
-        known = all(line['amount'] is not None for line in raw)
+        # 手工出库也可能送至客户，不能只看操作类型或来源文本；POS 退款单独保留负金额。
+        show_prices = self._is_pos_refund_delivery() or (
+            self.location_dest_id.usage == 'customer' and bool(self.pos_order_id or self.sale_id)
+        )
+        if not show_prices:
+            raw = [self._delivery_line(move.product_id, move.product_uom, move.quantity) for move in moves]
+        elif self.pos_order_id:
+            raw = self._get_pos_delivery_lines(moves, currency)
+        else:
+            raw = self._get_sale_delivery_lines(moves, currency)
+        known = show_prices and all(line['amount'] is not None for line in raw)
         total = currency.round(sum(line['amount'] for line in raw)) if known else None
         pages, page, used = [], [], 0
         for number, row in enumerate(raw, 1):
@@ -128,6 +150,7 @@ class StockPicking(models.Model):
         now = fields.Datetime.context_timestamp(self, fields.Datetime.now())
         return {
             'title': _('Tengfei Building Materials and Cables'),
+            'show_prices': show_prices,
             'pages': pages, 'warehouse': self.picking_type_id.warehouse_id.name or '',
             'customer': partner.name or '', 'phone': partner.mobile or partner.phone or '',
             'address': partner._display_address(without_company=True).strip() if partner else '',
