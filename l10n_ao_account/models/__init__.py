@@ -2,4 +2,6 @@
 from . import account_tax
 from . import account_journal
 from . import template_ao
+from . import cash_flow
+from . import cash_flow_report
 from . import account_account

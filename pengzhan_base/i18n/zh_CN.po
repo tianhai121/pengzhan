@@ -64,6 +64,7 @@ msgstr "客户"
 
 #. module: pengzhan_base
 #: model:ir.model.fields.selection,name:pengzhan_base.selection__res_partner__partner_type__supplier
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_layout
 msgid "Supplier"
 msgstr "供应商"
 
@@ -243,6 +244,7 @@ msgstr "单位"
 
 #. module: pengzhan_base
 #: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_slip_document
 msgid "Quantity"
 msgstr "数量"
 
@@ -398,3 +400,58 @@ msgstr "完成 POS 付款前，请先选择客户。"
 #, python-format
 msgid "Tengfei Building Materials and Cables"
 msgstr "腾飞建材线缆"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_layout
+msgid "Goods receipt"
+msgstr "收货单"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_layout
+msgid "Stock transfer"
+msgstr "内部调拨单"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_layout
+msgid "Contact"
+msgstr "联系人"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_layout
+msgid "Source location"
+msgstr "源库位"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_layout
+msgid "Destination location"
+msgstr "目的库位"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_layout
+msgid "Print time"
+msgstr "打印时间"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_layout
+msgid "Issued by"
+msgstr "发出人"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_layout
+msgid "Received by"
+msgstr "接收人"
+
+#. module: pengzhan_base
+#: model:ir.actions.report,name:pengzhan_base.action_stock_operations
+msgid "Warehouse Picking Operations"
+msgstr "仓库拣货作业"
+
+#. module: pengzhan_base
+#: model:ir.actions.report,name:pengzhan_base.action_stock_slip
+msgid "Warehouse Slip"
+msgstr "仓库凭单"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_slip_document
+msgid "Moved quantity"
+msgstr "实际数量"

@@ -16,24 +16,32 @@ class IrActionsReport(models.Model):
             arguments[arguments.index('--javascript-delay') + 1] = '0'
         return arguments
 
+    def _pz_stock_report(self, picking, report_name):
+        # 两个入口各自保留原明细；已完成销售出库仅在交货条入口使用 A5。
+        if picking.picking_type_code in ('incoming', 'internal'):
+            if report_name == 'stock.report_picking':
+                return 'pengzhan_base.action_stock_operations'
+            return 'pengzhan_base.action_stock_slip'
+        if report_name == 'stock.report_deliveryslip' and picking.picking_type_code == 'outgoing' and picking.state == 'done':
+            return 'pengzhan_base.action_report_delivery_note'
+        return report_name
+
     def _render_qweb_pdf(self, report_ref, res_ids=None, data=None):
-        # 复用交货单打印入口；已完成出库使用实际数量，未完成及其他调拨保留原格式。
+        # 按相邻报表分组，混合纸型批量打印时保持原单据顺序。
         report = self._get_report(report_ref)
         ids = [res_ids] if isinstance(res_ids, int) else res_ids
         if report.report_name == 'pengzhan_base.report_delivery_note':
             return super(IrActionsReport, self.with_context(
                 pengzhan_delivery_report=True))._render_qweb_pdf(report_ref, res_ids, data)
-        if report.report_name != 'stock.report_deliveryslip' or not ids:
+        if report.report_name not in ('stock.report_deliveryslip', 'stock.report_picking') or not ids:
             return super()._render_qweb_pdf(report_ref, res_ids, data)
         pickings = self.env['stock.picking'].browse(ids)
-        if not any(p.picking_type_code == 'outgoing' and p.state == 'done' for p in pickings):
-            return super()._render_qweb_pdf(report_ref, res_ids, data)
         results = []
-        for outgoing, records in groupby(pickings, key=lambda p: p.picking_type_code == 'outgoing' and p.state == 'done'):
+        for target, records in groupby(pickings, key=lambda p: self._pz_stock_report(p, report.report_name)):
             group_ids = [p.id for p in records]
-            target = 'pengzhan_base.action_report_delivery_note' if outgoing else report_ref
-            renderer = self.with_context(pengzhan_delivery_report=outgoing)
-            results.append(super(IrActionsReport, renderer)._render_qweb_pdf(target, group_ids, data))
+            renderer = self.with_context(pengzhan_delivery_report=target == 'pengzhan_base.action_report_delivery_note')
+            results.append(super(IrActionsReport, renderer)._render_qweb_pdf(
+                report_ref if target == report.report_name else target, group_ids, dict(data or {})))
         if len(results) == 1:
             return results[0]
         if results[0][1] != 'pdf':

@@ -7,6 +7,7 @@ from . import res_partner
 from . import email_entry_visibility
 from . import purchase_order
 from . import stock_picking
+from . import stock_picking_type
 from . import mail_tracking_value
 from . import pos_session
 from . import res_users

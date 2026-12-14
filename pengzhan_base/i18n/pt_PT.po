@@ -65,6 +65,7 @@ msgstr "Cliente"
 
 #. module: pengzhan_base
 #: model:ir.model.fields.selection,name:pengzhan_base.selection__res_partner__partner_type__supplier
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_layout
 msgid "Supplier"
 msgstr "Fornecedor"
 
@@ -244,6 +245,7 @@ msgstr "Un."
 
 #. module: pengzhan_base
 #: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_slip_document
 msgid "Quantity"
 msgstr "Qtd."
 
@@ -399,3 +401,58 @@ msgstr "Selecione um cliente antes de concluir o pagamento no POS."
 #, python-format
 msgid "Tengfei Building Materials and Cables"
 msgstr "Tengfei Materiais de Construção e Cabos"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_layout
+msgid "Goods receipt"
+msgstr "Recepção de mercadorias"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_layout
+msgid "Stock transfer"
+msgstr "Transferência interna"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_layout
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_layout
+msgid "Source location"
+msgstr "Local de origem"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_layout
+msgid "Destination location"
+msgstr "Local de destino"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_layout
+msgid "Print time"
+msgstr "Data e hora de impressão"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_layout
+msgid "Issued by"
+msgstr "Entregue por"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_layout
+msgid "Received by"
+msgstr "Recebido por"
+
+#. module: pengzhan_base
+#: model:ir.actions.report,name:pengzhan_base.action_stock_operations
+msgid "Warehouse Picking Operations"
+msgstr "Operações de separação"
+
+#. module: pengzhan_base
+#: model:ir.actions.report,name:pengzhan_base.action_stock_slip
+msgid "Warehouse Slip"
+msgstr "Guia de armazém"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_slip_document
+msgid "Moved quantity"
+msgstr "Qtd. movimentada"
