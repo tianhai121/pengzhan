@@ -1,0 +1,21 @@
+# 日记账模板使用英文源名，并通过 Odoo 模板翻译列提供中葡显示。
+AO_JOURNAL_NAMES = {
+    'sale': ('Customer Invoices', '客户发票', 'Faturas de Cliente'),
+    'invoice_receipt': ('Sales Invoice/Receipt', '销售发票及收据', 'Fatura/Recibo'),
+    'purchase': ('Supplier Invoices', '供应商账单', 'Faturas de Fornecedor'),
+    'bank': ('Bank', '银行', 'Banco'),
+    'cash': ('Cash', '现金', 'Numerário'),
+    'general': ('General', '普通日记账', 'Operações Diversas'),
+    'sale_debit': ('Customer Debit Notes', '客户借项通知单', 'Notas de Débito de Clientes'),
+    'purchase_debit': ('Supplier Debit Notes', '供应商借项通知单', 'Notas de Débito de Fornecedores'),
+    'autoinvoice': ('Self-Billing', '自开票', 'Autofacturação'),
+    'exch': ('Exchange Difference', '汇兑差额', 'Diferenças Cambiais'),
+    'caba': ('Cash Basis Taxes', '收付实现制税项', 'Impostos em Regime de Caixa'),
+    'withholding_tax': ('Withholding Tax', '预扣税', 'Retenção na Fonte'),
+    'opening_journal': ('Opening Entries', '期初余额', 'Abertura'),
+    'regularizacoes_journal': ('Adjustments', '期末调整', 'Regularizações'),
+    'apuramentos_journal': ('Closing Entries', '期末结转', 'Apuramentos'),
+    'resultados_journal': ('Profit and Loss', '损益结转', 'Resultados'),
+    'hr_payroll_account_journal': ('Salaries', '工资', 'Salários'),
+    'inventory_valuation': ('Inventory Valuation', '库存计价', 'Valorização de Inventário'),
+}

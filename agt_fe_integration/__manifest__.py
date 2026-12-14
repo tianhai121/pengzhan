@@ -1,10 +1,10 @@
 {
     'name': 'Electronic Invoicing',
-    'version': '17.0.1.1.0',
+    'version': '17.0.1.1.1',
     'summary': 'AGT configuration, authorized series and FT/FR/NC invoice upload',
     'category': 'Accounting',
     'license': 'LGPL-3',
-    'depends': ['pengzhan_base', 'l10n_ao_account', 'queue_job'],
+    'depends': ['pengzhan_base', 'pengzhan_account', 'queue_job'],
     'external_dependencies': {'python': ['cryptography', 'requests', 'truststore']},
     'data': [
         'security/security.xml', 'security/ir.model.access.csv',

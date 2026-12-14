@@ -3,6 +3,7 @@ import csv
 
 from odoo import models, Command, fields, api, _
 from odoo.addons.account.models.chart_template import template
+from odoo.addons.pengzhan_account.models.journals import AO_JOURNAL_NAMES
 from odoo.exceptions import UserError
 from odoo.tools import file_open
 
@@ -12,29 +13,6 @@ AO_STOCK_ACCOUNTS = {
     'property_stock_valuation_account_id': ('ao_2611', 'asset_current'),
     'property_stock_account_input_categ_id': ('ao_3281', 'liability_current'),
     'property_stock_account_output_categ_id': ('ao_2612', 'asset_current'),
-}
-
-
-# 日记账模板使用英文源名，并通过 Odoo 模板翻译列提供中葡显示。
-AO_JOURNAL_NAMES = {
-    'sale': ('Customer Invoices', '客户发票', 'Faturas de Cliente'),
-    'invoice_receipt': ('Sales Invoice/Receipt', '销售发票及收据', 'Fatura/Recibo'),
-    'purchase': ('Supplier Invoices', '供应商账单', 'Faturas de Fornecedor'),
-    'bank': ('Bank', '银行', 'Banco'),
-    'cash': ('Cash', '现金', 'Numerário'),
-    'general': ('General', '普通日记账', 'Operações Diversas'),
-    'sale_debit': ('Customer Debit Notes', '客户借项通知单', 'Notas de Débito de Clientes'),
-    'purchase_debit': ('Supplier Debit Notes', '供应商借项通知单', 'Notas de Débito de Fornecedores'),
-    'autoinvoice': ('Self-Billing', '自开票', 'Autofacturação'),
-    'exch': ('Exchange Difference', '汇兑差额', 'Diferenças Cambiais'),
-    'caba': ('Cash Basis Taxes', '收付实现制税项', 'Impostos em Regime de Caixa'),
-    'withholding_tax': ('Withholding Tax', '预扣税', 'Retenção na Fonte'),
-    'opening_journal': ('Opening Entries', '期初余额', 'Abertura'),
-    'regularizacoes_journal': ('Adjustments', '期末调整', 'Regularizações'),
-    'apuramentos_journal': ('Closing Entries', '期末结转', 'Apuramentos'),
-    'resultados_journal': ('Profit and Loss', '损益结转', 'Resultados'),
-    'hr_payroll_account_journal': ('Salaries', '工资', 'Salários'),
-    'inventory_valuation': ('Inventory Valuation', '库存计价', 'Valorização de Inventário'),
 }
 
 
@@ -307,8 +285,8 @@ class AccountChartTemplate(models.AbstractModel):
     
     @template(model='account.journal')
     def _get_account_journal(self, template_code):
-        """保留安哥拉日记账配置，其他国家沿用 Odoo 17 标准模板。"""
-        if self.env.company.country_id.code in self._get_country_codes():
+        """仅在加载安哥拉模板时引用 ao 科目，切换账套时不能按公司国家套用旧日记账。"""
+        if template_code == 'ao' and self.env.company.country_id.code in self._get_country_codes():
             return {
                 "sale": {
                     'name': _('Customer Invoices'),

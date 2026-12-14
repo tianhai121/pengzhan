@@ -1,0 +1,18 @@
+#
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: pengzhan_account
+#. odoo-python
+#: code:addons/pengzhan_account/models/chart.py:0
+msgid "Switching to Large Business requires a company without journal items."
+msgstr "只有没有会计分录的公司才能切换到大企业科目表。"
+
+#. module: pengzhan_account
+#. odoo-python
+#: code:addons/pengzhan_account/models/chart.py:0
+msgid "The accounts do not match the 146 original Large Business codes."
+msgstr "科目编码与大企业原生的146个科目编码不一致。"
