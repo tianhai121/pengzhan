@@ -113,6 +113,25 @@ class TestPosInvoiceRequired(TransactionCase):
         self.assertEqual(credit.account_move.move_type, 'out_refund')
         self.assertEqual(credit.account_move.amount_total, 95)
 
+    def test_order_line_search(self):
+        # 核对日期和编码分组、单价与折扣不累加、部分编码匹配及变体改码后的同步。
+        orders = self.env['pos.order']
+        order = orders.browse(orders._process_order(self._payload(self.customer.id), True, False))
+        order.date_order = '2025-03-14 11:00:00'
+        lines = self.env['pos.order.line'].with_context(tz='UTC')
+        domain = [('order_id', '=', order.id), ('pz_sku', 'ilike', 'pos-inv'),
+                  ('pz_order_date', '>=', '2025-03-14'), ('pz_order_date', '<', '2025-03-15')]
+        self.assertEqual(lines.search(domain), order.lines)
+        self.assertEqual(order.lines.pz_unit_price, order.lines.price_unit)
+        self.assertEqual(order.lines.pz_discount, order.lines.discount)
+        for name in ('pz_unit_price', 'pz_discount'):
+            self.assertFalse(lines._fields[name].group_operator)
+        groups = lines._read_group(domain, ['pz_order_date:day', 'pz_sku'], ['qty:sum'])
+        self.assertEqual(groups, [(fields.Datetime.to_datetime('2025-03-14'), self.product.default_code, 1)])
+        self.product.default_code = 'UPDATED-SKU'
+        self.assertFalse(lines.search(domain))
+        self.assertEqual(order.lines.pz_sku, 'UPDATED-SKU')
+
     def test_discount_editor_roles(self):
         # 独立验证产品可编辑用户的授权、撤权及变体写入，管理员也不能绕过收银上限。
         groups = self.env.ref('base.group_user') | self.env.ref('stock.group_stock_manager')

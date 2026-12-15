@@ -135,11 +135,6 @@ msgid "The user cannot have more than one user types."
 msgstr "用户不能同时拥有多种用户类型。"
 
 #. module: pengzhan_base
-#: model_terms:ir.ui.view,arch_db:pengzhan_base.pos_config_kanban_balance_label
-msgid "<span>Balance</span>"
-msgstr "<span>余额</span>"
-
-#. module: pengzhan_base
 #: model:ir.model.fields.selection,name:pengzhan_base.selection__res_partner__partner_type__customer_supplier
 msgid "Customer/Supplier"
 msgstr "客户/供应商"
@@ -337,60 +332,6 @@ msgid "This delivery note requires a completed outgoing transfer."
 msgstr "此出库单须在出库完成后打印。"
 
 #. module: pengzhan_base
-#. odoo-python
-#: code:addons/pengzhan_base/models/pos_order.py:0
-msgid "The POS order must be paid before printing these documents."
-msgstr "POS 订单付款后才能打印这些单据。"
-
-#. module: pengzhan_base
-#. odoo-javascript
-#: code:addons/pengzhan_base/static/src/xml/receipt_documents.xml:0
-msgid "Print Delivery Note"
-msgstr "打印出库单"
-
-#. module: pengzhan_base
-#. odoo-javascript
-#: code:addons/pengzhan_base/static/src/xml/receipt_documents.xml:0
-msgid "Print Invoice"
-msgstr "打印发票"
-
-#. module: pengzhan_base
-#. odoo-javascript
-#: code:addons/pengzhan_base/static/src/js/receipt_documents.js:0
-msgid "Order Not Synced"
-msgstr "订单未同步"
-
-#. module: pengzhan_base
-#. odoo-javascript
-#: code:addons/pengzhan_base/static/src/js/receipt_documents.js:0
-msgid "Sync this order before printing delivery notes or invoices."
-msgstr "请先同步订单，再打印出库单或发票。"
-
-#. module: pengzhan_base
-#. odoo-javascript
-#: code:addons/pengzhan_base/static/src/js/receipt_documents.js:0
-msgid "Document Not Available"
-msgstr "单据尚未生成"
-
-#. module: pengzhan_base
-#. odoo-javascript
-#: code:addons/pengzhan_base/static/src/js/receipt_documents.js:0
-msgid "No completed delivery is linked to this order."
-msgstr "此订单尚无已完成的出库单。"
-
-#. module: pengzhan_base
-#. odoo-javascript
-#: code:addons/pengzhan_base/static/src/js/receipt_documents.js:0
-msgid "No invoice has been generated for this order."
-msgstr "此订单尚未生成发票。"
-
-#. module: pengzhan_base
-#. odoo-python
-#: code:addons/pengzhan_base/models/pos_order.py:0
-msgid "Select a customer before completing the POS payment."
-msgstr "完成 POS 付款前，请先选择客户。"
-
-#. module: pengzhan_base
 #: code:addons/pengzhan_base/models/stock_picking_report.py:0
 #, python-format
 msgid "Tengfei Building Materials and Cables"
@@ -450,106 +391,6 @@ msgstr "仓库凭单"
 #: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_slip_document
 msgid "Moved quantity"
 msgstr "实际数量"
-
-#. module: pengzhan_base
-#. odoo-python
-#: code:addons/pengzhan_base/models/sale_order.py:0
-msgid "Only quotations are allowed. Sales orders cannot be confirmed."
-msgstr "销售模块仅允许报价，不能确认销售订单。"
-
-#. module: pengzhan_base
-#: model:ir.model.fields,field_description:pengzhan_base.field_product_template__pos_max_discount
-#: model:ir.model.fields,field_description:pengzhan_base.field_product_product__pos_max_discount
-msgid "Maximum POS Discount (%)"
-msgstr "POS 最大折扣比例 (%)"
-
-#. module: pengzhan_base
-#: model:ir.model.fields,help:pengzhan_base.field_product_template__pos_max_discount
-#: model:ir.model.fields,help:pengzhan_base.field_product_product__pos_max_discount
-msgid "Enter a percentage from 0 to 100. Zero disables discounts in the POS."
-msgstr "请输入 0 至 100 的百分比，0 表示 POS 禁止打折。"
-
-#. module: pengzhan_base
-#: model:ir.model.fields,field_description:pengzhan_base.field_pos_category__pz_root_id
-msgid "Source Product Category"
-msgstr "来源产品类别"
-
-#. module: pengzhan_base
-#: model:ir.model.constraint,message:pengzhan_base.constraint_pos_category_pz_root_unique
-msgid "A product category can only have one automatic POS category."
-msgstr "每个产品类别只能关联一个自动生成的 POS 类别。"
-
-#. module: pengzhan_base
-#. odoo-python
-#: code:addons/pengzhan_base/models/pos_pricing.py:0
-msgid "Only sales or POS managers can change the maximum POS discount."
-msgstr "仅销售管理员或销售点管理员可以修改 POS 最大折扣比例。"
-
-#. module: pengzhan_base
-#. odoo-python
-#: code:addons/pengzhan_base/models/pos_pricing.py:0
-msgid "Enter a discount from 0 to 100 with at most two decimal places."
-msgstr "折扣比例必须在 0 至 100 之间，最多保留两位小数。"
-
-#. module: pengzhan_base
-#. odoo-python
-#: code:addons/pengzhan_base/models/pos_pricing.py:0
-#. odoo-javascript
-#: code:addons/pengzhan_base/static/src/js/pos_pricing.js:0
-msgid "Use the default POS pricelist."
-msgstr "请使用销售点默认价格表。"
-
-#. module: pengzhan_base
-#. odoo-python
-#: code:addons/pengzhan_base/models/pos_pricing.py:0
-#. odoo-javascript
-#: code:addons/pengzhan_base/static/src/js/pos_pricing.js:0
-msgid "Refunds must match the original sale price and discount."
-msgstr "退款必须与原销售单价和折扣一致。"
-
-#. module: pengzhan_base
-#. odoo-python
-#: code:addons/pengzhan_base/models/pos_pricing.py:0
-msgid "%(product)s: maximum POS discount is %(limit)s%%."
-msgstr "%(product)s 的 POS 最大折扣为 %(limit)s%%。"
-
-#. module: pengzhan_base
-#. odoo-python
-#: code:addons/pengzhan_base/models/pos_pricing.py:0
-#. odoo-javascript
-#: code:addons/pengzhan_base/static/src/js/pos_pricing.js:0
-msgid "The POS unit price for %s must match the system price."
-msgstr "%s 的 POS 单价必须与系统定价一致。"
-
-#. module: pengzhan_base
-#. odoo-javascript
-#: code:addons/pengzhan_base/static/src/xml/product_info_popup.xml:0
-msgid "Maximum POS discount"
-msgstr "最大折扣比例"
-
-#. module: pengzhan_base
-#. odoo-javascript
-#: code:addons/pengzhan_base/static/src/js/pos_pricing.js:0
-msgid "%s: maximum POS discount is %s."
-msgstr "%s 的 POS 最大折扣为 %s。"
-
-#. module: pengzhan_base
-#. odoo-javascript
-#: code:addons/pengzhan_base/static/src/js/pos_pricing.js:0
-msgid "POS pricing"
-msgstr "销售点价格限制"
-
-#. module: pengzhan_base
-#. odoo-python
-#: code:addons/pengzhan_base/models/pos_pricing.py:0
-msgid "A completed POS sale cannot be repriced."
-msgstr "不能修改已成交的 POS 销售价格。"
-
-#. module: pengzhan_base
-#. odoo-python
-#: code:addons/pengzhan_base/models/pos_pricing.py:0
-msgid "POS totals must match the calculated prices and discounts."
-msgstr "POS 金额必须与系统单价和折扣计算结果一致。"
 
 #. module: pengzhan_base
 #. odoo-python

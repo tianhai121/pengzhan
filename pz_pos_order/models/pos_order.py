@@ -1,4 +1,4 @@
-from odoo import api, models, _
+from odoo import api, fields, models, _
 from odoo.exceptions import UserError
 
 
@@ -37,3 +37,16 @@ class PosOrder(models.Model):
             'delivery_ids': pickings.filtered(lambda p: p._is_completed_delivery_note()).ids,
             'invoice_id': self.account_move.id or False,
         }
+
+
+class PosOrderLine(models.Model):
+    _inherit = 'pos.order.line'
+
+    # 按订单业务时间分组，商品改码后历史明细沿用当前变体的内部参考号。
+    pz_order_date = fields.Datetime(string='Order Date', related='order_id.date_order', store=True, index=True)
+    pz_sku = fields.Char(string='SKU', related='product_id.default_code', store=True, index='trigram')
+    pz_customer_id = fields.Many2one(string='Customer', related='order_id.partner_id', compute_sudo=False)
+    pz_order_state = fields.Selection(string='Status', related='order_id.state', compute_sudo=False)
+    # 单价与百分比不能跨行求和，单独用于此列表，不改变原字段的统计行为。
+    pz_unit_price = fields.Float(string='Line Unit Price', related='price_unit', group_operator=False, compute_sudo=False)
+    pz_discount = fields.Float(string='Line Discount (%)', related='discount', group_operator=False, compute_sudo=False)

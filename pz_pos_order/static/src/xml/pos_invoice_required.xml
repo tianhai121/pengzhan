@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
-    <t t-name="pengzhan_base.InvoiceRequired" t-inherit="point_of_sale.PaymentScreenButtons" t-inherit-mode="extension">
+    <t t-name="pz_pos_order.InvoiceRequired" t-inherit="point_of_sale.PaymentScreenButtons" t-inherit-mode="extension">
         <xpath expr="//button[@t-on-click='toggleIsToInvoice']" position="attributes">
             <attribute name="disabled">disabled</attribute>
         </xpath>

@@ -9,13 +9,9 @@ from . import purchase_order
 from . import stock_picking
 from . import stock_picking_type
 from . import mail_tracking_value
-from . import pos_session
 from . import res_users
 from . import res_company
 from . import sale_order
-from . import pos_order
-from . import pos_pricing
-from . import pos_categories
 from . import stock_picking_report
 from . import delivery_report
 from . import cost_access

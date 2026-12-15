@@ -1,0 +1,12 @@
+#
+msgid ""
+msgstr ""
+"Language: pt_PT\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: pz_sale_order
+#. odoo-python
+#: code:addons/pz_sale_order/models/sale_order.py:0
+msgid "Only quotations are allowed. Sales orders cannot be confirmed."
+msgstr "Apenas são permitidas cotações. Não é possível confirmar encomendas de venda."

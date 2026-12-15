@@ -1,0 +1,217 @@
+#
+msgid ""
+msgstr ""
+"Language: pt_PT\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.pos_config_kanban_balance_label
+msgid "<span>Balance</span>"
+msgstr "<span>Saldo</span>"
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/pos_order.py:0
+msgid "The POS order must be paid before printing these documents."
+msgstr "A encomenda POS deve estar paga antes de imprimir estes documentos."
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/receipt_documents.xml:0
+msgid "Print Delivery Note"
+msgstr "Imprimir guia de entrega"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/receipt_documents.xml:0
+msgid "Print Invoice"
+msgstr "Imprimir factura"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/js/receipt_documents.js:0
+msgid "Order Not Synced"
+msgstr "Encomenda não sincronizada"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/js/receipt_documents.js:0
+msgid "Sync this order before printing delivery notes or invoices."
+msgstr "Sincronize a encomenda antes de imprimir guias ou facturas."
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/js/receipt_documents.js:0
+msgid "Document Not Available"
+msgstr "Documento indisponível"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/js/receipt_documents.js:0
+msgid "No completed delivery is linked to this order."
+msgstr "Esta encomenda não tem uma entrega concluída."
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/js/receipt_documents.js:0
+msgid "No invoice has been generated for this order."
+msgstr "Ainda não foi gerada uma factura para esta encomenda."
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/pos_order.py:0
+msgid "Select a customer before completing the POS payment."
+msgstr "Selecione um cliente antes de concluir o pagamento no POS."
+
+#. module: pz_pos_order
+#: model:ir.model.fields,field_description:pz_pos_order.field_product_template__pos_max_discount
+#: model:ir.model.fields,field_description:pz_pos_order.field_product_product__pos_max_discount
+msgid "Maximum POS Discount (%)"
+msgstr "Desconto máximo no POS (%)"
+
+#. module: pz_pos_order
+#: model:ir.model.fields,help:pz_pos_order.field_product_template__pos_max_discount
+#: model:ir.model.fields,help:pz_pos_order.field_product_product__pos_max_discount
+msgid "Enter a percentage from 0 to 100. Zero disables discounts in the POS."
+msgstr "Introduza uma percentagem entre 0 e 100. Zero desativa os descontos no POS."
+
+#. module: pz_pos_order
+#: model:ir.model.fields,field_description:pz_pos_order.field_pos_category__pz_root_id
+msgid "Source Product Category"
+msgstr "Categoria de produto de origem"
+
+#. module: pz_pos_order
+#: model:ir.model.constraint,message:pz_pos_order.constraint_pos_category_pz_root_unique
+msgid "A product category can only have one automatic POS category."
+msgstr "Cada categoria de produto só pode ter uma categoria de POS automática."
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/pos_pricing.py:0
+msgid "Only sales or POS managers can change the maximum POS discount."
+msgstr "Só os gestores de vendas ou de POS podem alterar o desconto máximo no POS."
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/pos_pricing.py:0
+msgid "Enter a discount from 0 to 100 with at most two decimal places."
+msgstr "Introduza um desconto entre 0 e 100 com até duas casas decimais."
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/pos_pricing.py:0
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/js/pos_pricing.js:0
+msgid "Use the default POS pricelist."
+msgstr "Utilize a lista de preços predefinida do POS."
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/pos_pricing.py:0
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/js/pos_pricing.js:0
+msgid "Refunds must match the original sale price and discount."
+msgstr "O reembolso deve manter o preço e o desconto da venda original."
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/pos_pricing.py:0
+msgid "%(product)s: maximum POS discount is %(limit)s%%."
+msgstr "%(product)s: o desconto máximo no POS é de %(limit)s%%."
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/pos_pricing.py:0
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/js/pos_pricing.js:0
+msgid "The POS unit price for %s must match the system price."
+msgstr "O preço unitário de %s no POS deve coincidir com o preço do sistema."
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/product_info_popup.xml:0
+msgid "Maximum POS discount"
+msgstr "Desconto máximo no POS"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/js/pos_pricing.js:0
+msgid "%s: maximum POS discount is %s."
+msgstr "%s: o desconto máximo no POS é de %s."
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/js/pos_pricing.js:0
+msgid "POS pricing"
+msgstr "Preços do POS"
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/pos_pricing.py:0
+msgid "A completed POS sale cannot be repriced."
+msgstr "Não é possível alterar o preço de uma venda concluída no POS."
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/pos_pricing.py:0
+msgid "POS totals must match the calculated prices and discounts."
+msgstr "Os totais do POS devem corresponder aos preços e descontos calculados."
+
+#. module: pz_pos_order
+#: model:ir.actions.act_window,name:pz_pos_order.action_pos_order_lines
+#: model:ir.ui.menu,name:pz_pos_order.menu_pos_order_lines
+msgid "Order Lines"
+msgstr "Linhas de Pedido"
+
+#. module: pz_pos_order
+#: model:ir.model.fields,field_description:pz_pos_order.field_pos_order_line__pz_order_date
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.view_pos_order_line_search
+msgid "Order Date"
+msgstr "Data do Pedido"
+
+#. module: pz_pos_order
+#: model:ir.model.fields,field_description:pz_pos_order.field_pos_order_line__pz_sku
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.view_pos_order_line_search
+msgid "SKU"
+msgstr "SKU"
+
+#. module: pz_pos_order
+#: model:ir.model.fields,field_description:pz_pos_order.field_pos_order_line__pz_order_state
+msgid "Status"
+msgstr "Estado"
+
+#. module: pz_pos_order
+#: model:ir.model.fields,field_description:pz_pos_order.field_pos_order_line__pz_customer_id
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.view_pos_order_line_search
+msgid "Group By"
+msgstr "Agrupar por"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.view_pos_order_line_search
+msgid "Order"
+msgstr "Pedido"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.view_pos_order_line_detail
+msgid "Total Quantity"
+msgstr "Quantidade Total"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.view_pos_order_line_detail
+msgid "Total Incl. Tax"
+msgstr "Total com Imposto"
+
+#. module: pz_pos_order
+#: model:ir.model.fields,field_description:pz_pos_order.field_pos_order_line__pz_unit_price
+msgid "Line Unit Price"
+msgstr "Preço Unitário da Linha"
+
+#. module: pz_pos_order
+#: model:ir.model.fields,field_description:pz_pos_order.field_pos_order_line__pz_discount
+msgid "Line Discount (%)"
+msgstr "Desconto da Linha (%)"

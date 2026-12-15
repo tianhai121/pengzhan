@@ -1,5 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- 升级先更新旧分类视图，解除对已迁入销售点模块的折扣字段的引用。 -->
+    <record id="product_template_form_leaf_category" model="ir.ui.view">
+        <field name="name">product.template.form.leaf.category</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <field name="categ_id" position="attributes">
+                <attribute name="domain">[('child_id', '=', False)]</attribute>
+                <attribute name="required">1</attribute>
+            </field>
+            <field name="detailed_type" position="attributes">
+                <attribute name="required">1</attribute>
+            </field>
+        </field>
+    </record>
     <record id="product_form_hide_expense_and_hints" model="ir.ui.view">
         <field name="name">product.template.form.hide.expense.and.hints</field>
         <field name="model">product.template</field>
@@ -24,26 +39,6 @@
             <xpath expr="//label[@for='product_tooltip'][2]/following-sibling::div[1]" position="attributes">
                 <attribute name="invisible">1</attribute>
             </xpath>
-        </field>
-    </record>
-    <record id="product_template_form_leaf_category" model="ir.ui.view">
-        <field name="name">product.template.form.leaf.category</field>
-        <field name="model">product.template</field>
-        <field name="inherit_id" ref="product.product_template_form_view"/>
-        <field name="arch" type="xml">
-            <xpath expr="//page[@name='sales']/group[@name='sale']" position="inside">
-                <group>
-                    <field name="pos_max_discount" digits="[5, 2]" groups="sales_team.group_sale_manager,point_of_sale.group_pos_manager"/>
-                    <field name="pos_max_discount" digits="[5, 2]" readonly="1" groups="!sales_team.group_sale_manager,!point_of_sale.group_pos_manager"/>
-                </group>
-            </xpath>
-            <field name="categ_id" position="attributes">
-                <attribute name="domain">[('child_id', '=', False)]</attribute>
-                <attribute name="required">1</attribute>
-            </field>
-            <field name="detailed_type" position="attributes">
-                <attribute name="required">1</attribute>
-            </field>
         </field>
     </record>
     <record id="product_template_form_required_reference" model="ir.ui.view">

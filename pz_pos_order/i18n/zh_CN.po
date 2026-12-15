@@ -1,0 +1,217 @@
+#
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.pos_config_kanban_balance_label
+msgid "<span>Balance</span>"
+msgstr "<span>余额</span>"
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/pos_order.py:0
+msgid "The POS order must be paid before printing these documents."
+msgstr "POS 订单付款后才能打印这些单据。"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/receipt_documents.xml:0
+msgid "Print Delivery Note"
+msgstr "打印出库单"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/receipt_documents.xml:0
+msgid "Print Invoice"
+msgstr "打印发票"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/js/receipt_documents.js:0
+msgid "Order Not Synced"
+msgstr "订单未同步"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/js/receipt_documents.js:0
+msgid "Sync this order before printing delivery notes or invoices."
+msgstr "请先同步订单，再打印出库单或发票。"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/js/receipt_documents.js:0
+msgid "Document Not Available"
+msgstr "单据尚未生成"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/js/receipt_documents.js:0
+msgid "No completed delivery is linked to this order."
+msgstr "此订单尚无已完成的出库单。"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/js/receipt_documents.js:0
+msgid "No invoice has been generated for this order."
+msgstr "此订单尚未生成发票。"
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/pos_order.py:0
+msgid "Select a customer before completing the POS payment."
+msgstr "完成 POS 付款前，请先选择客户。"
+
+#. module: pz_pos_order
+#: model:ir.model.fields,field_description:pz_pos_order.field_product_template__pos_max_discount
+#: model:ir.model.fields,field_description:pz_pos_order.field_product_product__pos_max_discount
+msgid "Maximum POS Discount (%)"
+msgstr "POS 最大折扣比例 (%)"
+
+#. module: pz_pos_order
+#: model:ir.model.fields,help:pz_pos_order.field_product_template__pos_max_discount
+#: model:ir.model.fields,help:pz_pos_order.field_product_product__pos_max_discount
+msgid "Enter a percentage from 0 to 100. Zero disables discounts in the POS."
+msgstr "请输入 0 至 100 的百分比，0 表示 POS 禁止打折。"
+
+#. module: pz_pos_order
+#: model:ir.model.fields,field_description:pz_pos_order.field_pos_category__pz_root_id
+msgid "Source Product Category"
+msgstr "来源产品类别"
+
+#. module: pz_pos_order
+#: model:ir.model.constraint,message:pz_pos_order.constraint_pos_category_pz_root_unique
+msgid "A product category can only have one automatic POS category."
+msgstr "每个产品类别只能关联一个自动生成的 POS 类别。"
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/pos_pricing.py:0
+msgid "Only sales or POS managers can change the maximum POS discount."
+msgstr "仅销售管理员或销售点管理员可以修改 POS 最大折扣比例。"
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/pos_pricing.py:0
+msgid "Enter a discount from 0 to 100 with at most two decimal places."
+msgstr "折扣比例必须在 0 至 100 之间，最多保留两位小数。"
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/pos_pricing.py:0
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/js/pos_pricing.js:0
+msgid "Use the default POS pricelist."
+msgstr "请使用销售点默认价格表。"
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/pos_pricing.py:0
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/js/pos_pricing.js:0
+msgid "Refunds must match the original sale price and discount."
+msgstr "退款必须与原销售单价和折扣一致。"
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/pos_pricing.py:0
+msgid "%(product)s: maximum POS discount is %(limit)s%%."
+msgstr "%(product)s 的 POS 最大折扣为 %(limit)s%%。"
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/pos_pricing.py:0
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/js/pos_pricing.js:0
+msgid "The POS unit price for %s must match the system price."
+msgstr "%s 的 POS 单价必须与系统定价一致。"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/product_info_popup.xml:0
+msgid "Maximum POS discount"
+msgstr "最大折扣比例"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/js/pos_pricing.js:0
+msgid "%s: maximum POS discount is %s."
+msgstr "%s 的 POS 最大折扣为 %s。"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/js/pos_pricing.js:0
+msgid "POS pricing"
+msgstr "销售点价格限制"
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/pos_pricing.py:0
+msgid "A completed POS sale cannot be repriced."
+msgstr "不能修改已成交的 POS 销售价格。"
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/pos_pricing.py:0
+msgid "POS totals must match the calculated prices and discounts."
+msgstr "POS 金额必须与系统单价和折扣计算结果一致。"
+
+#. module: pz_pos_order
+#: model:ir.actions.act_window,name:pz_pos_order.action_pos_order_lines
+#: model:ir.ui.menu,name:pz_pos_order.menu_pos_order_lines
+msgid "Order Lines"
+msgstr "订单行"
+
+#. module: pz_pos_order
+#: model:ir.model.fields,field_description:pz_pos_order.field_pos_order_line__pz_order_date
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.view_pos_order_line_search
+msgid "Order Date"
+msgstr "订单日期"
+
+#. module: pz_pos_order
+#: model:ir.model.fields,field_description:pz_pos_order.field_pos_order_line__pz_sku
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.view_pos_order_line_search
+msgid "SKU"
+msgstr "SKU"
+
+#. module: pz_pos_order
+#: model:ir.model.fields,field_description:pz_pos_order.field_pos_order_line__pz_order_state
+msgid "Status"
+msgstr "状态"
+
+#. module: pz_pos_order
+#: model:ir.model.fields,field_description:pz_pos_order.field_pos_order_line__pz_customer_id
+msgid "Customer"
+msgstr "客户"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.view_pos_order_line_search
+msgid "Group By"
+msgstr "分组"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.view_pos_order_line_search
+msgid "Order"
+msgstr "订单"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.view_pos_order_line_detail
+msgid "Total Quantity"
+msgstr "数量合计"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.view_pos_order_line_detail
+msgid "Total Incl. Tax"
+msgstr "含税金额"
+
+#. module: pz_pos_order
+#: model:ir.model.fields,field_description:pz_pos_order.field_pos_order_line__pz_unit_price
+msgid "Line Unit Price"
+msgstr "行单价"
+
+#. module: pz_pos_order
+#: model:ir.model.fields,field_description:pz_pos_order.field_pos_order_line__pz_discount
+msgid "Line Discount (%)"
+msgstr "行折扣（%）"
