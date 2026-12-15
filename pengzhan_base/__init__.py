@@ -2,5 +2,8 @@ from . import models
 
 
 def post_init_hook(env):
-    # 首次安装时为已有联系人补齐身份，重复执行不会改动已编码联系人。
+    # 安装时同步欠单规则并补齐已有联系人身份。
+    env['stock.picking.type'].with_context(active_test=False).search([
+        ('code', '!=', 'incoming'), ('create_backorder', '!=', 'never'),
+    ]).write({'create_backorder': 'never'})
     env['res.partner']._backfill_partner_identity()

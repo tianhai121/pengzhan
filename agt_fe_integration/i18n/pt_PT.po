@@ -2325,3 +2325,14 @@ msgstr "Renovação AGT %s"
 #: code:addons/agt_fe_integration/models/series_rollover.py:0
 msgid "Enable automatic rollover for this company first."
 msgstr "Active primeiro a renovação automática desta empresa."
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+msgid "The AGT credit note totals do not match the posted refund."
+msgstr "Os totais da nota de crédito AGT não correspondem ao reembolso contabilizado."
+
+#. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_move__agt_sale_source_id
+msgid "Original Sales Invoice"
+msgstr "Fatura de venda original"

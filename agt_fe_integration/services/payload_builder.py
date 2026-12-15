@@ -2,7 +2,6 @@ import base64
 import json
 import uuid
 from collections import defaultdict
-from copy import deepcopy
 from datetime import datetime, timezone
 from decimal import Decimal, ROUND_CEILING, ROUND_DOWN, ROUND_HALF_UP
 
@@ -173,8 +172,35 @@ def _tax_values(line, taxable_amount):
     return result
 
 
+def _pos_original_line_number(move, line):
+    """POS 退款不经过反转向导，沿退款行追溯原销售行，仅采用唯一匹配的原票明细。"""
+    orders = move.pos_order_ids
+    original = move.reversed_entry_id
+    if len(orders) != 1 or not original or orders[0].account_move != move:
+        return 0
+    refunds = orders[0].lines.filtered(
+        lambda row: row.qty < 0 and row.product_id == line.product_id
+        and row.price_unit == line.price_unit and row.discount == line.discount
+        and -row.qty == line.quantity
+    )
+    if len(refunds) != 1:
+        return 0
+    source = refunds[0].refunded_orderline_id
+    if not source or source.order_id.account_move != original or source.product_id != line.product_id:
+        return 0
+    rows = original.invoice_line_ids.filtered(
+        lambda row: row.display_type == "product"
+    ).sorted(lambda row: (row.sequence, row.id))
+    matches = [
+        index for index, row in enumerate(rows, 1)
+        if row.product_id == source.product_id and row.price_unit == source.price_unit
+        and row.discount == source.discount and row.quantity == source.qty
+    ]
+    return matches[0] if len(matches) == 1 else 0
+
+
 def _credit_note_reference(move, line, line_number):
-    """生成退货原票号、原因及正整数原票行号，缺少任一必要引用时明确拒绝。"""
+    """优先使用已记录的原票行号，POS 缺失时从原销售行核实，无法确定则拒绝。"""
     if move.reversed_entry_id and move.reversed_entry_id.company_id != move.company_id:
         raise UserError(_("The original invoice and credit note must belong to the same company."))
     reference = (
@@ -188,6 +214,8 @@ def _credit_note_reference(move, line, line_number):
     if len(reference) > 60:
         raise UserError(_("The original document number cannot exceed 60 characters."))
     reference_item_line_no = line.agt_reference_item_line_no
+    if not reference_item_line_no and move.reversed_entry_id and getattr(move, 'pos_order_ids', False):
+        reference_item_line_no = _pos_original_line_number(move, line)
     if (
         not isinstance(reference_item_line_no, int)
         or isinstance(reference_item_line_no, bool)
@@ -309,59 +337,20 @@ def _allocate_discounts(move, lines, discounts):
 
 
 def _apply_refund_policy(original, lines):
-    """单张整单退款复用原票分摊，部分退款按原票折扣前金额；单位始终沿用原票。"""
-    source = {line['lineNumber']: line for line in original['lines']}
-    quantities = defaultdict(lambda: Decimal('0'))
-    for line in lines:
-        reference = line['referenceInfo']
-        base = source.get(reference['referenceItemLineNo'])
-        if reference['reference'] != original['documentNo']:
-            raise UserError(_("The credit note reference does not match the original AGT invoice."))
-        if not base or line['productCode'] != base['productCode']:
+    """原票用于确认商品、单位和税组，金额保留本次贷项凭证的实际成交价与折扣。"""
+    source = {row['lineNumber']: row for row in original['lines']}
+    for row in lines:
+        ref = row['referenceInfo']
+        base = source.get(ref['referenceItemLineNo'])
+        if ref['reference'] != original['documentNo'] or not base or row['productCode'] != base['productCode']:
             raise UserError(_("The original AGT invoice line could not be mapped."))
-        if {tax_key(tax) for tax in line['taxes']} != {tax_key(tax) for tax in base['taxes']}:
+        if {tax_key(tax) for tax in row['taxes']} != {tax_key(tax) for tax in base['taxes']}:
             raise UserError(_("The credit note tax group does not match the original AGT invoice."))
-        quantities[base['lineNumber']] += _decimal(line['quantity'])
-        if quantities[base['lineNumber']] > _decimal(base['quantity']):
-            raise UserError(_("AGT refund balance exceeded for original line %(line)s; check earlier refunds and discount reversals.", line=base['lineNumber']))
-    full_return = set(quantities) == set(source) and all(
-        quantities[number] == _decimal(base['quantity']) for number, base in source.items()
-    )
-    returned = defaultdict(lambda: Decimal('0'))
-    for line in lines:
-        number = line['referenceInfo']['referenceItemLineNo']
-        base = source[number]
-        quantity, original_quantity = _decimal(line['quantity']), _decimal(base['quantity'])
-        before = returned[number] / original_quantity
-        returned[number] += quantity
-        after = returned[number] / original_quantity
-        base_net = _decimal(base['creditAmount'])
-        discount = _decimal(base.get('settlementAmount'))
-        if full_return:
-            # 同一原行拆成多个退款行时用累计差分分配尾差，整单总额严格还原原报文。
-            net = _decimal(_money(base_net * after)) - _decimal(_money(base_net * before))
-            settlement = _decimal(_money(discount * after)) - _decimal(_money(discount * before))
-        else:
-            net = _decimal(_money((base_net + discount) * quantity / original_quantity))
-            settlement = Decimal('0')
-        line['unitOfMeasure'] = base['unitOfMeasure']
-        line['unitPriceBase'] = base['unitPriceBase']
-        line['debitAmount'] = float(net)
-        line['unitPrice'] = _unit_price_for_amount(net, quantity)
-        line['settlementAmount'] = float(settlement)
-        line['taxes'] = deepcopy(base['taxes'])
-        for tax in line['taxes']:
-            if full_return:
-                amount = _decimal(tax['taxContribution'])
-                tax['taxContribution'] = float(_decimal(_money(amount * after)) - _decimal(_money(amount * before)))
-            else:
-                tax['taxContribution'] = _percentage_tax_contribution(
-                    _decimal(line['unitPrice']) * quantity, tax.get('taxPercentage', 0),
-                )
+        row['unitOfMeasure'] = base['unitOfMeasure']
 
 
 def build_document(move, config, line_map=None, current_customer=False, refund_original=None):
-    """销售保留金额核对；退款有原票时按确认的全额/分摊口径生成总额后签名。"""
+    """销售保留原有容差，退款按实际凭证逐项核对后签名。"""
     move.ensure_one()
     if move.state != "posted" or move.move_type not in ("out_invoice", "out_refund"):
         raise UserError(_("Only posted customer invoices and credit notes can be uploaded."))
@@ -372,7 +361,7 @@ def build_document(move, config, line_map=None, current_customer=False, refund_o
         raise UserError(_("The AGT invoice must contain at least one product line."))
     discounts = lines.filtered(lambda line: line.price_unit < 0)
     source_refund = move.move_type == 'out_refund' and refund_original is not None
-    allocations = {} if source_refund else _allocate_discounts(move, lines, discounts)
+    allocations = _allocate_discounts(move, lines, discounts)
     payload_lines = []
     for line in lines:
         if line in discounts:
@@ -398,6 +387,12 @@ def build_document(move, config, line_map=None, current_customer=False, refund_o
         "grossTotal": _money(net_total + tax_total),
     }
     tolerance = Decimal("100") if discounts else _decimal(move.currency_id.rounding or 0.01)
+    if move.move_type == 'out_refund':
+        # 退款不得借用销售折扣的 100 Kz 容差，净额、税额、价税合计都必须一致。
+        for actual, key in ((move.amount_untaxed, 'netTotal'), (move.amount_tax, 'taxPayable'),
+                            (move.amount_total, 'grossTotal')):
+            if _money(_decimal(actual)) != totals[key]:
+                raise UserError(_('The AGT credit note totals do not match the posted refund.'))
     if discounts and not source_refund:
         for original, sent in ((move.amount_untaxed, totals["netTotal"]),
                                (move.amount_tax, totals["taxPayable"]),

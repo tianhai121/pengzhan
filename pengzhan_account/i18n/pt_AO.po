@@ -31,3 +31,9 @@ msgid "The accounts do not match the 146 original Large Business codes."
 msgstr ""
 "As contas não correspondem aos 146 códigos originais do plano de grandes "
 "empresas."
+
+#. module: pengzhan_account
+#. odoo-python
+#: code:addons/pengzhan_account/models/chart.py:0
+msgid "Inventory account code %s is already in use."
+msgstr "O código de conta de inventário %s já está em uso."

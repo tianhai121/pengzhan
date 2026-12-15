@@ -1,8 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
     <t t-name="pengzhan_base.ProductInfoPopup" t-inherit="point_of_sale.ProductInfoPopup" t-inherit-mode="extension">
+        <xpath expr="//span[hasclass('global-info-title')][@t-esc='props.product.display_name']" position="after">
+            <div><span>Maximum POS discount</span> <t t-esc="props.product.pos_max_discount || 0"/>%</div>
+        </xpath>
         <xpath expr="//div[hasclass('section-financials')]" position="replace"/>
         <xpath expr="//div[hasclass('section-supplier')]" position="replace"/>
         <xpath expr="//div[hasclass('section-order')]" position="replace"/>
+    </t>
+    <t t-name="pengzhan_base.FixedPricelist" t-inherit="point_of_sale.SetPricelistButton" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_pricelist_button')]" position="attributes">
+            <attribute name="t-if">false</attribute>
+        </xpath>
     </t>
 </templates>

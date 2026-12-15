@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 from lxml import html
 
 from odoo import Command
@@ -23,7 +25,7 @@ class TestDeliveryNote(TransactionCase):
         self.warehouse = self.env['stock.warehouse'].search([('company_id', '=', self.env.company.id)], limit=1)
 
     def _sale_delivery(self, quantity=2, line_count=1, dozens=False, free=False):
-        # 销售需求为五个单位，实际只交付指定数量；免费价格在确认订单前明确设置。
+        # 仅在测试夹具中模拟历史已确认订单，继续验证原生库存和打印流程。
         order = self.env['sale.order'].create({
             'partner_id': self.customer.id, 'warehouse_id': self.warehouse.id,
             'order_line': [Command.create({
@@ -32,12 +34,30 @@ class TestDeliveryNote(TransactionCase):
                 'price_unit': 0 if free else (1200 if dozens else 100), 'discount': 10, 'tax_id': [Command.set(self.tax.ids)],
             }) for i in range(line_count)],
         })
-        order.action_confirm()
+        with patch.object(type(order), '_pz_block_confirmation'):
+            order.action_confirm()
         picking = order.picking_ids
         picking.move_ids.write({'quantity': quantity, 'picked': True})
         picking.with_context(cancel_backorder=True)._action_done()
         self.assertEqual(picking.state, 'done')
         return picking
+
+    def test_quotation_only(self):
+        # 验证手动确认、导入和默认状态三种入口，并确认报价仍可编辑。
+        orders = self.env['sale.order']
+        vals = {'partner_id': self.customer.id}
+        quote = orders.create(vals)
+        quote.write({'state': 'sent'})
+        with self.assertRaises(UserError):
+            quote.action_confirm()
+        with self.assertRaises(UserError):
+            quote.write({'state': 'sale'})
+        with self.assertRaises(UserError):
+            orders.create(dict(vals, state='sale'))
+        with self.assertRaises(UserError):
+            orders.with_context(default_state='sale').create(vals)
+        self.assertEqual(quote.state, 'sent')
+        self.assertFalse(quote.picking_ids)
 
     def _pos_delivery(self):
         # 同商品两条不同含税成交价，经原生 POS 流程合并为一个库存移动。
@@ -119,7 +139,9 @@ class TestDeliveryNote(TransactionCase):
         pickings = self.env['stock.picking']._create_picking_from_pos_order_lines(
             self.customer.property_stock_customer.id, order.lines, self.warehouse.out_type_id, self.customer)
         pickings.write({'pos_order_id': order.id, 'pos_session_id': order.session_id.id})
-        order.state = 'paid'
+        # 构造启用限价前的历史换货单，保留原有异价退款打印断言。
+        with patch.object(type(order), '_check_pos_pricing'):
+            order.state = 'paid'
         self.assertCountEqual(order.get_receipt_document_ids()['delivery_ids'], pickings.ids)
         refund = pickings.filtered(lambda p: p.picking_type_code == 'incoming')
         sale = pickings - refund
@@ -181,17 +203,24 @@ class TestDeliveryNote(TransactionCase):
         self.assertTrue(info['pages'][0][0]['remark'])
 
     def test_pagination_languages_and_offline_html(self):
-        # 中文打印用户保留中文标题；多行分为两页，正文不加载网络样式或脚本。
+        # 每页重复标题、页码和表头，客户与单据信息只在首页显示，正文不加载外部资源。
         self.env.user.lang = 'zh_CN'
-        picking = self._sale_delivery(line_count=13)
+        picking = self._sale_delivery(line_count=41)
         info = picking._get_delivery_note_values()
-        self.assertEqual([len(page) for page in info['pages']], [12, 1])
+        self.assertEqual([len(page) for page in info['pages']], [18, 22, 1])
+        self.assertEqual(info['blank_rows'], [0, 0, 21])
         self.assertEqual(picking.with_context(lang='zh_CN')._delivery_amount_words(
             15000, self.env.ref('base.AOA')), '壹万伍仟宽扎整')
         report = self.env['ir.actions.report']
         content, kind = report._render_qweb_html('pengzhan_base.action_report_delivery_note', picking.ids)
         tree = html.fromstring(content)
-        self.assertEqual(len(tree.xpath('//div[@class="sheet"]')), 2)
+        sheets = tree.xpath('//div[@class="sheet"]')
+        self.assertEqual(len(sheets), 3)
+        for index, sheet in enumerate(sheets, 1):
+            self.assertEqual(sheet.xpath('.//span[@class="page-number"]/text()'), [f'{index}/3'])
+            self.assertEqual(len(sheet.xpath('./table[@class="meta"]')), int(index == 1))
+            self.assertTrue(sheet.xpath('./h1') and sheet.xpath('.//h2'))
+            self.assertTrue(sheet.xpath('./table[@class="items"]/thead'))
         self.assertIn('腾飞建材线缆', content.decode())
         self.assertFalse(tree.xpath('//script | //link | //img'))
         bodies, ids, header, footer, args = report.with_context(pengzhan_delivery_report=True)._prepare_html(content, 'stock.picking')
@@ -242,7 +271,9 @@ class TestDeliveryNote(TransactionCase):
         order, picking = self._pos_delivery()
         with self.assertRaises(UserError):
             order.get_receipt_document_ids()
-        order.state = 'paid'
+        # 模拟历史同商品异价单已结算，仅隔离与凭证访问无关的新定价检查。
+        with patch.object(type(order), '_check_pos_pricing'):
+            order.state = 'paid'
         count = self.env['account.move'].search_count([])
         documents = order.get_receipt_document_ids()
         self.assertEqual(documents['delivery_ids'], picking.ids)

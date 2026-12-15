@@ -146,9 +146,9 @@ class TestDiscountPayload(TestCase):
         return result,mapping
 
     def test_refund_100_kz_boundary(self):
-        """退款同样逐项限制凭证差额，不将销售端容差遗漏到退款端。"""
+        """退款金额必须与凭证一致，原销售折扣的 100 Kz 容差不再适用。"""
         for key, base in [('original_net', 900), ('original_tax', 126), ('original_gross', 1026)]:
-            for difference in (100, 100.01):
+            for difference in (0.01, 100, 100.01):
                 move = invoice([line(1, 1000), line(2, -100, classified=True)],
                                **{key: base + difference})
                 move.move_type = 'out_refund'
@@ -158,11 +158,24 @@ class TestDiscountPayload(TestCase):
                 move.reason_cancel = 'Return'
                 move._context = {'agt_refund_reference_map': {1: 1}}
                 move.invoice_line_ids[0].agt_reference_item_line_no = 1
-                if difference == 100:
+                with self.assertRaises(pb.UserError):
                     self.build(move)
-                else:
-                    with self.assertRaises(pb.UserError):
-                        self.build(move)
+
+    def test_partial_refund_preserves_discount(self):
+        # 退一件时只冲回实际成交金额，原票未税单价 450，打九折。
+        move = invoice([line(1, 450, 10)])
+        move.move_type = 'out_refund'
+        move.reversed_entry_id = False
+        move.agt_original_document_no = 'FT TEST/1'
+        move.reason_cancel = 'Return'
+        move._context = {'agt_refund_reference_map': {1: 1}}
+        move.invoice_line_ids[0].agt_reference_item_line_no = 1
+        original = self.build(invoice([line(1, 4500, 10)]))[0]
+        original['lines'][0]['quantity'] = 10
+        config = NS(company_id=NS(vat='5000468770'), default_eac_code=False, _document_private_key=lambda: None)
+        with patch.object(pb, 'jws_rs256', return_value='test'):
+            result = pb.build_document(move, config, refund_original=original)
+        self.assertEqual(result['documentTotals'], {'netTotal': 405, 'taxPayable': 56.7, 'grossTotal': 461.7})
 
     def test_line_discount_not_reallocated(self):
         """原有 10% 行折扣只计算一次，额外 19 按 90:100 分摊。"""
@@ -250,6 +263,27 @@ class TestDiscountPayload(TestCase):
         move=invoice([line(1,100),line(2,-10,classified=True)])
         move.invoice_line_ids[1].quantity=-1
         with self.assertRaises(pb.UserError):self.build(move)
+
+    def test_pos_refund_line_reference(self):
+        """部分退货沿原 POS 行定位原票第二行，错票和歧义都不得自动选择。"""
+        original_row = NS(id=8, sequence=1, display_type="product", product_id=3,
+                          price_unit=90, discount=0, quantity=4)
+        original = NS(invoice_line_ids=Records([
+            original_row, NS(id=5, sequence=1, display_type="product", product_id=2),
+        ]))
+        source = NS(order_id=NS(account_move=original), product_id=3,
+                    price_unit=90, discount=0, qty=4)
+        refund = NS(product_id=3, price_unit=80, discount=0, qty=-1,
+                    refunded_orderline_id=source)
+        move = NS(reversed_entry_id=original)
+        move.pos_order_ids = [NS(account_move=move, lines=Records([refund]))]
+        row = NS(product_id=3, price_unit=80, discount=0, quantity=1)
+        self.assertEqual(pb._pos_original_line_number(move, row), 2)
+        source.order_id.account_move = False
+        self.assertEqual(pb._pos_original_line_number(move, row), 0)
+        source.order_id.account_move = original
+        original.invoice_line_ids.append(NS(**dict(vars(original_row), id=9)))
+        self.assertEqual(pb._pos_original_line_number(move, row), 0)
 
     def test_non_discount_unchanged(self):
         """普通行折扣继续使用原报文计算。"""

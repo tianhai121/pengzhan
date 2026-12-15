@@ -1,4 +1,4 @@
-from odoo import Command, _, models
+from odoo import Command, _, api, models
 from odoo.exceptions import UserError
 
 from .journals import AO_JOURNAL_NAMES
@@ -41,7 +41,59 @@ class PengzhanChart(models.AbstractModel):
             source = self._parse_csv(template_code, 'account.account', module='l10n_cn')
             if len(accounts) != 146 or set(accounts.mapped('code')) != {r['code'] for r in source.values()}:
                 raise UserError(_('The accounts do not match the 146 original Large Business codes.'))
+        if not company.parent_id:
+            self._pz_setup_inventory_accounts(company)
         return result
+
+    @api.model
+    def _pz_setup_inventory_accounts(self, companies=None):
+        # 在原有 146 个编码校验之后补两项，安装、重载与升级共用，绝不重写历史凭证。
+        if companies is None:
+            companies = self.env['res.company'].search([('parent_id', '=', False)])
+        for company in companies:
+            if company.country_id.code != 'AO' or company.chart_template != 'cn_large_bis':
+                continue
+            model = self.env['account.account'].with_company(company).with_context(
+                lang='en_US', show_view_accounts=True)
+            codes = ('630101', '671101', '660200')
+            accounts = {a.code: a for a in model.search([
+                ('company_id', '=', company.id), ('code', 'in', codes)])}
+            for code, kind, name, zh, pt in (
+                ('630101', 'income_other', 'Inventory Surplus', '库存盘盈', 'Sobra de inventário'),
+                ('671101', 'expense', 'Inventory Shortage', '库存盘亏', 'Falta de inventário'),
+            ):
+                account = accounts.get(code)
+                if account:
+                    if account.deprecated or account.account_type != kind or account.name not in (name, zh, pt):
+                        raise UserError(_('Inventory account code %s is already in use.', code))
+                    continue
+                account = accounts[code] = model.create({
+                    'company_id': company.id, 'code': code, 'name': name, 'account_type': kind,
+                })
+                # 新安装时可能尚未启用全部语言，Odoo 不允许写入未启用的翻译。
+                translations = {'zh_CN': zh, 'pt_AO': pt, 'pt_PT': pt}
+                active = dict(self.env['res.lang'].get_installed())
+                account.update_field_translations('name', {
+                    lang: label for lang, label in translations.items() if lang in active
+                })
+            # 原生盘点库位同时处理两个方向。专用操作按公司、类型、方向和虚拟库位匹配。
+            location = self.env['ir.property'].with_company(company)._get(
+                'property_stock_inventory', 'product.template')
+            if location and location.company_id == company and location.usage == 'inventory' and not location.scrap_location:
+                location.write({'valuation_out_account_id': accounts['630101'].id,
+                                'valuation_in_account_id': accounts['671101'].id})
+            types = self.env['stock.picking.type'].with_context(active_test=False).search([
+                ('company_id', '=', company.id), ('code', '=', 'internal'),
+                ('sequence_code', 'in', ('PY', 'PK', 'LY'))])
+            for operation in types:
+                code = {'PY': '630101', 'PK': '671101', 'LY': '660200'}[operation.sequence_code]
+                virtual = (operation.default_location_src_id if code == '630101'
+                           else operation.default_location_dest_id)
+                if (virtual.company_id == company and virtual.usage == 'inventory'
+                        and not virtual.scrap_location and virtual != location):
+                    # 反向退回同一专用库位时冲销原科目。
+                    virtual.write({'valuation_in_account_id': accounts[code].id,
+                                   'valuation_out_account_id': accounts[code].id})
 
     def _get_chart_template_data(self, template_code):
         """在原生模板合并后、解析外部 ID 前设置鹏展默认值，不替换中国本土公司的配置。"""

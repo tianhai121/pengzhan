@@ -1,7 +1,7 @@
 {
     'name': 'Pengzhan Base',
     'summary': 'Product category hierarchy and multilingual inventory names',
-    'version': '17.0.1.10.2',
+    'version': '17.0.1.12.0',
     'category': 'Inventory/Inventory',
     'license': 'LGPL-3',
     'depends': ['stock', 'point_of_sale', 'purchase_stock', 'sms', 'stock_landed_costs', 'sale_stock'],
@@ -13,7 +13,8 @@
              'views/stock_location_views.xml', 'views/res_partner_views.xml',
              'views/purchase_order_views.xml', 'views/stock_picking_views.xml',
              'views/pos_config_views.xml', 'views/sale_order_views.xml',
-             'report/delivery_note.xml', 'report/stock_documents.xml'],
+             'report/delivery_note.xml', 'report/stock_documents.xml',
+             'data/pos_categories.xml'],
     'post_init_hook': 'post_init_hook',
     'assets': {
         'web.assets_backend': [
@@ -22,6 +23,10 @@
             'pengzhan_base/static/src/scss/email_entries.scss',
         ],
         'point_of_sale._assets_pos': [
+            'pengzhan_base/static/src/js/pos_pricing.js',
+            'pengzhan_base/static/src/js/product_card.js',
+            'pengzhan_base/static/src/xml/product_card.xml',
+            'pengzhan_base/static/src/scss/product_card.scss',
             'pengzhan_base/static/src/xml/product_info_popup.xml',
             'pengzhan_base/static/src/xml/pos_email_entries.xml',
             'pengzhan_base/static/src/js/product_cost_visibility.js',

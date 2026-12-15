@@ -16,4 +16,5 @@
             <field name="vat_label">NIF</field>
         </record>
     </data>
+    <function model="account.chart.template" name="_pz_setup_inventory_accounts"/>
 </odoo>

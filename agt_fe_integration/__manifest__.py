@@ -1,6 +1,6 @@
 {
     'name': 'Electronic Invoicing',
-    'version': '17.0.1.1.1',
+    'version': '17.0.1.2.0',
     'summary': 'AGT configuration, authorized series and FT/FR/NC invoice upload',
     'category': 'Accounting',
     'license': 'LGPL-3',

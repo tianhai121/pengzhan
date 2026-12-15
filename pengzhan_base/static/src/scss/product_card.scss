@@ -1,0 +1,34 @@
+.products-widget .product-list .product {
+    min-width: 0;
+
+    .product-content {
+        min-width: 0;
+        height: auto !important; // 覆盖原生 h-100，图片与文字共同决定卡片高度。
+        flex: 1 0 auto;
+        justify-content: flex-start !important;
+        overflow-wrap: anywhere;
+        white-space: normal;
+    }
+
+    .pz-product-code {
+        font-size: .85em;
+        font-weight: 600;
+        color: #535d68;
+        margin-bottom: .2rem;
+    }
+
+    .product-name {
+        display: block;
+        -webkit-line-clamp: unset;
+        overflow: visible !important; // 避免原生 overflow-hidden 裁掉规格末尾的上下标。
+        line-height: 1.4 !important;
+    }
+
+    .price-tag {
+        margin-top: auto;
+    }
+
+    &.flex-row-reverse .product-content {
+        flex: 1 1 0;
+    }
+}

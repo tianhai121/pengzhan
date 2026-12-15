@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <record id="paperformat_delivery_note" model="report.paperformat">
-        <field name="name">Sales Delivery Note A5</field>
-        <field name="format">A5</field>
+        <field name="name">Sales Delivery Note A4</field>
+        <field name="format">A4</field>
         <field name="orientation">Portrait</field>
         <field name="margin_top">7</field>
         <field name="margin_bottom">7</field>
@@ -28,26 +28,27 @@
                 <meta charset="utf-8"/>
                 <style>
                     * { box-sizing: border-box; }
-                    body { margin: 0; color: #111; font: 9pt Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', SimSun, sans-serif; }
-                    .sheet { page-break-after: always; }
+                    body { margin: 0; color: #111; font: 11pt Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', SimSun, sans-serif; }
+                    .sheet { position: relative; min-height: 277mm; padding-bottom: 9mm; page-break-after: always; }
                     .sheet:last-child { page-break-after: auto; }
                     h1 { font-size: 17pt; text-align: center; margin: 0 0 2mm; }
-                    h2 { font-size: 12pt; text-align: center; margin: 0 0 4mm; }
+                    h2 { font-size: 13pt; text-align: center; margin: 0 0 4mm; }
+                    .note-bottom { position: absolute; bottom: 0; left: 0; right: 0; height: 7mm; border-top: .3mm solid #a6adb3; padding-top: 2mm; font-size: 9pt; color: #444; }
+                    .page-number { float: right; font-weight: bold; letter-spacing: .5pt; }
                     .meta { width: 100%; border-top: .3mm solid #222; padding-top: 2mm; margin-bottom: 3mm; table-layout: fixed; }
-                    .meta td { vertical-align: top; padding: 1mm 0; font-size: 8pt; overflow-wrap: break-word; word-wrap: break-word; }
+                    .meta td { vertical-align: top; padding: 1mm 0; font-size: 10pt; overflow-wrap: break-word; word-wrap: break-word; }
                     .meta td:first-child { width: 56%; padding-right: 3mm; }
-                    .items { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 7.5pt; }
-                    .items th, .items td { border: .2mm solid #222; padding: 1mm .7mm; vertical-align: middle; overflow-wrap: break-word; word-wrap: break-word; }
-                    .items th { font-size: 7pt; }
-                    .items tbody tr { height: 7mm; }
+                    .items { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 10pt; }
+                    .items th, .items td { border: .3mm solid #82898f; padding: 1mm 1.4mm; vertical-align: middle; overflow-wrap: break-word; word-wrap: break-word; }
+                    .items th { font-size: 10pt; height: 10mm; padding: 1mm .6mm; background: #edf0f2; }
+                    .items td:nth-child(2) { text-align: center; font-size: 9pt; }
                     .center { text-align: center; }
                     .number { text-align: right; }
                     .total { text-align: right; font-weight: bold; font-size: 11pt; margin: 4mm 0 3mm; }
-                    .words { font-size: 8pt; margin-bottom: 4mm; }
-                    .signatures { border-top: .3mm solid #222; padding-top: 6mm; width: 100%; font-size: 8pt; page-break-inside: avoid; }
+                    .words { font-size: 10pt; margin-bottom: 4mm; }
+                    .signatures { border-top: .3mm solid #82898f; padding-top: 4mm; width: 100%; font-size: 10pt; page-break-inside: avoid; }
                     .signatures td { width: 33.33%; vertical-align: top; padding-bottom: 3mm; }
                     .signatures td > span:first-child { display: inline-block; margin-bottom: 4mm; }
-                    .carry { font-size: 8pt; text-align: right; margin-top: 4mm; }
                 </style>
             </head>
             <body><main>
@@ -66,19 +67,21 @@
                 <h1 t-out="info['title']"/>
                 <h2 t-if="show_prices">Sales Delivery Note</h2>
                 <h2 t-else="" t-field="o.picking_type_id.name"/>
-                <table class="meta">
+                <table t-if="page_first" class="meta">
                     <tr><td><span>Warehouse:</span> <span t-out="info['warehouse']"/></td><td><span>Delivery No.:</span> <span t-field="o.name"/></td></tr>
                     <tr><td><span>Customer:</span> <span t-out="info['customer']"/></td><td><span>Delivery Date:</span> <span t-out="info['delivery_date']"/></td></tr>
                     <tr><td><span>Phone:</span> <span t-out="info['phone']"/></td><td><span>Order:</span> <span t-out="info['order']"/></td></tr>
                     <tr><td t-att-colspan="1 if show_prices else 2"><span>Address:</span> <span t-out="info['address']"/></td><td t-if="show_prices"><span>Currency:</span> <span t-out="info['currency']"/></td></tr>
-                    <tr><td><span>Print Time:</span> <span t-out="info['print_time']"/></td><td><span>Page:</span> <span t-out="page_index + 1"/> / <span t-out="len(info['pages'])"/></td></tr>
+                    <tr><td colspan="2"><span>Print Time:</span> <span t-out="info['print_time']"/></td></tr>
                 </table>
-                <table class="items">
+                <!-- A4 保留页眉、打印边距和换行余量，首页信息及末页签字区按实际出现扣减。 -->
+                <t t-set="table_mm" t-value="239 - (38 if page_first else 0) - ((36 if show_prices else 19) if page_last else 0)"/>
+                <table class="items" t-att-style="'height: %smm' % table_mm">
                     <colgroup t-if="show_prices"><col style="width:5%"/><col style="width:12%"/><col style="width:25%"/><col style="width:6%"/><col style="width:9%"/><col style="width:14%"/><col style="width:15%"/><col style="width:14%"/></colgroup>
                     <colgroup t-else=""><col style="width:5%"/><col style="width:18%"/><col style="width:36%"/><col style="width:9%"/><col style="width:12%"/><col style="width:20%"/></colgroup>
                     <thead><tr><th>No.</th><th>Item Code</th><th>Product</th><th>Unit</th><th>Quantity</th><th t-if="show_prices">Unit Price</th><th t-if="show_prices">Amount</th><th>Remarks</th></tr></thead>
                     <tbody>
-                        <tr t-foreach="page" t-as="line" t-att-style="'height: %smm' % (7 * line['units'])">
+                        <tr t-foreach="page" t-as="line" t-att-style="'height: %smm' % (8.5 * line['units'])">
                             <td class="center"><span t-out="line['number']"/></td>
                             <td><span t-out="line['code']"/></td>
                             <td><span t-out="line['name']"/></td>
@@ -88,7 +91,7 @@
                             <td t-if="show_prices" class="number"><span t-out="line['amount']"/></td>
                             <td><span t-out="line['remark']"/></td>
                         </tr>
-                        <tr t-foreach="range(max(0, 12-sum(line['units'] for line in page)))" t-as="blank"><td>&#160;</td><td/><td/><td/><td/><td t-if="show_prices"/><td t-if="show_prices"/><td/></tr>
+                        <tr t-foreach="range(info['blank_rows'][page_index])" t-as="blank" style="height: 8.5mm"><td>&#160;</td><td/><td/><td/><td/><td t-if="show_prices"/><td t-if="show_prices"/><td/></tr>
                     </tbody>
                 </table>
                 <t t-if="page_last">
@@ -96,7 +99,10 @@
                     <div t-if="show_prices" class="words"><span>Amount in Words:</span> <span t-out="info['words']"/></div>
                     <table class="signatures"><tr><td><span>Prepared by:</span><br/><span t-field="o.create_uid.name"/></td><td><span>Delivered by:</span><br/>____________</td><td><span>Customer Signature:</span><br/>____________</td></tr></table>
                 </t>
-                <div t-else="" class="carry">Continued on next page</div>
+                <div class="note-bottom">
+                    <span class="page-number" t-out="'%s/%s' % (page_index + 1, page_size)"/>
+                    <div t-if="not page_last" class="carry">Continued on next page</div>
+                </div>
             </div>
         </div>
     </template>

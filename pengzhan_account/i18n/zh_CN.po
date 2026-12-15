@@ -27,3 +27,9 @@ msgstr "只有没有会计分录的公司才能切换到大企业科目表。"
 #: code:addons/pengzhan_account/models/chart.py:0
 msgid "The accounts do not match the 146 original Large Business codes."
 msgstr "科目编码与大企业原生的146个科目编码不一致。"
+
+#. module: pengzhan_account
+#. odoo-python
+#: code:addons/pengzhan_account/models/chart.py:0
+msgid "Inventory account code %s is already in use."
+msgstr "库存科目编码 %s 已被占用。"

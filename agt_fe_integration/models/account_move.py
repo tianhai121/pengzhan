@@ -115,11 +115,73 @@ class AccountMove(models.Model):
             move.agt_validation_status = status
             move.agt_response_message = message
 
+    agt_sale_source_ids = fields.Many2many('account.move', compute='_compute_agt_sale_sources')
+    agt_sale_source_id = fields.Many2one(
+        'account.move', string='Original Sales Invoice', compute='_compute_agt_sale_sources',
+        inverse='_inverse_agt_sale_source', check_company=True)
+
+    def _agt_sale_candidates(self, line):
+        # 只允许同销售明细、客户、公司、币种、商品及单位的已过账发票。
+        return line.sale_line_ids.invoice_lines.filtered(
+            lambda r: r.move_id.move_type == 'out_invoice' and r.move_id.state == 'posted'
+            and r.company_id == self.company_id and r.currency_id == self.currency_id
+            and r.move_id.commercial_partner_id == self.commercial_partner_id
+            and r.product_id == line.product_id and r.product_uom_id == line.product_uom_id)
+
+    @api.depends('invoice_line_ids.sale_line_ids', 'invoice_line_ids.product_id',
+                 'invoice_line_ids.product_uom_id', 'invoice_line_ids.price_unit',
+                 'agt_original_document_no', 'reversed_entry_id', 'move_type', 'commercial_partner_id', 'currency_id')
+    def _compute_agt_sale_sources(self):
+        # 多行退款只显示所有商品共同关联的原发票，避免选到另一张订单。
+        for move in self:
+            sources = None
+            if move.move_type == 'out_refund' and not move.reversed_entry_id:
+                for row in move.invoice_line_ids.filtered(lambda l: l.display_type == 'product' and l.price_unit >= 0):
+                    invoices = move._agt_sale_candidates(row).move_id
+                    sources = invoices if sources is None else sources & invoices
+            move.agt_sale_source_ids = sources or self.env['account.move']
+            move.agt_sale_source_id = move.agt_sale_source_ids.filtered(
+                lambda m: m.name == move.agt_original_document_no)[:1]
+
+    def _inverse_agt_sale_source(self):
+        # 沿用原票号存储和冻结保护，不允许通过接口指定候选范围外的票。
+        for move in self:
+            source = move.agt_sale_source_id
+            if source and source not in move.agt_sale_source_ids:
+                raise UserError(_("The original AGT invoice line could not be mapped."))
+            move.agt_original_document_no = source.name or False
+
+    def _agt_link_sale_refund(self):
+        # 历史销售退货按销售明细追溯。多个候选时由财务选择原票和行号，不猜测商品。
+        self.ensure_one()
+        if self.move_type != 'out_refund' or self.reversed_entry_id or self.pos_order_ids:
+            return
+        rows = self.invoice_line_ids.filtered(lambda l: l.display_type == 'product' and l.price_unit >= 0)
+        matches = []
+        for line in rows:
+            candidates = self._agt_sale_candidates(line)
+            if self.agt_original_document_no:
+                candidates = candidates.filtered(lambda r: r.move_id.name == self.agt_original_document_no)
+            if len(candidates) != 1:
+                return
+            matches.append((line, candidates))
+        if not matches or len({r.move_id.id for _, r in matches}) != 1:
+            return
+        original = matches[0][1].move_id
+        ordered = original.invoice_line_ids.filtered(
+            lambda r: r.display_type == 'product').sorted(lambda r: (r.sequence, r.id))
+        if not self.agt_original_document_no:
+            self.agt_original_document_no = original.name
+        for line, source in matches:
+            if not line.agt_reference_item_line_no:
+                line.agt_reference_item_line_no = ordered.ids.index(source.id) + 1
+
     def _post(self, soft=True):
-        """只为绑定授权系列的客户单据取号，POS 开关启用时在成功过账后入队。"""
+        """补齐销售退款引用，仅为绑定授权系列的客户单据取号，POS 开关启用时在成功过账后入队。"""
         for move in self.filtered(lambda m: m.state == 'draft' and m.move_type in ('out_invoice', 'out_refund')):
             if soft and move.date and move.date > fields.Date.context_today(move):
                 continue
+            move._agt_link_sale_refund()
             enabled = any(move.pos_order_ids.mapped('config_id.agt_upload_enabled'))
             binding = 'refund' if move.move_type == 'out_refund' else 'invoice'
             sequence = move._agt_sequence_for_document(binding)

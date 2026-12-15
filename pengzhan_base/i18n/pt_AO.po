@@ -163,8 +163,8 @@ msgstr "O NIF é obrigatório para clientes e clientes/fornecedores."
 
 #. module: pengzhan_base
 #: model:report.paperformat,name:pengzhan_base.paperformat_delivery_note
-msgid "Sales Delivery Note A5"
-msgstr "Guia de entrega A5"
+msgid "Sales Delivery Note A4"
+msgstr "Guia de entrega A4"
 
 #. module: pengzhan_base
 #: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
@@ -217,11 +217,6 @@ msgstr "<span>Moeda:</span>"
 #: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
 msgid "<span>Print Time:</span>"
 msgstr "<span>Data e hora de impressão:</span>"
-
-#. module: pengzhan_base
-#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
-msgid "<span>Page:</span>"
-msgstr "<span>Página:</span>"
 
 #. module: pengzhan_base
 #: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
@@ -456,3 +451,103 @@ msgstr "Guia de armazém"
 #: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_slip_document
 msgid "Moved quantity"
 msgstr "Qtd. movimentada"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/sale_order.py:0
+msgid "Only quotations are allowed. Sales orders cannot be confirmed."
+msgstr "Apenas são permitidas cotações. Não é possível confirmar encomendas de venda."
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_product_template__pos_max_discount
+#: model:ir.model.fields,field_description:pengzhan_base.field_product_product__pos_max_discount
+msgid "Maximum POS Discount (%)"
+msgstr "Desconto máximo no POS (%)"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,help:pengzhan_base.field_product_template__pos_max_discount
+#: model:ir.model.fields,help:pengzhan_base.field_product_product__pos_max_discount
+msgid "Enter a percentage from 0 to 100. Zero disables discounts in the POS."
+msgstr "Introduza uma percentagem entre 0 e 100. Zero desativa os descontos no POS."
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_pos_category__pz_root_id
+msgid "Source Product Category"
+msgstr "Categoria de produto de origem"
+
+#. module: pengzhan_base
+#: model:ir.model.constraint,message:pengzhan_base.constraint_pos_category_pz_root_unique
+msgid "A product category can only have one automatic POS category."
+msgstr "Cada categoria de produto só pode ter uma categoria de POS automática."
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/pos_pricing.py:0
+msgid "Only sales or POS managers can change the maximum POS discount."
+msgstr "Só os gestores de vendas ou de POS podem alterar o desconto máximo no POS."
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/pos_pricing.py:0
+msgid "Enter a discount from 0 to 100 with at most two decimal places."
+msgstr "Introduza um desconto entre 0 e 100 com até duas casas decimais."
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/pos_pricing.py:0
+#. odoo-javascript
+#: code:addons/pengzhan_base/static/src/js/pos_pricing.js:0
+msgid "Use the default POS pricelist."
+msgstr "Utilize a lista de preços predefinida do POS."
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/pos_pricing.py:0
+#. odoo-javascript
+#: code:addons/pengzhan_base/static/src/js/pos_pricing.js:0
+msgid "Refunds must match the original sale price and discount."
+msgstr "O reembolso deve manter o preço e o desconto da venda original."
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/pos_pricing.py:0
+msgid "%(product)s: maximum POS discount is %(limit)s%%."
+msgstr "%(product)s: o desconto máximo no POS é de %(limit)s%%."
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/pos_pricing.py:0
+#. odoo-javascript
+#: code:addons/pengzhan_base/static/src/js/pos_pricing.js:0
+msgid "The POS unit price for %s must match the system price."
+msgstr "O preço unitário de %s no POS deve coincidir com o preço do sistema."
+
+#. module: pengzhan_base
+#. odoo-javascript
+#: code:addons/pengzhan_base/static/src/xml/product_info_popup.xml:0
+msgid "Maximum POS discount"
+msgstr "Desconto máximo no POS"
+
+#. module: pengzhan_base
+#. odoo-javascript
+#: code:addons/pengzhan_base/static/src/js/pos_pricing.js:0
+msgid "%s: maximum POS discount is %s."
+msgstr "%s: o desconto máximo no POS é de %s."
+
+#. module: pengzhan_base
+#. odoo-javascript
+#: code:addons/pengzhan_base/static/src/js/pos_pricing.js:0
+msgid "POS pricing"
+msgstr "Preços do POS"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/pos_pricing.py:0
+msgid "A completed POS sale cannot be repriced."
+msgstr "Não é possível alterar o preço de uma venda concluída no POS."
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/pos_pricing.py:0
+msgid "POS totals must match the calculated prices and discounts."
+msgstr "Os totais do POS devem corresponder aos preços e descontos calculados."

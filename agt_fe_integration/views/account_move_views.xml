@@ -8,6 +8,9 @@
                 <button name="action_upload_to_agt" type="object" string="Queue AGT Upload" groups="account.group_account_manager" invisible="state != 'posted' or move_type not in ['out_invoice', 'out_refund'] or agt_submission_state == 'accepted'"/>
                 <button name="action_check_agt_status" type="object" string="Query AGT Status" groups="account.group_account_manager" invisible="agt_submission_state == 'not_uploaded'"/>
             </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/tree/field[@name='quantity']" position="after">
+                <field name="agt_reference_item_line_no" column_invisible="parent.move_type != 'out_refund'" optional="show"/>
+            </xpath>
             <xpath expr="//notebook" position="inside">
                 <page string="Electronic Invoicing" invisible="move_type not in ['out_invoice', 'out_refund']">
                     <group>
@@ -17,6 +20,9 @@
                         <field name="agt_validation_status"/>
                         <field name="agt_accepted_at"/>
                         <field name="agt_response_message"/>
+                        <field name="agt_sale_source_ids" invisible="1"/>
+                        <field name="agt_sale_source_id" invisible="move_type != 'out_refund' or not agt_sale_source_ids"
+                               domain="[('id', 'in', agt_sale_source_ids)]" options="{'no_create': True}"/>
                         <field name="agt_original_document_no" invisible="move_type != 'out_refund'"/>
                         <field name="reason_cancel" invisible="move_type != 'out_refund'"/>
                         <field name="rejected_document_no"/>

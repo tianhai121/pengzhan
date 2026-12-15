@@ -111,7 +111,7 @@ class StockPicking(models.Model):
         return words
 
     def _get_delivery_note_values(self):
-        """按每张单据的销售来源和交货方向决定是否计价，普通出库只打印实物明细。"""
+        """按销售来源和交货方向决定计价，并按 A4 首页与续页的可用高度分页。"""
         self.ensure_one()
         if not self._is_completed_delivery_note():
             raise UserError(_('This delivery note requires a completed outgoing transfer.'))
@@ -130,14 +130,19 @@ class StockPicking(models.Model):
         known = show_prices and all(line['amount'] is not None for line in raw)
         total = currency.round(sum(line['amount'] for line in raw)) if known else None
         pages, page, used = [], [], 0
+        # 首页预留客户资料，续页多容纳四个标准行。两种页面都为末页签字预留空间。
+        row_limit = 18
+        blank_rows = []
         for number, row in enumerate(raw, 1):
             row['number'] = number
             # 单元格按中英文显示宽度估算，每行文字预留一个标准行高，避免长名称挤出签字栏。
             units = max(1, *(math.ceil(sum(2 if unicodedata.east_asian_width(c) in 'WF' else 1
                                           for c in row[key]) / capacity)
                              for key, capacity in (('name', 24), ('code', 12), ('remark', 14))))
-            if page and used + units > 12:
+            if page and used + units > row_limit:
+                blank_rows.append(max(0, row_limit - used))
                 pages.append(page)
+                row_limit = 22
                 page, used = [], 0
             row = dict(row, units=units)
             row['quantity'] = formatLang(self.env, row['quantity'], dp='Product Unit of Measure')
@@ -145,13 +150,15 @@ class StockPicking(models.Model):
             row['amount'] = formatLang(self.env, row['amount'], digits=currency.decimal_places) if row['amount'] is not None else ''
             page.append(row)
             used += units
+        blank_rows.append(max(0, row_limit - used))
         pages.append(page)
         partner = self.partner_id or self.pos_order_id.partner_id or self.sale_id.partner_id
         now = fields.Datetime.context_timestamp(self, fields.Datetime.now())
         return {
             'title': _('Tengfei Building Materials and Cables'),
             'show_prices': show_prices,
-            'pages': pages, 'warehouse': self.picking_type_id.warehouse_id.name or '',
+            'pages': pages, 'blank_rows': blank_rows,
+            'warehouse': self.picking_type_id.warehouse_id.name or '',
             'customer': partner.name or '', 'phone': partner.mobile or partner.phone or '',
             'address': partner._display_address(without_company=True).strip() if partner else '',
             'order': self.pos_order_id.name or self.sale_id.name or self.origin or '',

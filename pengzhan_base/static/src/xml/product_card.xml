@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="pengzhan_base.ProductsWidget" t-inherit="point_of_sale.ProductsWidget" t-inherit-mode="extension">
+        <xpath expr="//ProductCard" position="attributes">
+            <attribute name="internalReference">product.default_code || ''</attribute>
+        </xpath>
+    </t>
+    <t t-name="pengzhan_base.ProductCard" t-inherit="point_of_sale.ProductCard" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('product-name')]" position="before">
+            <span t-if="props.internalReference" class="pz-product-code" t-esc="props.internalReference"/>
+        </xpath>
+    </t>
+</templates>

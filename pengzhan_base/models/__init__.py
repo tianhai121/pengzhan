@@ -14,5 +14,7 @@ from . import res_users
 from . import res_company
 from . import sale_order
 from . import pos_order
+from . import pos_pricing
+from . import pos_categories
 from . import stock_picking_report
 from . import delivery_report

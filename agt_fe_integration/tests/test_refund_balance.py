@@ -39,6 +39,13 @@ class TestRefundBalance(TestCase):
             with self.assertRaises(module.UserError):
                 module.check_refund_balance(self.original, refund, [])
 
+    def test_cumulative_discount_limit(self):
+        # 两次分笔各自满足舍入上限，合计不能超过原票折后金额。
+        self.original['lines'][0].update(creditAmount=99.99, settlementAmount=10)
+        module.check_refund_balance(self.original, self.refund, [])
+        with self.assertRaises(module.UserError):
+            module.check_refund_balance(self.original, self.refund, [self.refund])
+
     def test_reference_tax_and_product(self):
         """错票、错商品、错税组及折扣行引用必须拒绝。"""
         for kind in ('reference', 'product', 'tax', 'line'):

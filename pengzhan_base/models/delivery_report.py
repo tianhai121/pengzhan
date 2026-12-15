@@ -9,6 +9,11 @@ from odoo import models
 class IrActionsReport(models.Model):
     _inherit = 'ir.actions.report'
 
+    def get_paperformat(self):
+        # 保留现有 A4 边距和方向，其余 PDF 输出统一回落到标准 A4。
+        paper = super().get_paperformat()
+        return paper if paper.format == 'A4' else self.env.ref('base.paperformat_euro')
+
     def _build_wkhtmltopdf_args(self, *args, **kwargs):
         # 本报表无脚本和外部资源，无须等待 JavaScript；其他报表保留原生等待参数。
         arguments = super()._build_wkhtmltopdf_args(*args, **kwargs)
@@ -17,7 +22,7 @@ class IrActionsReport(models.Model):
         return arguments
 
     def _pz_stock_report(self, picking, report_name):
-        # 已完成销售出库及 POS 退货用 A5 交货条，仓库作业单和普通入库保持原格式。
+        # 已完成销售出库及 POS 退货用 A4 交货条，仓库作业单和普通入库保持原格式。
         if report_name == 'stock.report_deliveryslip' and picking._is_completed_delivery_note():
             return 'pengzhan_base.action_report_delivery_note'
         if picking.picking_type_code in ('incoming', 'internal'):

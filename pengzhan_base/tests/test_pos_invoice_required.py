@@ -1,5 +1,5 @@
 from odoo import Command, fields
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
 
 
@@ -7,7 +7,7 @@ from odoo.tests import TransactionCase, tagged
 class TestPosInvoiceRequired(TransactionCase):
 
     def setUp(self):
-        # 所有收银和会计记录均在事务测试中回滚，不使用真实营业会话。
+        # 测试商品系统单价与旧同步样本的 100 对齐，所有记录随事务回滚。
         super().setUp()
         self.customer = self.env.ref('pengzhan_base.partner_client_final')
         self.config = self.env['pos.config'].create({'name': 'Required Invoice Test'})
@@ -15,7 +15,7 @@ class TestPosInvoiceRequired(TransactionCase):
         self.product = self.env['product.product'].create({
             'name': 'Required Invoice Test', 'default_code': 'TEST-POS-INVOICE',
             'detailed_type': 'service', 'categ_id': self.env.ref('product.cat_expense').id,
-            'taxes_id': [Command.clear()],
+            'taxes_id': [Command.clear()], 'list_price': 100,
         })
 
     def _payload(self, partner_id=False):
@@ -67,3 +67,67 @@ class TestPosInvoiceRequired(TransactionCase):
         self.assertEqual(len(default), 1)
         self.assertEqual(default[0]['partner_type'], 'customer')
         self.assertTrue(default[0]['vat'])
+
+    def test_price_and_discount_limits(self):
+        # 从原生同步入口验证上限、越界、手改价、伪造价格表和退款引用。
+        orders = self.env['pos.order']
+        self.assertEqual(self.product.pos_max_discount, 0)
+        for value in (-1, 1.234, 100.01):
+            with self.assertRaises(ValidationError):
+                self.product.product_tmpl_id.pos_max_discount = value
+        for limit, changes in [(0, {'discount': 1}), (5, {'discount': 5.01}),
+                               (5, {'discount': -1}), (5, {'price_unit': 99}), (5, {'price_unit': 101})]:
+            self.product.product_tmpl_id.pos_max_discount = limit
+            payload = self._payload(self.customer.id)
+            payload['data']['lines'][0][2].update(changes)
+            with self.assertRaises(ValidationError), self.cr.savepoint():
+                orders._process_order(payload, False, False)
+        other = self.env['product.pricelist'].create({'name': 'Other POS Test'})
+        payload = self._payload(self.customer.id)
+        payload['data']['pricelist_id'] = other.id
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            orders._process_order(payload, True, False)
+        payload = self._payload(self.customer.id)
+        data = payload['data']
+        data.update(amount_total=95, amount_paid=95)
+        data['statement_ids'][0][2]['amount'] = 95
+        data['lines'][0][2].update(discount=5, price_subtotal=95, price_subtotal_incl=95)
+        sale = orders.browse(orders._process_order(payload, False, False))
+        self.assertEqual(sale.account_move.amount_total, 95)
+        self.product.product_tmpl_id.write({'pos_max_discount': 0, 'list_price': 120})
+        with self.assertRaises(ValidationError):
+            sale.lines.price_unit = 120
+        refund = self._payload(self.customer.id)
+        row = refund['data']['lines'][0][2]
+        row.update(qty=-1, refunded_orderline_id=sale.lines.id, discount=5,
+                   price_subtotal=-95, price_subtotal_incl=-95)
+        refund['data'].update(amount_total=-95, amount_paid=-95)
+        refund['data']['statement_ids'][0][2]['amount'] = -95
+        for field, value in [('price_unit', 99), ('discount', 4), ('qty', 1)]:
+            original = row[field]
+            row[field] = value
+            with self.assertRaises(ValidationError), self.cr.savepoint():
+                orders._process_order(refund, False, False)
+            row[field] = original
+        credit = orders.browse(orders._process_order(refund, False, False))
+        self.assertEqual(credit.account_move.move_type, 'out_refund')
+        self.assertEqual(credit.account_move.amount_total, 95)
+
+    def test_discount_editor_roles(self):
+        # 独立验证产品可编辑用户的授权、撤权及变体写入，管理员也不能绕过收银上限。
+        groups = self.env.ref('base.group_user') | self.env.ref('stock.group_stock_manager')
+        user = self.env['res.users'].with_context(no_reset_password=True).create({
+            'name': 'POS Discount Test', 'login': 'pz_pos_discount_test',
+            'groups_id': [Command.set(groups.ids)],
+        })
+        template = self.product.product_tmpl_id.with_user(user)
+        for role in ('sales_team.group_sale_manager', 'point_of_sale.group_pos_manager'):
+            group = self.env.ref(role)
+            user.write({'groups_id': [Command.link(group.id)]})
+            template.write({'pos_max_discount': 5.25})
+            self.assertEqual(template.pos_max_discount, 5.25)
+            user.write({'groups_id': [Command.unlink(group.id)]})
+            with self.assertRaises(AccessError):
+                template.write({'pos_max_discount': 0})
+            with self.assertRaises(AccessError):
+                self.product.with_user(user).write({'pos_max_discount': 100})

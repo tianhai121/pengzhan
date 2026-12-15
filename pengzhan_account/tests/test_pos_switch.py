@@ -81,7 +81,10 @@ class TestPosSwitch(HttpCase):
         )
         self.env.invalidate_all()
         self.assertEqual(self.company.chart_template, 'cn_large_bis')
-        self.assertEqual(self.env['account.account'].search_count([('company_id', '=', self.company.id)]), 146)
+        # 保留模板全部原始编码，另有盘盈和盘亏两项。
+        accounts = self.env['account.account'].search([('company_id', '=', self.company.id)])
+        source = self.env['account.chart.template']._parse_csv('cn_large_bis', 'account.account', module='l10n_cn')
+        self.assertEqual(set(accounts.mapped('code')), {x['code'] for x in source.values()} | {'630101', '671101'})
         self.assertTrue(self.pos.payment_method_ids)
         self.assertEqual(self.pos.journal_id.code, 'POSS')
         self.assertEqual(self.pos.invoice_journal_id.code, 'INV')

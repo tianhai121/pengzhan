@@ -365,7 +365,7 @@ class AgtSubmission(models.Model):
             if [doc.get("documentNo") for doc in payload.get("documents", [])] != [self.move_id.name]:
                 raise UserError(_("The invoice number no longer matches the frozen AGT payload."))
             return payload
-        config = self.config_id or self._config_for_moveself.move_id
+        config = self.config_id or self._config_for_move(self.move_id)
         if not config:
             raise UserError(_("Configure an active AGT environment for this issuer company first."))
         if config.company_id != self.company_id or config.environment != self.environment:

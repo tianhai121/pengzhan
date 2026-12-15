@@ -69,3 +69,31 @@ class TestProductCategory(TransactionCase):
             'detailed_type': 'consu',
         })
         self.assertEqual(product.categ_id, self.root)
+
+    def test_pos_root_membership(self):
+        # 同名手工类别不得被接管；改名、子树移动、商品改类和重复回填后仍保留。
+        pos = self.env['pos.category']
+        manual = pos.create({'name': self.root.name})
+        product = self.env['product.template'].create({
+            'name': 'POS Root Test', 'categ_id': self.leaf.id, 'available_in_pos': True,
+            'pos_categ_ids': [(4, manual.id)],
+        })
+        auto = pos.search([('pz_root_id', '=', self.root.id)])
+        self.assertEqual(len(auto), 1)
+        self.assertEqual(product.pos_categ_ids, auto | manual)
+        self.root.name = 'Renamed POS Root'
+        self.assertEqual(auto.name, self.root.name)
+        extra = self.Category.create({'name': 'Extra Manual Root'})
+        manual |= pos.search([('pz_root_id', '=', extra.id)])
+        product.write({'pos_categ_ids': [(4, cid) for cid in manual.ids]})
+        other = self.Category.create({'name': 'New POS Root'})
+        self.child.parent_id = other
+        self.Category._sync_pos_catalog()
+        self.Category._sync_pos_catalog()
+        self.assertEqual(product.pos_categ_ids, manual | pos.search([('pz_root_id', '=', other.id)]))
+        product.categ_id = self.env.ref('product.cat_expense')
+        self.assertEqual(product.pos_categ_ids, manual)
+        product.categ_id = self.root
+        self.assertEqual(product.pos_categ_ids, auto | manual)
+        product.available_in_pos = False
+        self.assertEqual(product.pos_categ_ids, manual)
