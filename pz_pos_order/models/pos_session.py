@@ -1,9 +1,27 @@
-from odoo import models
+from math import isfinite
+
+from odoo import _, models
+from odoo.exceptions import UserError
 from odoo.osv import expression
 
 
 class PosSession(models.Model):
     _inherit = 'pos.session'
+
+    def try_cash_in_out(self, _type, amount, reason, extras):
+        # 收支方向由原生方法赋予符号，负数存入也会变成支出，因此两个方向都校验原始金额。
+        self.ensure_one()
+        if (_type not in ('in', 'out') or type(amount) not in (int, float)
+                or not isfinite(amount) or amount <= 0 or self.currency_id.is_zero(amount)):
+            raise UserError(_("Enter a positive cash amount."))
+        if _type == 'out':
+            # 以交班预计现金为准，允许按币种精度一次取完，不能使用银行收款抵扣。
+            balance = self.get_closing_control_data()['default_cash_details']['amount']
+            if self.currency_id.compare_amounts(amount, balance) > 0:
+                raise UserError(_("Cash out cannot exceed the available cash balance."))
+            # 在可重复读事务中更新行版本但保留审计值，并发支出由 Odoo 重试后重新验余额。
+            self.env.cr.execute("UPDATE pos_session SET write_date = write_date WHERE id = %s", [self.id])
+        return super().try_cash_in_out(_type, amount, reason, extras)
 
     def _get_pos_ui_pos_config(self, params):
         # 用外部 ID 标识默认客户，避免按名称或固定数据库编号置顶。

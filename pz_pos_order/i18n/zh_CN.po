@@ -7,8 +7,13 @@ msgstr ""
 
 #. module: pz_pos_order
 #: model_terms:ir.ui.view,arch_db:pz_pos_order.pos_config_kanban_balance_label
-msgid "<span>Balance</span>"
-msgstr "<span>余额</span>"
+msgid "<span>Last Shift Closing Date</span>"
+msgstr "<span>上次交班日期</span>"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.pos_config_kanban_balance_label
+msgid "<span>Last Shift Closing Cash Balance</span>"
+msgstr "<span>上次交班现金余额</span>"
 
 #. module: pz_pos_order
 #. odoo-python
@@ -215,3 +220,84 @@ msgstr "行单价"
 #: model:ir.model.fields,field_description:pz_pos_order.field_pos_order_line__pz_discount
 msgid "Line Discount (%)"
 msgstr "行折扣（%）"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Cashier Handover"
+msgstr "收银交班"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Actual Amount"
+msgstr "实际"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Opening Cash Balance"
+msgstr "开班现金"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Cash Receipts"
+msgstr "现金收款"
+
+#. module: pz_pos_order
+#. odoo-python
+#. odoo-javascript
+#: code:addons/pz_pos_order/models/pos_session.py:0
+#: code:addons/pz_pos_order/static/src/js/cash_move_popup.js:0
+msgid "Enter a positive cash amount."
+msgstr "请输入大于零的现金金额。"
+
+#. module: pz_pos_order
+#. odoo-python
+#. odoo-javascript
+#: code:addons/pz_pos_order/models/pos_session.py:0
+#: code:addons/pz_pos_order/static/src/js/cash_move_popup.js:0
+msgid "Cash out cannot exceed the available cash balance."
+msgstr "现金支出不能超过当前现金余额。"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_sales
+msgid "Total (Tax included)"
+msgstr "合计（含税）"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_sales
+msgid "<strong>Discount Count</strong>"
+msgstr "<strong>折扣次数</strong>"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Generating…"
+msgstr "生成中…"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_sales
+msgid "<strong>Discount Amount</strong>"
+msgstr "<strong>折扣金额</strong>"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_sales
+msgid "<span>POS Session</span>"
+msgstr "<span>收银会话</span>"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_sales
+msgid "<span>Printed at</span>"
+msgstr "<span>打印时间</span>"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_sales
+msgid "Daily Sales Report"
+msgstr "每日销售报告"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_sales
+msgid "<span>Shift Closing Date</span>"
+msgstr "<span>关班日期</span>"

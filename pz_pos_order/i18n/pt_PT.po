@@ -7,8 +7,13 @@ msgstr ""
 
 #. module: pz_pos_order
 #: model_terms:ir.ui.view,arch_db:pz_pos_order.pos_config_kanban_balance_label
-msgid "<span>Balance</span>"
-msgstr "<span>Saldo</span>"
+msgid "<span>Last Shift Closing Date</span>"
+msgstr "<span>Data de fecho do turno anterior</span>"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.pos_config_kanban_balance_label
+msgid "<span>Last Shift Closing Cash Balance</span>"
+msgstr "<span>Saldo de caixa no fecho do turno anterior</span>"
 
 #. module: pz_pos_order
 #. odoo-python
@@ -215,3 +220,84 @@ msgstr "Preço Unitário da Linha"
 #: model:ir.model.fields,field_description:pz_pos_order.field_pos_order_line__pz_discount
 msgid "Line Discount (%)"
 msgstr "Desconto da Linha (%)"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Cashier Handover"
+msgstr "Passagem de Turno da Caixa"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Actual Amount"
+msgstr "Valor Real"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Opening Cash Balance"
+msgstr "Numerário Inicial"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Cash Receipts"
+msgstr "Recebimentos em Numerário"
+
+#. module: pz_pos_order
+#. odoo-python
+#. odoo-javascript
+#: code:addons/pz_pos_order/models/pos_session.py:0
+#: code:addons/pz_pos_order/static/src/js/cash_move_popup.js:0
+msgid "Enter a positive cash amount."
+msgstr "Introduza um montante em numerário superior a zero."
+
+#. module: pz_pos_order
+#. odoo-python
+#. odoo-javascript
+#: code:addons/pz_pos_order/models/pos_session.py:0
+#: code:addons/pz_pos_order/static/src/js/cash_move_popup.js:0
+msgid "Cash out cannot exceed the available cash balance."
+msgstr "A saída de numerário não pode exceder o saldo de caixa disponível."
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_sales
+msgid "Total (Tax included)"
+msgstr "Total (com impostos)"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_sales
+msgid "<strong>Discount Count</strong>"
+msgstr "<strong>Número de descontos</strong>"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Generating…"
+msgstr "A gerar…"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_sales
+msgid "<strong>Discount Amount</strong>"
+msgstr "<strong>Montante dos descontos</strong>"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_sales
+msgid "<span>POS Session</span>"
+msgstr "<span>Sessão do POS</span>"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_sales
+msgid "<span>Printed at</span>"
+msgstr "<span>Impresso em</span>"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_sales
+msgid "Daily Sales Report"
+msgstr "Relatório diário de vendas"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_sales
+msgid "<span>Shift Closing Date</span>"
+msgstr "<span>Data de fecho do turno</span>"

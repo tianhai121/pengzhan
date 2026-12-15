@@ -24,8 +24,11 @@
         <field name="model">pos.config</field>
         <field name="inherit_id" ref="point_of_sale.view_pos_config_kanban"/>
         <field name="arch" type="xml">
+            <xpath expr="//t[@t-esc='record.last_session_closing_date.value']/ancestor::div[2]/div[1]/span" position="replace">
+                <span>Last Shift Closing Date</span>
+            </xpath>
             <xpath expr="//field[@name='last_session_closing_cash']/ancestor::div[2]/div[1]/span" position="replace">
-                <span>Balance</span>
+                <span>Last Shift Closing Cash Balance</span>
             </xpath>
         </field>
     </record>

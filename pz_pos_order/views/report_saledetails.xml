@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="daily_sales_a4" model="report.paperformat">
+        <field name="name">POS Daily Sales A4</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">8</field>
+        <field name="margin_bottom">14</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_spacing">0</field>
+    </record>
+    <record id="point_of_sale.sale_details_report" model="ir.actions.report">
+        <field name="paperformat_id" ref="daily_sales_a4"/>
+    </record>
+    <!-- 仅日报使用独立页脚，保留原布局的正文及语言上下文。 -->
+    <template id="daily_sales_layout" inherit_id="web.internal_layout" primary="True">
+        <xpath expr="//div[hasclass('header')]" position="replace">
+            <div class="footer text-end" style="font-size: 16px; color: #303946;">
+                <span class="page"/> / <span class="topage"/>
+            </div>
+        </xpath>
+    </template>
+    <template id="daily_sales" inherit_id="point_of_sale.report_saledetails">
+        <xpath expr="//t[@t-call='web.internal_layout']" position="attributes">
+            <attribute name="t-call">pz_pos_order.daily_sales_layout</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('page')]/div[hasclass('text-center')]" position="attributes">
+            <attribute name="class">pz-daily-heading</attribute>
+        </xpath>
+        <xpath expr="//t[@t-if='session_name']" position="replace"/>
+        <xpath expr="//div[hasclass('pz-daily-heading')]/t[1]" position="before">
+            <div class="pz-daily-meta">
+                <t t-set="printed_at" t-value="datetime.datetime.utcnow()"/>
+                <div t-if="state != 'multiple' and session_name" class="fw-bold">
+                    <span>POS Session</span><span class="ms-2" t-out="session_name"/>
+                </div>
+                <!-- 交班前按安哥拉当天显示，关班后补打沿用会话关班日期。 -->
+                <div t-if="state != 'multiple' and session_name">
+                    <span>Shift Closing Date</span>
+                    <span class="ms-2" t-out="date_stop if state == 'closed' else printed_at"
+                          t-options="{'widget': 'datetime', 'tz_name': 'Africa/Luanda', 'format': 'yyyy-MM-dd'}"/>
+                </div>
+                <div>
+                    <span>Printed at</span>
+                    <span class="ms-2" t-out="context_timestamp(printed_at).strftime('%Y-%m-%d %H:%M')"/>
+                </div>
+            </div>
+            <div class="pz-daily-company" t-out="company.name"/>
+        </xpath>
+        <xpath expr="//div[hasclass('pz-daily-heading')]/br" position="replace"/>
+        <!-- 营业中的日报去掉 X，已交班的报表保留原有 Z 标识。 -->
+        <xpath expr="//h2[@t-if]" position="replace">
+            <h2 t-if="state in ('opened', 'closed')">Daily Sales Report<t t-if="state == 'closed'"> Z</t></h2>
+        </xpath>
+        <xpath expr="//div[hasclass('page')]" position="attributes">
+            <attribute name="class" add="pz-daily-sales" separator=" "/>
+        </xpath>
+        <xpath expr="//div[hasclass('page')]" position="before">
+            <style>
+                .pz-daily-sales > br, .pz-daily-sales #discounts br { display: none; }
+                .pz-daily-heading { color: #202833; padding-bottom: 12px; border-bottom: 2px solid #303946; overflow: hidden; page-break-inside: avoid; }
+                .pz-daily-meta { float: right; max-width: 48%; text-align: right; font-size: 16px; line-height: 24px; word-wrap: break-word; }
+                .pz-daily-company { font-size: 17px; line-height: 24px; font-weight: bold; overflow: hidden; word-wrap: break-word; }
+                .pz-daily-heading h2 { font-size: 32px; font-weight: bold; line-height: 38px; margin: 8px 0 0; }
+                .pz-daily-sales h3 { font-size: 19px; font-weight: bold; margin: 12px 0 5px; page-break-after: avoid; }
+                .pz-daily-sales table { font-size: 15px; margin-bottom: 6px; }
+                .pz-daily-sales .table tr { page-break-inside: avoid; }
+                .pz-daily-sales .table tr > * { padding: 2px 6px; line-height: 1.25; vertical-align: middle; }
+                .pz-daily-sales .table th { background: #edf0f2; border-bottom: 1px solid #52616b; }
+                .pz-daily-sales .table td.text-end { white-space: nowrap; }
+                .pz-daily-sales #discounts { background: #f2f4f5; padding: 8px; font-size: 16px; }
+                .pz-daily-sales #discounts strong { margin-right: 8px; }
+                .pz-daily-sales .pz-payment-summary { page-break-inside: avoid; }
+            </style>
+        </xpath>
+        <xpath expr="//*[@id='taxe_sales']" position="replace"/>
+        <xpath expr="//*[@id='taxe_refunds']" position="replace"/>
+        <xpath expr="//*[@id='invoices']" position="replace"/>
+        <xpath expr="//*[@id='closing_session']" position="replace"/>
+        <xpath expr="//*[@id='payments']" position="replace">
+            <div class="pz-payment-summary">$0</div>
+        </xpath>
+        <xpath expr="//div[@id='discounts']" position="replace">
+            <div id="discounts" style="page-break-inside: avoid;">
+                <span class="float-end">
+                    <strong>Discount Amount</strong>
+                    <span t-if="not currency['position']" t-out="currency['symbol']"/>
+                    <span t-out="discount_amount" t-options="{'widget': 'float', 'precision': 2}"/>
+                    <span t-if="currency['position']" t-out="currency['symbol']"/>
+                </span>
+                <strong>Discount Count</strong>
+                <span t-out="discount_number"/>
+            </div>
+        </xpath>
+        <xpath expr="//*[@id='sales']//thead/tr/th[last()]" position="replace">
+            <th class="text-end">Total (Tax included)</th>
+        </xpath>
+        <xpath expr="//*[@id='refunds']//thead/tr/th[last()]" position="replace">
+            <th class="text-end">Total (Tax included)</th>
+        </xpath>
+        <xpath expr="//*[@id='sales']//tr[@t-as='line']//t[@t-if]/span[@t-out='line[&quot;base_amount&quot;]']" position="attributes">
+            <attribute name="t-out">line['total_paid']</attribute>
+        </xpath>
+        <xpath expr="//*[@id='sales']//tr[@t-as='line']//t[@t-else]/span[@t-out='line[&quot;base_amount&quot;]']" position="attributes">
+            <attribute name="t-out">line['total_paid']</attribute>
+        </xpath>
+        <xpath expr="//*[@id='refunds']//tr[@t-as='line']//t[@t-if]/span[@t-out='line[&quot;base_amount&quot;]']" position="attributes">
+            <attribute name="t-out">line['total_paid']</attribute>
+        </xpath>
+        <xpath expr="//*[@id='refunds']//tr[@t-as='line']//t[@t-else]/span[@t-out='line[&quot;base_amount&quot;]']" position="attributes">
+            <attribute name="t-out">line['total_paid']</attribute>
+        </xpath>
+    </template>
+</odoo>

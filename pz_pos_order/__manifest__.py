@@ -1,13 +1,14 @@
 {
     'name': 'Pengzhan Point of Sale',
-    'version': '17.0.1.1.0',
+    'version': '17.0.1.1.8',
     'category': 'Sales/Point of Sale',
     'license': 'LGPL-3',
     'depends': ['pengzhan_base', 'point_of_sale'],
     'auto_install': True,
     'pre_init_hook': 'pre_init_hook',
     'data': ['views/pos_config_views.xml', 'views/product_views.xml',
-             'views/pos_order_line_views.xml', 'data/pos_categories.xml'],
+             'views/pos_order_line_views.xml', 'views/report_saledetails.xml',
+             'data/pos_categories.xml'],
     'assets': {
         'point_of_sale._assets_pos': [
             'pz_pos_order/static/src/js/pos_pricing.js',
@@ -18,6 +19,8 @@
             'pz_pos_order/static/src/xml/pos_email_entries.xml',
             'pz_pos_order/static/src/js/product_cost_visibility.js',
             'pz_pos_order/static/src/js/closing_cash_default.js',
+            'pz_pos_order/static/src/js/cash_move_popup.js',
+            'pz_pos_order/static/src/xml/closing_popup.xml',
             'pz_pos_order/static/src/js/customer_selection.js',
             'pz_pos_order/static/src/js/pos_invoice_required.js',
             'pz_pos_order/static/src/xml/pos_invoice_required.xml',

@@ -7,7 +7,7 @@ class PosOrder(models.Model):
 
     @api.model
     def _process_order(self, order, draft, existing_order):
-        # 收银完成时必须有可访问的有效客户并开票；草稿暂存及历史单据不批量改写。
+        # 收银完成时校验客户并开票，仅在本次非草稿同步中缩短发票 PDF 等待。
         if not draft:
             data = dict(order['data'])
             partner = self.env['res.partner'].search([('id', '=', data.get('partner_id') or 0)], limit=1)
@@ -16,7 +16,8 @@ class PosOrder(models.Model):
             partner._check_customer_tax_id()
             data['to_invoice'] = True
             order = dict(order, data=data)
-        return super()._process_order(order, draft, existing_order)
+        processor = self.with_context(pz_pos_payment=not draft)
+        return super(PosOrder, processor)._process_order(order, draft, existing_order)
 
     @api.constrains('partner_id')
     def _check_partner_tax_id(self):
