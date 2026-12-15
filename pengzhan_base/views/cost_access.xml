@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 字段权限自动过滤字段；额外控制汇总标签、括号和待计算提示。 -->
+    <record id="sale_order_cost_access" model="ir.ui.view">
+        <field name="name">sale.order.cost.access</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_margin.sale_margin_sale_order"/>
+        <field name="arch" type="xml">
+            <xpath expr="//label[@for='margin']" position="attributes">
+                <attribute name="groups">pengzhan_base.group_product_cost_reader</attribute>
+            </xpath>
+            <xpath expr="//div[field[@name='margin']]" position="attributes">
+                <attribute name="groups">pengzhan_base.group_product_cost_reader</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="pos_order_cost_access" model="ir.ui.view">
+        <field name="name">pos.order.cost.access</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//label[@for='margin']" position="attributes">
+                <attribute name="groups">pengzhan_base.group_product_cost_reader</attribute>
+            </xpath>
+            <xpath expr="//div[field[@name='margin']]" position="attributes">
+                <attribute name="groups">pengzhan_base.group_product_cost_reader</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="stock_revaluation_cost_access" model="ir.ui.view">
+        <field name="name">stock.valuation.layer.cost.access</field>
+        <field name="model">stock.valuation.layer</field>
+        <field name="inherit_id" ref="stock_account.stock_valuation_layer_tree"/>
+        <field name="arch" type="xml">
+            <button name="action_revaluation" position="attributes">
+                <attribute name="groups">pengzhan_base.group_product_cost_reader</attribute>
+            </button>
+        </field>
+    </record>
+    <record id="revaluation_wizard_cost_access" model="ir.ui.view">
+        <field name="name">stock.valuation.layer.revaluation.cost.access</field>
+        <field name="model">stock.valuation.layer.revaluation</field>
+        <field name="inherit_id" ref="stock_account.stock_valuation_layer_revaluation_form_view"/>
+        <field name="arch" type="xml">
+            <!-- 公司字段与依赖它的会计科目域必须同时可见。 -->
+            <xpath expr="//sheet" position="attributes">
+                <attribute name="groups">pengzhan_base.group_product_cost_reader</attribute>
+            </xpath>
+            <button name="action_validate_revaluation" position="attributes">
+                <attribute name="groups">pengzhan_base.group_product_cost_reader</attribute>
+            </button>
+        </field>
+    </record>
+    <record id="landed_cost_access" model="ir.ui.view">
+        <field name="name">stock.landed.cost.amount.access</field>
+        <field name="model">stock.landed.cost</field>
+        <field name="inherit_id" ref="stock_landed_costs.view_stock_landed_cost_form"/>
+        <field name="arch" type="xml">
+            <button name="button_validate" position="attributes">
+                <attribute name="groups">pengzhan_base.group_product_cost_reader</attribute>
+            </button>
+            <button name="compute_landed_cost" position="attributes">
+                <attribute name="groups">pengzhan_base.group_product_cost_reader</attribute>
+            </button>
+        </field>
+    </record>
+    <record id="bill_landed_cost_access" model="ir.ui.view">
+        <field name="name">account.move.landed.cost.access</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="stock_landed_costs.account_view_move_form_inherited"/>
+        <field name="arch" type="xml">
+            <button name="button_create_landed_costs" position="replace">
+                <t groups="pengzhan_base.group_product_cost_reader">$0</t>
+            </button>
+        </field>
+    </record>
+</odoo>

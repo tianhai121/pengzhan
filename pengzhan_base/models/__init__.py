@@ -18,3 +18,4 @@ from . import pos_pricing
 from . import pos_categories
 from . import stock_picking_report
 from . import delivery_report
+from . import cost_access

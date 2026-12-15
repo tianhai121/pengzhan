@@ -550,3 +550,19 @@ msgstr "不能修改已成交的 POS 销售价格。"
 #: code:addons/pengzhan_base/models/pos_pricing.py:0
 msgid "POS totals must match the calculated prices and discounts."
 msgstr "POS 金额必须与系统单价和折扣计算结果一致。"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/cost_access.py:0
+msgid "Inventory valuation requires inventory administrator access."
+msgstr "查看库存估值需要库存管理员权限。"
+
+#. module: pengzhan_base
+#: model:ir.rule,name:pengzhan_base.rule_landed_cost_tracking
+msgid "Landed cost tracking visibility"
+msgstr "成本分摊变更记录可见性"
+
+#. module: pengzhan_base
+#: model:ir.rule,name:pengzhan_base.rule_product_cost_property
+msgid "Product cost property visibility"
+msgstr "产品成本属性可见性"

@@ -13,4 +13,23 @@
         <field name="model_id" ref="mail.model_mail_tracking_value"/>
         <field name="domain_force">['|', ('field_id.name', '!=', 'standard_price'), ('field_id.model', 'not in', ['product.template', 'product.product'])] if not user.has_group('pengzhan_base.group_product_cost_reader') else ['|', '|', ('field_id.name', '!=', 'standard_price'), ('field_id.model', 'not in', ['product.template', 'product.product']), ('cost_company_id', 'in', user.company_ids.ids)]</field>
     </record>
+    <record id="rule_landed_cost_tracking" model="ir.rule">
+        <field name="name">Landed cost tracking visibility</field>
+        <field name="model_id" ref="mail.model_mail_tracking_value"/>
+        <field name="domain_force">(
+            ['|', ('field_id.model', '!=', 'stock.landed.cost'), ('field_id.name', '!=', 'amount_total')]
+            if not user.has_group('pengzhan_base.group_product_cost_reader')
+            else ['|', '|', ('field_id.model', '!=', 'stock.landed.cost'), ('field_id.name', '!=', 'amount_total'), ('cost_company_id', 'in', user.company_ids.ids)]
+        )</field>
+    </record>
+    <!-- 技术设置中的公司属性也存有产品成本，保留其他属性原有权限。 -->
+    <record id="rule_product_cost_property" model="ir.rule">
+        <field name="name">Product cost property visibility</field>
+        <field name="model_id" ref="base.model_ir_property"/>
+        <field name="domain_force">(
+            ['|', ('fields_id.model', '!=', 'product.product'), ('fields_id.name', '!=', 'standard_price')]
+            if not user.has_group('pengzhan_base.group_product_cost_reader')
+            else ['|', '|', ('fields_id.model', '!=', 'product.product'), ('fields_id.name', '!=', 'standard_price'), ('company_id', 'in', user.company_ids.ids)]
+        )</field>
+    </record>
 </odoo>

@@ -109,3 +109,51 @@ class TestProductCostAccess(TransactionCase):
         denied = session.with_user(self.nonreader)._loader_params_product_product()
         self.assertIn('standard_price', allowed['search_params']['fields'])
         self.assertNotIn('standard_price', denied['search_params']['fields'])
+
+    def test_cost_fields_and_export(self):
+        # 验证原生字段权限、缓存后的导出、关联字段导出和撤权行为。
+        protected = {
+            'sale.order.line': ['purchase_price', 'margin', 'margin_percent'],
+            'sale.order': ['margin', 'margin_percent'],
+            'pos.order.line': ['total_cost', 'margin', 'margin_percent'],
+            'pos.order': ['margin', 'margin_percent'],
+            'sale.report': ['margin'],
+            'report.pos.order': ['margin'],
+            'account.invoice.report': ['price_margin', 'inventory_value'],
+            'stock.valuation.layer': ['unit_cost', 'value', 'remaining_value', 'price_diff_value', 'description'],
+            'stock.quant': ['value'],
+            'stock.report': ['stock_value', 'valuation'],
+            'stock.landed.cost': ['amount_total'],
+            'stock.landed.cost.lines': ['price_unit'],
+            'stock.valuation.adjustment.lines': ['former_cost', 'final_cost', 'additional_landed_cost'],
+        }
+        for model, names in protected.items():
+            with self.subTest(model=model):
+                self.assertEqual(set(self.env[model].with_user(self.reader).fields_get(names)), set(names))
+                restricted = self.env[model].with_user(self.nonreader)
+                self.assertFalse(restricted.fields_get(names))
+                for name in names:
+                    with self.assertRaises(AccessError):
+                        restricted.check_field_access_rights('read', [name])
+        self.product.with_user(self.reader).read(['avg_cost', 'standard_price'])
+        self.reader.groups_id = [Command.unlink(self.group.id)]
+        with self.assertRaises(AccessError):
+            self.product.with_user(self.reader)._export_rows([['avg_cost']])
+        with self.assertRaises(AccessError):
+            self.product.with_user(self.reader)._export_rows([['product_tmpl_id', 'standard_price']])
+
+    def test_cost_aggregates_and_actions(self):
+        # 特殊汇总和返回金额的公开方法均须拒绝无成本组的库存管理员。
+        restricted = self.nonreader.with_user(self.nonreader).env
+        for field in ['stock_value:sum', 'amount:sum(valuation)']:
+            with self.assertRaises(AccessError):
+                restricted['stock.report'].read_group([], [field], [])
+        with self.assertRaises(AccessError):
+            restricted['stock.quant'].read_group([], ['value:sum'], [])
+        with self.assertRaises(AccessError):
+            restricted['stock.landed.cost'].get_valuation_lines()
+        with self.assertRaises(AccessError):
+            restricted['ir.property'].search_multi('standard_price', 'product.product', '>', 0)
+        with self.assertRaises(AccessError):
+            self.product.with_user(self.nonreader).action_revaluation()
+        self.assertTrue(self.product.with_user(self.reader).action_revaluation())
