@@ -111,7 +111,7 @@ class TestProductCostAccess(TransactionCase):
         self.assertNotIn('standard_price', denied['search_params']['fields'])
 
     def test_cost_fields_and_export(self):
-        # 验证原生字段权限、缓存后的导出、关联字段导出和撤权行为。
+        # 验证移动单价等成本字段权限、缓存及关联导出和撤权行为。
         protected = {
             'sale.order.line': ['purchase_price', 'margin', 'margin_percent'],
             'sale.order': ['margin', 'margin_percent'],
@@ -122,6 +122,7 @@ class TestProductCostAccess(TransactionCase):
             'account.invoice.report': ['price_margin', 'inventory_value'],
             'stock.valuation.layer': ['unit_cost', 'value', 'remaining_value', 'price_diff_value', 'description'],
             'stock.quant': ['value'],
+            'stock.move': ['price_unit'],
             'stock.report': ['stock_value', 'valuation'],
             'stock.landed.cost': ['amount_total'],
             'stock.landed.cost.lines': ['price_unit'],
@@ -142,9 +143,33 @@ class TestProductCostAccess(TransactionCase):
         with self.assertRaises(AccessError):
             self.product.with_user(self.reader)._export_rows([['product_tmpl_id', 'standard_price']])
 
+    def test_move_price_access(self):
+        # 拆分与超收保留价格，直接读取、写入和缓存后的导出仍需成本组。
+        move = self.env['stock.move'].create({
+            'name': 'Cost Test', 'product_id': self.product.id, 'product_uom_qty': 2,
+            'location_id': self.env.ref('stock.stock_location_suppliers').id,
+            'location_dest_id': self.env.ref('stock.stock_location_stock').id,
+            'price_unit': 12,
+        })
+        restricted = move.with_user(self.nonreader).with_context(pz_move_price=True)
+        for prepare in (restricted._prepare_move_split_vals, restricted._prepare_extra_move_vals):
+            move.invalidate_recordset(['price_unit'])
+            self.assertEqual(prepare(1)['price_unit'], 12)
+        with self.assertRaises(AccessError):
+            restricted.read(['price_unit'])
+        with self.assertRaises(AccessError):
+            restricted.write({'price_unit': 20})
+        with self.assertRaises(AccessError):
+            restricted._export_rows([['price_unit']])
+        self.assertEqual(move.with_user(self.reader).read(['price_unit'])[0]['price_unit'], 12)
+
     def test_cost_aggregates_and_actions(self):
-        # 特殊汇总和返回金额的公开方法均须拒绝无成本组的库存管理员。
+        # 移动单价、特殊汇总和返回金额的公开方法均须拒绝无成本组的库存管理员。
         restricted = self.nonreader.with_user(self.nonreader).env
+        with self.assertRaises(AccessError):
+            restricted['stock.move'].read_group([], ['amount:sum(price_unit)'], [])
+        with self.assertRaises(AccessError):
+            restricted['stock.move']._export_rows([['price_unit']])
         for field in ['stock_value:sum', 'amount:sum(valuation)']:
             with self.assertRaises(AccessError):
                 restricted['stock.report'].read_group([], [field], [])

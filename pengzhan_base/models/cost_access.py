@@ -5,6 +5,10 @@ from odoo.exceptions import AccessError
 
 
 COST_GROUP = 'pengzhan_base.group_product_cost_reader'
+# 仅限服务端调用链使用，客户端传入同名上下文无法通过对象身份校验。
+_MOVE_PRICE_READ = object()
+_MOVE_PRICE_WRITE = object()
+_MOVE_PRICE_MERGE = object()
 
 
 class CostExport(models.AbstractModel):
@@ -99,6 +103,56 @@ class ProductProduct(models.Model):
         # 直接调用重估向导入口也需具有成本查看权限。
         self.check_field_access_rights('read', ['value_svl'])
         return super().action_revaluation()
+
+
+class PurchaseOrderLine(models.Model):
+    _inherit = 'purchase.order.line'
+
+    def write(self, vals):
+        # 采购改价时原生逻辑按税率、单位和汇率同步未完成的移动单价。
+        if 'price_unit' in vals:
+            self = self.with_context(pz_move_price=_MOVE_PRICE_WRITE)
+        return super().write(vals)
+
+
+class StockMove(models.Model):
+    _inherit = 'stock.move'
+
+    price_unit = fields.Float(groups=COST_GROUP)
+
+    def _prepare_move_split_vals(self, qty):
+        # 部分收货时，欠单继承原移动单价。
+        return super(StockMove, self.with_context(pz_move_price=_MOVE_PRICE_READ))._prepare_move_split_vals(qty)
+
+    def _prepare_extra_move_vals(self, qty):
+        # 超收生成的额外移动也要沿用原单价。
+        return super(StockMove, self.with_context(pz_move_price=_MOVE_PRICE_READ))._prepare_extra_move_vals(qty)
+
+    def _get_price_unit(self):
+        # 入库及退货按原生逻辑取价，保留用户、公司和记录规则。
+        return super(StockMove, self.with_context(pz_move_price=_MOVE_PRICE_READ))._get_price_unit()
+
+    def _merge_moves(self, merge_into=False):
+        # 原生合并按单价匹配并重算正负移动，返回时恢复调用方环境。
+        moves = self.with_context(pz_move_price=_MOVE_PRICE_MERGE)
+        if merge_into:
+            merge_into = merge_into.with_env(moves.env)
+        return super(StockMove, moves)._merge_moves(merge_into).with_env(self.env)
+
+    @api.model
+    def check_field_access_rights(self, operation, field_names):
+        # 公开读取、聚合、导出和直接改价仍走字段权限，不放宽任何其他字段。
+        token = self.env.context.get('pz_move_price')
+        if field_names and 'price_unit' in field_names and (
+            (operation in ('read', 'write') and token is _MOVE_PRICE_MERGE)
+            or (operation == 'read' and token is _MOVE_PRICE_READ)
+            or (operation == 'write' and token is _MOVE_PRICE_WRITE)
+        ):
+            others = [name for name in field_names if name != 'price_unit']
+            if others:
+                super().check_field_access_rights(operation, others)
+            return field_names
+        return super().check_field_access_rights(operation, field_names)
 
 
 class StockReport(models.Model):
