@@ -3,7 +3,6 @@ from . import agt_series
 from . import agt_submission
 from . import account_move
 from . import account_journal
-from . import product_product
 from . import res_company
 from . import ir_sequence
 from . import tax_fields

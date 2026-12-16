@@ -113,6 +113,63 @@ class TestPosInvoiceRequired(TransactionCase):
         self.assertEqual(credit.account_move.move_type, 'out_refund')
         self.assertEqual(credit.account_move.amount_total, 95)
 
+    def test_quotation_line_discount_policy(self):
+        # 报价行创建、直接编辑和更换产品均不可突破同一个产品折扣上限。
+        self.product.product_tmpl_id.pos_max_discount = 5
+        order = self.env['sale.order'].create({'partner_id': self.customer.id})
+        lines = self.env['sale.order.line']
+        vals = dict(order_id=order.id, product_id=self.product.id, price_unit=100, discount=5)
+        line = lines.create(vals)
+        self.assertEqual(line.price_subtotal, 95)
+        other = self.product.copy({'default_code': 'TEST-NO-DISCOUNT', 'pos_max_discount': 0})
+        for changes in [{'discount': 5.01}, {'discount': -1}, {'price_unit': -1},
+                        {'product_uom_qty': -1}, {'product_id': other.id, 'discount': 5}]:
+            with self.assertRaises(ValidationError), self.cr.savepoint():
+                line.write(changes)
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            lines.create(dict(vals, discount=6))
+        with self.assertRaises(UserError):
+            order.action_open_discount_wizard()
+        for mode in ('so_discount', 'amount', 'sol_discount'):
+            wizard = self.env['sale.order.discount'].create({
+                'sale_order_id': order.id, 'discount_type': mode,
+            })
+            with self.assertRaises(UserError):
+                wizard.action_apply_discount()
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            self.env['pos.config'].create({'name': 'No global discount', 'module_pos_discount': True})
+
+    def test_daily_discount_and_order_numbers(self):
+        # 两笔同折扣销售合并，原价行分列，退款复用原价并冲减优惠和实收。
+        self.product.product_tmpl_id.pos_max_discount = 5
+        orders = self.env['pos.order']
+        for index, rate in enumerate([5, 5, 0, 5], 1):
+            payload = self._payload(self.customer.id)
+            data = payload['data']
+            row = data['lines'][0][2]
+            amount = (100 - rate) * (-1 if index == 4 else 1)
+            if index == 4:
+                row.update(qty=-1, refunded_orderline_id=orders[0].lines.id)
+            row.update(discount=rate, price_subtotal=amount, price_subtotal_incl=amount)
+            data.update(name='Line discount %s' % index, sequence_number=index,
+                        amount_paid=amount, amount_total=amount)
+            data['statement_ids'][0][2]['amount'] = amount
+            orders |= orders.browse(orders._process_order(payload, False, False))
+        report = self.env['report.point_of_sale.report_saledetails']
+        values = report._get_report_values(self.session.ids)
+        rows = {row['discount']: row for row in values['products'][0]['products']}
+        self.assertEqual(rows[5]['order_numbers'], sorted(orders[:2].mapped('name')))
+        self.assertEqual(rows[5]['discount_amount'], 10)
+        self.assertEqual(rows[0]['order_numbers'], [orders[2].name])
+        refund = values['refund_products'][0]['products'][0]
+        self.assertEqual(refund['order_numbers'], [orders[3].name])
+        self.assertEqual(refund['discount_amount'], -5)
+        self.assertEqual(values['discount_number'], 3)
+        self.assertEqual(values['gross_sales'], 200)
+        self.assertEqual(values['discount_amount'], 5)
+        self.assertEqual(values['net_sales'], 195)
+        self.assertEqual(values['payment_total'], 195)
+
     def test_order_line_search(self):
         # 核对日期和编码分组、单价与折扣不累加、部分编码匹配及变体改码后的同步。
         orders = self.env['pos.order']

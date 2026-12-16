@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
+    <!-- 收支名称已包含现金，票头不再重复拼接 CASH。 -->
+    <t t-name="pz_pos_order.CashMoveReceipt" t-inherit="point_of_sale.CashMoveReceipt" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('pos-receipt-center-align')]" position="replace">
+            <div class="pos-receipt-center-align" t-esc="props.translatedType.toUpperCase()"/>
+        </xpath>
+    </t>
     <t t-name="pz_pos_order.ClosePosPopup" t-inherit="point_of_sale.ClosePosPopup" t-inherit-mode="extension">
         <xpath expr="//button[@t-on-click='downloadSalesReport']" position="attributes">
-            <attribute name="t-att-disabled">state.generatingDailySales</attribute>
+            <attribute name="t-att-disabled">state.generatingDailySales || state.handoverBusy</attribute>
             <attribute name="t-att-aria-busy">state.generatingDailySales</attribute>
         </xpath>
         <xpath expr="//button[@t-on-click='downloadSalesReport']/i" position="replace">
@@ -41,8 +47,27 @@
         <xpath expr="//textarea[@id='closingNotes']" position="attributes">
             <attribute name="placeholder">Add handover notes...</attribute>
         </xpath>
+        <!-- 盘点输入组件还带有清空图标，提交时连同备注一起禁止交互。 -->
+        <xpath expr="//main" position="attributes">
+            <attribute name="t-att-inert">state.handoverBusy ? 'inert' : false</attribute>
+        </xpath>
+        <xpath expr="//button[SaleDetailsButton]" position="attributes">
+            <attribute name="t-att-disabled">state.handoverBusy</attribute>
+            <attribute name="t-att-inert">state.handoverBusy ? 'inert' : false</attribute>
+        </xpath>
+        <xpath expr="//footer" position="before">
+            <div t-if="state.handoverSlow" class="alert alert-info mx-3 mb-2" role="status">
+                Handover is still in progress. Please wait and do not submit again.
+            </div>
+        </xpath>
         <xpath expr="//button[@t-on-click='confirm']" position="replace">
-            <button class="button highlight btn btn-lg btn-primary" t-att-disabled="!canConfirm()" t-on-click="confirm">Confirm Handover</button>
+            <button class="button highlight btn btn-lg btn-primary" t-att-disabled="!canConfirm()"
+                    t-att-aria-busy="state.handoverBusy" t-on-click="confirm">
+                <i t-if="state.handoverBusy" class="fa fa-spinner fa-spin me-2" aria-hidden="true"/>
+                <span t-if="state.handoverReturning">Returning to the back office…</span>
+                <span t-elif="state.handoverBusy">Handing over…</span>
+                <span t-else="">Confirm Handover</span>
+            </button>
         </xpath>
     </t>
     <t t-name="pz_pos_order.CashOpeningPopup" t-inherit="point_of_sale.CashOpeningPopup" t-inherit-mode="extension">

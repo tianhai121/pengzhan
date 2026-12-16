@@ -28,6 +28,10 @@ class SaleOrder(models.Model):
             self._pz_block_confirmation()
         return super().write(vals)
 
+    def action_open_discount_wizard(self):
+        # 报价单仅允许逐行录入折扣，禁止通过动作打开整单向导。
+        raise UserError(_('Only line discounts are allowed.'))
+
     def _has_to_be_signed(self):
         # 关闭门户中会触发自动确认的报价签署。
         return False
@@ -35,3 +39,11 @@ class SaleOrder(models.Model):
     def _has_to_be_paid(self):
         # 报价不发起在线收款，避免付款成功后无法确认。
         return False
+
+
+class SaleOrderDiscount(models.TransientModel):
+    _inherit = 'sale.order.discount'
+
+    def action_apply_discount(self):
+        # 同时阻止已有向导或接口直接应用固定金额、整单或批量折扣。
+        raise UserError(_('Only line discounts are allowed.'))

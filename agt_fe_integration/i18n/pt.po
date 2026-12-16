@@ -134,11 +134,6 @@ msgid "AGT Message"
 msgstr "Mensagem AGT"
 
 #. module: agt_fe_integration
-#: model:ir.model.fields,field_description:agt_fe_integration.field_product_product__agt_operation_type
-msgid "AGT Operation Type"
-msgstr "Tipo de operação AGT"
-
-#. module: agt_fe_integration
 #. odoo-python
 #: code:addons/agt_fe_integration/models/account_move.py:0
 #, python-format
@@ -185,13 +180,6 @@ msgstr "Estado de validação AGT"
 msgid "AGT accepted the signed series query in %(environment)s."
 msgstr ""
 "A AGT aceitou a consulta de séries assinada no ambiente %(environment)s."
-
-#. module: agt_fe_integration
-#. odoo-python
-#: code:addons/agt_fe_integration/services/payload_builder.py:0
-#, python-format
-msgid "AGT allocation difference exceeds 100 Kz."
-msgstr "A diferença de repartição AGT excede 100 Kz."
 
 #. module: agt_fe_integration
 #. odoo-python
@@ -472,20 +460,6 @@ msgid "Agt Submission"
 msgstr "Submissão AGT"
 
 #. module: agt_fe_integration
-#: model:ir.model.fields,field_description:agt_fe_integration.field_product_product__agt_discount_allocation
-msgid "Allocate Negative Discount"
-msgstr "Repartir desconto negativo"
-
-#. module: agt_fe_integration
-#: model:ir.model.fields,help:agt_fe_integration.field_product_product__agt_discount_allocation
-msgid ""
-"Allocate negative points or sales discount lines to eligible goods with the "
-"same taxes for AGT only."
-msgstr ""
-"Repartir linhas negativas de pontos ou descontos por produtos elegíveis com "
-"os mesmos impostos, apenas no envio à AGT."
-
-#. module: agt_fe_integration
 #: model:ir.model.constraint,message:agt_fe_integration.constraint_ir_sequence_agt_series_unique
 msgid "An AGT authorized series can only control one Odoo sequence."
 msgstr "Uma série autorizada pela AGT só pode controlar uma sequência Odoo."
@@ -633,15 +607,6 @@ msgid "Configure an active AGT environment for this issuer company first."
 msgstr "Configure primeiro um ambiente AGT ativo para esta empresa emissora."
 
 #. module: agt_fe_integration
-#. odoo-python
-#: code:addons/agt_fe_integration/services/payload_builder.py:0
-#, python-format
-msgid ""
-"Configure the negative product as an AGT sales discount before uploading."
-msgstr ""
-"Configure o produto negativo como desconto de venda AGT antes do envio."
-
-#. module: agt_fe_integration
 #: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__failure_count
 msgid "Consecutive Failures"
 msgstr "Falhas consecutivas"
@@ -695,16 +660,6 @@ msgid "Default Establishment"
 msgstr "Estabelecimento predefinido"
 
 #. module: agt_fe_integration
-#. odoo-python
-#: code:addons/agt_fe_integration/services/payload_builder.py:0
-#: code:addons/agt_fe_integration/services/payload_builder.py:0
-#, python-format
-msgid "Discount exceeds eligible goods or has no matching tax group."
-msgstr ""
-"O desconto excede os produtos elegíveis ou não existe grupo fiscal "
-"correspondente."
-
-#. module: agt_fe_integration
 #: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__display_name
 #: model:ir.model.fields,field_description:agt_fe_integration.field_agt_exemption_reason__display_name
 #: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__display_name
@@ -729,11 +684,6 @@ msgid "Duplicate Seen"
 msgstr "Duplicação detetada"
 
 #. module: agt_fe_integration
-#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__se
-msgid "Education service"
-msgstr "Serviço de educação"
-
-#. module: agt_fe_integration
 #: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission_attempt__elapsed_seconds
 msgid "Elapsed Seconds"
 msgstr "Duração em segundos"
@@ -751,17 +701,6 @@ msgstr "Faturas Eletrónicas"
 #: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_tax_agt
 msgid "Electronic Invoicing"
 msgstr "Faturação eletrónica"
-
-#. module: agt_fe_integration
-#: model:ir.model.fields,help:agt_fe_integration.field_product_product__agt_operation_type
-msgid "Electronic-invoice operation classification sent for this product."
-msgstr ""
-"Classificação da operação enviada na fatura eletrónica para este produto."
-
-#. module: agt_fe_integration
-#: model:ir.model.fields,field_description:agt_fe_integration.field_product_product__agt_discount_product_ids
-msgid "Eligible Discount Products"
-msgstr "Produtos elegíveis para desconto"
 
 #. module: agt_fe_integration
 #: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_config_form
@@ -824,16 +763,6 @@ msgid "Exemption Reasons"
 msgstr "Motivos de isenção"
 
 #. module: agt_fe_integration
-#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__rd
-msgid "Expense recharge"
-msgstr "Redébito de despesas"
-
-#. module: agt_fe_integration
-#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__sif
-msgid "Financial or insurance intermediation"
-msgstr "Intermediação financeira ou de seguros"
-
-#. module: agt_fe_integration
 #: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__first_document_created
 msgid "First Document Created"
 msgstr "Primeiro documento criado"
@@ -849,11 +778,6 @@ msgid "Frozen Request"
 msgstr "Pedido congelado"
 
 #. module: agt_fe_integration
-#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__sg
-msgid "General service"
-msgstr "Serviço geral"
-
-#. module: agt_fe_integration
 #: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_config_form
 msgid "Generate Software Signature"
 msgstr "Gerar assinatura do software"
@@ -866,16 +790,6 @@ msgid "Generate and approve the AGT series before refreshing it."
 msgstr "Gere e aprove a série AGT antes de a atualizar."
 
 #. module: agt_fe_integration
-#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__tb
-msgid "Goods transfer"
-msgstr "Transmissão de bens"
-
-#. module: agt_fe_integration
-#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__ss
-msgid "Health service"
-msgstr "Serviço de saúde"
-
-#. module: agt_fe_integration
 #: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__hml_api_base_url
 msgid "Hml Api Base Url"
 msgstr "URL base da API HML"
@@ -886,11 +800,6 @@ msgstr "URL base da API HML"
 #: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_submission__environment__hml
 msgid "Homologation (HML)"
 msgstr "Homologação (HML)"
-
-#. module: agt_fe_integration
-#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__shs
-msgid "Hotel and similar service"
-msgstr "Serviço hoteleiro e similar"
 
 #. module: agt_fe_integration
 #: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__id
@@ -1069,20 +978,6 @@ msgid "Latest Response"
 msgstr "Última resposta"
 
 #. module: agt_fe_integration
-#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__as
-msgid "Lease or sublease"
-msgstr "Locação ou sublocação"
-
-#. module: agt_fe_integration
-#: model:ir.model.fields,help:agt_fe_integration.field_product_product__agt_discount_product_ids
-msgid ""
-"Leave empty for all positive lines with the same taxes. Select products for "
-"a restricted promotion."
-msgstr ""
-"Deixar vazio para todas as linhas positivas com os mesmos impostos. "
-"Selecionar produtos para uma promoção restrita."
-
-#. module: agt_fe_integration
 #: model:ir.model.fields,help:agt_fe_integration.field_agt_config__software_company_name
 msgid "Legal name of the software producer registered with AGT."
 msgstr "Nome legal do produtor do software registado na AGT."
@@ -1118,15 +1013,6 @@ msgstr "Lançamento"
 #: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__name
 msgid "Name"
 msgstr "Nome"
-
-#. module: agt_fe_integration
-#. odoo-python
-#: code:addons/agt_fe_integration/services/payload_builder.py:0
-#, python-format
-msgid "Negative discount allocation requires an AOA invoice or credit note."
-msgstr ""
-"A repartição de descontos negativos exige uma factura ou nota de crédito em "
-"AOA."
 
 #. module: agt_fe_integration
 #: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__next_attempt_at
@@ -1251,11 +1137,6 @@ msgid "Original Invoice Line Number"
 msgstr "Número da linha da fatura original"
 
 #. module: agt_fe_integration
-#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__stp
-msgid "Passenger transport service"
-msgstr "Serviço de transporte de passageiros"
-
-#. module: agt_fe_integration
 #: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__password
 msgid "Password"
 msgstr "Palavra-passe"
@@ -1370,11 +1251,6 @@ msgid ""
 msgstr ""
 "Em fila: %(queued)s. Ignoradas: %(existing)s aceites ou em processamento, "
 "%(disabled)s com configuração inactiva."
-
-#. module: agt_fe_integration
-#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__qt
-msgid "Quota"
-msgstr "Quota"
 
 #. module: agt_fe_integration
 #: model:ir.model.fields,help:agt_fe_integration.field_agt_config__document_private_key
@@ -1512,11 +1388,6 @@ msgstr "Consultas nesta ronda"
 #: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__round_submission_count
 msgid "Round Upload Count"
 msgstr "Envios nesta ronda"
-
-#. module: agt_fe_integration
-#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__sr
-msgid "Royalty service"
-msgstr "Serviço de royalties"
 
 #. module: agt_fe_integration
 #: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__binding_type__invoice
@@ -1659,11 +1530,6 @@ msgstr "O NIF não existe. Verifique o NIF do cliente."
 msgid ""
 "Tax number of the actual company using the system and issuing the invoice."
 msgstr "NIF da empresa que utiliza o sistema e emite a fatura."
-
-#. module: agt_fe_integration
-#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__st
-msgid "Telecommunication service"
-msgstr "Serviço de telecomunicações"
 
 #. module: agt_fe_integration
 #: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_config_form
@@ -2336,3 +2202,9 @@ msgstr "Os totais da nota de crédito AGT não correspondem ao reembolso contabi
 #: model:ir.model.fields,field_description:agt_fe_integration.field_account_move__agt_sale_source_id
 msgid "Original Sales Invoice"
 msgstr "Fatura de venda original"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+msgid "The line discount must be between 0 and 100 percent."
+msgstr "O desconto da linha deve estar entre 0 e 100 por cento."

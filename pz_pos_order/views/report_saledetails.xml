@@ -21,6 +21,46 @@
             </div>
         </xpath>
     </template>
+    <template id="daily_detail_table">
+        <table class="table table-sm pz-detail">
+            <thead>
+                <tr>
+                    <th class="text-start" style="width: 12%">Product Code</th>
+                    <th class="text-start" style="width: 24%">Product Name</th>
+                    <th class="text-start" style="width: 11%">Order No.</th>
+                    <th class="text-end" style="width: 8%">Qty</th>
+                    <th class="text-end" style="width: 11%">Unit Price</th>
+                    <th class="text-end" style="width: 10%">Disc. %</th>
+                    <th class="text-end" style="width: 12%">Discount</th>
+                    <th class="text-end" style="width: 12%">Tax Incl.</th>
+                </tr>
+            </thead>
+            <tbody>
+                <t t-foreach="categories" t-as="category">
+                    <tr class="pz-subtotal">
+                        <td colspan="3" t-out="category['name']"/>
+                        <td class="text-end" t-out="category['qty']" t-options="{'widget':'float','precision':2}"/>
+                        <td colspan="4" class="text-end" t-out="category['total']" t-options="{'widget':'float','precision':2}"/>
+                    </tr>
+                    <tr t-foreach="category['products']" t-as="line">
+                        <td class="pz-code" t-out="line['code'] or ''"/>
+                        <td t-out="line['product_name']"/>
+                        <td class="pz-orders"><t t-foreach="line['order_numbers']" t-as="number"><span><t t-out="number"/><t t-if="not number_last">,</t></span></t></td>
+                        <td class="text-end"><t t-out="line['quantity']" t-options="{'widget':'float','precision':2}"/> <t t-out="line['uom']"/></td>
+                        <td class="text-end" t-out="line['price_unit']" t-options="{'widget':'float','precision':2}"/>
+                        <td class="text-end"><t t-out="line['discount']" t-options="{'widget':'float','precision':2}"/>%</td>
+                        <td class="text-end" t-out="line['discount_amount']" t-options="{'widget':'float','precision':2}"/>
+                        <td class="text-end" t-out="line['total_paid']" t-options="{'widget':'float','precision':2}"/>
+                    </tr>
+                </t>
+                <tr class="pz-subtotal">
+                    <td colspan="3">Total</td>
+                    <td class="text-end" t-out="summary['qty']" t-options="{'widget':'float','precision':2}"/>
+                    <td colspan="4" class="text-end" t-out="summary['total']" t-options="{'widget':'float','precision':2}"/>
+                </tr>
+            </tbody>
+        </table>
+    </template>
     <template id="daily_sales" inherit_id="point_of_sale.report_saledetails">
         <xpath expr="//t[@t-call='web.internal_layout']" position="attributes">
             <attribute name="t-call">pz_pos_order.daily_sales_layout</attribute>
@@ -59,19 +99,31 @@
         <xpath expr="//div[hasclass('page')]" position="before">
             <style>
                 .pz-daily-sales > br, .pz-daily-sales #discounts br { display: none; }
-                .pz-daily-heading { color: #202833; padding-bottom: 12px; border-bottom: 2px solid #303946; overflow: hidden; page-break-inside: avoid; }
+                .pz-daily-heading { color: #202833; padding-bottom: 6px; border-bottom: 2px solid #303946; overflow: hidden; page-break-inside: avoid; }
                 .pz-daily-meta { float: right; max-width: 48%; text-align: right; font-size: 16px; line-height: 24px; word-wrap: break-word; }
                 .pz-daily-company { font-size: 17px; line-height: 24px; font-weight: bold; overflow: hidden; word-wrap: break-word; }
                 .pz-daily-heading h2 { font-size: 32px; font-weight: bold; line-height: 38px; margin: 8px 0 0; }
-                .pz-daily-sales h3 { font-size: 19px; font-weight: bold; margin: 12px 0 5px; page-break-after: avoid; }
-                .pz-daily-sales table { font-size: 15px; margin-bottom: 6px; }
+                .pz-daily-sales h3 { font-size: 19px; font-weight: bold; margin: 14px 0 8px; page-break-after: avoid; }
+                .pz-daily-sales table { font-size: 17px; margin-bottom: 6px; }
                 .pz-daily-sales .table tr { page-break-inside: avoid; }
                 .pz-daily-sales .table tr > * { padding: 2px 6px; line-height: 1.25; vertical-align: middle; }
                 .pz-daily-sales .table th { background: #edf0f2; border-bottom: 1px solid #52616b; }
                 .pz-daily-sales .table td.text-end { white-space: nowrap; }
-                .pz-daily-sales #discounts { background: #f2f4f5; padding: 8px; font-size: 16px; }
+                .pz-daily-sales .pz-detail { table-layout: fixed; width: 100%; }
+                .pz-daily-sales .pz-detail thead { display: table-header-group; }
+                .pz-daily-sales .pz-detail tr > * { padding: 7px 5px; line-height: 1.35; word-wrap: break-word; }
+                .pz-daily-sales .pz-detail td.text-end { white-space: normal; }
+                .pz-detail .pz-code { font-size: 16px; color: #344253; }
+                .pz-detail .pz-orders { font-size: 14px; color: #344253; }
+                .pz-detail .pz-orders span { display: inline-block; max-width: 100%; }
+                .pz-detail .pz-subtotal { font-weight: bold; background: #e4e9ed; }
+                .pz-detail .pz-subtotal:not(:last-child) { page-break-after: avoid; }
+                .pz-daily-sales #discounts { background: #f2f4f5; padding: 5px 8px; font-size: 18px; line-height: 1.2; }
                 .pz-daily-sales #discounts strong { margin-right: 8px; }
-                .pz-daily-sales .pz-payment-summary { page-break-inside: avoid; }
+                .pz-daily-sales .pz-payment-summary { display: table; width: 100%; table-layout: fixed; page-break-inside: avoid; margin-top: 8px; }
+                .pz-payment-summary > div { display: table-cell; vertical-align: top; word-wrap: break-word; }
+                .pz-payment-summary .pz-payments { width: 52%; padding-right: 14px; }
+                .pz-payment-summary .pz-payments h3 { margin-top: 0; }
             </style>
         </xpath>
         <xpath expr="//*[@id='taxe_sales']" position="replace"/>
@@ -79,37 +131,46 @@
         <xpath expr="//*[@id='invoices']" position="replace"/>
         <xpath expr="//*[@id='closing_session']" position="replace"/>
         <xpath expr="//*[@id='payments']" position="replace">
-            <div class="pz-payment-summary">$0</div>
+            <div class="pz-payment-summary">
+                <div class="pz-payments" t-if="payments">$0</div>
+            </div>
+        </xpath>
+        <xpath expr="//*[@id='sales']//table" position="replace">
+            <t t-call="pz_pos_order.daily_detail_table">
+                <t t-set="categories" t-value="products"/>
+                <t t-set="summary" t-value="products_info"/>
+            </t>
+        </xpath>
+        <xpath expr="//*[@id='refunds']//table" position="replace">
+            <t t-call="pz_pos_order.daily_detail_table">
+                <t t-set="categories" t-value="refund_products"/>
+                <t t-set="summary" t-value="refund_info"/>
+            </t>
         </xpath>
         <xpath expr="//div[@id='discounts']" position="replace">
             <div id="discounts" style="page-break-inside: avoid;">
-                <span class="float-end">
+                <div><strong>Discount Count</strong><span t-out="discount_number"/></div>
+                <div>
+                    <span class="float-end"><t t-out="gross_sales" t-options="{'widget':'float','precision':2}"/> <t t-out="currency['symbol']"/></span>
+                    <strong>Before Discount</strong>
+                </div>
+                <div>
+                    <span class="float-end"><t t-out="discount_amount" t-options="{'widget':'float','precision':2}"/> <t t-out="currency['symbol']"/></span>
                     <strong>Discount Amount</strong>
-                    <span t-if="not currency['position']" t-out="currency['symbol']"/>
-                    <span t-out="discount_amount" t-options="{'widget': 'float', 'precision': 2}"/>
-                    <span t-if="currency['position']" t-out="currency['symbol']"/>
-                </span>
-                <strong>Discount Count</strong>
-                <span t-out="discount_number"/>
+                </div>
+                <div>
+                    <span class="float-end"><t t-out="net_sales" t-options="{'widget':'float','precision':2}"/> <t t-out="currency['symbol']"/></span>
+                    <strong>After Discount</strong>
+                </div>
+                <div>
+                    <span class="float-end"><t t-out="payment_total" t-options="{'widget':'float','precision':2}"/> <t t-out="currency['symbol']"/></span>
+                    <strong>Payment Total</strong>
+                </div>
             </div>
         </xpath>
-        <xpath expr="//*[@id='sales']//thead/tr/th[last()]" position="replace">
-            <th class="text-end">Total (Tax included)</th>
-        </xpath>
-        <xpath expr="//*[@id='refunds']//thead/tr/th[last()]" position="replace">
-            <th class="text-end">Total (Tax included)</th>
-        </xpath>
-        <xpath expr="//*[@id='sales']//tr[@t-as='line']//t[@t-if]/span[@t-out='line[&quot;base_amount&quot;]']" position="attributes">
-            <attribute name="t-out">line['total_paid']</attribute>
-        </xpath>
-        <xpath expr="//*[@id='sales']//tr[@t-as='line']//t[@t-else]/span[@t-out='line[&quot;base_amount&quot;]']" position="attributes">
-            <attribute name="t-out">line['total_paid']</attribute>
-        </xpath>
-        <xpath expr="//*[@id='refunds']//tr[@t-as='line']//t[@t-if]/span[@t-out='line[&quot;base_amount&quot;]']" position="attributes">
-            <attribute name="t-out">line['total_paid']</attribute>
-        </xpath>
-        <xpath expr="//*[@id='refunds']//tr[@t-as='line']//t[@t-else]/span[@t-out='line[&quot;base_amount&quot;]']" position="attributes">
-            <attribute name="t-out">line['total_paid']</attribute>
+        <!-- 付款与折扣并排，保留原生付款明细及汇总金额。 -->
+        <xpath expr="//div[hasclass('pz-payment-summary')]" position="inside">
+            <xpath expr="//div[@id='discounts']" position="move"/>
         </xpath>
     </template>
 </odoo>

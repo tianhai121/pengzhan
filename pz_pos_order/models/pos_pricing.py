@@ -10,8 +10,8 @@ class ProductTemplate(models.Model):
 
     # 存储层保留输入精度，避免赋值时在校验之前把 100.001 自动舍入为 100。
     pos_max_discount = fields.Float(
-        string='Maximum POS Discount (%)', digits=0, default=0.0,
-        help='Enter a percentage from 0 to 100. Zero disables discounts in the POS.')
+        string='Maximum Line Discount (%)', digits=0, default=0.0,
+        help='Enter a percentage from 0 to 100. Zero disables discounts on quotations and POS lines.')
 
     @api.model
     def _check_discount_input(self, vals, creating=False):
@@ -24,7 +24,7 @@ class ProductTemplate(models.Model):
             return
         if not (self.env.su or self.env.user.has_group('sales_team.group_sale_manager')
                 or self.env.user.has_group('point_of_sale.group_pos_manager')):
-            raise AccessError(_('Only sales or POS managers can change the maximum POS discount.'))
+            raise AccessError(_('Only sales or POS managers can change the maximum line discount.'))
         if not 0 <= value <= 100 or round(value, 2) != value:
             raise ValidationError(_('Enter a discount from 0 to 100 with at most two decimal places.'))
 
@@ -39,6 +39,42 @@ class ProductTemplate(models.Model):
         # 保留产品本身的写权限、公司规则及字段跟踪。
         self._check_discount_input(vals)
         return super().write(vals)
+
+
+class SaleOrderLine(models.Model):
+    _inherit = 'sale.order.line'
+
+    @api.constrains('order_id', 'product_id', 'discount', 'price_unit', 'product_uom_qty', 'display_type')
+    def _check_quotation_discount(self):
+        # 明细直接写入、导入和变更商品均复用 POS 的产品上限，历史成交单不按新上限重算。
+        for line in self:
+            if line.display_type or line.order_id.state not in ('draft', 'sent'):
+                continue
+            if line.price_unit < 0 or line.product_uom_qty < 0:
+                raise ValidationError(_('Quotation prices and quantities cannot be negative.'))
+            limit = line.product_id.pos_max_discount
+            if not 0 <= line.discount <= limit:
+                raise ValidationError(_('%(product)s: maximum line discount is %(limit)s%%.',
+                                        product=line.product_id.display_name, limit=limit))
+
+
+class SaleOrder(models.Model):
+    _inherit = 'sale.order'
+
+    @api.constrains('state')
+    def _check_quotation_state_discount(self):
+        # 取消后恢复草稿或发送报价时重新校验，避免通过状态切换绕过上限。
+        self.filtered(lambda order: order.state in ('draft', 'sent')).order_line._check_quotation_discount()
+
+
+class PosConfig(models.Model):
+    _inherit = 'pos.config'
+
+    @api.constrains('module_pos_discount')
+    def _check_global_discount_disabled(self):
+        # 禁止通过后台设置或直接写入重新启用整单折扣。
+        if any(self.mapped('module_pos_discount')):
+            raise ValidationError(_('Only line discounts are allowed.'))
 
 
 class PosOrder(models.Model):
@@ -82,7 +118,7 @@ class PosOrder(models.Model):
                 price = self.env['account.tax']._fix_tax_included_price_company(
                     price, taxes, order.fiscal_position_id.map_tax(taxes), order.company_id)
                 expected = round(float_round(price, precision_digits=digits), digits)
-                if not math.isfinite(line.price_unit) or line.price_unit != expected:
+                if not math.isfinite(line.price_unit) or line.price_unit < 0 or line.price_unit != expected:
                     raise ValidationError(_('The POS unit price for %s must match the system price.', product.display_name))
 
     def _process_saved_order(self, draft):

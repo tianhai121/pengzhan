@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <record id="journal_form_pos_cash_transfer" model="ir.ui.view">
+        <field name="name">account.journal.form.pos.cash.transfer</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account.view_account_journal_form"/>
+        <field name="arch" type="xml">
+            <field name="suspense_account_id" position="after">
+                <field name="pos_cash_counterpart_id" invisible="type != 'cash'"
+                       options="{'no_create': True}" groups="account.group_account_readonly"/>
+            </field>
+        </field>
+    </record>
     <record id="pos_order_system_price" model="ir.ui.view">
         <field name="name">pos.order.system.price</field>
         <field name="model">pos.order</field>
@@ -32,6 +43,16 @@
             </xpath>
             <xpath expr="//field[@name='last_session_closing_cash']/ancestor::div[2]/div[1]/span" position="replace">
                 <span>Last Shift Closing Cash Balance</span>
+            </xpath>
+        </field>
+    </record>
+    <record id="pos_line_discount_only" model="ir.ui.view">
+        <field name="name">pos.settings.line.discount.only</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='pos_module_pos_discount']/ancestor::setting[1]" position="attributes">
+                <attribute name="invisible">1</attribute>
             </xpath>
         </field>
     </record>

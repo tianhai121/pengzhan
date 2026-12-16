@@ -1,4 +1,4 @@
-"""无需数据库的上传分摊回归；真实签名与外部请求由独立 HML 验收覆盖。"""
+"""无需数据库的明细折扣回归；真实签名与外部请求由独立 HML 验收覆盖。"""
 import importlib.util
 from datetime import date
 from pathlib import Path
@@ -32,11 +32,9 @@ class Taxes(Records):
         return {"total_excluded": round(price * quantity, 2)}
 
 
-def line(number, price, discount=0, classified=False, tax_id=1):
+def line(number, price, discount=0, tax_id=1):
     """构造独立销售行，不写入任何业务数据。"""
-    product = NS(id=number, default_code=str(number), name="Item", detailed_type="product",
-                 agt_operation_type=False, agt_discount_allocation=classified, agt_discount_product_ids=[])
-    product.sudo = lambda: product
+    product = NS(id=number, default_code=str(number), name="Item", detailed_type="product")
     return NS(id=number, sequence=number, display_type="product", product_id=product,
               price_unit=price, quantity=1, discount=discount, price_subtotal=round(price*(1-discount/100),2),
               tax_ids=Taxes([NS(id=tax_id, amount_type="percent", amount=14, saft_tax_type="IVA", saft_tax_code="NOR")]),
@@ -44,7 +42,7 @@ def line(number, price, discount=0, classified=False, tax_id=1):
 
 
 def invoice(lines, original_net=None, original_tax=None, original_gross=None):
-    """构造金额可独立扰动的凭证以验证 100 Kz 边界。"""
+    """构造金额可独立扰动的凭证以验证凭证核对边界。"""
     net = sum(item.price_subtotal for item in lines)
     currency = NS(name="AOA", rounding=0.01)
     move = NS(invoice_line_ids=Records(lines), ensure_one=lambda: None, state="posted", move_type="out_invoice",
@@ -120,8 +118,8 @@ class TestDiscountPayload(TestCase):
                         self.assertNotIn("currency", signed["documentTotals"])
 
     def test_refund_discount_reversal(self):
-        """退款沿用凭证折扣冲回金额，原商品行折扣不重复扣减，独立折扣不上传。"""
-        move = invoice([line(1, 1000, 10), line(2, -300, classified=True)])
+        """退款只冲回原行折扣，借方与折扣额分别核对。"""
+        move = invoice([line(1, 1000, 10)])
         move.move_type = 'out_refund'
         move.name = 'NC TEST/1'
         move.reversed_entry_id = False
@@ -130,12 +128,10 @@ class TestDiscountPayload(TestCase):
         move._context = {'agt_refund_reference_map': {1: 1}}
         move.invoice_line_ids[0].agt_reference_item_line_no = 1
         result, mapping = self.build(move)
-        self.assertEqual(result['documentTotals'], {'netTotal': 600, 'taxPayable': 84, 'grossTotal': 684})
-        self.assertEqual(result['lines'][0]['debitAmount'], 600)
-        self.assertEqual(result['lines'][0]['settlementAmount'], 400)
-        self.assertEqual(mapping, {'1': 1, '2': 0})
-        self.assertEqual(move.invoice_line_ids[0].price_unit, 1000)
-        self.assertEqual(move.invoice_line_ids[1].price_unit, -300)
+        self.assertEqual(result['documentTotals'], {'netTotal': 900, 'taxPayable': 126, 'grossTotal': 1026})
+        self.assertEqual(result['lines'][0]['debitAmount'], 900)
+        self.assertEqual(result['lines'][0]['settlementAmount'], 100)
+        self.assertEqual(mapping, {'1': 1})
 
     def build(self, move):
         """跳过签名但使用真实报文构造和金额校验逻辑。"""
@@ -149,7 +145,7 @@ class TestDiscountPayload(TestCase):
         """退款金额必须与凭证一致，原销售折扣的 100 Kz 容差不再适用。"""
         for key, base in [('original_net', 900), ('original_tax', 126), ('original_gross', 1026)]:
             for difference in (0.01, 100, 100.01):
-                move = invoice([line(1, 1000), line(2, -100, classified=True)],
+                move = invoice([line(1, 1000, 10)],
                                **{key: base + difference})
                 move.move_type = 'out_refund'
                 move.name = 'NC TEST/1'
@@ -177,92 +173,34 @@ class TestDiscountPayload(TestCase):
             result = pb.build_document(move, config, refund_original=original)
         self.assertEqual(result['documentTotals'], {'netTotal': 405, 'taxPayable': 56.7, 'grossTotal': 461.7})
 
-    def test_line_discount_not_reallocated(self):
-        """原有 10% 行折扣只计算一次，额外 19 按 90:100 分摊。"""
-        rows=[line(1,100,10),line(2,100),line(3,-19,classified=True)]
-        result,mapping=self.build(invoice(rows))
-        self.assertEqual([x["creditAmount"] for x in result["lines"]],[81,90])
-        self.assertEqual([x["settlementAmount"] for x in result["lines"]],[19,10])
-        self.assertEqual(mapping,{"1":1,"2":2,"3":0})
-        self.assertEqual(rows[0].price_subtotal,90)
-        self.assertEqual(rows[2].price_unit,-19)
+    def test_negative_lines_rejected(self):
+        """原先允许的负价行也必须在签名前阻止，不得静默跳过或分摊。"""
+        for kind in ('out_invoice', 'out_refund'):
+            for currency in ('AOA', 'USD'):
+                for amount, quantity, tax in [(-10, 1, 1), (-101, 1, 2), (-10, -1, 1), (10, -1, 1)]:
+                    with self.subTest(kind=kind, currency=currency, amount=amount, quantity=quantity):
+                        row = line(1, amount, tax_id=tax)
+                        row.quantity = quantity
+                        move = invoice([row, line(2, 100, 10)])
+                        move.move_type = kind
+                        move.currency_id.name = currency
+                        with self.assertRaisesRegex(pb.UserError, 'non-negative prices'):
+                            self.build(move)
 
-    def test_restricted_products(self):
-        """指定促销商品时不影响其他商品。"""
-        a,b,d=line(1,100),line(2,100),line(3,-20,classified=True)
-        d.product_id.agt_discount_product_ids=[b.product_id]
-        result,_=self.build(invoice([a,b,d]))
-        self.assertEqual([x["creditAmount"] for x in result["lines"]],[100,80])
-
-    def test_unflagged_sales_discount_is_allocated(self):
-        """正向销售负价商品不依赖标记或商品类型，分摊后金额守恒且原行不变。"""
-        for kind in ('product', 'consu', 'service'):
-            for flagged in (False, True):
-                with self.subTest(kind=kind, flagged=flagged):
-                    rows = [line(1, 100), line(2, 200), line(3, -60, classified=flagged)]
-                    rows[2].product_id.detailed_type = kind
-                    result, mapping = self.build(invoice(rows))
-                    self.assertEqual([x['creditAmount'] for x in result['lines']], [80, 160])
-                    self.assertEqual(result['documentTotals'],
-                                     {'netTotal': 240, 'taxPayable': 33.6, 'grossTotal': 273.6})
-                    self.assertEqual(mapping, {'1': 1, '2': 2, '3': 0})
-                    self.assertEqual([x.price_subtotal for x in rows], [100, 200, -60])
-
-    def test_unflagged_refund_remains_blocked(self):
-        """本次只调整正向销售，未标记的退款负价行仍遵循原限制。"""
-        move = invoice([line(1, 100), line(2, -10)])
-        move.move_type = 'out_refund'
-        with self.assertRaises(pb.UserError):
-            self.build(move)
-
-    def test_unflagged_discount_keeps_amount_and_quantity_guards(self):
-        """自动识别不能放行超额、零数量、负数量或非负小计的折扣行。"""
-        for quantity, subtotal in ((1, -101), (0, -10), (-1, -10), (1, 0)):
-            with self.subTest(quantity=quantity, subtotal=subtotal):
-                discount = line(2, subtotal if subtotal < 0 else -10)
-                discount.quantity, discount.price_subtotal = quantity, subtotal
-                with self.assertRaises(pb.UserError):
-                    self.build(invoice([line(1, 100), discount]))
-
-    def test_wrong_tax_blocked(self):
-        """是否勾选均不能跨税组分摊。"""
-        for discount in [line(2,-10,tax_id=2),line(2,-10,classified=True,tax_id=2)]:
-            with self.assertRaises(pb.UserError):self.build(invoice([line(1,100),discount]))
-
-    def test_excessive_discount_blocked(self):
-        """超过适用商品金额时不能生成负上传行。"""
-        with self.assertRaises(pb.UserError):self.build(invoice([line(1,10),line(2,-11,classified=True)]))
-
-    def test_each_100_kz_boundary(self):
-        """未税、税额、含税逐项独立检查；100 允许，100.01 拒绝。"""
-        for key,base in [("original_net",900),("original_tax",126),("original_gross",1026)]:
-            for sign in [-1,1]:
-                rows=[line(1,1000),line(2,-100,classified=True)]
-                self.build(invoice(rows,**{key:base+sign*100}))
-                with self.assertRaises(pb.UserError):self.build(invoice(rows,**{key:base+sign*100.01}))
-
-    def test_zero_and_multiple_discount_remainder(self):
-        """多折扣和分位尾差均守恒；全额优惠可产生零金额商品。"""
-        result,_=self.build(invoice([line(1,1),line(2,2),line(3,-1,classified=True),line(4,-2,classified=True)]))
-        self.assertEqual(result["documentTotals"]["grossTotal"],0)
-
-    def test_multiple_tax_groups_and_small_last_line(self):
-        """税组独立分摊；小金额末行不能承受全部分位尾差。"""
-        rows=[line(1,1),line(2,1),line(3,.01),line(4,10,tax_id=2),line(5,-1,classified=True)]
-        result,_=self.build(invoice(rows))
-        values=[item["creditAmount"] for item in result["lines"]]
-        self.assertEqual(values[-1],10)
-        self.assertTrue(all(value >= 0 for value in values))
-        self.assertAlmostEqual(sum(values),11.01)
-
-    def test_foreign_currency_and_negative_quantity_blocked(self):
-        """100 Kz 不能误用于外币；负数量不视作销售折扣。"""
-        move=invoice([line(1,100),line(2,-10,classified=True)])
-        move.currency_id.name="USD"
-        with self.assertRaises(pb.UserError):self.build(move)
-        move=invoice([line(1,100),line(2,-10,classified=True)])
-        move.invoice_line_ids[1].quantity=-1
-        with self.assertRaises(pb.UserError):self.build(move)
+    def test_product_type_and_line_discount(self):
+        """货物、消耗品与服务各自生成编码，折扣只减一次。"""
+        for kind, code in [('product', 'TB'), ('consu', 'TB'), ('service', 'SG')]:
+            row = line(1, 200, 5)
+            row.product_id.detailed_type = kind
+            document, mapping = self.build(invoice([row, line(2, 50)]))
+            self.assertEqual(mapping, {'1': 1, '2': 2})
+            self.assertEqual(document['lines'][0]['operationType'], code)
+            self.assertEqual(document['lines'][0]['settlementAmount'], 10)
+            self.assertEqual(document['lines'][0]['creditAmount'], 190)
+            self.assertEqual(document['documentTotals']['grossTotal'], 273.6)
+        for rate in (-1, 101):
+            with self.assertRaises(pb.UserError):
+                self.build(invoice([line(1, 100, rate)]))
 
     def test_pos_refund_line_reference(self):
         """部分退货沿原 POS 行定位原票第二行，错票和歧义都不得自动选择。"""

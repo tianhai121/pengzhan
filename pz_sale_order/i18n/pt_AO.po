@@ -10,3 +10,9 @@ msgstr ""
 #: code:addons/pz_sale_order/models/sale_order.py:0
 msgid "Only quotations are allowed. Sales orders cannot be confirmed."
 msgstr "Apenas são permitidas cotações. Não é possível confirmar encomendas de venda."
+
+#. module: pz_sale_order
+#. odoo-python
+#: code:addons/pz_sale_order/models/sale_order.py:0
+msgid "Only line discounts are allowed."
+msgstr "Apenas são permitidos descontos por linha."

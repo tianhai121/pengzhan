@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
+    <t t-name="pz_pos_order.PaymentConfirmation" t-inherit="point_of_sale.PaymentScreenValidate" t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('validation-button')]/span" position="replace">
+            <span>Confirm payment</span>
+        </xpath>
+        <xpath expr="//span[hasclass('next_text')]" position="replace">
+            <span class="next_text">Confirm payment</span>
+        </xpath>
+    </t>
     <t t-name="pz_pos_order.InvoiceRequired" t-inherit="point_of_sale.PaymentScreenButtons" t-inherit-mode="extension">
         <xpath expr="//button[@t-on-click='toggleIsToInvoice']" position="attributes">
             <attribute name="disabled">disabled</attribute>

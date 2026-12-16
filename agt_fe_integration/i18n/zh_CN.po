@@ -130,11 +130,6 @@ msgid "AGT Message"
 msgstr "AGT 消息"
 
 #. module: agt_fe_integration
-#: model:ir.model.fields,field_description:agt_fe_integration.field_product_product__agt_operation_type
-msgid "AGT Operation Type"
-msgstr "AGT 业务类型"
-
-#. module: agt_fe_integration
 #. odoo-python
 #: code:addons/agt_fe_integration/models/account_move.py:0
 #, python-format
@@ -180,13 +175,6 @@ msgstr "AGT 验证状态"
 #, python-format
 msgid "AGT accepted the signed series query in %(environment)s."
 msgstr "AGT 已接受 %(environment)s 环境的签名序列查询。"
-
-#. module: agt_fe_integration
-#. odoo-python
-#: code:addons/agt_fe_integration/services/payload_builder.py:0
-#, python-format
-msgid "AGT allocation difference exceeds 100 Kz."
-msgstr "AGT分摊差额超过100 Kz。"
 
 #. module: agt_fe_integration
 #. odoo-python
@@ -447,18 +435,6 @@ msgid "Agt Submission"
 msgstr "AGT 上传任务"
 
 #. module: agt_fe_integration
-#: model:ir.model.fields,field_description:agt_fe_integration.field_product_product__agt_discount_allocation
-msgid "Allocate Negative Discount"
-msgstr "分摊负数折扣"
-
-#. module: agt_fe_integration
-#: model:ir.model.fields,help:agt_fe_integration.field_product_product__agt_discount_allocation
-msgid ""
-"Allocate negative points or sales discount lines to eligible goods with the "
-"same taxes for AGT only."
-msgstr "仅在AGT上传时，将负数积分或销售折扣行分摊至相同税项的适用商品。"
-
-#. module: agt_fe_integration
 #: model:ir.model.constraint,message:agt_fe_integration.constraint_ir_sequence_agt_series_unique
 msgid "An AGT authorized series can only control one Odoo sequence."
 msgstr "一个 AGT 授权系列只能控制一个 Odoo 序列。"
@@ -601,14 +577,6 @@ msgid "Configure an active AGT environment for this issuer company first."
 msgstr "请先为该开票公司配置一个活动的 AGT 环境。"
 
 #. module: agt_fe_integration
-#. odoo-python
-#: code:addons/agt_fe_integration/services/payload_builder.py:0
-#, python-format
-msgid ""
-"Configure the negative product as an AGT sales discount before uploading."
-msgstr "上传前请将负数商品配置为AGT销售折扣。"
-
-#. module: agt_fe_integration
 #: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__failure_count
 msgid "Consecutive Failures"
 msgstr "连续失败次数"
@@ -662,14 +630,6 @@ msgid "Default Establishment"
 msgstr "默认营业场所"
 
 #. module: agt_fe_integration
-#. odoo-python
-#: code:addons/agt_fe_integration/services/payload_builder.py:0
-#: code:addons/agt_fe_integration/services/payload_builder.py:0
-#, python-format
-msgid "Discount exceeds eligible goods or has no matching tax group."
-msgstr "折扣超过适用商品金额或没有匹配税组。"
-
-#. module: agt_fe_integration
 #: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__display_name
 #: model:ir.model.fields,field_description:agt_fe_integration.field_agt_exemption_reason__display_name
 #: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__display_name
@@ -694,11 +654,6 @@ msgid "Duplicate Seen"
 msgstr "已发现重复证据"
 
 #. module: agt_fe_integration
-#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__se
-msgid "Education service"
-msgstr "教育服务"
-
-#. module: agt_fe_integration
 #: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission_attempt__elapsed_seconds
 msgid "Elapsed Seconds"
 msgstr "耗时（秒）"
@@ -716,16 +671,6 @@ msgstr "电子发票"
 #: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_tax_agt
 msgid "Electronic Invoicing"
 msgstr "电子发票"
-
-#. module: agt_fe_integration
-#: model:ir.model.fields,help:agt_fe_integration.field_product_product__agt_operation_type
-msgid "Electronic-invoice operation classification sent for this product."
-msgstr "为此产品上传电子发票时发送的业务分类。"
-
-#. module: agt_fe_integration
-#: model:ir.model.fields,field_description:agt_fe_integration.field_product_product__agt_discount_product_ids
-msgid "Eligible Discount Products"
-msgstr "适用折扣商品"
 
 #. module: agt_fe_integration
 #: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_config_form
@@ -788,16 +733,6 @@ msgid "Exemption Reasons"
 msgstr "免税原因"
 
 #. module: agt_fe_integration
-#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__rd
-msgid "Expense recharge"
-msgstr "费用转付"
-
-#. module: agt_fe_integration
-#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__sif
-msgid "Financial or insurance intermediation"
-msgstr "金融或保险中介服务"
-
-#. module: agt_fe_integration
 #: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__first_document_created
 msgid "First Document Created"
 msgstr "首个已开具单据"
@@ -813,11 +748,6 @@ msgid "Frozen Request"
 msgstr "已冻结请求"
 
 #. module: agt_fe_integration
-#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__sg
-msgid "General service"
-msgstr "一般服务"
-
-#. module: agt_fe_integration
 #: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_config_form
 msgid "Generate Software Signature"
 msgstr "生成软件签名"
@@ -830,16 +760,6 @@ msgid "Generate and approve the AGT series before refreshing it."
 msgstr "请先生成并批准 AGT 系列，再执行刷新。"
 
 #. module: agt_fe_integration
-#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__tb
-msgid "Goods transfer"
-msgstr "货物转让"
-
-#. module: agt_fe_integration
-#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__ss
-msgid "Health service"
-msgstr "医疗服务"
-
-#. module: agt_fe_integration
 #: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__hml_api_base_url
 msgid "Hml Api Base Url"
 msgstr "HML API 基础地址"
@@ -850,11 +770,6 @@ msgstr "HML API 基础地址"
 #: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_submission__environment__hml
 msgid "Homologation (HML)"
 msgstr "测试环境（HML）"
-
-#. module: agt_fe_integration
-#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__shs
-msgid "Hotel and similar service"
-msgstr "酒店及类似服务"
 
 #. module: agt_fe_integration
 #: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__id
@@ -1028,18 +943,6 @@ msgid "Latest Response"
 msgstr "最新响应"
 
 #. module: agt_fe_integration
-#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__as
-msgid "Lease or sublease"
-msgstr "租赁或转租"
-
-#. module: agt_fe_integration
-#: model:ir.model.fields,help:agt_fe_integration.field_product_product__agt_discount_product_ids
-msgid ""
-"Leave empty for all positive lines with the same taxes. Select products for "
-"a restricted promotion."
-msgstr "留空适用于所有相同税项的正数行；限定促销请选择对应商品。"
-
-#. module: agt_fe_integration
 #: model:ir.model.fields,help:agt_fe_integration.field_agt_config__software_company_name
 msgid "Legal name of the software producer registered with AGT."
 msgstr "在 AGT 登记的软件生产商法定名称。"
@@ -1075,13 +978,6 @@ msgstr "会计凭证"
 #: model:ir.model.fields,field_description:agt_fe_integration.field_agt_series__name
 msgid "Name"
 msgstr "名称"
-
-#. module: agt_fe_integration
-#. odoo-python
-#: code:addons/agt_fe_integration/services/payload_builder.py:0
-#, python-format
-msgid "Negative discount allocation requires an AOA invoice or credit note."
-msgstr "负数折扣分摊仅支持 AOA 发票或退款单。"
 
 #. module: agt_fe_integration
 #: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__next_attempt_at
@@ -1203,11 +1099,6 @@ msgid "Original Invoice Line Number"
 msgstr "原发票行号"
 
 #. module: agt_fe_integration
-#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__stp
-msgid "Passenger transport service"
-msgstr "客运服务"
-
-#. module: agt_fe_integration
 #: model:ir.model.fields,field_description:agt_fe_integration.field_agt_config__password
 msgid "Password"
 msgstr "密码"
@@ -1318,11 +1209,6 @@ msgid ""
 "Queued: %(queued)s. Skipped: %(existing)s accepted or processing, "
 "%(disabled)s with inactive configuration."
 msgstr "已排队：%(queued)s。已跳过：%(existing)s 张已接受或处理中，%(disabled)s 张配置未启用。"
-
-#. module: agt_fe_integration
-#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__qt
-msgid "Quota"
-msgstr "配额"
 
 #. module: agt_fe_integration
 #: model:ir.model.fields,help:agt_fe_integration.field_agt_config__document_private_key
@@ -1457,11 +1343,6 @@ msgstr "本轮查询次数"
 #: model:ir.model.fields,field_description:agt_fe_integration.field_agt_submission__round_submission_count
 msgid "Round Upload Count"
 msgstr "本轮上传计数"
-
-#. module: agt_fe_integration
-#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__sr
-msgid "Royalty service"
-msgstr "特许权使用费服务"
 
 #. module: agt_fe_integration
 #: model:ir.model.fields.selection,name:agt_fe_integration.selection__agt_series__binding_type__invoice
@@ -1602,11 +1483,6 @@ msgstr "税号不存在，请核实客户税号。"
 msgid ""
 "Tax number of the actual company using the system and issuing the invoice."
 msgstr "实际使用本系统并开具发票的公司税号。"
-
-#. module: agt_fe_integration
-#: model:ir.model.fields.selection,name:agt_fe_integration.selection__product_product__agt_operation_type__st
-msgid "Telecommunication service"
-msgstr "电信服务"
 
 #. module: agt_fe_integration
 #: model_terms:ir.ui.view,arch_db:agt_fe_integration.view_agt_config_form
@@ -2259,3 +2135,9 @@ msgstr "AGT 贷项通知单金额与已过账退款不一致。"
 #: model:ir.model.fields,field_description:agt_fe_integration.field_account_move__agt_sale_source_id
 msgid "Original Sales Invoice"
 msgstr "原销售发票"
+
+#. module: agt_fe_integration
+#. odoo-python
+#: code:addons/agt_fe_integration/services/payload_builder.py:0
+msgid "The line discount must be between 0 and 100 percent."
+msgstr "明细行折扣率必须在 0% 到 100% 之间。"

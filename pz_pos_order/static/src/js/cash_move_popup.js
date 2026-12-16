@@ -2,6 +2,7 @@
 
 import { onWillStart } from "@odoo/owl";
 import { CashMovePopup } from "@point_of_sale/app/navbar/cash_move_popup/cash_move_popup";
+import { CashMoveReceipt } from "@point_of_sale/app/navbar/cash_move_popup/cash_move_receipt/cash_move_receipt";
 import { _t } from "@web/core/l10n/translation";
 import { patch } from "@web/core/utils/patch";
 import { parseFloat } from "@web/views/fields/parsers";
@@ -30,7 +31,7 @@ patch(CashMovePopup.prototype, {
         }
     },
 
-    // 点击和回车都先按开窗时的现金余额检查，提交时由服务端再次核对最新余额。
+    // 点击和回车共用金额校验；流水、钱箱日志和小票使用同一收支名称。
     async confirm() {
         const raw = this.state.amount;
         const amount = raw && this.env.utils.isValidFloat(raw) ? parseFloat(raw) : NaN;
@@ -42,6 +43,31 @@ patch(CashMovePopup.prototype, {
             this.notification.add(_t("Cash out cannot exceed the available cash balance."), 3000);
             return;
         }
-        return super.confirm(...arguments);
+        // 原生 confirm 将 in/out 直接拼入提示，保留其记账、日志、打印顺序及 setup 的防重锁。
+        const type = this.state.type;
+        const translatedType = type === "in" ? _t("Cash deposit") : _t("Cash withdrawal");
+        const formattedAmount = this.env.utils.formatCurrency(amount);
+        const reason = this.state.reason.trim();
+        await this.orm.call("pos.session", "try_cash_in_out", [
+            [this.pos.pos_session.id], type, amount, reason, { formattedAmount, translatedType },
+        ]);
+        await this.pos.logEmployeeMessage(
+            `${translatedType} - ${_t("Amount")}: ${formattedAmount}`,
+            "CASH_DRAWER_ACTION"
+        );
+        await this.printer.print(CashMoveReceipt, {
+            reason,
+            translatedType,
+            formattedAmount,
+            headerData: this.pos.getReceiptHeaderData(),
+            date: new Date().toLocaleString(),
+        });
+        this.props.close();
+        this.notification.add(
+            type === "in"
+                ? _t("Cash deposit successful. Amount: %s", formattedAmount)
+                : _t("Cash withdrawal successful. Amount: %s", formattedAmount),
+            3000
+        );
     },
 });

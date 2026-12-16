@@ -5,14 +5,47 @@ from odoo.exceptions import UserError
 from odoo.osv import expression
 
 
+# 仅服务端可传递这两个标记，普通留言不能通过 RPC 上下文切换到内部日志。
+_CASH_LOG = object()
+_SESSION_END_LOG = object()
+
+
 class PosSession(models.Model):
     _inherit = 'pos.session'
 
     # 仅更新原交班状态的名称，保留状态值和流转顺序。
     state = fields.Selection(selection_add=[('closing_control', 'Shift Reconciliation')])
 
+    def _post_cash_details_message(self, state, difference, notes):
+        # 保留原生开班和交班差异的格式、备注转义及空记录判断。
+        session = self.with_context(_pz_session_log=_CASH_LOG)
+        return super(PosSession, session)._post_cash_details_message(state, difference, notes)
+
+    def log_partner_message(self, partner_id, action, message_type):
+        # 现金收支记账后另行记录钱箱操作，保留员工模式传入的操作人。
+        session = self.with_context(_pz_session_log=_CASH_LOG)
+        return super(PosSession, session).log_partner_message(partner_id, action, message_type)
+
+    def close_session_from_ui(self, bank_payment_method_diff_pairs=None):
+        # 由原生流程完成关账和异常处理，只有成功结束的通知改写内部日志。
+        session = self.with_context(_pz_session_log=_SESSION_END_LOG)
+        return super(PosSession, session).close_session_from_ui(bank_payment_method_diff_pairs)
+
+    def message_post(self, *, body='', **kwargs):
+        # 仅接管原生 POS 操作日志，其他留言、收件人及附件沿用邮件线程机制。
+        marker = self.env.context.get('_pz_session_log')
+        if (marker is _CASH_LOG and not kwargs.keys() - {'author_id'}) or (
+            marker is _SESSION_END_LOG and not kwargs and body == 'Point of Sale Session ended'
+        ):
+            # _message_log 本身不检查单据权限，提前校验会话写权限及记录规则。
+            self.ensure_one()
+            self.check_access_rights('write')
+            self.check_access_rule('write')
+            return self._message_log(body=body, author_id=kwargs.get('author_id'))
+        return super().message_post(body=body, **kwargs)
+
     def try_cash_in_out(self, _type, amount, reason, extras):
-        # 收支方向由原生方法赋予符号，负数存入也会变成支出，因此两个方向都校验原始金额。
+        # 收支方向决定金额符号，两个方向都先检查原始金额和对应科目。
         self.ensure_one()
         if (_type not in ('in', 'out') or type(amount) not in (int, float)
                 or not isfinite(amount) or amount <= 0 or self.currency_id.is_zero(amount)):
@@ -24,7 +57,20 @@ class PosSession(models.Model):
                 raise UserError(_("Cash out cannot exceed the available cash balance."))
             # 在可重复读事务中更新行版本但保留审计值，并发支出由 Odoo 重试后重新验余额。
             self.env.cr.execute("UPDATE pos_session SET write_date = write_date WHERE id = %s", [self.id])
-        return super().try_cash_in_out(_type, amount, reason, extras)
+        journal = self.cash_journal_id
+        if not journal.pos_cash_counterpart_id:
+            return super().try_cash_in_out(_type, amount, reason, extras)
+
+        # 仅手工收支指定对方科目。沿用原生流水创建及过账，财务端不另建反向流水。
+        journal._check_pos_cash_counterpart()
+        self.env['account.bank.statement.line'].create({
+            'pos_session_id': self.id,
+            'journal_id': journal.id,
+            'amount': amount if _type == 'in' else -amount,
+            'date': fields.Date.context_today(self),
+            'payment_ref': '-'.join([self.name, extras['translatedType'], reason]),
+            'counterpart_account_id': journal.pos_cash_counterpart_id.id,
+        })
 
     def _get_pos_ui_pos_config(self, params):
         # 用外部 ID 标识默认客户，避免按名称或固定数据库编号置顶。

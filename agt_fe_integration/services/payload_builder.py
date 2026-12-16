@@ -138,9 +138,8 @@ def _customer_values(move, config=None, current_customer=False):
 
 
 def _operation_type(line):
-    """优先采用产品配置的业务类型，并按服务或商品提供稳定默认值。"""
-    configured = getattr(line.product_id, "agt_operation_type", False)
-    return configured or ("SG" if line.product_id.detailed_type == "service" else "TB")
+    """按商品类型生成 AGT 编码，普通货物及消耗品均使用 TB。"""
+    return "SG" if line.product_id.detailed_type == "service" else "TB"
 
 
 def _tax_values(line, taxable_amount):
@@ -247,8 +246,10 @@ def _credit_note_reference(move, line, line_number):
     }
 
 
-def _line_payload(move, line, line_number, allocated_discount=Decimal("0")):
-    """扣除分摊额且不重复扣行折扣；销售只传贷方、退款只传借方，零金额也不补另一字段。"""
+def _line_payload(move, line, line_number):
+    """只接受行折扣，销售传贷方金额，退款传借方金额。"""
+    if not 0 <= line.discount <= 100:
+        raise UserError(_("The line discount must be between 0 and 100 percent."))
     if line.quantity <= 0 or line.price_unit < 0:
         raise UserError(_("AGT invoice lines require positive quantities and non-negative prices."))
     quantity = abs(_decimal(line.quantity))
@@ -274,9 +275,7 @@ def _line_payload(move, line, line_number, allocated_discount=Decimal("0")):
         partner=move.partner_id,
         is_refund=move.move_type == "out_refund",
     )
-    net = abs(_decimal(computed["total_excluded"])) - allocated_discount
-    if net < 0:
-        raise UserError(_("Discount exceeds eligible goods or has no matching tax group."))
+    net = abs(_decimal(computed["total_excluded"]))
     base = abs(_decimal(undiscounted["total_excluded"]))
     is_refund = move.move_type == "out_refund"
     # 保留 Odoo 计算出的未税行金额，再反算单价，避免单价先舍入到分后
@@ -304,38 +303,6 @@ def _line_payload(move, line, line_number, allocated_discount=Decimal("0")):
     return values
 
 
-def _allocate_discounts(move, lines, discounts):
-    """正向销售负价行自动按同税组分摊，退款保留标记校验；只调整报文，不写会计凭证。"""
-    if not discounts:
-        return {}
-    if move.move_type not in ("out_invoice", "out_refund") or move.currency_id.name != "AOA":
-        raise UserError(_("Negative discount allocation requires an AOA invoice or credit note."))
-    remaining = {line.id: _decimal(line.price_subtotal) for line in lines if line.price_unit >= 0}
-    allocated = {key: Decimal("0") for key in remaining}
-    for discount in discounts:
-        product = discount.product_id.sudo()
-        if ((move.move_type != "out_invoice" and not product.agt_discount_allocation)
-                or discount.quantity <= 0 or discount.price_subtotal >= 0):
-            raise UserError(_("Configure the negative product as an AGT sales discount before uploading."))
-        eligible = lines.filtered(lambda line: line.id in remaining and remaining[line.id] > 0
-            and set(line.tax_ids.ids) == set(discount.tax_ids.ids)
-            and (not product.agt_discount_product_ids or line.product_id in product.agt_discount_product_ids))
-        amount = -_decimal(discount.price_subtotal)
-        total = sum((remaining[line.id] for line in eligible), Decimal("0"))
-        if not eligible or amount > total:
-            raise UserError(_("Discount exceeds eligible goods or has no matching tax group."))
-        exact = {line.id: amount * remaining[line.id] / total for line in eligible}
-        shares = {key: value.quantize(TWOPLACES, rounding=ROUND_DOWN) for key, value in exact.items()}
-        cents = int((amount - sum(shares.values())) / TWOPLACES)
-        # 最大余数法逐分补齐，避免尾差全压最后一个低金额商品而生成负税基。
-        for key in sorted(shares, key=lambda key: (exact[key] - shares[key], -key), reverse=True)[:cents]:
-            shares[key] += TWOPLACES
-        for key, share in shares.items():
-            allocated[key] += share
-            remaining[key] -= share
-    return allocated
-
-
 def _apply_refund_policy(original, lines):
     """原票用于确认商品、单位和税组，金额保留本次贷项凭证的实际成交价与折扣。"""
     source = {row['lineNumber']: row for row in original['lines']}
@@ -350,7 +317,7 @@ def _apply_refund_policy(original, lines):
 
 
 def build_document(move, config, line_map=None, current_customer=False, refund_original=None):
-    """销售保留原有容差，退款按实际凭证逐项核对后签名。"""
+    """销售按币种精度核对，退款按实际凭证逐项核对后签名。"""
     move.ensure_one()
     if move.state != "posted" or move.move_type not in ("out_invoice", "out_refund"):
         raise UserError(_("Only posted customer invoices and credit notes can be uploaded."))
@@ -359,22 +326,13 @@ def build_document(move, config, line_map=None, current_customer=False, refund_o
     ).sorted(lambda item: (item.sequence, item.id))
     if not lines:
         raise UserError(_("The AGT invoice must contain at least one product line."))
-    discounts = lines.filtered(lambda line: line.price_unit < 0)
     source_refund = move.move_type == 'out_refund' and refund_original is not None
-    allocations = _allocate_discounts(move, lines, discounts)
     payload_lines = []
-    for line in lines:
-        if line in discounts:
-            if line_map is not None:
-                line_map[str(line.id)] = 0
-            continue
-        number = len(payload_lines) + 1
-        payload_lines.append(_line_payload(move, line, number, allocations.get(line.id, Decimal("0"))))
+    for number, line in enumerate(lines, 1):
+        payload_lines.append(_line_payload(move, line, number))
         if line_map is not None:
             line_map[str(line.id)] = number
     if source_refund:
-        if not payload_lines:
-            raise UserError(_("The AGT invoice must contain at least one product line."))
         _apply_refund_policy(refund_original, payload_lines)
     net_total = sum(_decimal(line.get("debitAmount", 0) or line.get("creditAmount", 0)) for line in payload_lines)
     tax_total = sum(
@@ -386,23 +344,17 @@ def build_document(move, config, line_map=None, current_customer=False, refund_o
         "netTotal": _money(net_total),
         "grossTotal": _money(net_total + tax_total),
     }
-    tolerance = Decimal("100") if discounts else _decimal(move.currency_id.rounding or 0.01)
+    tolerance = _decimal(move.currency_id.rounding or 0.01)
     if move.move_type == 'out_refund':
-        # 退款不得借用销售折扣的 100 Kz 容差，净额、税额、价税合计都必须一致。
+        # 退款按实际凭证严格核对，净额、税额、价税合计都必须一致。
         for actual, key in ((move.amount_untaxed, 'netTotal'), (move.amount_tax, 'taxPayable'),
                             (move.amount_total, 'grossTotal')):
             if _money(_decimal(actual)) != totals[key]:
                 raise UserError(_('The AGT credit note totals do not match the posted refund.'))
-    if discounts and not source_refund:
-        for original, sent in ((move.amount_untaxed, totals["netTotal"]),
-                               (move.amount_tax, totals["taxPayable"]),
-                               (move.amount_total, totals["grossTotal"])):
-            if abs(_decimal(original) - _decimal(sent)) > tolerance:
-                raise UserError(_("AGT allocation difference exceeds 100 Kz."))
     if not source_refund and abs(_decimal(move.amount_untaxed) - _decimal(totals["netTotal"])) > tolerance:
         raise UserError(_("AGT line net total does not match the posted invoice."))
     tax_component_count = sum(len(line.get("taxes", [])) for line in payload_lines)
-    gross_tolerance = tolerance if discounts else tolerance * Decimal(max(1, tax_component_count + 1))
+    gross_tolerance = tolerance * Decimal(max(1, tax_component_count + 1))
     if not source_refund and abs(_decimal(move.amount_total) - _decimal(totals["grossTotal"])) > gross_tolerance:
         raise UserError(_("AGT line gross total does not match the posted invoice."))
     country, customer_tax_id, company_name = _customer_values(move, config, current_customer=current_customer)
@@ -447,7 +399,7 @@ def build_document(move, config, line_map=None, current_customer=False, refund_o
 
 
 def build_register_payload(move, config, submission_uuid, line_map=None, current_customer=False, refund_original=None):
-    """构造注册报文；保留客户重试规则，退款传入已接受原票确定分摊及单位。"""
+    """构造注册报文；保留客户重试规则，退款传入已接受原票核对商品及单位。"""
     values = _base_payload(config, submission_uuid=submission_uuid)
     values.update({"numberOfEntries": 1, "documents": [
         build_document(move, config, line_map, current_customer=current_customer, refund_original=refund_original),

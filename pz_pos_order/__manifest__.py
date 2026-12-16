@@ -1,9 +1,9 @@
 {
     'name': 'Pengzhan Point of Sale',
-    'version': '17.0.1.1.9',
+    'version': '17.0.1.3.0',
     'category': 'Sales/Point of Sale',
     'license': 'LGPL-3',
-    'depends': ['pengzhan_base', 'point_of_sale'],
+    'depends': ['pengzhan_base', 'point_of_sale', 'pz_sale_order'],
     'auto_install': True,
     'pre_init_hook': 'pre_init_hook',
     'data': ['views/pos_config_views.xml', 'views/product_views.xml',

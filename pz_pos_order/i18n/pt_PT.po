@@ -72,14 +72,14 @@ msgstr "Selecione um cliente antes de concluir o pagamento no POS."
 #. module: pz_pos_order
 #: model:ir.model.fields,field_description:pz_pos_order.field_product_template__pos_max_discount
 #: model:ir.model.fields,field_description:pz_pos_order.field_product_product__pos_max_discount
-msgid "Maximum POS Discount (%)"
-msgstr "Desconto máximo no POS (%)"
+msgid "Maximum Line Discount (%)"
+msgstr "Desconto máximo por linha (%)"
 
 #. module: pz_pos_order
 #: model:ir.model.fields,help:pz_pos_order.field_product_template__pos_max_discount
 #: model:ir.model.fields,help:pz_pos_order.field_product_product__pos_max_discount
-msgid "Enter a percentage from 0 to 100. Zero disables discounts in the POS."
-msgstr "Introduza uma percentagem entre 0 e 100. Zero desativa os descontos no POS."
+msgid "Enter a percentage from 0 to 100. Zero disables discounts on quotations and POS lines."
+msgstr "Indique uma percentagem de 0 a 100. Zero desativa descontos nas cotações e no POS."
 
 #. module: pz_pos_order
 #: model:ir.model.fields,field_description:pz_pos_order.field_pos_category__pz_root_id
@@ -94,8 +94,8 @@ msgstr "Cada categoria de produto só pode ter uma categoria de POS automática.
 #. module: pz_pos_order
 #. odoo-python
 #: code:addons/pz_pos_order/models/pos_pricing.py:0
-msgid "Only sales or POS managers can change the maximum POS discount."
-msgstr "Só os gestores de vendas ou de POS podem alterar o desconto máximo no POS."
+msgid "Only sales or POS managers can change the maximum line discount."
+msgstr "Apenas os gestores de vendas ou do POS podem alterar o desconto máximo por linha."
 
 #. module: pz_pos_order
 #. odoo-python
@@ -246,6 +246,58 @@ msgid "Cash Receipts"
 msgstr "Recebimentos em Numerário"
 
 #. module: pz_pos_order
+#: model:ir.model.fields,field_description:pz_pos_order.field_account_journal__pos_cash_counterpart_id
+msgid "POS Cash Transfer Account"
+msgstr "Conta de contrapartida de numerário do POS"
+
+#. module: pz_pos_order
+#: model:ir.model.fields,help:pz_pos_order.field_account_journal__pos_cash_counterpart_id
+msgid "Used for POS cash deposits and withdrawals only. Leave empty to use the suspense account."
+msgstr "Utilizada apenas para entradas e saídas de numerário do POS. Deixe em branco para utilizar a conta transitória."
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/account_journal.py:0
+msgid "Select a different active bank or cash account of the same company for POS cash transfers."
+msgstr "Selecione outra conta bancária ou de caixa ativa da mesma empresa para as transferências de numerário do POS."
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/account_journal.py:0
+msgid "The POS cash transfer account must use the cash journal currency."
+msgstr "A moeda da conta de contrapartida do POS deve coincidir com a do diário de caixa."
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/js/cash_move_popup.js:0
+msgid "Cash deposit"
+msgstr "Entrada de numerário"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/js/cash_move_popup.js:0
+msgid "Cash withdrawal"
+msgstr "Saída de numerário"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/js/cash_move_popup.js:0
+msgid "Cash deposit successful. Amount: %s"
+msgstr "Entrada de numerário efetuada com sucesso. Montante: %s"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/js/cash_move_popup.js:0
+msgid "Cash withdrawal successful. Amount: %s"
+msgstr "Saída de numerário efetuada com sucesso. Montante: %s"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/pos_invoice_required.xml:0
+msgid "Confirm payment"
+msgstr "Confirmar pagamento"
+
+#. module: pz_pos_order
 #. odoo-python
 #. odoo-javascript
 #: code:addons/pz_pos_order/models/pos_session.py:0
@@ -260,11 +312,6 @@ msgstr "Introduza um montante em numerário superior a zero."
 #: code:addons/pz_pos_order/static/src/js/cash_move_popup.js:0
 msgid "Cash out cannot exceed the available cash balance."
 msgstr "A saída de numerário não pode exceder o saldo de caixa disponível."
-
-#. module: pz_pos_order
-#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_sales
-msgid "Total (Tax included)"
-msgstr "Total (com impostos)"
 
 #. module: pz_pos_order
 #: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_sales
@@ -347,6 +394,24 @@ msgstr "Confirmar abertura de turno"
 #. module: pz_pos_order
 #. odoo-javascript
 #: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Handing over…"
+msgstr "A efetuar a passagem de turno…"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Returning to the back office…"
+msgstr "A regressar à retaguarda…"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Handover is still in progress. Please wait and do not submit again."
+msgstr "Passagem de turno em curso. Aguarde e não volte a enviar."
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
 msgid "Confirm Handover"
 msgstr "Confirmar passagem de turno"
 
@@ -361,3 +426,87 @@ msgstr "Ocultar imagens dos produtos"
 #: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
 msgid "Hide Category Photos"
 msgstr "Ocultar imagens das categorias"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_detail_table
+msgid "Product Code"
+msgstr "Código"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_detail_table
+msgid "Product Name"
+msgstr "Nome do produto"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_detail_table
+msgid "Order No."
+msgstr "N.º pedido"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_detail_table
+msgid "Qty"
+msgstr "Qtd."
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_detail_table
+msgid "Unit Price"
+msgstr "Preço unit."
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_detail_table
+msgid "Disc. %"
+msgstr "Desc. %"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_detail_table
+msgid "Discount"
+msgstr "Desconto"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_detail_table
+msgid "Tax Incl."
+msgstr "C/ imposto"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_detail_table
+msgid "Total"
+msgstr "Total"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_sales
+msgid "<strong>Before Discount</strong>"
+msgstr "<strong>Vendas antes do desconto</strong>"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_sales
+msgid "<strong>After Discount</strong>"
+msgstr "<strong>Vendas após desconto</strong>"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_sales
+msgid "<strong>Payment Total</strong>"
+msgstr "<strong>Total recebido</strong>"
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/pos_pricing.py:0
+msgid "Only line discounts are allowed."
+msgstr "Apenas são permitidos descontos por linha."
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/pos_pricing.py:0
+msgid "Quotation prices and quantities cannot be negative."
+msgstr "O preço e a quantidade da cotação não podem ser negativos."
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/pos_pricing.py:0
+msgid "%(product)s: maximum line discount is %(limit)s%%."
+msgstr "%(product)s admite um desconto máximo de %(limit)s%%."
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/product_card.xml:0
+msgid "Line discount"
+msgstr "Desconto"

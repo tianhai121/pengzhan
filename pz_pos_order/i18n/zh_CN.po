@@ -72,14 +72,14 @@ msgstr "完成 POS 付款前，请先选择客户。"
 #. module: pz_pos_order
 #: model:ir.model.fields,field_description:pz_pos_order.field_product_template__pos_max_discount
 #: model:ir.model.fields,field_description:pz_pos_order.field_product_product__pos_max_discount
-msgid "Maximum POS Discount (%)"
-msgstr "POS 最大折扣比例 (%)"
+msgid "Maximum Line Discount (%)"
+msgstr "最大折扣比例 (%)"
 
 #. module: pz_pos_order
 #: model:ir.model.fields,help:pz_pos_order.field_product_template__pos_max_discount
 #: model:ir.model.fields,help:pz_pos_order.field_product_product__pos_max_discount
-msgid "Enter a percentage from 0 to 100. Zero disables discounts in the POS."
-msgstr "请输入 0 至 100 的百分比，0 表示 POS 禁止打折。"
+msgid "Enter a percentage from 0 to 100. Zero disables discounts on quotations and POS lines."
+msgstr "请输入 0 至 100 的百分比，0 表示报价单和 POS 明细均禁止打折。"
 
 #. module: pz_pos_order
 #: model:ir.model.fields,field_description:pz_pos_order.field_pos_category__pz_root_id
@@ -94,8 +94,8 @@ msgstr "每个产品类别只能关联一个自动生成的 POS 类别。"
 #. module: pz_pos_order
 #. odoo-python
 #: code:addons/pz_pos_order/models/pos_pricing.py:0
-msgid "Only sales or POS managers can change the maximum POS discount."
-msgstr "仅销售管理员或销售点管理员可以修改 POS 最大折扣比例。"
+msgid "Only sales or POS managers can change the maximum line discount."
+msgstr "仅销售经理或 POS 经理可以修改最大折扣比例。"
 
 #. module: pz_pos_order
 #. odoo-python
@@ -246,6 +246,58 @@ msgid "Cash Receipts"
 msgstr "现金收款"
 
 #. module: pz_pos_order
+#: model:ir.model.fields,field_description:pz_pos_order.field_account_journal__pos_cash_counterpart_id
+msgid "POS Cash Transfer Account"
+msgstr "POS 现金收支对应科目"
+
+#. module: pz_pos_order
+#: model:ir.model.fields,help:pz_pos_order.field_account_journal__pos_cash_counterpart_id
+msgid "Used for POS cash deposits and withdrawals only. Leave empty to use the suspense account."
+msgstr "仅用于 POS 现金存入和现金支出。留空时使用原暂记科目。"
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/account_journal.py:0
+msgid "Select a different active bank or cash account of the same company for POS cash transfers."
+msgstr "请选择本公司已启用的银行及现金科目，且不能与收银台现金科目相同。"
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/account_journal.py:0
+msgid "The POS cash transfer account must use the cash journal currency."
+msgstr "POS 现金收支对应科目的币种必须与现金日记账一致。"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/js/cash_move_popup.js:0
+msgid "Cash deposit"
+msgstr "现金存入"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/js/cash_move_popup.js:0
+msgid "Cash withdrawal"
+msgstr "现金支出"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/js/cash_move_popup.js:0
+msgid "Cash deposit successful. Amount: %s"
+msgstr "现金存入成功，金额 %s"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/js/cash_move_popup.js:0
+msgid "Cash withdrawal successful. Amount: %s"
+msgstr "现金支出成功，金额 %s"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/pos_invoice_required.xml:0
+msgid "Confirm payment"
+msgstr "确认收款"
+
+#. module: pz_pos_order
 #. odoo-python
 #. odoo-javascript
 #: code:addons/pz_pos_order/models/pos_session.py:0
@@ -260,11 +312,6 @@ msgstr "请输入大于零的现金金额。"
 #: code:addons/pz_pos_order/static/src/js/cash_move_popup.js:0
 msgid "Cash out cannot exceed the available cash balance."
 msgstr "现金支出不能超过当前现金余额。"
-
-#. module: pz_pos_order
-#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_sales
-msgid "Total (Tax included)"
-msgstr "合计（含税）"
 
 #. module: pz_pos_order
 #: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_sales
@@ -347,6 +394,24 @@ msgstr "确认开班"
 #. module: pz_pos_order
 #. odoo-javascript
 #: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Handing over…"
+msgstr "正在交班…"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Returning to the back office…"
+msgstr "正在返回后台…"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Handover is still in progress. Please wait and do not submit again."
+msgstr "正在处理交班，请稍候，请勿重复操作。"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
 msgid "Confirm Handover"
 msgstr "确认交班"
 
@@ -361,3 +426,87 @@ msgstr "隐藏商品图片"
 #: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
 msgid "Hide Category Photos"
 msgstr "隐藏类别图片"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_detail_table
+msgid "Product Code"
+msgstr "商品编码"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_detail_table
+msgid "Product Name"
+msgstr "商品名称"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_detail_table
+msgid "Order No."
+msgstr "订单号"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_detail_table
+msgid "Qty"
+msgstr "数量"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_detail_table
+msgid "Unit Price"
+msgstr "单价"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_detail_table
+msgid "Disc. %"
+msgstr "折扣率"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_detail_table
+msgid "Discount"
+msgstr "折扣金额"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_detail_table
+msgid "Tax Incl."
+msgstr "含税实收"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_detail_table
+msgid "Total"
+msgstr "合计"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_sales
+msgid "<strong>Before Discount</strong>"
+msgstr "<strong>折前销售金额</strong>"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_sales
+msgid "<strong>After Discount</strong>"
+msgstr "<strong>折后销售金额</strong>"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_sales
+msgid "<strong>Payment Total</strong>"
+msgstr "<strong>收款合计</strong>"
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/pos_pricing.py:0
+msgid "Only line discounts are allowed."
+msgstr "仅允许明细行折扣。"
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/pos_pricing.py:0
+msgid "Quotation prices and quantities cannot be negative."
+msgstr "报价单单价和数量不能为负数。"
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/pos_pricing.py:0
+msgid "%(product)s: maximum line discount is %(limit)s%%."
+msgstr "%(product)s 的最大折扣比例为 %(limit)s%%。"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/product_card.xml:0
+msgid "Line discount"
+msgstr "折扣"
