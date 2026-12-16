@@ -301,3 +301,63 @@ msgstr "每日销售报告"
 #: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_sales
 msgid "<span>Shift Closing Date</span>"
 msgstr "<span>关班日期</span>"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.pos_config_kanban_balance_label
+#: model:ir.model.fields.selection,name:pz_pos_order.selection__pos_session__state__closing_control
+msgid "Shift Reconciliation"
+msgstr "交班核对"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Cashier Shift Opening"
+msgstr "收银开班"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Shift Opening Notes"
+msgstr "开班备注"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Shift Handover Notes"
+msgstr "交班备注"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Add shift opening notes..."
+msgstr "添加开班备注…"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Add handover notes..."
+msgstr "添加交班备注…"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Confirm Shift Opening"
+msgstr "确认开班"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Confirm Handover"
+msgstr "确认交班"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Hide Product Photos"
+msgstr "隐藏商品图片"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Hide Category Photos"
+msgstr "隐藏类别图片"

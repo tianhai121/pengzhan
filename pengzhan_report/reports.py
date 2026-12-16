@@ -183,6 +183,15 @@ class ActionsReport(models.Model):
             return self.env.ref("pengzhan_report.a4")
         return super().get_paperformat()
 
+    def _build_wkhtmltopdf_args(self, paperformat_id, *args, **kwargs):
+        # 仅整批自定义报价单使用短等待，保留发票、混合单据和其他报表的原参数。
+        args_list = super()._build_wkhtmltopdf_args(paperformat_id, *args, **kwargs)
+        if (self.env.context.get("_pz_pdf") is _PDF
+                and paperformat_id == self.env.ref("pengzhan_report.quotation_a4")
+                and "--javascript-delay" in args_list):
+            args_list[args_list.index("--javascript-delay") + 1] = "100"
+        return args_list
+
     def _pz_documents(self, name, docs, data):
         """排除形式发票、供应商单据、未过账票和已确认订单。"""
         if name == QUOTATION:

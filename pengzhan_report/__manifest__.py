@@ -1,6 +1,6 @@
 {
     "name": "Pengzhan Invoices and Quotations",
-    "version": "17.0.1.1.0",
+    "version": "17.0.1.1.1",
     "license": "LGPL-3",
     "category": "Accounting",
     "depends": ["agt_fe_integration", "sale"],

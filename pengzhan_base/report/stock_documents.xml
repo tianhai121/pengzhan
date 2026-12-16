@@ -85,6 +85,10 @@
                     <div class="pz-label" t-if="incoming">Supplier</div>
                     <div class="pz-label" t-else="">Contact</div>
                     <b t-out="o.partner_id.name or '—'"/>
+                    <t t-if="o.picking_type_code == 'internal' and o.origin">
+                        <div class="pz-label">Source Document</div>
+                        <b t-out="o.origin"/>
+                    </t>
                 </div>
                 <div>
                     <div class="pz-label">Print time</div>

@@ -1,12 +1,15 @@
 from math import isfinite
 
-from odoo import _, models
+from odoo import _, fields, models
 from odoo.exceptions import UserError
 from odoo.osv import expression
 
 
 class PosSession(models.Model):
     _inherit = 'pos.session'
+
+    # 仅更新原交班状态的名称，保留状态值和流转顺序。
+    state = fields.Selection(selection_add=[('closing_control', 'Shift Reconciliation')])
 
     def try_cash_in_out(self, _type, amount, reason, extras):
         # 收支方向由原生方法赋予符号，负数存入也会变成支出，因此两个方向都校验原始金额。

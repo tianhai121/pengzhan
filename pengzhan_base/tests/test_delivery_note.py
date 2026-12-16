@@ -1,4 +1,7 @@
+from io import BytesIO
 from unittest.mock import patch
+
+from PyPDF2 import PdfFileReader
 
 from lxml import html
 
@@ -233,6 +236,23 @@ class TestDeliveryNote(TransactionCase):
         self.assertEqual(fast_args[fast_args.index('--javascript-delay') + 1], '0')
         self.assertEqual(native_args[native_args.index('--javascript-delay') + 1],
                          self.env['ir.config_parameter'].get_param('report.print_delay', '1000'))
+
+    def test_delivery_pdf_physical_pages(self):
+        # 让实际转换器检查一行长品名和三页满表，防止页码单独落到下一张纸。
+        report = self.env['ir.actions.report'].with_context(force_report_rendering=True)
+        if report.get_wkhtmltopdf_state() not in ('ok', 'workers'):
+            self.skipTest('wkhtmltopdf unavailable')
+        self.env.user.lang = 'zh_CN'
+        for count in (1, 41):
+            with self.subTest(count=count):
+                if count == 1:
+                    self.product.name = '给排水 PVC直管 20mm×3m'
+                else:
+                    self.product.name = 'Delivery Test Product'
+                picking = self._sale_delivery(line_count=count)
+                data, kind = report._render_qweb_pdf('stock.action_report_delivery', picking.ids)
+                self.assertEqual(kind, 'pdf')
+                self.assertEqual(PdfFileReader(BytesIO(data)).getNumPages(), 1 if count == 1 else 3)
 
     def test_existing_report_routing(self):
         # 中文用户从原交货单入口打印仍使用中文；其他调拨继续保持原格式。

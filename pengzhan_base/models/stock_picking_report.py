@@ -111,7 +111,7 @@ class StockPicking(models.Model):
         return words
 
     def _get_delivery_note_values(self):
-        """按销售来源和交货方向决定计价，并按 A4 首页与续页的可用高度分页。"""
+        """按交货方向决定计价、退货来源及 A4 首页和续页的分页。"""
         self.ensure_one()
         if not self._is_completed_delivery_note():
             raise UserError(_('This delivery note requires a completed outgoing transfer.'))
@@ -152,6 +152,12 @@ class StockPicking(models.Model):
             used += units
         blank_rows.append(max(0, row_limit - used))
         pages.append(page)
+        # 退货单按真实关联取原单，兼容没有原销售行的旧退款记录。
+        supplier_return = self.location_dest_id.usage == 'supplier'
+        original_sale = self._is_pos_refund_delivery() and ', '.join(
+            self.pos_order_id.lines.refunded_orderline_id.order_id.mapped('name'))
+        source = self.return_id.name if supplier_return else (
+            original_sale or self.pos_order_id.name or self.sale_id.name)
         partner = self.partner_id or self.pos_order_id.partner_id or self.sale_id.partner_id
         now = fields.Datetime.context_timestamp(self, fields.Datetime.now())
         return {
@@ -161,7 +167,8 @@ class StockPicking(models.Model):
             'warehouse': self.picking_type_id.warehouse_id.name or '',
             'customer': partner.name or '', 'phone': partner.mobile or partner.phone or '',
             'address': partner._display_address(without_company=True).strip() if partner else '',
-            'order': self.pos_order_id.name or self.sale_id.name or self.origin or '',
+            'order': source or self.origin or '',
+            'supplier_return': supplier_return, 'original_sale': bool(original_sale),
             'delivery_date': format_date(self.env, fields.Datetime.context_timestamp(self, self.date_done).date()),
             'print_time': now.strftime('%Y-%m-%d %H:%M:%S'), 'currency': currency.name,
             'total': currency.format(total) if known else '—',

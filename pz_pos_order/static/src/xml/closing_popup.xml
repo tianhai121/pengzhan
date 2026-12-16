@@ -32,5 +32,46 @@
                 <span>Cash Receipts</span>
             </div>
         </xpath>
+        <xpath expr="//label[@for='props.opening_notes']" position="replace">
+            <label class="form-label" for="props.opening_notes">Shift Opening Notes</label>
+        </xpath>
+        <xpath expr="//label[@for='closingNotes']" position="replace">
+            <label class="form-label" for="closingNotes">Shift Handover Notes</label>
+        </xpath>
+        <xpath expr="//textarea[@id='closingNotes']" position="attributes">
+            <attribute name="placeholder">Add handover notes...</attribute>
+        </xpath>
+        <xpath expr="//button[@t-on-click='confirm']" position="replace">
+            <button class="button highlight btn btn-lg btn-primary" t-att-disabled="!canConfirm()" t-on-click="confirm">Confirm Handover</button>
+        </xpath>
+    </t>
+    <t t-name="pz_pos_order.CashOpeningPopup" t-inherit="point_of_sale.CashOpeningPopup" t-inherit-mode="extension">
+        <xpath expr="//h4[hasclass('modal-title')]" position="replace">
+            <h4 class="modal-title">Cashier Shift Opening</h4>
+        </xpath>
+        <xpath expr="//span[hasclass('info-title')]" position="replace">
+            <span class="info-title d-flex flex-grow-1 align-items-start">Opening Cash Balance</span>
+        </xpath>
+        <xpath expr="//label[@for='openingNotes']" position="replace">
+            <label class="form-label" for="openingNotes">Shift Opening Notes</label>
+        </xpath>
+        <xpath expr="//textarea[@id='openingNotes']" position="attributes">
+            <attribute name="placeholder">Add shift opening notes...</attribute>
+        </xpath>
+        <xpath expr="//button[@t-on-click='confirm']" position="replace">
+            <button class="button btn btn-lg btn-primary" t-on-click="confirm"
+                    t-att-disabled="!env.utils.isValidFloat(state.openingCash)">Confirm Shift Opening</button>
+        </xpath>
+    </t>
+    <t t-name="pz_pos_order.Navbar" t-inherit="point_of_sale.Navbar" t-inherit-mode="extension">
+        <xpath expr="//t[@t-if='pos.show_product_images']" position="replace">
+            <t t-if="pos.show_product_images">Hide Product Photos</t>
+        </xpath>
+        <xpath expr="//t[@t-if='pos.show_category_images']" position="replace">
+            <t t-if="pos.show_category_images">Hide Category Photos</t>
+        </xpath>
+        <xpath expr="//li[@t-on-click='closeSession']/a" position="replace">
+            <a class="dropdown-item py-2">Cashier Handover</a>
+        </xpath>
     </t>
 </templates>

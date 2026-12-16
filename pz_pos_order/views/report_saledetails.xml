@@ -49,9 +49,9 @@
             <div class="pz-daily-company" t-out="company.name"/>
         </xpath>
         <xpath expr="//div[hasclass('pz-daily-heading')]/br" position="replace"/>
-        <!-- 营业中的日报去掉 X，已交班的报表保留原有 Z 标识。 -->
+        <!-- 开班和关班后的单会话日报共用同一标题。 -->
         <xpath expr="//h2[@t-if]" position="replace">
-            <h2 t-if="state in ('opened', 'closed')">Daily Sales Report<t t-if="state == 'closed'"> Z</t></h2>
+            <h2 t-if="state in ('opened', 'closed')">Daily Sales Report</h2>
         </xpath>
         <xpath expr="//div[hasclass('page')]" position="attributes">
             <attribute name="class" add="pz-daily-sales" separator=" "/>

@@ -408,3 +408,48 @@ msgstr "Visibilidade do histórico de custos adicionais"
 #: model:ir.rule,name:pengzhan_base.rule_product_cost_property
 msgid "Product cost property visibility"
 msgstr "Visibilidade da propriedade de custo do produto"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "Purchase Return"
+msgstr "Devolução ao fornecedor"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Supplier:</span>"
+msgstr "<span>Fornecedor:</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Supplier Phone:</span>"
+msgstr "<span>Telefone do fornecedor:</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Supplier Address:</span>"
+msgstr "<span>Morada do fornecedor:</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Supplier Signature:</span><br/>____________"
+msgstr "<span>Assinatura do fornecedor:</span><br/>____________"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Original Receipt:</span>"
+msgstr "<span>Receção original:</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Original Sale:</span>"
+msgstr "<span>Venda original:</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Source Document:</span>"
+msgstr "<span>Documento de origem:</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_layout
+msgid "Source Document"
+msgstr "Documento de origem"

@@ -301,3 +301,63 @@ msgstr "Relatório diário de vendas"
 #: model_terms:ir.ui.view,arch_db:pz_pos_order.daily_sales
 msgid "<span>Shift Closing Date</span>"
 msgstr "<span>Data de fecho do turno</span>"
+
+#. module: pz_pos_order
+#: model_terms:ir.ui.view,arch_db:pz_pos_order.pos_config_kanban_balance_label
+#: model:ir.model.fields.selection,name:pz_pos_order.selection__pos_session__state__closing_control
+msgid "Shift Reconciliation"
+msgstr "Conferência de turno"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Cashier Shift Opening"
+msgstr "Abertura de turno de caixa"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Shift Opening Notes"
+msgstr "Notas de abertura de turno"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Shift Handover Notes"
+msgstr "Notas de passagem de turno"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Add shift opening notes..."
+msgstr "Adicionar notas de abertura de turno..."
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Add handover notes..."
+msgstr "Adicionar notas de passagem de turno..."
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Confirm Shift Opening"
+msgstr "Confirmar abertura de turno"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Confirm Handover"
+msgstr "Confirmar passagem de turno"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Hide Product Photos"
+msgstr "Ocultar imagens dos produtos"
+
+#. module: pz_pos_order
+#. odoo-javascript
+#: code:addons/pz_pos_order/static/src/xml/closing_popup.xml:0
+msgid "Hide Category Photos"
+msgstr "Ocultar imagens das categorias"

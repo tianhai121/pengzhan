@@ -27,6 +27,9 @@
             <xpath expr="//t[@t-esc='record.last_session_closing_date.value']/ancestor::div[2]/div[1]/span" position="replace">
                 <span>Last Shift Closing Date</span>
             </xpath>
+            <xpath expr="//t[@t-if=&quot;record.pos_session_state.raw_value == 'closing_control'&quot;]/div" position="replace">
+                <div class="badge text-bg-info o_kanban_inline_block">Shift Reconciliation</div>
+            </xpath>
             <xpath expr="//field[@name='last_session_closing_cash']/ancestor::div[2]/div[1]/span" position="replace">
                 <span>Last Shift Closing Cash Balance</span>
             </xpath>

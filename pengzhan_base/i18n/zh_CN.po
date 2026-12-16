@@ -407,3 +407,48 @@ msgstr "成本分摊变更记录可见性"
 #: model:ir.rule,name:pengzhan_base.rule_product_cost_property
 msgid "Product cost property visibility"
 msgstr "产品成本属性可见性"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "Purchase Return"
+msgstr "采购退货单"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Supplier:</span>"
+msgstr "<span>供应商：</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Supplier Phone:</span>"
+msgstr "<span>供应商电话：</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Supplier Address:</span>"
+msgstr "<span>供应商地址：</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Supplier Signature:</span><br/>____________"
+msgstr "<span>供应商签字：</span><br/>____________"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Original Receipt:</span>"
+msgstr "<span>原入库单：</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Original Sale:</span>"
+msgstr "<span>原销售订单：</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+msgid "<span>Source Document:</span>"
+msgstr "<span>来源单据：</span>"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_layout
+msgid "Source Document"
+msgstr "来源单据"
