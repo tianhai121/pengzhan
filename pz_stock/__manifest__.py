@@ -1,6 +1,6 @@
 {
     'name': 'Pengzhan Inventory',
-    'version': '17.0.1.7.0',
+    'version': '17.0.1.8.0',
     'category': 'Inventory/Inventory',
     'license': 'LGPL-3',
     'depends': ['purchase_stock', 'stock_account', 'pengzhan_base'],
