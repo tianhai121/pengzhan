@@ -39,3 +39,21 @@ msgstr "库存科目编码 %s 已被占用。"
 #: code:addons/pengzhan_account/models/account_move.py:0
 msgid "Select a product on every regular vendor bill line."
 msgstr "请为供应商账单的每条普通明细选择产品。"
+
+#. module: pengzhan_account
+#. odoo-javascript
+#: code:addons/pengzhan_account/static/src/xml/analytic_groupby.xml:0
+msgid "Group by Analytic Account"
+msgstr "项目分析分组"
+
+#. module: pengzhan_account
+#. odoo-javascript
+#: code:addons/pengzhan_account/static/src/xml/analytic_groupby.xml:0
+msgid "Filter by Analytic Account"
+msgstr "项目分析筛选"
+
+#. module: pengzhan_account
+#. odoo-javascript
+#: code:addons/pengzhan_account/static/src/xml/analytic_groupby.xml:0
+msgid "Analytic Account Selection"
+msgstr "项目分析"

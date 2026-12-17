@@ -142,21 +142,21 @@ msgstr "点击添加新的项目分析方案."
 msgid ""
 "Select a company for which the analytic distribution will be used (e.g. create new customer invoice or Sales order if "
 "we select this company, it will automatically take this as an analytic account)"
-msgstr "选择将使用分析分配的公司(例如，如果我们选择该公司，则创建新的客户发票或销售订单，它将自动将此作为项目分析)"
+msgstr "选择将使用项目分析分配的公司(例如，如果我们选择该公司，则创建新的客户发票或销售订单，它将自动将此作为项目分析)"
 
 #. module: pz_budget
 #: model:ir.model.fields,help:analytic.field_account_analytic_distribution_model__partner_category_id
 msgid ""
 "Select a partner category for which the analytic distribution will be used (e.g. create new customer invoice or Sales "
 "order if we select this partner, it will automatically take this as an analytic account)"
-msgstr "选择将使用分析分配的合作伙伴类别（例如，如果我们选择此合作伙伴，则创建新的客户发票或销售订单，它将自动将此作为项目分析)"
+msgstr "选择将使用项目分析分配的合作伙伴类别（例如，如果我们选择此合作伙伴，则创建新的客户发票或销售订单，它将自动将此作为项目分析)"
 
 #. module: pz_budget
 #: model:ir.model.fields,help:analytic.field_account_analytic_distribution_model__partner_id
 msgid ""
 "Select a partner for which the analytic distribution will be used (e.g. create new customer invoice or Sales order if "
 "we select this partner, it will automatically take this as an analytic account)"
-msgstr "选择将使用分析分配的合作伙伴（例如，如果我们选择此合作伙伴，则创建新的客户发票或销售订单，它将自动将此作为项目分析)"
+msgstr "选择将使用项目分析分配的合作伙伴（例如，如果我们选择此合作伙伴，则创建新的客户发票或销售订单，它将自动将此作为项目分析)"
 
 #. module: pz_budget
 #: model:ir.model.fields,help:account.field_account_analytic_distribution_model__product_categ_id
@@ -170,4 +170,37 @@ msgstr "选择使用分析默认值中指定的项目分析的产品类别（例
 msgid ""
 "Select a product for which the analytic distribution will be used (e.g. create new customer invoice or Sales order if "
 "we select this product, it will automatically take this as an analytic account)"
-msgstr "选择使用分析分配的产品（例如，如果选择该产品，则创建新的客户发票或销售订单，并自动用作项目分析）"
+msgstr "选择使用项目分析分配的产品（例如，如果选择该产品，则创建新的客户发票或销售订单，并自动用作项目分析）"
+
+#. module: pz_budget
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_plan__account_ids
+msgid "Accounts"
+msgstr "项目分析"
+
+#. module: pz_budget
+#: model:ir.model.fields,field_description:account.field_account_report__filter_analytic
+#: model:ir.model.fields,field_description:account_auto_transfer.field_account_transfer_model_line__analytic_account_ids
+msgid "Analytic Filter"
+msgstr "项目分析筛选"
+
+#. module: pz_budget
+#: model:ir.model.fields,field_description:account_reports.field_account_report__filter_analytic_groupby
+msgid "Analytic Group By"
+msgstr "项目分析分组"
+
+#. module: pz_budget
+#: model:ir.actions.act_window,name:analytic.action_analytic_account_form
+msgid "Chart of Analytic Accounts"
+msgstr "项目分析表"
+
+#. module: pz_budget
+#: model:ir.model.fields,field_description:analytic.field_analytic_mixin__analytic_distribution
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_distribution_model__analytic_distribution
+#: model:ir.model.fields,field_description:account.field_account_reconcile_model_line__analytic_distribution
+#: model:ir.model.fields,field_description:account.field_account_move_line__analytic_distribution
+#: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__analytic_distribution
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__analytic_distribution
+#: model:ir.model.fields,field_description:purchase.field_purchase_order_line__analytic_distribution
+#: model:ir.model.fields,field_description:sale.field_sale_order_line__analytic_distribution
+msgid "Analytic Distribution"
+msgstr "项目分析分配"

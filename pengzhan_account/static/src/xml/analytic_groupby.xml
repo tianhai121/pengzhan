@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="pengzhan_account.AnalyticGroupby"
+       t-inherit="account_reports.AccountReportFilterAnalyticGroupby" t-inherit-mode="extension">
+        <xpath expr="//t[@t-set-slot='toggler']" position="replace">
+            <t t-set-slot="toggler">
+                <i class="fa fa-folder-open me-1"/>Group by Analytic Account
+            </t>
+        </xpath>
+        <xpath expr="//div[MultiRecordSelector[contains(@t-props, 'analytic_accounts_groupby')]]/label" position="replace">
+            <label>Analytic Account Selection</label>
+        </xpath>
+        <xpath expr="//div[MultiRecordSelector[contains(@t-props, 'analytic_plans_groupby')]]" position="replace"/>
+    </t>
+    <t t-name="pengzhan_account.AnalyticFilter"
+       t-inherit="account_reports.AccountReportFilterAnalytic" t-inherit-mode="extension">
+        <xpath expr="//t[@t-set-slot='toggler']" position="replace">
+            <t t-set-slot="toggler">
+                <i class="fa fa-folder-open me-1"/>Filter by Analytic Account
+            </t>
+        </xpath>
+        <xpath expr="//div[MultiRecordSelector[contains(@t-props, 'analytic_accounts')]]/label" position="replace">
+            <label>Analytic Account Selection</label>
+        </xpath>
+    </t>
+</templates>
