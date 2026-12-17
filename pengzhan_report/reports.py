@@ -70,7 +70,7 @@ def _words(currency, value):
 
 
 def _items(doc, sale):
-    """从单据行取得未税价格和各税率税基；合计、折扣差额以 Odoo 实际金额为准。"""
+    """报价明细展示含税价，发票明细和两类单据的折前汇总均沿用未税口径。"""
     currency = doc.currency_id
     if sale:
         lines = doc._get_order_lines_to_report()
@@ -92,11 +92,15 @@ def _items(doc, sale):
         uom = line.product_uom if sale else line.product_uom_id
         taxes = line.tax_id if sale else line.tax_ids
         unit = line.price_unit
-        if any(t.price_include for t in taxes):
-            unit = taxes.with_context(round=False).compute_all(
+        untaxed_unit = unit
+        if sale or any(t.price_include for t in taxes):
+            # 单件原价独立算税，避免全额折扣时反推单价；折后小计直接取订单行金额。
+            prices = taxes.with_context(round=False).compute_all(
                 unit, currency, 1, product, doc.partner_id
-            )["total_excluded"]
-        gross += currency.round(unit * qty) if line.discount else line.price_subtotal
+            )
+            untaxed_unit = prices["total_excluded"]
+            unit = prices["total_included"] if sale else untaxed_unit
+        gross += currency.round(untaxed_unit * qty) if line.discount else line.price_subtotal
         labels = []
         values = taxes.compute_all(
             line.price_unit * (1 - line.discount / 100), currency, qty, product,
@@ -118,7 +122,7 @@ def _items(doc, sale):
             "unit": _money(unit, currency.decimal_places),
             "discount": _number(line.discount) + "%",
             "rates": ", ".join(labels),
-            "net": _money(line.price_subtotal, currency.decimal_places),
+            "subtotal": _money(line.price_total if sale else line.price_subtotal, currency.decimal_places),
         })
     return rows, grouped, gross
 

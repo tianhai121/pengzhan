@@ -5,6 +5,11 @@
         <field name="model">sale.order</field>
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_preview_sale_order']" position="replace">
+                <button name="%(sale.action_report_saleorder)d" type="action"
+                        string="Print Quotation" class="btn-primary" icon="fa-print"
+                        invisible="state not in ('draft', 'sent')"/>
+            </xpath>
             <xpath expr="//button[@id='action_confirm']" position="attributes">
                 <attribute name="invisible">1</attribute>
             </xpath>

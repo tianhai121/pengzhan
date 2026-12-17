@@ -1,6 +1,7 @@
 from lxml import etree
 
 from odoo.tests import TransactionCase, tagged
+from odoo.tools.safe_eval import safe_eval
 
 
 @tagged('post_install', '-at_install')
@@ -24,3 +25,16 @@ class TestSaleMenu(TransactionCase):
         buttons = etree.fromstring(form['arch']).xpath("//button[@name='action_confirm']")
         self.assertEqual(len(buttons), 2)
         self.assertTrue(all(button.get('invisible') in ('1', 'True') for button in buttons))
+
+    def test_quotation_print_button(self):
+        """核对合并视图中的打印动作及各单据状态，避免误用发送或确认按钮。"""
+        form = self.env['sale.order'].get_view(self.env.ref('sale.view_order_form').id, 'form')
+        arch = etree.fromstring(form['arch'])
+        self.assertFalse(arch.xpath("//header/button[@name='action_preview_sale_order']"))
+        report = self.env.ref('sale.action_report_saleorder')
+        buttons = arch.xpath("//header/button[@type='action' and @name=$name]", name=str(report.id))
+        self.assertEqual(len(buttons), 1)
+        self.assertEqual(report.report_type, 'qweb-pdf')
+        for state in ('draft', 'sent', 'sale', 'cancel'):
+            hidden = safe_eval(buttons[0].get('invisible'), {'state': state})
+            self.assertEqual(hidden, state not in ('draft', 'sent'))

@@ -16,3 +16,8 @@ msgstr "销售模块仅允许报价，不能确认销售订单。"
 #: code:addons/pz_sale_order/models/sale_order.py:0
 msgid "Only line discounts are allowed."
 msgstr "仅允许明细行折扣。"
+
+#. module: pz_sale_order
+#: model_terms:ir.ui.view,arch_db:pz_sale_order.sale_order_quotation_only
+msgid "Print Quotation"
+msgstr "打印报价单"

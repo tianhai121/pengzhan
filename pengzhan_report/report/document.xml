@@ -129,10 +129,16 @@
                     <thead><tr>
                         <th style="width:13%">Code</th><th style="width:27%">Description</th>
                         <th class="right" style="width:12%">Qty. / Unit</th>
-                        <th class="right" style="width:14%">Unit price</th>
+                        <th class="right" style="width:14%">
+                            <t>Unit price</t>
+                            <div t-if="kind == 'OR'">Incl. VAT</div>
+                        </th>
                         <th class="right" style="width:8%">Disc.</th>
                         <th class="right" style="width:9%">VAT</th>
-                        <th class="right"><t>Net</t> (<span t-out="p['unit']"/>)</th>
+                        <th class="right">
+                            <t t-if="kind == 'OR'">Subtotal</t><t t-else="">Net</t> (<span t-out="p['unit']"/>)
+                            <div t-if="kind == 'OR'">Incl. VAT</div>
+                        </th>
                     </tr></thead>
                     <tbody><tr t-foreach="p['rows']" t-as="row">
                         <td t-if="'note' in row" colspan="7" t-out="row['note']"/>
@@ -142,7 +148,7 @@
                             <td class="right" t-out="row['unit']"/>
                             <td class="right" t-out="row['discount']"/>
                             <td class="right" t-out="row['rates']"/>
-                            <td class="right"><b t-out="row['net']"/></td>
+                            <td class="right"><b t-out="row['subtotal']"/></td>
                         </t>
                     </tr></tbody>
                 </table>
@@ -162,8 +168,8 @@
                         </table>
                     </td>
                     <td><table class="summary">
-                        <tr><td style="width:43%">Goods</td><td class="right" t-out="money(p['gross'], digits)"/></tr>
-                        <tr><td>Discounts</td><td class="right" t-out="money(p['discount'], digits)"/></tr>
+                        <tr><td style="width:43%"><t t-if="kind == 'OR'">Goods excl. VAT</t><t t-else="">Goods</t></td><td class="right" t-out="money(p['gross'], digits)"/></tr>
+                        <tr><td><t t-if="kind == 'OR'">Discounts excl. VAT</t><t t-else="">Discounts</t></td><td class="right" t-out="money(p['discount'], digits)"/></tr>
                         <tr><td>Total excl. VAT</td><td class="right" t-out="money(d.amount_untaxed, digits)"/></tr>
                         <tr><td>VAT</td><td class="right" t-out="money(d.amount_tax, digits)"/></tr>
                         <tr class="total"><td style="width:40%">

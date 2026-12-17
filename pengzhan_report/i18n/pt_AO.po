@@ -297,3 +297,23 @@ msgstr "Seleccione uma sequência activa da empresa do diário que não seja da 
 #: code:addons/pengzhan_report/models.py:0
 msgid "The standard sequence did not generate a valid number."
 msgstr "A sequência normal não gerou um número válido."
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Incl. VAT"
+msgstr "Com IVA"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Subtotal"
+msgstr "Subtotal"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Goods excl. VAT"
+msgstr "Artigos sem IVA"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Discounts excl. VAT"
+msgstr "Descontos sem IVA"

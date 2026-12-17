@@ -16,3 +16,8 @@ msgstr "Apenas são permitidas cotações. Não é possível confirmar encomenda
 #: code:addons/pz_sale_order/models/sale_order.py:0
 msgid "Only line discounts are allowed."
 msgstr "Apenas são permitidos descontos por linha."
+
+#. module: pz_sale_order
+#: model_terms:ir.ui.view,arch_db:pz_sale_order.sale_order_quotation_only
+msgid "Print Quotation"
+msgstr "Imprimir cotação"

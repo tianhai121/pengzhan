@@ -297,3 +297,23 @@ msgstr "请选择日记账所属公司已启用的非 AGT 序列。"
 #: code:addons/pengzhan_report/models.py:0
 msgid "The standard sequence did not generate a valid number."
 msgstr "普通序列未生成有效编号。"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Incl. VAT"
+msgstr "含税"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Subtotal"
+msgstr "小计"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Goods excl. VAT"
+msgstr "商品原额（未税）"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Discounts excl. VAT"
+msgstr "折扣（未税）"
