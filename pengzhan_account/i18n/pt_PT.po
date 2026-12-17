@@ -37,3 +37,9 @@ msgstr ""
 #: code:addons/pengzhan_account/models/chart.py:0
 msgid "Inventory account code %s is already in use."
 msgstr "O código de conta de inventário %s já está em uso."
+
+#. module: pengzhan_account
+#. odoo-python
+#: code:addons/pengzhan_account/models/account_move.py:0
+msgid "Select a product on every regular vendor bill line."
+msgstr "Selecione um produto em cada linha normal da fatura de fornecedor."

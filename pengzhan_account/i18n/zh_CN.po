@@ -33,3 +33,9 @@ msgstr "科目编码与大企业原生的146个科目编码不一致。"
 #: code:addons/pengzhan_account/models/chart.py:0
 msgid "Inventory account code %s is already in use."
 msgstr "库存科目编码 %s 已被占用。"
+
+#. module: pengzhan_account
+#. odoo-python
+#: code:addons/pengzhan_account/models/account_move.py:0
+msgid "Select a product on every regular vendor bill line."
+msgstr "请为供应商账单的每条普通明细选择产品。"

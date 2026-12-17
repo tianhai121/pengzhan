@@ -64,9 +64,9 @@
               groups="account.group_account_user,base.group_system" sequence="60"/>
     <menuitem id="menu_projects" parent="stock.menu_stock_config_settings" action="material_projects"
               groups="account.group_account_user,base.group_system" sequence="61"/>
-    <menuitem id="menu_finance_types" parent="account.menu_finance" action="project_types"
+    <menuitem id="menu_finance_types" parent="account.menu_finance_configuration" action="project_types"
               groups="account.group_account_user" sequence="91"/>
-    <menuitem id="menu_finance_projects" parent="account.menu_finance" action="material_projects"
+    <menuitem id="menu_finance_projects" parent="account.menu_finance_configuration" action="material_projects"
               groups="account.group_account_user" sequence="92"/>
     <record id="material_operations" model="ir.actions.act_window">
         <field name="name">Project Material Issues</field>
