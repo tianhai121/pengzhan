@@ -233,13 +233,17 @@ msgid "Unit"
 msgstr "单位"
 
 #. module: pengzhan_base
+#. odoo-python
 #: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
 #: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_slip_document
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
 msgid "Quantity"
 msgstr "数量"
 
 #. module: pengzhan_base
+#. odoo-python
 #: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
 msgid "Unit Price"
 msgstr "单价"
 
@@ -373,7 +377,9 @@ msgid "Issued by"
 msgstr "发出人"
 
 #. module: pengzhan_base
+#. odoo-python
 #: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_layout
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
 msgid "Received by"
 msgstr "接收人"
 
@@ -452,3 +458,272 @@ msgstr "<span>来源单据：</span>"
 #: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_layout
 msgid "Source Document"
 msgstr "来源单据"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+#: model:ir.actions.report,name:pengzhan_base.action_vendor_payment_sheet
+#: model:ir.actions.report,name:pengzhan_base.action_vendor_payment_sheet
+msgid "Vendor Payment Sheet"
+msgstr "供应商付款单"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Vendor"
+msgstr "供应商"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+#: model:ir.model.fields,field_description:pengzhan_base.field_pz_purchase_bill_wizard__order_id
+#: model:ir.model.fields,field_description:pengzhan_base.field_pz_purchase_bill_wizard__order_id
+msgid "Purchase Order"
+msgstr "采购订单"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Bill Number"
+msgstr "账单编号"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Bill Date"
+msgstr "账单日期"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Item / Description"
+msgstr "产品 / 说明"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Tax"
+msgstr "税额"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Total"
+msgstr "含税金额"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Settled"
+msgstr "已结算"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Balance Due"
+msgstr "未付余额"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Payment Date"
+msgstr "付款日期"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Advance Bill"
+msgstr "预付款账单"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Vendor Bill"
+msgstr "供应商账单"
+
+#. module: pengzhan_base
+#: model:product.template,name:pengzhan_base.product_purchase_advance
+#: model:product.template,name:pengzhan_base.product_purchase_advance
+msgid "Purchase Advance"
+msgstr "采购预付款"
+
+#. module: pengzhan_base
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.purchase_bill_wizard_form
+#: code:addons/pengzhan_base/models/purchase_advance.py:0
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.purchase_bill_wizard_form
+msgid "Create Bill"
+msgstr "创建账单"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.purchase_bill_wizard_form
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.purchase_bill_wizard_form
+msgid "Create Draft Bill"
+msgstr "创建草稿账单"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.purchase_bill_wizard_form
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.purchase_bill_wizard_form
+msgid "Cancel"
+msgstr "取消"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.vendor_payment_button
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.vendor_payment_button
+msgid "Print Payment Sheet"
+msgstr "打印付款单"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_pz_purchase_bill_wizard__method
+#: model:ir.model.fields,field_description:pengzhan_base.field_pz_purchase_bill_wizard__method
+msgid "Bill Method"
+msgstr "开单方式"
+
+#. module: pengzhan_base
+#: model:ir.model.fields.selection,name:pengzhan_base.selection__pz_purchase_bill_wizard__method__regular
+#: model:ir.model.fields.selection,name:pengzhan_base.selection__pz_purchase_bill_wizard__method__regular
+msgid "Regular Bill"
+msgstr "常规开单"
+
+#. module: pengzhan_base
+#: model:ir.model.fields.selection,name:pengzhan_base.selection__pz_purchase_bill_wizard__method__percent
+#: model:ir.model.fields.selection,name:pengzhan_base.selection__pz_purchase_bill_wizard__method__percent
+msgid "Advance (Percentage)"
+msgstr "预付款（按百分比）"
+
+#. module: pengzhan_base
+#: model:ir.model.fields.selection,name:pengzhan_base.selection__pz_purchase_bill_wizard__method__fixed
+#: model:ir.model.fields.selection,name:pengzhan_base.selection__pz_purchase_bill_wizard__method__fixed
+msgid "Advance (Fixed Amount)"
+msgstr "预付款（固定金额）"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_pz_purchase_bill_wizard__percentage
+#: model:ir.model.fields,field_description:pengzhan_base.field_pz_purchase_bill_wizard__percentage
+msgid "Percentage of Order Total"
+msgstr "订单含税总额百分比"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_pz_purchase_bill_wizard__amount
+#: model:ir.model.fields,field_description:pengzhan_base.field_pz_purchase_bill_wizard__amount
+msgid "Advance Amount"
+msgstr "预付金额"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_pz_purchase_bill_wizard__remaining
+#: model:ir.model.fields,field_description:pengzhan_base.field_pz_purchase_bill_wizard__remaining
+msgid "Available to Advance"
+msgstr "剩余可预付金额"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_purchase_order__pz_advance_ids
+#: model:ir.model.fields,field_description:pengzhan_base.field_purchase_order__pz_advance_ids
+msgid "Advance Bills"
+msgstr "预付款账单"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_account_move__pz_advance_order_id
+#: model:ir.model.fields,field_description:pengzhan_base.field_account_move__pz_advance_order_id
+msgid "Advance Purchase Order"
+msgstr "预付款采购订单"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance.py:0
+msgid "Select a confirmed purchase order in an active company."
+msgstr "请选择当前公司范围内已确认的采购订单。"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance.py:0
+msgid "Configure prepayment account 112300 for this company."
+msgstr "请为当前公司配置预付账款科目 112300。"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance.py:0
+msgid "Advance billing requires the purchase order currency."
+msgstr "预付款账单必须使用采购订单币种。"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance.py:0
+msgid "Post or cancel the draft advance bill first."
+msgstr "请先将预付款草稿账单过账或取消。"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance.py:0
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Enter a positive advance within the remaining order amount."
+msgstr "预付金额须大于零且不得超过订单剩余可预付金额。"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "The advance purchase order cannot be changed."
+msgstr "不能更换预付款关联的采购订单。"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Bill each purchase order with advances separately."
+msgstr "含预付款的采购订单请逐单开单。"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "The company, vendor and currency must match the purchase order."
+msgstr "公司、供应商及币种必须与采购订单一致。"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Keep the original tax-free advance line and account."
+msgstr "请保留原无税预付款行及其科目。"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Save the draft again to refresh the advance deduction."
+msgstr "请重新保存草稿以更新预付款抵扣。"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Cancel the bill using this advance first."
+msgstr "请先取消已抵扣该预付款的账单。"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Only posted vendor bills with a balance due can be printed."
+msgstr "仅已过账且有未付余额的供应商账单可以打印付款单。"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_purchase_order_line__pz_net_return_qty
+msgid "Net Returned Quantity"
+msgstr "净退货数量"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_purchase_order__pz_refund_required
+msgid "Vendor Credit Required"
+msgstr "待开退款单"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.purchase_bill_form_entry
+msgid "Create Credit Note"
+msgstr "创建退款单"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_return_billing.py:0
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Return quantity exceeded. Create a vendor credit note first."
+msgstr "退货后已开数量超过可开数量，请先创建退款单。"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_return_billing.py:0
+msgid "No returned items require a credit note."
+msgstr "没有需要开退款单的退货明细。"

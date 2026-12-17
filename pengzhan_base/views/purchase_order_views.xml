@@ -5,6 +5,10 @@
         <field name="model">purchase.order</field>
         <field name="inherit_id" ref="purchase.purchase_order_form"/>
         <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='state'][@widget='statusbar']" position="attributes">
+                <attribute name="statusbar_visible">draft,purchase</attribute>
+                <attribute name="class" add="pz_purchase_status" separator=" "/>
+            </xpath>
             <xpath expr="//header/button[@name='action_rfq_send'][@invisible=&quot;state != 'draft'&quot;]" position="attributes">
                 <attribute name="invisible">1</attribute>
             </xpath>

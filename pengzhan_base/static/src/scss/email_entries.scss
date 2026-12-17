@@ -2,3 +2,8 @@
 .oe_contract_send_mail {
     display: none !important;
 }
+
+// 原生打印询价单会进入 sent，状态栏会额外渲染当前状态。
+.pz_purchase_status .o_arrow_button[data-value="sent"] {
+    display: none;
+}

@@ -7,6 +7,9 @@ from . import stock_warehouse
 from . import res_partner
 from . import email_entry_visibility
 from . import purchase_order
+from . import purchase_advance
+from . import purchase_advance_bill
+from . import purchase_return_billing
 from . import stock_picking
 from . import stock_picking_type
 from . import mail_tracking_value

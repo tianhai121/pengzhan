@@ -1,0 +1,90 @@
+<odoo>
+    <record id="vendor_payment_button" model="ir.ui.view">
+        <field name="name">account.move.form.vendor.payment</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_pz_print_payment" type="object" string="Print Payment Sheet"
+                        invisible="move_type != 'in_invoice' or state != 'posted' or amount_residual &lt;= 0"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_vendor_payment_sheet" model="ir.actions.report">
+        <field name="name">Vendor Payment Sheet</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">pengzhan_base.vendor_payment_sheet</field>
+        <field name="paperformat_id" ref="paperformat_delivery_note"/>
+        <field name="print_report_name">'Payment - %s' % object.name</field>
+    </record>
+    <template id="vendor_payment_sheet">
+        <html>
+            <body><main>
+                <!-- Odoo 从 main 提取正文，编码与样式需随正文交给 PDF 引擎。 -->
+                <meta charset="utf-8"/>
+                <style>
+                    body {font:10pt Arial,'Microsoft YaHei','Noto Sans CJK SC',sans-serif;color:#192f40}
+                    article {page-break-after:always;padding:4mm}
+                    article:last-child {page-break-after:auto}
+                    h1 {font-size:16pt;border-top:1mm solid #185c63;padding-top:4mm}
+                    h2 {font-size:12pt;font-weight:normal}
+                    table {width:100%;border-collapse:collapse;table-layout:fixed}
+                    td,th {padding:3mm 1.5mm;vertical-align:top;word-wrap:break-word;border-bottom:1px solid #c1cdd0}
+                    th,small {font-size:9pt;color:#45606c}
+                    th {background:#edf4f5}
+                    tr,.summary {page-break-inside:avoid}
+                    .lines {text-align:right;margin-top:6mm}
+                    .lines td:first-child,.lines th:first-child {text-align:left}
+                    .summary {margin-top:6mm}
+                    .sum td:last-child {text-align:right;width:34%}
+                    .due {background:#e3f2f0;font-size:12pt;font-weight:bold}
+                    .sign td {padding:7mm 1mm 12mm}
+                </style>
+                <article t-foreach="docs" t-as="o">
+                    <h2 t-field="o.company_id.name"/>
+                    <h1 t-out="labels['title']"/>
+                    <strong t-out="labels['advance' if o.pz_advance_order_id else 'regular']"/>
+                    <table>
+                        <tr>
+                            <td><small t-out="labels['vendor']"/><br/><span t-out="o.partner_id.display_name"/></td>
+                            <td><small t-out="labels['bill']"/><br/><span t-out="o.name"/></td>
+                        </tr>
+                        <tr>
+                            <td><small t-out="labels['order']"/><br/><span t-out="o.invoice_origin or '-'"/></td>
+                            <td><small t-out="labels['date']"/><br/><span t-field="o.invoice_date"/></td>
+                        </tr>
+                    </table>
+                    <table class="lines">
+                        <thead><tr>
+                            <th style="width:34%" t-out="labels['item']"/>
+                            <th style="width:11%" t-out="labels['qty']"/>
+                            <th style="width:19%" t-out="labels['price']"/>
+                            <th style="width:16%" t-out="labels['tax']"/>
+                            <th style="width:20%" t-out="labels['total']"/>
+                        </tr></thead>
+                        <tbody>
+                            <tr t-foreach="o.invoice_line_ids.filtered(lambda l: l.display_type == 'product')" t-as="line">
+                                <td><span t-out="line.name"/></td>
+                                <td><span t-field="line.quantity"/></td>
+                                <td><span t-field="line.price_unit"/></td>
+                                <td><span t-out="line.price_total - line.price_subtotal" t-options="{'widget':'monetary','display_currency':o.currency_id}"/></td>
+                                <td><span t-field="line.price_total"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="summary">
+                        <table class="sum">
+                            <tr><td t-out="labels['total']"/><td><span t-field="o.amount_total"/></td></tr>
+                            <tr><td t-out="labels['paid']"/><td><span t-out="o.amount_total - o.amount_residual" t-options="{'widget':'monetary','display_currency':o.currency_id}"/></td></tr>
+                            <tr class="due"><td t-out="labels['balance']"/><td><span t-field="o.amount_residual"/></td></tr>
+                        </table>
+                        <table class="sign">
+                            <tr><td t-out="labels['paydate']"/><td t-out="labels['received']"/></tr>
+                        </table>
+                    </div>
+                </article>
+            </main></body>
+        </html>
+    </template>
+</odoo>

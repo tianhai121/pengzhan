@@ -234,13 +234,17 @@ msgid "Unit"
 msgstr "Un."
 
 #. module: pengzhan_base
+#. odoo-python
 #: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
 #: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_slip_document
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
 msgid "Quantity"
 msgstr "Qtd."
 
 #. module: pengzhan_base
+#. odoo-python
 #: model_terms:ir.ui.view,arch_db:pengzhan_base.delivery_note_document
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
 msgid "Unit Price"
 msgstr "Preço unit."
 
@@ -374,7 +378,9 @@ msgid "Issued by"
 msgstr "Entregue por"
 
 #. module: pengzhan_base
+#. odoo-python
 #: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_layout
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
 msgid "Received by"
 msgstr "Recebido por"
 
@@ -453,3 +459,274 @@ msgstr "<span>Documento de origem:</span>"
 #: model_terms:ir.ui.view,arch_db:pengzhan_base.stock_layout
 msgid "Source Document"
 msgstr "Documento de origem"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+#: model:ir.actions.report,name:pengzhan_base.action_vendor_payment_sheet
+#: model:ir.actions.report,name:pengzhan_base.action_vendor_payment_sheet
+msgid "Vendor Payment Sheet"
+msgstr "Ordem de pagamento ao fornecedor"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Vendor"
+msgstr "Fornecedor"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+#: model:ir.model.fields,field_description:pengzhan_base.field_pz_purchase_bill_wizard__order_id
+#: model:ir.model.fields,field_description:pengzhan_base.field_pz_purchase_bill_wizard__order_id
+msgid "Purchase Order"
+msgstr "Encomenda"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Bill Number"
+msgstr "N.º da fatura"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Bill Date"
+msgstr "Data da fatura"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Item / Description"
+msgstr "Artigo / Descritivo"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Tax"
+msgstr "Imposto"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Total"
+msgstr "Total"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Settled"
+msgstr "Liquidado"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Balance Due"
+msgstr "Saldo a pagar"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Payment Date"
+msgstr "Data de pagamento"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Advance Bill"
+msgstr "Adiantamento"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Vendor Bill"
+msgstr "Fatura de fornecedor"
+
+#. module: pengzhan_base
+#: model:product.template,name:pengzhan_base.product_purchase_advance
+#: model:product.template,name:pengzhan_base.product_purchase_advance
+msgid "Purchase Advance"
+msgstr "Adiantamento de compra"
+
+#. module: pengzhan_base
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.purchase_bill_wizard_form
+#: code:addons/pengzhan_base/models/purchase_advance.py:0
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.purchase_bill_wizard_form
+msgid "Create Bill"
+msgstr "Criar fatura"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.purchase_bill_wizard_form
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.purchase_bill_wizard_form
+msgid "Create Draft Bill"
+msgstr "Criar fatura em rascunho"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.purchase_bill_wizard_form
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.purchase_bill_wizard_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.vendor_payment_button
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.vendor_payment_button
+msgid "Print Payment Sheet"
+msgstr "Imprimir ordem de pagamento"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_pz_purchase_bill_wizard__method
+#: model:ir.model.fields,field_description:pengzhan_base.field_pz_purchase_bill_wizard__method
+msgid "Bill Method"
+msgstr "Método de faturação"
+
+#. module: pengzhan_base
+#: model:ir.model.fields.selection,name:pengzhan_base.selection__pz_purchase_bill_wizard__method__regular
+#: model:ir.model.fields.selection,name:pengzhan_base.selection__pz_purchase_bill_wizard__method__regular
+msgid "Regular Bill"
+msgstr "Fatura normal"
+
+#. module: pengzhan_base
+#: model:ir.model.fields.selection,name:pengzhan_base.selection__pz_purchase_bill_wizard__method__percent
+#: model:ir.model.fields.selection,name:pengzhan_base.selection__pz_purchase_bill_wizard__method__percent
+msgid "Advance (Percentage)"
+msgstr "Adiantamento (percentagem)"
+
+#. module: pengzhan_base
+#: model:ir.model.fields.selection,name:pengzhan_base.selection__pz_purchase_bill_wizard__method__fixed
+#: model:ir.model.fields.selection,name:pengzhan_base.selection__pz_purchase_bill_wizard__method__fixed
+msgid "Advance (Fixed Amount)"
+msgstr "Adiantamento (valor fixo)"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_pz_purchase_bill_wizard__percentage
+#: model:ir.model.fields,field_description:pengzhan_base.field_pz_purchase_bill_wizard__percentage
+msgid "Percentage of Order Total"
+msgstr "Percentagem do total com impostos"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_pz_purchase_bill_wizard__amount
+#: model:ir.model.fields,field_description:pengzhan_base.field_pz_purchase_bill_wizard__amount
+msgid "Advance Amount"
+msgstr "Valor do adiantamento"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_pz_purchase_bill_wizard__remaining
+#: model:ir.model.fields,field_description:pengzhan_base.field_pz_purchase_bill_wizard__remaining
+msgid "Available to Advance"
+msgstr "Saldo disponível para adiantamento"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_purchase_order__pz_advance_ids
+#: model:ir.model.fields,field_description:pengzhan_base.field_purchase_order__pz_advance_ids
+msgid "Advance Bills"
+msgstr "Faturas de adiantamento"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_account_move__pz_advance_order_id
+#: model:ir.model.fields,field_description:pengzhan_base.field_account_move__pz_advance_order_id
+msgid "Advance Purchase Order"
+msgstr "Encomenda do adiantamento"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance.py:0
+msgid "Select a confirmed purchase order in an active company."
+msgstr "Selecione uma encomenda confirmada numa empresa ativa."
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance.py:0
+msgid "Configure prepayment account 112300 for this company."
+msgstr "Configure a conta de adiantamentos 112300 para esta empresa."
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance.py:0
+msgid "Advance billing requires the purchase order currency."
+msgstr "Use a moeda da encomenda para o adiantamento."
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance.py:0
+msgid "Post or cancel the draft advance bill first."
+msgstr "Valide ou cancele primeiro a fatura de adiantamento em rascunho."
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance.py:0
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Enter a positive advance within the remaining order amount."
+msgstr "O adiantamento deve ser positivo e não exceder o saldo da encomenda."
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "The advance purchase order cannot be changed."
+msgstr "Não é possível alterar a encomenda do adiantamento."
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Bill each purchase order with advances separately."
+msgstr "Fature separadamente cada encomenda com adiantamentos."
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "The company, vendor and currency must match the purchase order."
+msgstr "A empresa, o fornecedor e a moeda devem corresponder à encomenda."
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Keep the original tax-free advance line and account."
+msgstr "Mantenha a linha de adiantamento sem imposto e a conta original."
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Save the draft again to refresh the advance deduction."
+msgstr "Guarde novamente o rascunho para atualizar a dedução."
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Cancel the bill using this advance first."
+msgstr "Cancele primeiro a fatura que deduziu este adiantamento."
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Only posted vendor bills with a balance due can be printed."
+msgstr "Só pode imprimir faturas de fornecedor validadas com saldo em dívida."
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_purchase_order_line__pz_net_return_qty
+msgid "Net Returned Quantity"
+msgstr "Quantidade líquida devolvida"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_purchase_order__pz_refund_required
+msgid "Vendor Credit Required"
+msgstr "Nota de crédito necessária"
+
+#. module: pengzhan_base
+#: model_terms:ir.ui.view,arch_db:pengzhan_base.purchase_bill_form_entry
+msgid "Create Credit Note"
+msgstr "Criar nota de crédito"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_return_billing.py:0
+#: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
+msgid "Return quantity exceeded. Create a vendor credit note first."
+msgstr ""
+"Após a devolução, a quantidade faturada excede a permitida. Crie primeiro "
+"uma nota de crédito."
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/purchase_return_billing.py:0
+msgid "No returned items require a credit note."
+msgstr "Não há devoluções que exijam uma nota de crédito."
