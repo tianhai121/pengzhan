@@ -23,10 +23,14 @@
             <xpath expr="//field[@name='lines']/tree/field[@name='price_unit']" position="attributes">
                 <attribute name="readonly">1</attribute>
                 <attribute name="force_save">1</attribute>
+                <attribute name="widget">float</attribute>
+                <attribute name="digits">[16, 0]</attribute>
             </xpath>
             <xpath expr="//field[@name='lines']/form//field[@name='price_unit']" position="attributes">
                 <attribute name="readonly">1</attribute>
                 <attribute name="force_save">1</attribute>
+                <attribute name="widget">float</attribute>
+                <attribute name="digits">[16, 0]</attribute>
             </xpath>
         </field>
     </record>

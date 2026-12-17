@@ -1,6 +1,6 @@
 {
     'name': 'Pengzhan Point of Sale',
-    'version': '17.0.1.3.0',
+    'version': '17.0.1.4.0',
     'category': 'Sales/Point of Sale',
     'license': 'LGPL-3',
     'depends': ['pengzhan_base', 'point_of_sale', 'pz_sale_order'],

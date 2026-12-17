@@ -1,0 +1,348 @@
+#
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: pz_stock
+#: model:ir.actions.act_window,name:pz_stock.valuation_entries
+#: model_terms:ir.ui.view,arch_db:pz_stock.picking_valuation_entries
+msgid "Valuation Entries"
+msgstr "计价凭证"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_account_move__pz_picking_id
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__picking_id
+msgid "Transfer"
+msgstr "调拨单"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_account_move_line__pz_stock_move_id
+msgid "Source Stock Move"
+msgstr "来源库存移动"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_move__pz_valuation_line_ids
+msgid "Valuation Journal Items"
+msgstr "计价分录"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/stock_quant.py:0
+#, python-format
+msgid "Insufficient stock for %(product)s in %(location)s."
+msgstr "%(location)s 的 %(product)s 库存不足。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/stock_quant.py:0
+#, python-format
+msgid "Counted quantity cannot be negative."
+msgstr "实盘数量不能为负数。"
+
+#. module: pz_stock
+#: model:ir.model,name:pz_stock.model_pz_project_type
+#: model:ir.model.fields,field_description:pz_stock.field_account_analytic_account__project_type_id
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_issue_type_id
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__project_type_id
+msgid "Project Type"
+msgstr "项目类型"
+
+#. module: pz_stock
+#: model:ir.actions.act_window,name:pz_stock.project_types
+#: model:ir.ui.menu,name:pz_stock.menu_types
+#: model:ir.ui.menu,name:pz_stock.menu_finance_types
+msgid "Project Types"
+msgstr "项目类型"
+
+#. module: pz_stock
+#: model:ir.actions.act_window,name:pz_stock.material_projects
+#: model:ir.ui.menu,name:pz_stock.menu_projects
+#: model:ir.ui.menu,name:pz_stock.menu_finance_projects
+msgid "Material Projects"
+msgstr "项目管理"
+
+#. module: pz_stock
+#: model:ir.actions.act_window,name:pz_stock.material_operations
+#: model:ir.ui.menu,name:pz_stock.menu_material_issues
+msgid "Project Material Issues"
+msgstr "项目领料"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_project_type__default_material_account_id
+msgid "Default Material Debit Account"
+msgstr "默认领料借方科目"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_account_analytic_account__material_account_id
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_material_account_id
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__account_id
+msgid "Material Debit Account"
+msgstr "领料借方科目"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_project_id
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_issue_search
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__project_id
+msgid "Material Project"
+msgstr "领料项目"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_move__pz_material_cost
+msgid "Material Cost"
+msgstr "领料成本金额"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_move__pz_material_unit_cost
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__unit_cost
+msgid "Material Unit Cost"
+msgstr "领料成本单价"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_picking_form
+msgid "Total Material Cost"
+msgstr "材料成本合计"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_account_analytic_account__project_manager_id
+msgid "Project Manager"
+msgstr "项目负责人"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_account_analytic_account__project_state
+msgid "Project Status"
+msgstr "项目状态"
+
+#. module: pz_stock
+#: model:ir.model.constraint,message:pz_stock.constraint_pz_project_type_code_company
+msgid "Project type codes must be unique per company."
+msgstr "同一公司的项目类型编码不能重复。"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_project_type__code
+msgid "Code"
+msgstr "编码"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_project_type__name
+msgid "Name"
+msgstr "名称"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_project_type__active
+msgid "Active"
+msgstr "启用"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_project_type__company_id
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__company_id
+msgid "Company"
+msgstr "公司"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__account_analytic_account__project_state__draft
+msgid "Draft"
+msgstr "草稿"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__account_analytic_account__project_state__open
+msgid "In Progress"
+msgstr "进行中"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__account_analytic_account__project_state__finished
+msgid "Completed"
+msgstr "已完工"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__account_analytic_account__project_state__closed
+msgid "Closed"
+msgstr "已关闭"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/project.py:0
+msgid "Select an active material account for this company."
+msgstr "请选择本公司启用的领料科目。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/project.py:0
+msgid "Only accountants and administrators can maintain material projects."
+msgstr "只有财务和管理员可以维护领料项目。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/project.py:0
+msgid "Select a project type in the same company and use the Projects plan."
+msgstr "请选择本公司的项目类型，并使用项目分析计划。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/material_issue.py:0
+msgid "Material accounts are determined by the project."
+msgstr "领料科目由项目自动确定。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/material_issue.py:0
+msgid "The project and original issue are locked."
+msgstr "项目和原领料单已锁定。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/material_issue.py:0
+msgid "Return materials against the original project issue."
+msgstr "请引用原项目领料单退料。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/material_issue.py:0
+msgid "Select a material project for this company."
+msgstr "请选择本公司的领料项目。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/material_issue.py:0
+msgid "Select an active project in progress with current material settings."
+msgstr "请选择启用且进行中的项目。若项目配置已变更，请重新选择。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/material_issue.py:0
+msgid "Check the material product and issue locations."
+msgstr "请检查领料商品及出入库库位。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/material_issue.py:0
+msgid "Returned quantity exceeds the original material issue."
+msgstr "累计退料数量不能超过原领料数量。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/material_issue.py:0
+msgid "The material account must differ from the stock valuation account."
+msgstr "领料科目不能与库存计价科目相同。"
+
+#. module: pz_stock
+#: model:ir.model,name:pz_stock.model_pz_material_report
+#: model:ir.actions.act_window,name:pz_stock.material_report_action
+#: model:ir.ui.menu,name:pz_stock.menu_material_report
+msgid "Project Material Cost"
+msgstr "项目材料成本"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__currency_id
+msgid "Currency"
+msgstr "币种"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__date
+msgid "Date"
+msgstr "日期"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__warehouse_id
+msgid "Warehouse"
+msgstr "仓库"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__original_id
+msgid "Original Issue"
+msgstr "原领料单"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__operator_id
+msgid "Operator"
+msgstr "制单人"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__kind
+msgid "Movement"
+msgstr "业务类型"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__product_id
+msgid "Product"
+msgstr "产品"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__sku
+msgid "SKU"
+msgstr "SKU"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__uom_id
+msgid "Unit"
+msgstr "单位"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__quantity
+msgid "Net Quantity"
+msgstr "净领用数量"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__issue_qty
+msgid "Issued Quantity"
+msgstr "领料数量"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__return_qty
+msgid "Returned Quantity"
+msgstr "退料数量"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_account_analytic_account__pz_issue_amount
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_issue_amount
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__issue_amount
+msgid "Issue Amount"
+msgstr "领料金额"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_account_analytic_account__pz_return_amount
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_return_amount
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__return_amount
+msgid "Return Amount"
+msgstr "退料金额"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_account_analytic_account__pz_net_cost
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_report_tree
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__net_cost
+msgid "Net Material Cost"
+msgstr "净材料成本"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__entry_id
+msgid "Valuation Entry"
+msgstr "计价凭证"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__pz_material_report__kind__issue
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
+msgid "Issue"
+msgstr "领料"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__pz_material_report__kind__return
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
+msgid "Return"
+msgstr "退料"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
+msgid "Month"
+msgstr "月份"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
+msgid "Group By"
+msgstr "分组"

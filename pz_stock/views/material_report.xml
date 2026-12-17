@@ -1,0 +1,150 @@
+<odoo>
+    <record id="material_issue_tree" model="ir.ui.view">
+        <field name="name">material.issue.tree</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="mode">primary</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="pz_project_id" optional="show" readonly="1"/>
+                <field name="pz_issue_type_id" optional="show"/>
+                <field name="pz_material_account_id" optional="show"/>
+                <field name="pz_issue_amount" optional="show"/>
+                <field name="pz_return_amount" optional="show"/>
+            </field>
+        </field>
+    </record>
+    <record id="material_issue_search" model="ir.ui.view">
+        <field name="name">material.issue.search</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+        <field name="mode">primary</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <field name="origin" position="after">
+                <field name="pz_project_id"/>
+                <field name="pz_issue_type_id"/>
+            </field>
+            <filter name="origin" position="after">
+                <filter name="group_project" string="Material Project" context="{'group_by':'pz_project_id'}"/>
+            </filter>
+        </field>
+    </record>
+    <record id="material_report_tree" model="ir.ui.view">
+        <field name="name">pz.material.report.tree</field>
+        <field name="model">pz.material.report</field>
+        <field name="arch" type="xml">
+            <tree create="0" edit="0" delete="0" decoration-info="kind == 'return'">
+                <field name="date"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="project_id" optional="show"/>
+                <field name="project_type_id" optional="hide"/>
+                <field name="warehouse_id" optional="show"/>
+                <field name="kind"/>
+                <field name="picking_id" widget="many2one"/>
+                <field name="original_id" widget="many2one" optional="hide"/>
+                <field name="sku"/>
+                <field name="product_id" context="{'display_default_code':False}"/>
+                <field name="issue_qty" optional="hide"/>
+                <field name="return_qty" optional="hide"/>
+                <field name="quantity"/>
+                <field name="uom_id"/>
+                <field name="unit_cost" optional="show"/>
+                <field name="issue_amount" optional="hide"/>
+                <field name="return_amount" optional="hide"/>
+                <field name="net_cost" sum="Net Material Cost"/>
+                <field name="account_id" optional="hide"/>
+                <field name="operator_id" optional="hide"/>
+                <field name="entry_id" widget="many2one" groups="account.group_account_readonly" optional="show"/>
+            </tree>
+        </field>
+    </record>
+    <record id="material_report_search" model="ir.ui.view">
+        <field name="name">pz.material.report.search</field>
+        <field name="model">pz.material.report</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="project_id"/>
+                <field name="sku"/>
+                <field name="product_id"/>
+                <field name="warehouse_id"/>
+                <field name="picking_id"/>
+                <field name="project_type_id"/>
+                <filter name="issue" string="Issue" domain="[('kind','=','issue')]"/>
+                <filter name="return" string="Return" domain="[('kind','=','return')]"/>
+                <separator/>
+                <filter name="date" string="Date" date="date"/>
+                <group expand="0" string="Group By">
+                    <filter name="by_project_id" string="Material Project" context="{'group_by':'project_id'}"/>
+                    <filter name="by_project_type_id" string="Project Type" context="{'group_by':'project_type_id'}"/>
+                    <filter name="by_warehouse_id" string="Warehouse" context="{'group_by':'warehouse_id'}"/>
+                    <filter name="by_sku" string="SKU" context="{'group_by':'sku'}"/>
+                    <filter name="by_product_id" string="Product" context="{'group_by':'product_id'}"/>
+                    <filter name="by_kind" string="Movement" context="{'group_by':'kind'}"/>
+                    <filter name="by_date" string="Month" context="{'group_by':'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="material_report_pivot" model="ir.ui.view">
+        <field name="name">pz.material.report.pivot</field>
+        <field name="model">pz.material.report</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="project_id" type="row"/>
+                <field name="issue_qty" type="measure"/>
+                <field name="return_qty" type="measure"/>
+                <field name="quantity" type="measure"/>
+                <field name="issue_amount" type="measure"/>
+                <field name="return_amount" type="measure"/>
+                <field name="net_cost" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="material_report_graph" model="ir.ui.view">
+        <field name="name">pz.material.report.graph</field>
+        <field name="model">pz.material.report</field>
+        <field name="arch" type="xml">
+            <graph type="bar">
+                <field name="project_id"/>
+                <field name="net_cost" type="measure"/>
+                <field name="quantity" type="measure" groups="!pengzhan_base.group_product_cost_reader"/>
+            </graph>
+        </field>
+    </record>
+    <record id="material_report_action" model="ir.actions.act_window">
+        <field name="name">Project Material Cost</field>
+        <field name="res_model">pz.material.report</field>
+        <field name="view_mode">tree,pivot,graph</field>
+        <field name="context">{'search_default_by_project_id': 1}</field>
+    </record>
+    <menuitem id="menu_material_report" action="material_report_action" parent="stock.menu_warehouse_report"
+              groups="stock.group_stock_user" sequence="55"/>
+    <record id="material_project_stats" model="ir.ui.view">
+        <field name="name">material.project.stats</field>
+        <field name="model">account.analytic.account</field>
+        <field name="inherit_id" ref="pz_stock.material_project_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="project_type_id" invisible="1" groups="pengzhan_base.group_product_cost_reader"/>
+                <button name="action_material_lines" type="object" icon="fa-sign-out" class="oe_stat_button"
+                        groups="pengzhan_base.group_product_cost_reader" invisible="not project_type_id"
+                        context="{'material_kind':'issue'}">
+                    <field name="pz_issue_amount" widget="statinfo"/>
+                </button>
+                <button name="action_material_lines" type="object" icon="fa-sign-in" class="oe_stat_button"
+                        groups="pengzhan_base.group_product_cost_reader" invisible="not project_type_id"
+                        context="{'material_kind':'return'}">
+                    <field name="pz_return_amount" widget="statinfo"/>
+                </button>
+                <button name="action_material_lines" type="object" icon="fa-calculator" class="oe_stat_button"
+                        groups="pengzhan_base.group_product_cost_reader" invisible="not project_type_id"
+                        context="{'material_kind':'net'}">
+                    <field name="pz_net_cost" widget="statinfo"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

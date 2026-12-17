@@ -1130,6 +1130,11 @@ msgid "Original Document Number"
 msgstr "Número do documento original"
 
 #. module: agt_fe_integration
+#: model:ir.model.fields,field_description:agt_fe_integration.field_account_move_line__line_number
+msgid "Line Number"
+msgstr "Número da linha"
+
+#. module: agt_fe_integration
 #: model:ir.model.fields,field_description:agt_fe_integration.field_account_move_line__agt_reference_item_line_no
 msgid "Original Invoice Line Number"
 msgstr "Número da linha da fatura original"

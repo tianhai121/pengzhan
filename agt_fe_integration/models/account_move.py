@@ -3,6 +3,7 @@ import re
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
+from ..services.payload_builder import _pos_original_line_number
 
 
 class AccountMove(models.Model):
@@ -177,11 +178,17 @@ class AccountMove(models.Model):
                 line.agt_reference_item_line_no = ordered.ids.index(source.id) + 1
 
     def _post(self, soft=True):
-        """补齐销售退款引用，仅为绑定授权系列的客户单据取号，POS 开关启用时在成功过账后入队。"""
+        """过账时补齐销售及 POS 退款原行号，仅按现有授权系列和开关取号、入队。"""
         for move in self.filtered(lambda m: m.state == 'draft' and m.move_type in ('out_invoice', 'out_refund')):
             if soft and move.date and move.date > fields.Date.context_today(move):
                 continue
             move._agt_link_sale_refund()
+            if move.move_type == 'out_refund' and move.reversed_entry_id and move.pos_order_ids:
+                for line in move.invoice_line_ids.filtered(
+                        lambda row: row.display_type == 'product' and not row.agt_reference_item_line_no):
+                    number = _pos_original_line_number(move, line)
+                    if number:
+                        line.agt_reference_item_line_no = number
             enabled = any(move.pos_order_ids.mapped('config_id.agt_upload_enabled'))
             binding = 'refund' if move.move_type == 'out_refund' else 'invoice'
             sequence = move._agt_sequence_for_document(binding)
@@ -356,6 +363,21 @@ class AccountMoveLine(models.Model):
     _inherit = "account.move.line"
 
     agt_reference_item_line_no = fields.Integer(string="Original Invoice Line Number", copy=False)
+    line_number = fields.Integer(string="Line Number", compute="_compute_line_number",
+                                 store=True, copy=False, group_operator=False)
+
+    @api.depends('move_id.line_ids.sequence', 'move_id.line_ids.display_type',
+                 'move_id.line_ids.product_id', 'move_id.move_type')
+    def _compute_line_number(self):
+        # 发票与 AGT 按相同顺序编号，普通凭证仅编号带商品的业务行，排除税、成本和应收行。
+        numbers = {}
+        for move in self.move_id:
+            rows = move.line_ids.filtered(
+                lambda row: row.display_type == 'product' and (move.move_type != 'entry' or row.product_id)
+            ).sorted(lambda row: (row.sequence, row._origin.id or 0))
+            numbers.update((row.id, index) for index, row in enumerate(rows, 1))
+        for line in self:
+            line.line_number = numbers.get(line.id, 0)
 
     def write(self, values):
         """保护冻结发票行及目标发票，允许原生核销关联更新。"""

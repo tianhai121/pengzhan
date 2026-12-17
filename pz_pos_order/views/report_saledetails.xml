@@ -47,7 +47,7 @@
                         <td t-out="line['product_name']"/>
                         <td class="pz-orders"><t t-foreach="line['order_numbers']" t-as="number"><span><t t-out="number"/><t t-if="not number_last">,</t></span></t></td>
                         <td class="text-end"><t t-out="line['quantity']" t-options="{'widget':'float','precision':2}"/> <t t-out="line['uom']"/></td>
-                        <td class="text-end" t-out="line['price_unit']" t-options="{'widget':'float','precision':2}"/>
+                        <td class="text-end" t-out="line['price_unit']" t-options="{'widget':'float','precision':2 if line['price_unit'] % 1 else 0}"/>
                         <td class="text-end"><t t-out="line['discount']" t-options="{'widget':'float','precision':2}"/>%</td>
                         <td class="text-end" t-out="line['discount_amount']" t-options="{'widget':'float','precision':2}"/>
                         <td class="text-end" t-out="line['total_paid']" t-options="{'widget':'float','precision':2}"/>

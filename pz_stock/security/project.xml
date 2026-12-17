@@ -1,0 +1,17 @@
+<odoo>
+    <record id="rule_material_company" model="ir.rule">
+        <field name="name">Material report by company</field>
+        <field name="model_id" ref="model_pz_material_report"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_project_type_company" model="ir.rule">
+        <field name="name">Project types by company</field>
+        <field name="model_id" ref="model_pz_project_type"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_material_analysis" model="ir.rule">
+        <field name="name">Material project cost visibility</field>
+        <field name="model_id" ref="analytic.model_account_analytic_line"/>
+        <field name="domain_force">[(1, '=', 1)] if user.has_group('pengzhan_base.group_product_cost_reader') else ['|', '|', ('move_line_id', '=', False), ('move_line_id.move_id.pz_picking_id', '=', False), ('move_line_id.move_id.pz_picking_id.pz_project_id', '=', False)]</field>
+    </record>
+</odoo>

@@ -1,5 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <record id="product_list_price_digits" model="ir.ui.view">
+        <field name="name">product.template.list.price.digits</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="list_price" position="attributes">
+                <attribute name="options">{'currency_field': 'currency_id', 'field_digits': True}</attribute>
+            </field>
+        </field>
+    </record>
+    <record id="invoice_price_digits" model="ir.ui.view">
+        <field name="name">account.move.form.price.digits</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_line_ids']/tree/field[@name='price_unit']" position="attributes">
+                <attribute name="widget">pz_invoice_price</attribute>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/form//field[@name='price_unit']" position="attributes">
+                <attribute name="widget">pz_invoice_price</attribute>
+            </xpath>
+        </field>
+    </record>
+    <template id="invoice_print_price_digits" inherit_id="account.report_invoice_document">
+        <xpath expr="//span[@t-field='line.price_unit']" position="attributes">
+            <attribute name="t-options">{'widget': 'float', 'precision': (2 if line.price_unit % 1 else 0) if o.move_type in ('out_invoice', 'out_refund') else 4}</attribute>
+        </xpath>
+    </template>
     <!-- 升级先更新旧分类视图，解除对已迁入销售点模块的折扣字段的引用。 -->
     <record id="product_template_form_leaf_category" model="ir.ui.view">
         <field name="name">product.template.form.leaf.category</field>

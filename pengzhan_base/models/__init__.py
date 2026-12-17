@@ -1,3 +1,4 @@
+from . import price_precision
 from . import product_category
 from . import product_template
 from . import product_product
@@ -15,3 +16,4 @@ from . import sale_order
 from . import stock_picking_report
 from . import delivery_report
 from . import cost_access
+from . import landed_cost

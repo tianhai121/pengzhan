@@ -1,0 +1,348 @@
+#
+msgid ""
+msgstr ""
+"Language: pt_PT\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: pz_stock
+#: model:ir.actions.act_window,name:pz_stock.valuation_entries
+#: model_terms:ir.ui.view,arch_db:pz_stock.picking_valuation_entries
+msgid "Valuation Entries"
+msgstr "Lançamentos de valorização"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_account_move__pz_picking_id
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__picking_id
+msgid "Transfer"
+msgstr "Transferência"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_account_move_line__pz_stock_move_id
+msgid "Source Stock Move"
+msgstr "Movimento de stock de origem"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_move__pz_valuation_line_ids
+msgid "Valuation Journal Items"
+msgstr "Itens de valorização"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/stock_quant.py:0
+#, python-format
+msgid "Insufficient stock for %(product)s in %(location)s."
+msgstr "Stock insuficiente de %(product)s em %(location)s."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/stock_quant.py:0
+#, python-format
+msgid "Counted quantity cannot be negative."
+msgstr "A quantidade contada não pode ser negativa."
+
+#. module: pz_stock
+#: model:ir.model,name:pz_stock.model_pz_project_type
+#: model:ir.model.fields,field_description:pz_stock.field_account_analytic_account__project_type_id
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_issue_type_id
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__project_type_id
+msgid "Project Type"
+msgstr "Tipo de projeto"
+
+#. module: pz_stock
+#: model:ir.actions.act_window,name:pz_stock.project_types
+#: model:ir.ui.menu,name:pz_stock.menu_types
+#: model:ir.ui.menu,name:pz_stock.menu_finance_types
+msgid "Project Types"
+msgstr "Tipos de projeto"
+
+#. module: pz_stock
+#: model:ir.actions.act_window,name:pz_stock.material_projects
+#: model:ir.ui.menu,name:pz_stock.menu_projects
+#: model:ir.ui.menu,name:pz_stock.menu_finance_projects
+msgid "Material Projects"
+msgstr "Gestão de projetos"
+
+#. module: pz_stock
+#: model:ir.actions.act_window,name:pz_stock.material_operations
+#: model:ir.ui.menu,name:pz_stock.menu_material_issues
+msgid "Project Material Issues"
+msgstr "Requisições de materiais"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_project_type__default_material_account_id
+msgid "Default Material Debit Account"
+msgstr "Conta de débito predefinida para materiais"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_account_analytic_account__material_account_id
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_material_account_id
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__account_id
+msgid "Material Debit Account"
+msgstr "Conta de débito de materiais"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_project_id
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_issue_search
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__project_id
+msgid "Material Project"
+msgstr "Projeto de destino"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_move__pz_material_cost
+msgid "Material Cost"
+msgstr "Custo dos materiais"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_move__pz_material_unit_cost
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__unit_cost
+msgid "Material Unit Cost"
+msgstr "Custo unitário dos materiais"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_picking_form
+msgid "Total Material Cost"
+msgstr "Custo total dos materiais"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_account_analytic_account__project_manager_id
+msgid "Project Manager"
+msgstr "Responsável pelo projeto"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_account_analytic_account__project_state
+msgid "Project Status"
+msgstr "Estado do projeto"
+
+#. module: pz_stock
+#: model:ir.model.constraint,message:pz_stock.constraint_pz_project_type_code_company
+msgid "Project type codes must be unique per company."
+msgstr "O código do tipo de projeto deve ser único por empresa."
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_project_type__code
+msgid "Code"
+msgstr "Código"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_project_type__name
+msgid "Name"
+msgstr "Nome"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_project_type__active
+msgid "Active"
+msgstr "Ativo"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_project_type__company_id
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__account_analytic_account__project_state__draft
+msgid "Draft"
+msgstr "Rascunho"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__account_analytic_account__project_state__open
+msgid "In Progress"
+msgstr "Em curso"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__account_analytic_account__project_state__finished
+msgid "Completed"
+msgstr "Concluído"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__account_analytic_account__project_state__closed
+msgid "Closed"
+msgstr "Encerrado"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/project.py:0
+msgid "Select an active material account for this company."
+msgstr "Selecione uma conta de materiais ativa desta empresa."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/project.py:0
+msgid "Only accountants and administrators can maintain material projects."
+msgstr "Apenas contabilistas e administradores podem gerir os projetos."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/project.py:0
+msgid "Select a project type in the same company and use the Projects plan."
+msgstr "Selecione um tipo de projeto da mesma empresa e utilize o plano Projetos."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/material_issue.py:0
+msgid "Material accounts are determined by the project."
+msgstr "O projeto determina a conta dos materiais."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/material_issue.py:0
+msgid "The project and original issue are locked."
+msgstr "O projeto e a requisição original estão bloqueados."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/material_issue.py:0
+msgid "Return materials against the original project issue."
+msgstr "Devolva os materiais com referência à requisição original."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/material_issue.py:0
+msgid "Select a material project for this company."
+msgstr "Selecione um projeto desta empresa."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/material_issue.py:0
+msgid "Select an active project in progress with current material settings."
+msgstr "Selecione um projeto ativo em curso com a configuração atual."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/material_issue.py:0
+msgid "Check the material product and issue locations."
+msgstr "Verifique o produto e as localizações dos materiais."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/material_issue.py:0
+msgid "Returned quantity exceeds the original material issue."
+msgstr "A quantidade devolvida excede a quantidade requisitada."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/material_issue.py:0
+msgid "The material account must differ from the stock valuation account."
+msgstr "A conta de materiais deve diferir da conta de valorização de stock."
+
+#. module: pz_stock
+#: model:ir.model,name:pz_stock.model_pz_material_report
+#: model:ir.actions.act_window,name:pz_stock.material_report_action
+#: model:ir.ui.menu,name:pz_stock.menu_material_report
+msgid "Project Material Cost"
+msgstr "Custo de materiais por projeto"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__currency_id
+msgid "Currency"
+msgstr "Moeda"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__date
+msgid "Date"
+msgstr "Data"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__warehouse_id
+msgid "Warehouse"
+msgstr "Armazém"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__original_id
+msgid "Original Issue"
+msgstr "Requisição original"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__operator_id
+msgid "Operator"
+msgstr "Criado por"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__kind
+msgid "Movement"
+msgstr "Movimento"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__product_id
+msgid "Product"
+msgstr "Produto"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__sku
+msgid "SKU"
+msgstr "SKU"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__uom_id
+msgid "Unit"
+msgstr "Unidade"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__quantity
+msgid "Net Quantity"
+msgstr "Quantidade líquida"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__issue_qty
+msgid "Issued Quantity"
+msgstr "Quantidade requisitada"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__return_qty
+msgid "Returned Quantity"
+msgstr "Quantidade devolvida"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_account_analytic_account__pz_issue_amount
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_issue_amount
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__issue_amount
+msgid "Issue Amount"
+msgstr "Valor requisitado"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_account_analytic_account__pz_return_amount
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_return_amount
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__return_amount
+msgid "Return Amount"
+msgstr "Valor devolvido"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_account_analytic_account__pz_net_cost
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_report_tree
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__net_cost
+msgid "Net Material Cost"
+msgstr "Custo líquido de materiais"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__entry_id
+msgid "Valuation Entry"
+msgstr "Lançamento de valorização"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__pz_material_report__kind__issue
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
+msgid "Issue"
+msgstr "Requisição"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__pz_material_report__kind__return
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
+msgid "Return"
+msgstr "Devolução"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
+msgid "Month"
+msgstr "Mês"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
+msgid "Group By"
+msgstr "Agrupar por"

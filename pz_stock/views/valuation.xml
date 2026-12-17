@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="valuation_entries" model="ir.actions.act_window">
+        <field name="name">Valuation Entries</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('stock_move_id.picking_id', '=', active_id)]</field>
+    </record>
+    <record id="picking_valuation_entries" model="ir.ui.view">
+        <field name="name">stock.picking.valuation.entries</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="%(valuation_entries)d" type="action" class="oe_stat_button"
+                        groups="account.group_account_readonly" icon="fa-book"
+                        invisible="state != 'done'" string="Valuation Entries"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="entry_valuation_picking" model="ir.ui.view">
+        <field name="name">account.move.valuation.picking</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='ref'][@invisible][not(@nolabel)]" position="after">
+                <field name="pz_picking_id" invisible="not pz_picking_id" groups="stock.group_stock_user"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

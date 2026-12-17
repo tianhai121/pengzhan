@@ -58,6 +58,19 @@ class TestPosInvoiceRequired(TransactionCase):
         self.assertEqual(order.account_move.amount_total, 100)
         self.assertFalse(payload['data']['to_invoice'])
 
+    def test_legacy_ticket_export(self):
+        # 混合加载空号、非标准号、正常号，不能修改历史单据或复用同一前端标识。
+        orders = self.env['pos.order'].create([
+            dict(session_id=self.session.id, partner_id=self.customer.id, pos_reference=ref,
+                 amount_total=0, amount_tax=0, amount_paid=0, amount_return=0)
+            for ref in (False, 'Old ticket', 'Order 00001-002-0003')
+        ])
+        rows = orders.export_for_ui()
+        self.assertEqual([r['name'] for r in rows], [orders[0].name, 'Old ticket', 'Order 00001-002-0003'])
+        self.assertEqual(len({r['uid'] for r in rows}), 3)
+        self.assertEqual(rows[2]['uid'], '00001-002-0003')
+        self.assertFalse(orders[0].pos_reference)
+
     def test_default_customer_loaded(self):
         # 客户标识来自外部 ID；加载结果不重复且包含客户类型和税号。
         config = self.session._get_pos_ui_pos_config(self.session._loader_params_pos_config())

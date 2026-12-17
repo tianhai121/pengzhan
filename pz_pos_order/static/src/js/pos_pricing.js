@@ -6,7 +6,8 @@ import { roundDecimals } from "@web/core/utils/numbers";
 import { parseFloat as parseAmount } from "@web/views/fields/parsers";
 import { ErrorPopup } from "@point_of_sale/app/errors/popups/error_popup";
 import { PosStore } from "@point_of_sale/app/store/pos_store";
-import { Order, Orderline } from "@point_of_sale/app/store/models";
+import { Order, Orderline, Product } from "@point_of_sale/app/store/models";
+import { formatCurrency } from "@web/core/currency";
 import { ProductScreen } from "@point_of_sale/app/screens/product_screen/product_screen";
 import { PaymentScreen } from "@point_of_sale/app/screens/payment_screen/payment_screen";
 
@@ -35,8 +36,8 @@ function pricingError(order) {
         }
         const product = line.get_product();
         const price = product.get_price(pos.default_pricelist, line.get_quantity(), line.get_price_extra());
-        const expected = roundDecimals(line.compute_fixed_price(price), pos.dp["Product Price"]);
-        if (line.get_unit_price() !== Number(expected.toFixed(pos.dp["Product Price"]))) {
+        const expected = line.compute_fixed_price(price);
+        if (line.get_unit_price() !== expected) {
             return _t("The POS unit price for %s must match the system price.", product.display_name);
         }
     }
@@ -115,7 +116,35 @@ function combineNotes(first, second) {
     return [...new Set([first, second].filter(Boolean))].join("\n");
 }
 
+patch(Product.prototype, {
+    // 商品卡片的整数售价不补零，称重商品保留计量单位。
+    getFormattedUnitPrice() {
+        const price = this.get_display_price();
+        if (!Number.isInteger(price)) {
+            return super.getFormattedUnitPrice();
+        }
+        const value = formatCurrency(price, this.pos.currency.id, { digits: [16, 0] });
+        return this.to_weight ? `${value}/${this.get_unit().name}` : value;
+    },
+});
+
 patch(Orderline.prototype, {
+    // 财政位置转换后按整数售价收款，原单退货保持原价。
+    compute_fixed_price(price) {
+        const fixed = super.compute_fixed_price(price);
+        return this.refunded_orderline_id ? fixed : roundDecimals(fixed, 0);
+    },
+
+    // 仅去掉整数单价末尾的零，折后单价及行合计仍按币种显示。
+    getDisplayData() {
+        const data = super.getDisplayData();
+        const price = this.get_unit_display_price();
+        if (Number.isInteger(price)) {
+            data.unitPrice = formatCurrency(price, this.pos.currency.id, { digits: [16, 0] });
+        }
+        return data;
+    },
+
     // 原生 merge 只累加数量，后续折扣不覆盖首行，即使首行折扣为零。
     can_be_merged_with(line) {
         return sameSale(this, line);
@@ -178,13 +207,22 @@ patch(Order.prototype, {
 });
 
 patch(PaymentScreen.prototype, {
-    // 付款页仍可选择客户，最终确认前再次检查。
+    // 收款单锁定前在线检查库存，失败时保留可修改的订单。
     async _isOrderValid() {
         const error = pricingError(this.currentOrder);
         if (error) {
             await warn(this.pos, error);
             return false;
         }
-        return super._isOrderValid(...arguments);
+        if (!(await super._isOrderValid(...arguments))) {
+            return false;
+        }
+        const items = this.currentOrder.get_orderlines()
+            .filter((line) => line.get_quantity() > 0)
+            .map((line) => [line.get_product().id, line.get_quantity()]);
+        if (items.length) {
+            await this.orm.call("pos.session", "check_sale_stock", [[this.pos.pos_session.id], items]);
+        }
+        return true;
     },
 });

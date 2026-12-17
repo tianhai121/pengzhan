@@ -33,8 +33,8 @@ class SaleOrder(models.Model):
 class SaleOrderLine(models.Model):
     _inherit = 'sale.order.line'
 
-    purchase_price = fields.Float(groups=COST_GROUP)
-    margin = fields.Float(groups=COST_GROUP)
+    purchase_price = fields.Float(digits=(16, 2), groups=COST_GROUP)
+    margin = fields.Float(digits=(16, 2), groups=COST_GROUP)
     margin_percent = fields.Float(groups=COST_GROUP)
 
 
@@ -48,18 +48,23 @@ class PosOrder(models.Model):
 class PosOrderLine(models.Model):
     _inherit = 'pos.order.line'
 
-    total_cost = fields.Float(groups=COST_GROUP)
+    total_cost = fields.Float(digits=(16, 2), groups=COST_GROUP)
     margin = fields.Monetary(groups=COST_GROUP)
     margin_percent = fields.Float(groups=COST_GROUP)
 
     def _compute_total_cost(self, stock_moves):
-        # 收银和关账都要回写系统成本。先校验原用户的行权限，仅在私有计算中写入受限字段。
-        if not self or self.env.su or self.env.user.has_group(COST_GROUP):
-            return super()._compute_total_cost(stock_moves)
-        self.check_access_rights('write')
-        self.check_access_rule('write')
-        self._check_company()
-        super(PosOrderLine, self.sudo())._compute_total_cost(stock_moves)
+        # 销售与退款共用同一权限入口，原用户通过行写入和公司检查后才能回写系统成本。
+        lines = self
+        if self and not self.env.su and not self.env.user.has_group(COST_GROUP):
+            self.check_access_rights('write')
+            self.check_access_rule('write')
+            self._check_company()
+            lines = self.sudo()
+        lines._pz_compute_total_cost(stock_moves)
+
+    def _pz_compute_total_cost(self, stock_moves):
+        # 仅在校验后的私有调用链内扩展计价，未处理的行沿用原生算法。
+        return super()._compute_total_cost(stock_moves)
 
 
 class SaleReport(models.Model):
@@ -203,7 +208,7 @@ class StockQuant(models.Model):
 class ValuationLayer(models.Model):
     _inherit = 'stock.valuation.layer'
 
-    unit_cost = fields.Float(groups=COST_GROUP)
+    unit_cost = fields.Float(digits=(16, 2), groups=COST_GROUP)
     value = fields.Monetary(groups=COST_GROUP)
     remaining_value = fields.Monetary(groups=COST_GROUP)
     price_diff_value = fields.Float(groups=COST_GROUP)

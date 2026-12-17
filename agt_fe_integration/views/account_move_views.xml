@@ -8,6 +8,12 @@
                 <button name="action_upload_to_agt" type="object" string="Queue AGT Upload" groups="account.group_account_manager" invisible="state != 'posted' or move_type not in ['out_invoice', 'out_refund'] or agt_submission_state == 'accepted'"/>
                 <button name="action_check_agt_status" type="object" string="Query AGT Status" groups="account.group_account_manager" invisible="agt_submission_state == 'not_uploaded'"/>
             </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/tree/field[@name='sequence']" position="after">
+                <field name="line_number" readonly="1" invisible="not line_number"/>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/tree/field[@name='account_id']" position="before">
+                <field name="line_number" readonly="1" invisible="not line_number"/>
+            </xpath>
             <xpath expr="//field[@name='invoice_line_ids']/tree/field[@name='quantity']" position="after">
                 <field name="agt_reference_item_line_no" column_invisible="parent.move_type != 'out_refund'" optional="show"/>
             </xpath>

@@ -88,7 +88,7 @@ class PosOrder(models.Model):
 
     def _check_pos_pricing(self):
         # 同步时以服务端门店、商品、税和数量复算，不信任客户端传来的价目表和折扣额度。
-        digits = self.env['decimal.precision'].precision_get('Product Price')
+        digits = self.env['product.template']._fields['list_price'].get_digits(self.env)[1]
         for order in self:
             config = order.session_id.config_id
             pricelist = config.pricelist_id if config.use_pricelist else self.env['product.pricelist']
@@ -122,8 +122,10 @@ class PosOrder(models.Model):
                     raise ValidationError(_('The POS unit price for %s must match the system price.', product.display_name))
 
     def _process_saved_order(self, draft):
-        # 原生流程会捕获付款异常，故在进入该流程前检查，草稿和离线回传同样生效。
+        # 价格校验包括草稿，库存只在完成收款时复核，覆盖离线回传。
         self._check_pos_pricing()
+        if not draft:
+            self.session_id.check_sale_stock([(line.product_id.id, line.qty) for line in self.lines])
         # 同步载荷另带行小计，避免仅改小计或应付总额绕过单价、折扣校验。
         for line in self.lines:
             amounts = line._compute_amount_line_all()

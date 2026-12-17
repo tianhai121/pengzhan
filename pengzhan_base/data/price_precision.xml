@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 采购自动带价、单位换算和账单均使用原生 Product Price。原记录为 noupdate。 -->
+    <function model="decimal.precision" name="write"
+              eval="[[ref('product.decimal_price')], {'digits': 4}]"/>
+</odoo>

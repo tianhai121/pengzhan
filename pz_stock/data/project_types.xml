@@ -1,0 +1,3 @@
+<odoo>
+    <function model="pz.project.type" name="_init_project_types"/>
+</odoo>

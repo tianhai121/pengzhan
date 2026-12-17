@@ -3,6 +3,7 @@ from math import isfinite
 from odoo import _, fields, models
 from odoo.exceptions import UserError
 from odoo.osv import expression
+from odoo.tools import float_compare
 
 
 # 仅服务端可传递这两个标记，普通留言不能通过 RPC 上下文切换到内部日志。
@@ -12,6 +13,28 @@ _SESSION_END_LOG = object()
 
 class PosSession(models.Model):
     _inherit = 'pos.session'
+
+    def check_sale_stock(self, items):
+        # 仅检查当前会话出库位置，合并正向明细，不用同一订单尚未入库的退款抵扣。
+        self.ensure_one()
+        self.check_access_rights('read')
+        self.check_access_rule('read')
+        demand = {}
+        for product_id, qty in items:
+            if qty > 0:
+                demand[product_id] = demand.get(product_id, 0) + qty
+        products = self.env['product.product'].browse(list(demand)).filtered(lambda p: p.type == 'product')
+        location = self.config_id.picking_type_id.default_location_src_id
+        if products and location.usage == 'internal':
+            quantities = dict(self.env['stock.quant']._read_group(
+                [('location_id', '=', location.id), ('product_id', 'in', products.ids)],
+                ['product_id'], ['quantity:sum']))
+            for product in products:
+                if float_compare(quantities.get(product, 0), demand[product.id],
+                                 precision_rounding=product.uom_id.rounding) < 0:
+                    raise UserError(_('Insufficient stock for %(product)s in %(location)s.',
+                                      product=product.display_name, location=location.display_name))
+        return True
 
     # 仅更新原交班状态的名称，保留状态值和流转顺序。
     state = fields.Selection(selection_add=[('closing_control', 'Shift Reconciliation')])

@@ -13,7 +13,7 @@
                 <field name="product_id" context="{'display_default_code': False}"/>
                 <field name="qty" sum="Total Quantity"/>
                 <field name="product_uom_id" optional="show"/>
-                <field name="pz_unit_price" widget="monetary"/>
+                <field name="pz_unit_price" digits="[16, 0]"/>
                 <field name="pz_discount"/>
                 <field name="price_subtotal" widget="monetary" optional="hide"/>
                 <field name="price_subtotal_incl" string="Total Incl. Tax" widget="monetary"/>

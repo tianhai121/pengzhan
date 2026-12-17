@@ -1,0 +1,105 @@
+<odoo>
+    <record id="project_type_tree" model="ir.ui.view">
+        <field name="name">pz.project.type.tree</field>
+        <field name="model">pz.project.type</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="company_id" column_invisible="True"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="default_material_account_id" options="{'no_create':True}"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+    <record id="project_types" model="ir.actions.act_window">
+        <field name="name">Project Types</field>
+        <field name="res_model">pz.project.type</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+    <record id="material_project_tree" model="ir.ui.view">
+        <field name="name">material.project.tree</field>
+        <field name="model">account.analytic.account</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="project_type_id"/>
+                <field name="material_account_id"/>
+                <field name="project_manager_id"/>
+                <field name="project_state"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </tree>
+        </field>
+    </record>
+    <record id="material_project_form" model="ir.ui.view">
+        <field name="name">material.project.form</field>
+        <field name="model">account.analytic.account</field>
+        <field name="inherit_id" ref="analytic.view_account_analytic_account_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='plan_id']" position="after">
+                <field name="project_type_id" groups="account.group_account_user,base.group_system"
+                       required="context.get('pz_material_project')" options="{'no_create':True}"/>
+                <field name="material_account_id" groups="account.group_account_user,base.group_system"
+                       invisible="not project_type_id" required="project_type_id" options="{'no_create':True}"/>
+                <field name="project_manager_id" groups="account.group_account_user,base.group_system"
+                       invisible="not project_type_id"/>
+                <field name="project_state" groups="account.group_account_user,base.group_system"
+                       invisible="not project_type_id" required="project_type_id"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="material_projects" model="ir.actions.act_window">
+        <field name="name">Material Projects</field>
+        <field name="res_model">account.analytic.account</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="material_project_tree"/>
+        <field name="domain">[('project_type_id', '!=', False)]</field>
+        <field name="context">{'pz_material_project': True}</field>
+    </record>
+    <menuitem id="menu_types" parent="stock.menu_stock_config_settings" action="project_types"
+              groups="account.group_account_user,base.group_system" sequence="60"/>
+    <menuitem id="menu_projects" parent="stock.menu_stock_config_settings" action="material_projects"
+              groups="account.group_account_user,base.group_system" sequence="61"/>
+    <menuitem id="menu_finance_types" parent="account.menu_finance" action="project_types"
+              groups="account.group_account_user" sequence="91"/>
+    <menuitem id="menu_finance_projects" parent="account.menu_finance" action="material_projects"
+              groups="account.group_account_user" sequence="92"/>
+    <record id="material_operations" model="ir.actions.act_window">
+        <field name="name">Project Material Issues</field>
+        <field name="res_model">stock.picking.type</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="stock.stock_picking_type_kanban"/>
+        <field name="domain">[('sequence_code','=','LY'), ('code','=','internal')]</field>
+    </record>
+    <menuitem id="menu_material_issues" parent="stock.menu_stock_transfers" sequence="50"
+              action="material_operations" groups="stock.group_stock_user"/>
+    <record id="menu_material_issues" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="material_picking_form" model="ir.ui.view">
+        <field name="name">material.picking.form</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='picking_type_id'][@domain]" position="after">
+                <field name="pz_is_issue" invisible="1"/>
+                <field name="return_id" invisible="not pz_is_issue or not return_id" readonly="1"/>
+                <field name="pz_project_id" invisible="not pz_is_issue"
+                       required="pz_is_issue and not return_id and state not in ('done','cancel')"
+                       readonly="return_id or state in ('done','cancel')"
+                       domain="[('company_id','=',company_id), ('project_type_id','!=',False), ('project_state','=','open'), ('project_type_id.active','=',True)]"
+                       options="{'no_create':True, 'no_open':True}"/>
+                <field name="pz_issue_type_id" invisible="not pz_is_issue" options="{'no_open':True}"/>
+                <field name="pz_material_account_id" invisible="not pz_is_issue" options="{'no_open':True}"/>
+            </xpath>
+            <xpath expr="//field[@name='move_ids_without_package']/tree/field[@name='product_id']" position="after">
+                <field name="pz_material_unit_cost" column_invisible="not parent.pz_is_issue or parent.state != 'done'"/>
+                <field name="pz_material_cost" column_invisible="not parent.pz_is_issue or parent.state != 'done'" sum="Total Material Cost"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

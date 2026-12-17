@@ -7,10 +7,10 @@ class ProductTemplate(models.Model):
     # 新建默认可库存并开启 POS；用户显式选择其他类型或关闭 POS 时不覆盖。
     detailed_type = fields.Selection(default='product')
     available_in_pos = fields.Boolean(default=True)
-    list_price = fields.Float(tracking=True)
+    list_price = fields.Float(tracking=True, digits=(16, 0))
     default_code = fields.Char(tracking=True)
     standard_price = fields.Float(
-        tracking=True, groups='pengzhan_base.group_product_cost_reader')
+        tracking=True, digits=(16, 2), groups='pengzhan_base.group_product_cost_reader')
 
     @api.model
     def default_get(self, fields_list):

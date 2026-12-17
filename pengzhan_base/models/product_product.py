@@ -5,9 +5,9 @@ class ProductProduct(models.Model):
     _inherit = 'product.product'
 
     default_code = fields.Char(copy=False, tracking=True)
-    lst_price = fields.Float(tracking=True)
+    lst_price = fields.Float(tracking=True, digits=(16, 0))
     standard_price = fields.Float(
-        tracking=True, groups='pengzhan_base.group_product_cost_reader')
+        tracking=True, digits=(16, 2), groups='pengzhan_base.group_product_cost_reader')
 
     _sql_constraints = [
         ('default_code_unique', 'unique(default_code)',

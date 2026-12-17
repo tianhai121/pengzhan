@@ -510,3 +510,17 @@ msgstr "%(product)s 的最大折扣比例为 %(limit)s%%。"
 #: code:addons/pz_pos_order/static/src/xml/product_card.xml:0
 msgid "Line discount"
 msgstr "折扣"
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/pos_session.py:0
+#, python-format
+msgid "Insufficient stock for %(product)s in %(location)s."
+msgstr "%(location)s 的 %(product)s 库存不足。"
+
+#. module: pz_pos_order
+#. odoo-python
+#: code:addons/pz_pos_order/models/pos_order.py:0
+#, python-format
+msgid "Delivery failed. Check stock and lot numbers before payment."
+msgstr "出库失败，请先检查库存和批次号再收款。"
