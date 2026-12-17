@@ -12,6 +12,7 @@ msgstr "计价凭证"
 
 #. module: pz_stock
 #: model:ir.model.fields,field_description:pz_stock.field_account_move__pz_picking_id
+#: model:ir.model.fields,field_description:pz_stock.field_pz_transfer_rejection__picking_id
 #: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__picking_id
 msgid "Transfer"
 msgstr "调拨单"
@@ -28,6 +29,7 @@ msgstr "计价分录"
 
 #. module: pz_stock
 #. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
 #: code:addons/pz_stock/models/stock_quant.py:0
 #, python-format
 msgid "Insufficient stock for %(product)s in %(location)s."
@@ -44,30 +46,14 @@ msgstr "实盘数量不能为负数。"
 #: model:ir.model,name:pz_stock.model_pz_project_type
 #: model:ir.model.fields,field_description:pz_stock.field_account_analytic_account__project_type_id
 #: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_issue_type_id
-#: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
-#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__project_type_id
 msgid "Project Type"
 msgstr "项目类型"
 
 #. module: pz_stock
-#: model:ir.actions.act_window,name:pz_stock.project_types
-#: model:ir.ui.menu,name:pz_stock.menu_types
-#: model:ir.ui.menu,name:pz_stock.menu_finance_types
-msgid "Project Types"
-msgstr "项目类型"
-
-#. module: pz_stock
-#: model:ir.actions.act_window,name:pz_stock.material_projects
-#: model:ir.ui.menu,name:pz_stock.menu_projects
-#: model:ir.ui.menu,name:pz_stock.menu_finance_projects
-msgid "Material Projects"
-msgstr "项目管理"
-
-#. module: pz_stock
 #: model:ir.actions.act_window,name:pz_stock.material_operations
 #: model:ir.ui.menu,name:pz_stock.menu_material_issues
-msgid "Project Material Issues"
-msgstr "项目领料"
+msgid "Material Issues"
+msgstr "材料领用"
 
 #. module: pz_stock
 #: model:ir.model.fields,field_description:pz_stock.field_pz_project_type__default_material_account_id
@@ -86,8 +72,8 @@ msgstr "领料借方科目"
 #: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
 #: model_terms:ir.ui.view,arch_db:pz_stock.material_issue_search
 #: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__project_id
-msgid "Material Project"
-msgstr "领料项目"
+msgid "Analytic Account"
+msgstr "项目分析"
 
 #. module: pz_stock
 #: model:ir.model.fields,field_description:pz_stock.field_stock_move__pz_material_cost
@@ -163,9 +149,9 @@ msgstr "已关闭"
 
 #. module: pz_stock
 #. odoo-python
-#: code:addons/pz_stock/models/project.py:0
-msgid "Select an active material account for this company."
-msgstr "请选择本公司启用的领料科目。"
+#: code:addons/pz_stock/models/material_issue.py:0
+msgid "Cannot identify a unique debit account on the posted original issue."
+msgstr "无法从原领用单已过账的凭证中确定唯一的借方科目。"
 
 #. module: pz_stock
 #. odoo-python
@@ -176,38 +162,34 @@ msgstr "只有财务和管理员可以维护领料项目。"
 #. module: pz_stock
 #. odoo-python
 #: code:addons/pz_stock/models/project.py:0
-msgid "Select a project type in the same company and use the Projects plan."
-msgstr "请选择本公司的项目类型，并使用项目分析计划。"
+#: code:addons/pz_stock/models/material_issue.py:0
+msgid "Historical issue settings are read-only."
+msgstr "历史领用设置只读。"
 
 #. module: pz_stock
 #. odoo-python
 #: code:addons/pz_stock/models/material_issue.py:0
-msgid "Material accounts are determined by the project."
-msgstr "领料科目由项目自动确定。"
+msgid "The analytic account and original issue are locked."
+msgstr "项目分析和原领用单已锁定。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+#: code:addons/pz_stock/models/material_issue.py:0
+msgid "Return materials against the original issue."
+msgstr "请引用原领用单退料。"
 
 #. module: pz_stock
 #. odoo-python
 #: code:addons/pz_stock/models/material_issue.py:0
-msgid "The project and original issue are locked."
-msgstr "项目和原领料单已锁定。"
+msgid "Select an analytic account available to this company."
+msgstr "请选择本公司可用的项目分析。"
 
 #. module: pz_stock
 #. odoo-python
 #: code:addons/pz_stock/models/material_issue.py:0
-msgid "Return materials against the original project issue."
-msgstr "请引用原项目领料单退料。"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/material_issue.py:0
-msgid "Select a material project for this company."
-msgstr "请选择本公司的领料项目。"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/material_issue.py:0
-msgid "Select an active project in progress with current material settings."
-msgstr "请选择启用且进行中的项目。若项目配置已变更，请重新选择。"
+msgid "Select an active analytic account for the material issue."
+msgstr "领用时请选择已启用的项目分析。"
 
 #. module: pz_stock
 #. odoo-python
@@ -217,6 +199,7 @@ msgstr "请检查领料商品及出入库库位。"
 
 #. module: pz_stock
 #. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
 #: code:addons/pz_stock/models/material_issue.py:0
 msgid "Returned quantity exceeds the original material issue."
 msgstr "累计退料数量不能超过原领料数量。"
@@ -231,8 +214,8 @@ msgstr "领料科目不能与库存计价科目相同。"
 #: model:ir.model,name:pz_stock.model_pz_material_report
 #: model:ir.actions.act_window,name:pz_stock.material_report_action
 #: model:ir.ui.menu,name:pz_stock.menu_material_report
-msgid "Project Material Cost"
-msgstr "项目材料成本"
+msgid "Material Cost by Analytic Account"
+msgstr "项目分析材料成本"
 
 #. module: pz_stock
 #: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__currency_id
@@ -346,3 +329,435 @@ msgstr "月份"
 #: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
 msgid "Group By"
 msgstr "分组"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Only inventory administrators can configure warehouse keepers."
+msgstr "只有库存管理员可以配置库管。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Check the internal operation type and company locations."
+msgstr "请检查内部调拨作业类型及所属公司的库位。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Use the locations defined by the operation type or original transfer."
+msgstr "请使用作业类型指定的位置，退回时使用原调拨单的反向位置。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Cannot determine the responsible warehouse."
+msgstr "无法确定负责审核的仓库。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Only inventory users in the transfer company can process internal transfers."
+msgstr "仅调拨所属公司的库存用户可处理内部调拨。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "This transfer is already closed."
+msgstr "此调拨单已完成或已取消。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "The transfer is not awaiting this approval."
+msgstr "当前调拨单不处于该审核阶段。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Only a configured keeper of the responsible warehouse can approve this transfer."
+msgstr "只有负责仓库已配置的库管可以审核该调拨单。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0 code:addons/pz_stock/models/transfer_guard.py:0
+msgid "Submitted transfers are locked."
+msgstr "已提交的调拨单已锁定。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0 code:addons/pz_stock/models/transfer_guard.py:0
+msgid "Use the internal transfer approval buttons."
+msgstr "请通过内部调拨的提交、确认发出或确认接收按钮操作。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Add products and select different source and destination locations."
+msgstr "请添加产品，并选择不同的源位置和目的位置。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+#, python-format
+msgid ""
+"Insufficient stock in %(location)s:\n"
+"%(details)s"
+msgstr ""
+"%(location)s 库存不足，无法处理调拨。\n"
+"%(details)s"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "The transfer could not be completed in full."
+msgstr "无法全量完成调拨。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "This transfer has already been submitted."
+msgstr "调拨单已经提交。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "The warehouse route has changed. Reject and resubmit the transfer."
+msgstr "仓库路线已变更，请驳回后重新提交。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Dispatched goods cannot be rejected or cancelled."
+msgstr "商品已发出，不能驳回或取消。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Enter a rejection reason."
+msgstr "请填写驳回原因。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Transfer approval fields are managed by the system."
+msgstr "调拨审核信息由系统维护。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Check the transfer locations and enter a positive demand for every product."
+msgstr "请检查调拨位置，每个产品的需求数量必须大于零。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+#, python-format
+msgid "%(product)s: requested %(need)s, available %(free)s, short %(missing)s %(unit)s"
+msgstr "%(product)s：申请 %(need)s，可用 %(free)s，缺少 %(missing)s %(unit)s"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "The processed quantity must equal the requested quantity."
+msgstr "处理数量必须与申请数量一致。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0 code:addons/pz_stock/models/transfer_guard.py:0
+msgid "Detailed operations must follow the transfer route."
+msgstr "详细操作的位置必须与调拨路线一致。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Configure an active company transit location."
+msgstr "请为当前公司配置已启用的在途库位。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Receipt must match the dispatched products and quantities exactly."
+msgstr "接收的商品和数量必须与实际发出完全一致。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Select active inventory users with access to the warehouse company."
+msgstr "请选择已启用且有权访问仓库所属公司的库存用户。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0 code:addons/pz_stock/models/transfer_guard.py:0
+msgid "Only the requested quantity can be changed before dispatch."
+msgstr "发出前只允许修改申请数量。"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_warehouse__pz_keeper_ids
+msgid "Warehouse Keepers"
+msgstr "库管"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_stage
+msgid "Transfer Approval"
+msgstr "调拨审核"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__stock_picking__pz_stage__dispatch
+msgid "Awaiting Dispatch"
+msgstr "待发出"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__stock_picking__pz_stage__receive
+msgid "Awaiting Receipt"
+msgstr "待接收"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__stock_picking__pz_stage__transit model_terms:ir.ui.view,arch_db:pz_stock.transfer_approval_search
+msgid "In Transit"
+msgstr "在途"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_source_wh_id
+msgid "Source Warehouse"
+msgstr "发出仓库"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_target_wh_id
+msgid "Destination Warehouse"
+msgstr "接收仓库"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_transit_cancellation__picking_id
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_dispatch_id
+msgid "Dispatch Transfer"
+msgstr "发出单"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_receipt_id
+msgid "Receipt Transfer"
+msgstr "接收单"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_requested_by
+msgid "Submitted By"
+msgstr "申请人"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_requested_at
+msgid "Submitted At"
+msgstr "提交时间"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_sent_by
+msgid "Dispatched By"
+msgstr "发出审核人"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_sent_at
+msgid "Dispatched At"
+msgstr "发出时间"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_received_by
+msgid "Received By"
+msgstr "接收审核人"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_received_at
+msgid "Received At"
+msgstr "接收时间"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_transfer_rejection__reason model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_reject_reason
+msgid "Rejection Reason"
+msgstr "驳回原因"
+
+#. module: pz_stock
+#: model:ir.model,name:pz_stock.model_pz_transfer_rejection
+msgid "Transfer Rejection"
+msgstr "调拨驳回"
+
+#. module: pz_stock
+#: model:ir.model.constraint,message:pz_stock.constraint_stock_picking_single_receipt
+msgid "A dispatch can have only one receipt."
+msgstr "每张发出单只能生成一张接收单。"
+
+#. module: pz_stock
+#: model:ir.actions.act_window,name:pz_stock.transfer_approval_action model:ir.ui.menu,name:pz_stock.menu_transfer_approval
+msgid "Transfer Approvals"
+msgstr "调拨审核"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.transfer_approval_form
+msgid "Submit"
+msgstr "提交"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.transfer_approval_form
+msgid "Confirm Dispatch"
+msgstr "确认发出"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.transfer_approval_form
+msgid "Confirm Receipt"
+msgstr "确认接收"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.transfer_approval_form model_terms:ir.ui.view,arch_db:pz_stock.transfer_rejection_form
+msgid "Reject"
+msgstr "驳回"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.transfer_rejection_form
+msgid "Reject Transfer"
+msgstr "驳回调拨"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.transit_cancellation_form
+#: model_terms:ir.ui.view,arch_db:pz_stock.transfer_rejection_form
+msgid "Cancel"
+msgstr "取消"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.transfer_approval_search
+msgid "My Pending Dispatches"
+msgstr "待我发出"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.transfer_approval_search
+msgid "My Pending Receipts"
+msgstr "待我接收"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.transfer_approval_search
+msgid "My Submissions"
+msgstr "我提交的"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__stock_picking__pz_stage__done
+msgid "Transfer Completed"
+msgstr "已完成"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_receipt_ids
+msgid "Linked Receipts"
+msgstr "关联接收单"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_move__pz_product_code
+#: model:ir.model.fields,field_description:pz_stock.field_stock_move_line__pz_product_code
+msgid "Product Code"
+msgstr "产品编码"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "The linked transfers are no longer in the required state."
+msgstr "关联调拨单状态已变化，请刷新后重试。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Only the applicant or a source warehouse keeper can request cancellation."
+msgstr "仅申请人或发出仓库管可以申请取消。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+#, python-format
+msgid "Configure one DBIN receipt operation for %(wh)s."
+msgstr "请为%(wh)s配置唯一的 DBIN 调拨接收作业类型。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Enter a cancellation reason."
+msgstr "请填写取消原因。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Only the cancellation requester can withdraw this request."
+msgstr "仅取消申请人可以撤销申请。"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Transfer receipts can only be generated by dispatch."
+msgstr "调拨接收单只能由发出单自动生成。"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__stock_picking__pz_stage__waiting
+msgid "Waiting for Dispatch"
+msgstr "等待发出"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__stock_picking__pz_stage__held
+msgid "Receipt Suspended"
+msgstr "暂停接收"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__stock_picking__pz_stage__returning
+msgid "Return Requested"
+msgstr "待退回"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__stock_picking__pz_stage__back
+msgid "Awaiting Return"
+msgstr "待确认退回"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__stock_picking__pz_stage__returned
+msgid "Returned to Source"
+msgstr "已退回"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__stock_picking__pz_stage__cancelled
+msgid "Transfer Cancelled"
+msgstr "已取消"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_original_id
+msgid "Original Dispatch"
+msgstr "原发出单"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_return_id
+msgid "Transit Return"
+msgstr "退回单"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_cancel_by
+msgid "Cancellation Requested By"
+msgstr "取消申请人"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_transit_cancellation__reason model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_cancel_reason
+msgid "Cancellation Reason"
+msgstr "取消原因"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.transfer_approval_form model_terms:ir.ui.view,arch_db:pz_stock.transit_cancellation_form
+msgid "Request Cancellation"
+msgstr "申请取消"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.transfer_approval_form
+msgid "Withdraw Cancellation"
+msgstr "撤销取消申请"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.transfer_approval_form
+msgid "Confirm Return"
+msgstr "确认退回"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.transfer_approval_search
+msgid "My Pending Returns"
+msgstr "待我确认退回"
+
+#. module: pz_stock
+#: model:ir.model,name:pz_stock.model_pz_transit_cancellation
+msgid "Transit Cancellation"
+msgstr "在途取消申请"

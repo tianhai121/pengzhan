@@ -1,0 +1,211 @@
+<odoo>
+    <record id="warehouse_keepers" model="ir.ui.view">
+        <field name="name">stock.warehouse.keepers</field>
+        <field name="model">stock.warehouse</field>
+        <field name="inherit_id" ref="stock.view_warehouse"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="pz_keeper_ids" widget="many2many_tags" groups="stock.group_stock_manager"
+                       domain="[('share','=',False),('company_ids','in',[company_id])]"
+                       options="{'no_create':True, 'no_open':True}"/>
+            </field>
+        </field>
+    </record>
+    <record id="transfer_approval_form" model="ir.ui.view">
+        <field name="name">stock.picking.transfer.approval</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="priority">95</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_confirm']" position="before">
+                <field name="pz_can_approve" invisible="1"/>
+                <field name="pz_can_cancel_pair" invisible="1"/>
+                <field name="pz_can_request_return" invisible="1"/>
+                <field name="pz_can_withdraw" invisible="1"/>
+                <field name="pz_can_confirm_return" invisible="1"/>
+                <button name="action_pz_request_return" type="object" string="Request Cancellation"
+                        invisible="not pz_can_request_return"/>
+                <button name="action_pz_withdraw_return" type="object" string="Withdraw Cancellation"
+                        invisible="not pz_can_withdraw"/>
+                <button name="action_pz_confirm_return" type="object" string="Confirm Return" class="oe_highlight"
+                        invisible="not pz_can_confirm_return"/>
+                <field name="pz_fixed_route" invisible="1"/>
+                <button name="action_pz_submit" type="object" string="Submit" class="oe_highlight"
+                        groups="stock.group_stock_user"
+                        invisible="picking_type_code != 'internal' or pz_stage or state in ('cancel','done')"/>
+                <button name="action_pz_dispatch" type="object" string="Confirm Dispatch" class="oe_highlight"
+                        invisible="pz_stage != 'dispatch' or not pz_can_approve"/>
+                <button name="action_pz_receive" type="object" string="Confirm Receipt" class="oe_highlight"
+                        invisible="pz_stage != 'receive' or not pz_can_approve"/>
+                <button name="action_pz_reject" type="object" string="Reject"
+                        invisible="not pz_can_approve or pz_dispatch_id"/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_confirm']" position="attributes">
+                <attribute name="string">Submit</attribute>
+                <attribute name="invisible" add="picking_type_code == 'internal'" separator=" or "/>
+            </xpath>
+            <xpath expr="(//header/button[@name='button_validate'])[1]" position="attributes">
+                <attribute name="invisible" add="picking_type_code == 'internal'" separator=" or "/>
+            </xpath>
+            <xpath expr="(//header/button[@name='button_validate'])[2]" position="attributes">
+                <attribute name="invisible" add="picking_type_code == 'internal'" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_assign']" position="attributes">
+                <attribute name="invisible" add="picking_type_code == 'internal'" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_cancel']" position="attributes">
+                <attribute name="invisible" add="(pz_stage and not pz_can_cancel_pair)" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='location_id'][@options]" position="attributes">
+                <attribute name="readonly" add="pz_fixed_route" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='location_dest_id'][@options]" position="attributes">
+                <attribute name="readonly" add="pz_fixed_route" separator=" or "/>
+            </xpath>
+            <xpath expr="//sheet//field[@name='partner_id'][@nolabel]" position="attributes">
+                <attribute name="readonly" add="pz_stage" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@name='%(stock.act_stock_return_picking)d']" position="attributes">
+                <attribute name="invisible" add="pz_dispatch_id or pz_receipt_id or pz_original_id" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='move_ids_without_package']/tree/field[@name='product_id']" position="before">
+                <field name="pz_product_code" widget="pz_transfer_code" width="145px" readonly="1"/>
+            </xpath>
+            <xpath expr="//field[@name='move_ids_without_package']/tree/field[@name='product_id']" position="attributes">
+                <attribute name="widget">pz_transfer_product</attribute>
+            </xpath>
+            <field name="move_ids_without_package" position="attributes">
+                <attribute name="readonly" add="(pz_stage and not (pz_stage == 'dispatch' and pz_can_approve))" separator=" or "/>
+            </field>
+            <xpath expr="//field[@name='move_ids_without_package']/tree/field[@name='product_uom_qty']" position="attributes">
+                <attribute name="readonly">(parent.pz_stage and not (parent.pz_stage == 'dispatch' and parent.pz_can_approve)) or (not parent.pz_stage and not is_initial_demand_editable)</attribute>
+            </xpath>
+            <xpath expr="//field[@name='move_ids_without_package']/tree/field[@name='quantity']" position="attributes">
+                <attribute name="readonly" add="parent.pz_stage" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='move_ids_without_package']/tree/field[@name='picked']" position="attributes">
+                <attribute name="readonly" add="parent.pz_stage" separator=" or "/>
+            </xpath>
+            <xpath expr="//sheet/notebook" position="before">
+                <group invisible="not pz_stage and not pz_reject_reason">
+                    <group>
+                        <field name="pz_stage" widget="badge" invisible="not pz_stage"/>
+                        <field name="pz_requested_by"/>
+                        <field name="pz_requested_at"/>
+                        <field name="pz_reject_reason" invisible="not pz_reject_reason"/>
+                        <field name="pz_dispatch_id" invisible="not pz_dispatch_id"/>
+                        <field name="pz_original_id" invisible="not pz_original_id"/>
+                        <field name="pz_return_id" invisible="not pz_return_id"/>
+                        <field name="pz_cancel_by" invisible="not pz_cancel_by"/>
+                        <field name="pz_cancel_reason" invisible="not pz_cancel_reason"/>
+                        <field name="pz_receipt_id" invisible="not pz_receipt_id"/>
+                    </group>
+                    <group>
+                        <field name="pz_sent_by" invisible="not pz_sent_by"/>
+                        <field name="pz_sent_at" invisible="not pz_sent_at"/>
+                        <field name="pz_received_by" invisible="not pz_received_by"/>
+                        <field name="pz_received_at" invisible="not pz_received_at"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="transit_cancellation_form" model="ir.ui.view">
+        <field name="name">pz.transit.cancellation.form</field>
+        <field name="model">pz.transit.cancellation</field>
+        <field name="arch" type="xml">
+            <form string="Request Cancellation">
+                <group>
+                    <field name="picking_id" force_save="1"/>
+                    <field name="reason"/>
+                </group>
+                <footer>
+                    <button name="action_request" string="Request Cancellation" type="object" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="transfer_rejection_form" model="ir.ui.view">
+        <field name="name">pz.transfer.rejection.form</field>
+        <field name="model">pz.transfer.rejection</field>
+        <field name="arch" type="xml">
+            <form string="Reject Transfer">
+                <group>
+                    <field name="picking_id" force_save="1"/>
+                    <field name="reason"/>
+                </group>
+                <footer>
+                    <button name="action_reject" string="Reject" type="object" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="transfer_approval_tree" model="ir.ui.view">
+        <field name="name">stock.picking.transfer.approval.tree</field>
+        <field name="model">stock.picking</field>
+        <field name="priority">95</field>
+        <field name="arch" type="xml">
+            <tree create="0" edit="0" delete="0" default_order="pz_requested_at desc,id desc">
+                <field name="name"/>
+                <field name="picking_type_id"/>
+                <field name="pz_requested_by"/>
+                <field name="pz_requested_at"/>
+                <field name="pz_source_wh_id"/>
+                <field name="pz_target_wh_id"/>
+                <field name="pz_dispatch_id" optional="show"/>
+                <field name="pz_reject_reason" optional="hide"/>
+                <field name="pz_sent_by" optional="hide"/>
+                <field name="pz_received_by" optional="hide"/>
+                <field name="pz_stage" widget="badge" decoration-warning="pz_stage == 'dispatch'"
+                       decoration-info="pz_stage in ('receive','transit')" decoration-success="pz_stage == 'done'"/>
+            </tree>
+        </field>
+    </record>
+    <record id="transfer_approval_search" model="ir.ui.view">
+        <field name="name">stock.picking.transfer.approval.search</field>
+        <field name="model">stock.picking</field>
+        <field name="priority">95</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="picking_type_id"/>
+                <field name="pz_source_wh_id"/>
+                <field name="pz_target_wh_id"/>
+                <filter name="dispatch" string="My Pending Dispatches"
+                        domain="[('pz_stage','=','dispatch'),('pz_source_wh_id.pz_keeper_ids','in',[uid])]"/>
+                <filter name="receive" string="My Pending Receipts"
+                        domain="[('pz_stage','=','receive'),('pz_target_wh_id.pz_keeper_ids','in',[uid])]"/>
+                <filter name="back" string="My Pending Returns"
+                        domain="[('pz_stage','=','back'),('pz_source_wh_id.pz_keeper_ids','in',[uid])]"/>
+                <filter name="transit" string="In Transit" domain="[('pz_stage','=','transit')]"/>
+                <filter name="mine" string="My Submissions" domain="[('pz_requested_by','=',uid),('pz_dispatch_id','=',False),('pz_original_id','=',False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="transfer_approval_action" model="ir.actions.act_window">
+        <field name="name">Transfer Approvals</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="transfer_approval_tree"/>
+        <field name="search_view_id" ref="transfer_approval_search"/>
+        <field name="context">{'search_default_dispatch':1, 'search_default_receive':1, 'search_default_back':1}</field>
+        <field name="domain">[('picking_type_code','=','internal'), '|', ('pz_stage','!=',False), ('pz_reject_reason','!=',False)]</field>
+    </record>
+    <menuitem id="menu_transfer_approval" parent="stock.menu_stock_transfers" action="transfer_approval_action"
+              groups="stock.group_stock_user" sequence="1"/>
+    <record id="transfer_detailed_operations_code" model="ir.ui.view">
+        <field name="name">stock.move.line.detailed.operations.code</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_stock_move_line_detailed_operation_tree"/>
+        <field name="arch" type="xml">
+            <field name="product_id" position="before">
+                <field name="pz_product_code" widget="pz_transfer_code" width="145px" readonly="1"/>
+            </field>
+            <field name="product_id" position="attributes">
+                <attribute name="widget">pz_transfer_product</attribute>
+            </field>
+        </field>
+    </record>
+</odoo>

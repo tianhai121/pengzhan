@@ -47,8 +47,28 @@ msgstr "税号"
 
 #. module: pengzhan_report
 #: model_terms:ir.ui.view,arch_db:pengzhan_report.document
-msgid "Tel."
-msgstr "电话"
+msgid "Name:"
+msgstr "名称："
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Tax ID:"
+msgstr "税号："
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Address:"
+msgstr "地址："
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Phone:"
+msgstr "电话："
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Email:"
+msgstr "邮箱："
 
 #. module: pengzhan_report
 #: model_terms:ir.ui.view,arch_db:pengzhan_report.document

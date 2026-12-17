@@ -12,6 +12,7 @@ msgstr "Lançamentos de valorização"
 
 #. module: pz_stock
 #: model:ir.model.fields,field_description:pz_stock.field_account_move__pz_picking_id
+#: model:ir.model.fields,field_description:pz_stock.field_pz_transfer_rejection__picking_id
 #: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__picking_id
 msgid "Transfer"
 msgstr "Transferência"
@@ -28,6 +29,7 @@ msgstr "Itens de valorização"
 
 #. module: pz_stock
 #. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
 #: code:addons/pz_stock/models/stock_quant.py:0
 #, python-format
 msgid "Insufficient stock for %(product)s in %(location)s."
@@ -44,29 +46,13 @@ msgstr "A quantidade contada não pode ser negativa."
 #: model:ir.model,name:pz_stock.model_pz_project_type
 #: model:ir.model.fields,field_description:pz_stock.field_account_analytic_account__project_type_id
 #: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_issue_type_id
-#: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
-#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__project_type_id
 msgid "Project Type"
 msgstr "Tipo de projeto"
 
 #. module: pz_stock
-#: model:ir.actions.act_window,name:pz_stock.project_types
-#: model:ir.ui.menu,name:pz_stock.menu_types
-#: model:ir.ui.menu,name:pz_stock.menu_finance_types
-msgid "Project Types"
-msgstr "Tipos de projeto"
-
-#. module: pz_stock
-#: model:ir.actions.act_window,name:pz_stock.material_projects
-#: model:ir.ui.menu,name:pz_stock.menu_projects
-#: model:ir.ui.menu,name:pz_stock.menu_finance_projects
-msgid "Material Projects"
-msgstr "Gestão de projetos"
-
-#. module: pz_stock
 #: model:ir.actions.act_window,name:pz_stock.material_operations
 #: model:ir.ui.menu,name:pz_stock.menu_material_issues
-msgid "Project Material Issues"
+msgid "Material Issues"
 msgstr "Requisições de materiais"
 
 #. module: pz_stock
@@ -86,8 +72,8 @@ msgstr "Conta de débito de materiais"
 #: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
 #: model_terms:ir.ui.view,arch_db:pz_stock.material_issue_search
 #: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__project_id
-msgid "Material Project"
-msgstr "Projeto de destino"
+msgid "Analytic Account"
+msgstr "Conta analítica"
 
 #. module: pz_stock
 #: model:ir.model.fields,field_description:pz_stock.field_stock_move__pz_material_cost
@@ -163,9 +149,9 @@ msgstr "Encerrado"
 
 #. module: pz_stock
 #. odoo-python
-#: code:addons/pz_stock/models/project.py:0
-msgid "Select an active material account for this company."
-msgstr "Selecione uma conta de materiais ativa desta empresa."
+#: code:addons/pz_stock/models/material_issue.py:0
+msgid "Cannot identify a unique debit account on the posted original issue."
+msgstr "Não foi possível identificar uma única conta de débito no lançamento contabilizado da requisição original."
 
 #. module: pz_stock
 #. odoo-python
@@ -176,38 +162,34 @@ msgstr "Apenas contabilistas e administradores podem gerir os projetos."
 #. module: pz_stock
 #. odoo-python
 #: code:addons/pz_stock/models/project.py:0
-msgid "Select a project type in the same company and use the Projects plan."
-msgstr "Selecione um tipo de projeto da mesma empresa e utilize o plano Projetos."
+#: code:addons/pz_stock/models/material_issue.py:0
+msgid "Historical issue settings are read-only."
+msgstr "As configurações de requisições anteriores são apenas de leitura."
 
 #. module: pz_stock
 #. odoo-python
 #: code:addons/pz_stock/models/material_issue.py:0
-msgid "Material accounts are determined by the project."
-msgstr "O projeto determina a conta dos materiais."
+msgid "The analytic account and original issue are locked."
+msgstr "A conta analítica e a requisição original estão bloqueadas."
 
 #. module: pz_stock
 #. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
 #: code:addons/pz_stock/models/material_issue.py:0
-msgid "The project and original issue are locked."
-msgstr "O projeto e a requisição original estão bloqueados."
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/material_issue.py:0
-msgid "Return materials against the original project issue."
+msgid "Return materials against the original issue."
 msgstr "Devolva os materiais com referência à requisição original."
 
 #. module: pz_stock
 #. odoo-python
 #: code:addons/pz_stock/models/material_issue.py:0
-msgid "Select a material project for this company."
-msgstr "Selecione um projeto desta empresa."
+msgid "Select an analytic account available to this company."
+msgstr "Selecione uma conta analítica disponível para esta empresa."
 
 #. module: pz_stock
 #. odoo-python
 #: code:addons/pz_stock/models/material_issue.py:0
-msgid "Select an active project in progress with current material settings."
-msgstr "Selecione um projeto ativo em curso com a configuração atual."
+msgid "Select an active analytic account for the material issue."
+msgstr "Selecione uma conta analítica ativa para a requisição de materiais."
 
 #. module: pz_stock
 #. odoo-python
@@ -217,6 +199,7 @@ msgstr "Verifique o produto e as localizações dos materiais."
 
 #. module: pz_stock
 #. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
 #: code:addons/pz_stock/models/material_issue.py:0
 msgid "Returned quantity exceeds the original material issue."
 msgstr "A quantidade devolvida excede a quantidade requisitada."
@@ -231,8 +214,8 @@ msgstr "A conta de materiais deve diferir da conta de valorização de stock."
 #: model:ir.model,name:pz_stock.model_pz_material_report
 #: model:ir.actions.act_window,name:pz_stock.material_report_action
 #: model:ir.ui.menu,name:pz_stock.menu_material_report
-msgid "Project Material Cost"
-msgstr "Custo de materiais por projeto"
+msgid "Material Cost by Analytic Account"
+msgstr "Custo de materiais por conta analítica"
 
 #. module: pz_stock
 #: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__currency_id
@@ -346,3 +329,435 @@ msgstr "Mês"
 #: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
 msgid "Group By"
 msgstr "Agrupar por"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Only inventory administrators can configure warehouse keepers."
+msgstr "Apenas administradores do inventário podem configurar os responsáveis do armazém."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Check the internal operation type and company locations."
+msgstr "Verifique o tipo de operação interna e as localizações da empresa."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Use the locations defined by the operation type or original transfer."
+msgstr "Utilize as localizações do tipo de operação ou as localizações inversas da transferência original."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Cannot determine the responsible warehouse."
+msgstr "Não foi possível determinar o armazém responsável."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Only inventory users in the transfer company can process internal transfers."
+msgstr "Apenas os utilizadores do inventário da empresa podem processar transferências internas."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "This transfer is already closed."
+msgstr "Esta transferência já foi concluída ou cancelada."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "The transfer is not awaiting this approval."
+msgstr "A transferência não está a aguardar esta aprovação."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Only a configured keeper of the responsible warehouse can approve this transfer."
+msgstr "Só um responsável configurado no armazém correspondente pode aprovar esta transferência."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0 code:addons/pz_stock/models/transfer_guard.py:0
+msgid "Submitted transfers are locked."
+msgstr "As transferências submetidas estão bloqueadas."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0 code:addons/pz_stock/models/transfer_guard.py:0
+msgid "Use the internal transfer approval buttons."
+msgstr "Utilize os botões de submissão, expedição ou receção da transferência interna."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Add products and select different source and destination locations."
+msgstr "Adicione produtos e selecione localizações de origem e destino diferentes."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+#, python-format
+msgid ""
+"Insufficient stock in %(location)s:\n"
+"%(details)s"
+msgstr ""
+"Stock insuficiente em %(location)s.\n"
+"%(details)s"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "The transfer could not be completed in full."
+msgstr "Não foi possível concluir a transferência na totalidade."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "This transfer has already been submitted."
+msgstr "A transferência já foi submetida."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "The warehouse route has changed. Reject and resubmit the transfer."
+msgstr "O percurso mudou. Rejeite e volte a submeter a transferência."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Dispatched goods cannot be rejected or cancelled."
+msgstr "Não é possível rejeitar ou cancelar mercadorias já expedidas."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Enter a rejection reason."
+msgstr "Indique o motivo da rejeição."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Transfer approval fields are managed by the system."
+msgstr "Os campos de aprovação são geridos pelo sistema."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Check the transfer locations and enter a positive demand for every product."
+msgstr "Verifique as localizações e indique uma quantidade positiva para cada produto."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+#, python-format
+msgid "%(product)s: requested %(need)s, available %(free)s, short %(missing)s %(unit)s"
+msgstr "%(product)s — solicitado %(need)s, disponível %(free)s, em falta %(missing)s %(unit)s"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "The processed quantity must equal the requested quantity."
+msgstr "A quantidade processada deve ser igual à quantidade solicitada."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0 code:addons/pz_stock/models/transfer_guard.py:0
+msgid "Detailed operations must follow the transfer route."
+msgstr "As operações detalhadas devem respeitar o percurso da transferência."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Configure an active company transit location."
+msgstr "Configure uma localização de trânsito ativa da empresa."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Receipt must match the dispatched products and quantities exactly."
+msgstr "Os produtos e quantidades recebidos devem corresponder exatamente aos expedidos."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Select active inventory users with access to the warehouse company."
+msgstr "Selecione utilizadores ativos do inventário com acesso à empresa do armazém."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0 code:addons/pz_stock/models/transfer_guard.py:0
+msgid "Only the requested quantity can be changed before dispatch."
+msgstr "Antes da expedição, só é possível alterar a quantidade solicitada."
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_warehouse__pz_keeper_ids
+msgid "Warehouse Keepers"
+msgstr "Responsáveis do armazém"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_stage
+msgid "Transfer Approval"
+msgstr "Aprovação de transferência"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__stock_picking__pz_stage__dispatch
+msgid "Awaiting Dispatch"
+msgstr "A aguardar expedição"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__stock_picking__pz_stage__receive
+msgid "Awaiting Receipt"
+msgstr "A aguardar receção"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__stock_picking__pz_stage__transit model_terms:ir.ui.view,arch_db:pz_stock.transfer_approval_search
+msgid "In Transit"
+msgstr "Em trânsito"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_source_wh_id
+msgid "Source Warehouse"
+msgstr "Armazém de origem"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_target_wh_id
+msgid "Destination Warehouse"
+msgstr "Armazém de destino"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_transit_cancellation__picking_id
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_dispatch_id
+msgid "Dispatch Transfer"
+msgstr "Transferência de expedição"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_receipt_id
+msgid "Receipt Transfer"
+msgstr "Transferência de receção"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_requested_by
+msgid "Submitted By"
+msgstr "Requerente"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_requested_at
+msgid "Submitted At"
+msgstr "Data de submissão"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_sent_by
+msgid "Dispatched By"
+msgstr "Expedição confirmada por"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_sent_at
+msgid "Dispatched At"
+msgstr "Data de expedição"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_received_by
+msgid "Received By"
+msgstr "Receção confirmada por"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_received_at
+msgid "Received At"
+msgstr "Data de receção"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_transfer_rejection__reason model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_reject_reason
+msgid "Rejection Reason"
+msgstr "Motivo da rejeição"
+
+#. module: pz_stock
+#: model:ir.model,name:pz_stock.model_pz_transfer_rejection
+msgid "Transfer Rejection"
+msgstr "Rejeição da transferência"
+
+#. module: pz_stock
+#: model:ir.model.constraint,message:pz_stock.constraint_stock_picking_single_receipt
+msgid "A dispatch can have only one receipt."
+msgstr "Cada expedição só pode ter uma receção."
+
+#. module: pz_stock
+#: model:ir.actions.act_window,name:pz_stock.transfer_approval_action model:ir.ui.menu,name:pz_stock.menu_transfer_approval
+msgid "Transfer Approvals"
+msgstr "Aprovações de transferências"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.transfer_approval_form
+msgid "Submit"
+msgstr "Submeter"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.transfer_approval_form
+msgid "Confirm Dispatch"
+msgstr "Confirmar expedição"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.transfer_approval_form
+msgid "Confirm Receipt"
+msgstr "Confirmar receção"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.transfer_approval_form model_terms:ir.ui.view,arch_db:pz_stock.transfer_rejection_form
+msgid "Reject"
+msgstr "Rejeitar"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.transfer_rejection_form
+msgid "Reject Transfer"
+msgstr "Rejeitar transferência"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.transit_cancellation_form
+#: model_terms:ir.ui.view,arch_db:pz_stock.transfer_rejection_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.transfer_approval_search
+msgid "My Pending Dispatches"
+msgstr "Expedições a meu cargo"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.transfer_approval_search
+msgid "My Pending Receipts"
+msgstr "Receções a meu cargo"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.transfer_approval_search
+msgid "My Submissions"
+msgstr "As minhas submissões"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__stock_picking__pz_stage__done
+msgid "Transfer Completed"
+msgstr "Transferência concluída"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_receipt_ids
+msgid "Linked Receipts"
+msgstr "Receções associadas"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_move__pz_product_code
+#: model:ir.model.fields,field_description:pz_stock.field_stock_move_line__pz_product_code
+msgid "Product Code"
+msgstr "Código do produto"
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "The linked transfers are no longer in the required state."
+msgstr "O estado das transferências associadas mudou. Atualize a página."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Only the applicant or a source warehouse keeper can request cancellation."
+msgstr "Só o requerente ou um responsável do armazém de origem pode solicitar o cancelamento."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+#, python-format
+msgid "Configure one DBIN receipt operation for %(wh)s."
+msgstr "Configure uma única operação de receção DBIN para %(wh)s."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Enter a cancellation reason."
+msgstr "Indique o motivo do cancelamento."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Only the cancellation requester can withdraw this request."
+msgstr "Só quem solicitou o cancelamento pode retirar o pedido."
+
+#. module: pz_stock
+#. odoo-python
+#: code:addons/pz_stock/models/transfer_approval.py:0
+msgid "Transfer receipts can only be generated by dispatch."
+msgstr "As receções de transferência só podem ser geradas pela expedição."
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__stock_picking__pz_stage__waiting
+msgid "Waiting for Dispatch"
+msgstr "A aguardar expedição"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__stock_picking__pz_stage__held
+msgid "Receipt Suspended"
+msgstr "Receção suspensa"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__stock_picking__pz_stage__returning
+msgid "Return Requested"
+msgstr "Devolução solicitada"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__stock_picking__pz_stage__back
+msgid "Awaiting Return"
+msgstr "A aguardar devolução"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__stock_picking__pz_stage__returned
+msgid "Returned to Source"
+msgstr "Devolvido à origem"
+
+#. module: pz_stock
+#: model:ir.model.fields.selection,name:pz_stock.selection__stock_picking__pz_stage__cancelled
+msgid "Transfer Cancelled"
+msgstr "Transferência cancelada"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_original_id
+msgid "Original Dispatch"
+msgstr "Expedição original"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_return_id
+msgid "Transit Return"
+msgstr "Devolução em trânsito"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_cancel_by
+msgid "Cancellation Requested By"
+msgstr "Cancelamento solicitado por"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:pz_stock.field_pz_transit_cancellation__reason model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_cancel_reason
+msgid "Cancellation Reason"
+msgstr "Motivo do cancelamento"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.transfer_approval_form model_terms:ir.ui.view,arch_db:pz_stock.transit_cancellation_form
+msgid "Request Cancellation"
+msgstr "Solicitar cancelamento"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.transfer_approval_form
+msgid "Withdraw Cancellation"
+msgstr "Retirar pedido de cancelamento"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.transfer_approval_form
+msgid "Confirm Return"
+msgstr "Confirmar devolução"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.transfer_approval_search
+msgid "My Pending Returns"
+msgstr "As minhas devoluções pendentes"
+
+#. module: pz_stock
+#: model:ir.model,name:pz_stock.model_pz_transit_cancellation
+msgid "Transit Cancellation"
+msgstr "Cancelamento em trânsito"

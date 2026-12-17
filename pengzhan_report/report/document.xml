@@ -57,14 +57,20 @@
                 .pz tr,.pz tbody,.pz thead {border:0!important;}
                 .pz td,.pz th {padding:2.7mm 1mm;border:none;vertical-align:top;word-wrap:break-word;}
                 .pz th {font-size:9pt;text-align:left;background:#e4f3f0;}
-                .pz .OR th,.pz .OR .client {background:#e8effb;}
-                .pz .NC th,.pz .NC .client {background:#faede6;}
-                .pz .client {background:#e4f3f0;}
+                .pz .OR th {background:#e8effb;}
+                .pz .NC th {background:#faede6;}
                 .pz .right {text-align:right;}
                 .pz tr,.pz .keep {page-break-inside:avoid;}
                 .pz thead {display:table-header-group;}
                 .pz .grid td,.pz .grid th,.pz .summary td {border-bottom:1px solid #66717b;}
-                .pz .party td {padding:3mm;line-height:1.45;}
+                .pz .party td {background:#f4f7fb;padding:0.9mm 3mm 0.9mm 0;line-height:1.3;font-size:9.5pt;}
+                .pz .party .gap {background:white;padding:0;}
+                .pz .party .heading {padding:2.5mm 3mm 1mm 0;font-weight:bold;font-size:10pt;}
+                .pz .party .heading div {border-left:3px solid;padding-left:2.5mm;}
+                .pz .party .heading hr {margin:1.4mm 0 0 3mm;border:0;border-top:1px solid #cbd7e3;}
+                .pz .party .key {text-align:right;padding-right:2mm;color:#425b75;white-space:nowrap;}
+                .pz .party strong {font-size:10pt;}
+                .pz .party tr:last-child td {padding-bottom:3mm;}
                 .pz .section {font-weight:bold;margin:4mm 0 2mm;}
                 .pz .total td {border-top:1px solid #142b40;border-bottom:2px solid #142b40;font-size:13pt;color:black;font-weight:bold;}
             </style>
@@ -92,21 +98,41 @@
                 </div>
             </div>
             <div t-att-class="kind">
-                <table class="party keep" style="margin:2mm 0"><tr>
-                    <t t-foreach="[d.company_id.partner_id, p['customer']]" t-as="party">
-                        <td t-if="party_index" style="width:3%;padding:0"/>
-                        <td t-att-class="'client' if party_index else ''" t-att-style="'' if party_index else 'background:#f0f4f7'">
-                            <div t-attf-style="color:#{accent};font-weight:bold;font-size:9pt">
-                                <span t-if="party_index">CUSTOMER</span><span t-else="">COMPANY</span>
-                            </div>
-                            <strong style="font-size:11pt" t-out="party.name"/>
-                            <div t-if="party.vat"><t>Tax ID</t> <span t-out="party.vat"/></div>
-                            <div t-out="p['addresses'][party_index]"/>
-                            <div t-if="party.phone"><t>Tel.</t> <span t-out="party.phone"/></div>
-                            <div t-if="party.email" t-out="party.email"/>
-                        </td>
-                    </t>
-                </tr></table>
+                <!-- 两栏共用字段行，任一侧换行时后续字段仍对齐。 -->
+                <t t-set="parties" t-value="[d.company_id.partner_id, p['customer']]"/>
+                <table class="party keep" style="margin:2mm 0">
+                    <colgroup>
+                        <col style="width:12%"/><col style="width:36.5%"/>
+                        <col style="width:3%"/>
+                        <col style="width:12%"/><col style="width:36.5%"/>
+                    </colgroup>
+                    <tr>
+                        <t t-foreach="parties" t-as="party">
+                            <td t-if="party_index" class="gap"/>
+                            <td colspan="2" class="heading" t-attf-style="color:#{accent}">
+                                <div><span t-if="party_index">CUSTOMER</span><span t-else="">COMPANY</span></div>
+                                <hr/>
+                            </td>
+                        </t>
+                    </tr>
+                    <tr t-foreach="['name', 'vat', 'address', 'phone', 'email']" t-as="key">
+                        <t t-foreach="parties" t-as="party">
+                            <td t-if="party_index" class="gap"/>
+                            <td class="key">
+                                <span t-if="key == 'name'">Name:</span>
+                                <span t-elif="key == 'vat'">Tax ID:</span>
+                                <span t-elif="key == 'address'">Address:</span>
+                                <span t-elif="key == 'phone'">Phone:</span>
+                                <span t-else="">Email:</span>
+                            </td>
+                            <td>
+                                <strong t-if="key == 'name'" t-out="party.name or '—'"/>
+                                <t t-elif="key == 'address'" t-out="p['addresses'][party_index] or '—'"/>
+                                <t t-else="" t-out="party[key] or '—'"/>
+                            </td>
+                        </t>
+                    </tr>
+                </table>
                 <table class="keep"><tr>
                     <td style="width:49%">
                         <span t-if="p.get('time')">Issue date and time</span>

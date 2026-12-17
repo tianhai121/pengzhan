@@ -47,8 +47,28 @@ msgstr "NIF"
 
 #. module: pengzhan_report
 #: model_terms:ir.ui.view,arch_db:pengzhan_report.document
-msgid "Tel."
-msgstr "Tel."
+msgid "Name:"
+msgstr "Nome:"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Tax ID:"
+msgstr "NIF:"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Address:"
+msgstr "Endereço:"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Phone:"
+msgstr "Telefone:"
+
+#. module: pengzhan_report
+#: model_terms:ir.ui.view,arch_db:pengzhan_report.document
+msgid "Email:"
+msgstr "E-mail:"
 
 #. module: pengzhan_report
 #: model_terms:ir.ui.view,arch_db:pengzhan_report.document

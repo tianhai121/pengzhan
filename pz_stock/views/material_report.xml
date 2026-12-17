@@ -8,8 +8,6 @@
         <field name="arch" type="xml">
             <field name="name" position="after">
                 <field name="pz_project_id" optional="show" readonly="1"/>
-                <field name="pz_issue_type_id" optional="show"/>
-                <field name="pz_material_account_id" optional="show"/>
                 <field name="pz_issue_amount" optional="show"/>
                 <field name="pz_return_amount" optional="show"/>
             </field>
@@ -24,10 +22,9 @@
         <field name="arch" type="xml">
             <field name="origin" position="after">
                 <field name="pz_project_id"/>
-                <field name="pz_issue_type_id"/>
             </field>
             <filter name="origin" position="after">
-                <filter name="group_project" string="Material Project" context="{'group_by':'pz_project_id'}"/>
+                <filter name="group_project" string="Analytic Account" context="{'group_by':'pz_project_id'}"/>
             </filter>
         </field>
     </record>
@@ -40,7 +37,6 @@
                 <field name="company_id" groups="base.group_multi_company"/>
                 <field name="currency_id" column_invisible="True"/>
                 <field name="project_id" optional="show"/>
-                <field name="project_type_id" optional="hide"/>
                 <field name="warehouse_id" optional="show"/>
                 <field name="kind"/>
                 <field name="picking_id" widget="many2one"/>
@@ -71,14 +67,12 @@
                 <field name="product_id"/>
                 <field name="warehouse_id"/>
                 <field name="picking_id"/>
-                <field name="project_type_id"/>
                 <filter name="issue" string="Issue" domain="[('kind','=','issue')]"/>
                 <filter name="return" string="Return" domain="[('kind','=','return')]"/>
                 <separator/>
                 <filter name="date" string="Date" date="date"/>
                 <group expand="0" string="Group By">
-                    <filter name="by_project_id" string="Material Project" context="{'group_by':'project_id'}"/>
-                    <filter name="by_project_type_id" string="Project Type" context="{'group_by':'project_type_id'}"/>
+                    <filter name="by_project_id" string="Analytic Account" context="{'group_by':'project_id'}"/>
                     <filter name="by_warehouse_id" string="Warehouse" context="{'group_by':'warehouse_id'}"/>
                     <filter name="by_sku" string="SKU" context="{'group_by':'sku'}"/>
                     <filter name="by_product_id" string="Product" context="{'group_by':'product_id'}"/>
@@ -125,22 +119,21 @@
     <record id="material_project_stats" model="ir.ui.view">
         <field name="name">material.project.stats</field>
         <field name="model">account.analytic.account</field>
-        <field name="inherit_id" ref="pz_stock.material_project_form"/>
+        <field name="inherit_id" ref="analytic.view_account_analytic_account_form"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
-                <field name="project_type_id" invisible="1" groups="pengzhan_base.group_product_cost_reader"/>
                 <button name="action_material_lines" type="object" icon="fa-sign-out" class="oe_stat_button"
-                        groups="pengzhan_base.group_product_cost_reader" invisible="not project_type_id"
+                        groups="pengzhan_base.group_product_cost_reader"
                         context="{'material_kind':'issue'}">
                     <field name="pz_issue_amount" widget="statinfo"/>
                 </button>
                 <button name="action_material_lines" type="object" icon="fa-sign-in" class="oe_stat_button"
-                        groups="pengzhan_base.group_product_cost_reader" invisible="not project_type_id"
+                        groups="pengzhan_base.group_product_cost_reader"
                         context="{'material_kind':'return'}">
                     <field name="pz_return_amount" widget="statinfo"/>
                 </button>
                 <button name="action_material_lines" type="object" icon="fa-calculator" class="oe_stat_button"
-                        groups="pengzhan_base.group_product_cost_reader" invisible="not project_type_id"
+                        groups="pengzhan_base.group_product_cost_reader"
                         context="{'material_kind':'net'}">
                     <field name="pz_net_cost" widget="statinfo"/>
                 </button>

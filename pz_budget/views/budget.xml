@@ -1,0 +1,87 @@
+<odoo>
+    <record id="crossovered_budget_view_form" model="ir.ui.view">
+        <field name="name">pz.budget.crossovered_budget_view_form</field>
+        <field name="model">crossovered.budget</field>
+        <field name="inherit_id" ref="account_budget.crossovered_budget_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='crossovered_budget_line']/tree/field[@name='paid_date']" position="replace"/>
+            <xpath expr="//field[@name='crossovered_budget_line']/tree/field[@name='theoritical_amount']" position="replace"/>
+            <xpath expr="//field[@name='crossovered_budget_line']/tree/field[@name='percentage']" position="replace"/>
+            <xpath expr="//field[@name='crossovered_budget_line']/form//field[@name='paid_date']" position="replace"/>
+            <xpath expr="//field[@name='crossovered_budget_line']/tree" position="attributes">
+                <attribute name="decoration-danger">planned_amount &lt; 0 and remaining_amount &lt; 0</attribute>
+            </xpath>
+            <xpath expr="//field[@name='crossovered_budget_line']/tree/field[@name='practical_amount']" position="after">
+                <field name="remaining_amount"/>
+                <field name="usage_rate" widget="percentage" decoration-danger="planned_amount &lt; 0 and remaining_amount &lt; 0"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_crossovered_budget_line_tree" model="ir.ui.view">
+        <field name="name">pz.budget.view_crossovered_budget_line_tree</field>
+        <field name="model">crossovered.budget.lines</field>
+        <field name="inherit_id" ref="account_budget.view_crossovered_budget_line_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree/field[@name='paid_date']" position="replace"/>
+            <xpath expr="//tree/field[@name='theoritical_amount']" position="replace"/>
+            <xpath expr="//tree/field[@name='percentage']" position="replace"/>
+            <xpath expr="//tree" position="attributes">
+                <attribute name="decoration-danger">planned_amount &lt; 0 and remaining_amount &lt; 0</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='practical_amount']" position="after">
+                <field name="remaining_amount"/>
+                <field name="usage_rate" widget="percentage" decoration-danger="planned_amount &lt; 0 and remaining_amount &lt; 0"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_account_analytic_account_form_inherit_budget" model="ir.ui.view">
+        <field name="name">pz.budget.view_account_analytic_account_form_inherit_budget</field>
+        <field name="model">account.analytic.account</field>
+        <field name="inherit_id" ref="account_budget.view_account_analytic_account_form_inherit_budget"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='crossovered_budget_line']/tree/field[@name='paid_date']" position="replace"/>
+            <xpath expr="//field[@name='crossovered_budget_line']/tree/field[@name='theoritical_amount']" position="replace"/>
+            <xpath expr="//field[@name='crossovered_budget_line']/tree/field[@name='percentage']" position="replace"/>
+            <xpath expr="//field[@name='crossovered_budget_line']/form//field[@name='paid_date']" position="replace"/>
+            <xpath expr="//field[@name='crossovered_budget_line']/tree" position="attributes">
+                <attribute name="decoration-danger">planned_amount &lt; 0 and remaining_amount &lt; 0</attribute>
+            </xpath>
+            <xpath expr="//field[@name='crossovered_budget_line']/tree/field[@name='practical_amount']" position="after">
+                <field name="remaining_amount"/>
+                <field name="usage_rate" widget="percentage" decoration-danger="planned_amount &lt; 0 and remaining_amount &lt; 0"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_crossovered_budget_line_form" model="ir.ui.view">
+        <field name="name">pz.budget.view_crossovered_budget_line_form</field>
+        <field name="model">crossovered.budget.lines</field>
+        <field name="inherit_id" ref="account_budget.view_crossovered_budget_line_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form//field[@name='paid_date']" position="replace"/>
+            <xpath expr="//form//field[@name='theoritical_amount']" position="replace"/>
+            <xpath expr="//form//field[@name='percentage']" position="replace"/>
+            <xpath expr="//form//field[@name='practical_amount']" position="after">
+                <field name="remaining_amount"/>
+                <field name="usage_rate" widget="percentage" decoration-danger="planned_amount &lt; 0 and remaining_amount &lt; 0"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_crossovered_budget_line_pivot" model="ir.ui.view">
+        <field name="name">pz.budget.line.pivot</field>
+        <field name="model">crossovered.budget.lines</field>
+        <field name="inherit_id" ref="account_budget.view_crossovered_budget_line_pivot"/>
+        <field name="arch" type="xml">
+            <xpath expr="//pivot/field[@name='theoritical_amount']" position="replace"/>
+            <xpath expr="//pivot/field[@name='percentage']" position="replace"/>
+        </field>
+    </record>
+    <record id="view_crossovered_budget_line_graph" model="ir.ui.view">
+        <field name="name">pz.budget.line.graph</field>
+        <field name="model">crossovered.budget.lines</field>
+        <field name="inherit_id" ref="account_budget.view_crossovered_budget_line_graph"/>
+        <field name="arch" type="xml">
+            <xpath expr="//graph/field[@name='theoritical_amount']" position="replace"/>
+        </field>
+    </record>
+    <function model="crossovered.budget.lines" name="_load_project_labels"/>
+</odoo>

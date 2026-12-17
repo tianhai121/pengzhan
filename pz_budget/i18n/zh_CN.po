@@ -1,0 +1,173 @@
+#
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: pz_budget
+#: model:ir.model.fields,field_description:pz_budget.field_crossovered_budget_lines__remaining_amount
+msgid "Remaining Budget"
+msgstr "剩余预算"
+
+#. module: pz_budget
+#: model:ir.model.fields,field_description:pz_budget.field_crossovered_budget_lines__usage_rate
+msgid "Budget Usage Rate"
+msgstr "预算使用率"
+
+#. module: pz_budget
+#: model_terms:ir.ui.view,arch_db:analytic.account_analytic_plan_form_view
+msgid "<span class=\"o_stat_text\">Analytic Accounts</span>"
+msgstr "<span class=\"o_stat_text\">项目分析</span>"
+
+#. module: pz_budget
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_plan__all_account_count
+msgid "All Analytic Accounts Count"
+msgstr "所有项目分析计数"
+
+#. module: pz_budget
+#: model:ir.model,name:analytic.model_account_analytic_account
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_account__name
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_line__auto_account_id
+#: model_terms:ir.ui.view,arch_db:analytic.view_account_analytic_account_form
+#: model_terms:ir.ui.view,arch_db:analytic.view_account_analytic_account_search
+#: model:ir.model.fields,field_description:sale.field_sale_order__analytic_account_id
+#: model:ir.model.fields,field_description:sale.field_sale_report__analytic_account_id
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_contract__analytic_account_id
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_contract_history__analytic_account_id
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_salary_rule__analytic_account_id
+#: model:ir.model.fields,field_description:account_budget.field_crossovered_budget_lines__analytic_account_id
+#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_project_id
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_issue_search
+#: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__project_id
+msgid "Analytic Account"
+msgstr "项目分析"
+
+#. module: pz_budget
+#: model:ir.actions.act_window,name:analytic.action_account_analytic_account_form
+#: model_terms:ir.ui.view,arch_db:analytic.view_account_analytic_account_list
+#: model:ir.ui.menu,name:account.account_analytic_def_account
+#: model_terms:ir.ui.view,arch_db:account.view_account_move_line_filter
+msgid "Analytic Accounts"
+msgstr "项目分析"
+
+#. module: pz_budget
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_plan__account_count
+msgid "Analytic Accounts Count"
+msgstr "项目分析计数"
+
+#. module: pz_budget
+#: model:ir.model.fields,field_description:stock_account.field_stock_move__analytic_account_line_ids
+msgid "Analytic Account Line"
+msgstr "项目分析行"
+
+#. module: pz_budget
+#: model:ir.model.fields,field_description:account_budget.field_crossovered_budget_lines__percentage
+msgid "Achievement"
+msgstr "预算执行进度率"
+
+#. module: pz_budget
+#: model:ir.model,name:account_budget.model_account_budget_post
+#: model:ir.model.fields,field_description:account_budget.field_crossovered_budget_lines__general_budget_id
+#: model_terms:ir.ui.view,arch_db:account_budget.view_budget_post_form
+#: model_terms:ir.ui.view,arch_db:account_budget.view_budget_post_search
+#: model_terms:ir.ui.view,arch_db:account_budget.view_budget_post_tree
+msgid "Budgetary Position"
+msgstr "预算科目组"
+
+#. module: pz_budget
+#: model:ir.actions.act_window,name:account_budget.open_budget_post_form
+#: model:ir.ui.menu,name:account_budget.menu_budget_post_form
+msgid "Budgetary Positions"
+msgstr "预算科目组"
+
+#. module: pz_budget
+#: model:ir.model.fields,field_description:account_budget.field_crossovered_budget_lines__planned_amount
+#: model_terms:ir.ui.view,arch_db:account_budget.crossovered_budget_view_form
+msgid "Planned Amount"
+msgstr "预算总额"
+
+#. module: pz_budget
+#: model_terms:ir.ui.view,arch_db:account_budget.view_crossovered_budget_line_graph
+#: model_terms:ir.ui.view,arch_db:account_budget.view_crossovered_budget_line_pivot
+msgid "Planned amount"
+msgstr "预算总额"
+
+#. module: pz_budget
+#: model:ir.model.fields,field_description:account_budget.field_crossovered_budget_lines__practical_amount
+#: model_terms:ir.ui.view,arch_db:account_budget.crossovered_budget_view_form
+#: model_terms:ir.ui.view,arch_db:account_budget.view_account_analytic_account_form_inherit_budget
+msgid "Practical Amount"
+msgstr "实际发生额"
+
+#. module: pz_budget
+#: model_terms:ir.ui.view,arch_db:account_budget.view_crossovered_budget_line_graph
+#: model_terms:ir.ui.view,arch_db:account_budget.view_crossovered_budget_line_pivot
+msgid "Practical amount"
+msgstr "实际发生额"
+
+#. module: pz_budget
+#: model:ir.model.fields,field_description:account_budget.field_crossovered_budget_lines__theoritical_amount
+#: model_terms:ir.ui.view,arch_db:account_budget.crossovered_budget_view_form
+#: model_terms:ir.ui.view,arch_db:account_budget.view_account_analytic_account_form_inherit_budget
+msgid "Theoretical Amount"
+msgstr "截至当日预算"
+
+#. module: pz_budget
+#: model_terms:ir.ui.view,arch_db:account_budget.view_crossovered_budget_line_graph
+#: model_terms:ir.ui.view,arch_db:account_budget.view_crossovered_budget_line_pivot
+msgid "Theoretical amount"
+msgstr "截至当日预算"
+
+#. module: pz_budget
+#: model:ir.model,name:pz_stock.model_pz_material_report
+#: model:ir.actions.act_window,name:pz_stock.material_report_action model:ir.ui.menu,name:pz_stock.menu_material_report
+msgid "Material Cost by Analytic Account"
+msgstr "项目分析材料成本"
+
+#. module: pz_budget
+#: model_terms:ir.actions.act_window,help:analytic.action_account_analytic_account_form
+#: model_terms:ir.actions.act_window,help:analytic.action_analytic_account_form
+msgid "Add a new analytic account"
+msgstr "添加一个新的项目分析"
+
+#. module: pz_budget
+#: model_terms:ir.actions.act_window,help:analytic.account_analytic_plan_action
+msgid "Click to add a new analytic account plan."
+msgstr "点击添加新的项目分析方案."
+
+#. module: pz_budget
+#: model:ir.model.fields,help:analytic.field_account_analytic_distribution_model__company_id
+msgid ""
+"Select a company for which the analytic distribution will be used (e.g. create new customer invoice or Sales order if "
+"we select this company, it will automatically take this as an analytic account)"
+msgstr "选择将使用分析分配的公司(例如，如果我们选择该公司，则创建新的客户发票或销售订单，它将自动将此作为项目分析)"
+
+#. module: pz_budget
+#: model:ir.model.fields,help:analytic.field_account_analytic_distribution_model__partner_category_id
+msgid ""
+"Select a partner category for which the analytic distribution will be used (e.g. create new customer invoice or Sales "
+"order if we select this partner, it will automatically take this as an analytic account)"
+msgstr "选择将使用分析分配的合作伙伴类别（例如，如果我们选择此合作伙伴，则创建新的客户发票或销售订单，它将自动将此作为项目分析)"
+
+#. module: pz_budget
+#: model:ir.model.fields,help:analytic.field_account_analytic_distribution_model__partner_id
+msgid ""
+"Select a partner for which the analytic distribution will be used (e.g. create new customer invoice or Sales order if "
+"we select this partner, it will automatically take this as an analytic account)"
+msgstr "选择将使用分析分配的合作伙伴（例如，如果我们选择此合作伙伴，则创建新的客户发票或销售订单，它将自动将此作为项目分析)"
+
+#. module: pz_budget
+#: model:ir.model.fields,help:account.field_account_analytic_distribution_model__product_categ_id
+msgid ""
+"Select a product category which will use analytic account specified in analytic default (e.g. create new customer "
+"invoice or Sales order if we select this product, it will automatically take this as an analytic account)"
+msgstr "选择使用分析默认值中指定的项目分析的产品类别（例如，如果选择该产品，则创建新的客户发票或销售订单，并自动用作项目分析）"
+
+#. module: pz_budget
+#: model:ir.model.fields,help:account.field_account_analytic_distribution_model__product_id
+msgid ""
+"Select a product for which the analytic distribution will be used (e.g. create new customer invoice or Sales order if "
+"we select this product, it will automatically take this as an analytic account)"
+msgstr "选择使用分析分配的产品（例如，如果选择该产品，则创建新的客户发票或销售订单，并自动用作项目分析）"

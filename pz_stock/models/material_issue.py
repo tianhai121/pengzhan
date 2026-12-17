@@ -2,20 +2,18 @@ from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 from odoo.tools import float_compare
 
-from .project import check_account
-
 
 class Picking(models.Model):
     _inherit = 'stock.picking'
 
     pz_is_issue = fields.Boolean(compute='_compute_is_issue')
-    pz_project_id = fields.Many2one('account.analytic.account', string='Material Project',
+    pz_project_id = fields.Many2one('account.analytic.account', string='Analytic Account',
                                     ondelete='restrict', check_company=True, index='btree_not_null', copy=False)
-    pz_issue_type_id = fields.Many2one('pz.project.type', string='Project Type', ondelete='restrict',
-                                       compute='_compute_issue_accounts', store=True, copy=False)
+    # 仅保留旧单快照用于识别历史业务，新领用不再写入类型或科目。
+    pz_issue_type_id = fields.Many2one('pz.project.type', string='Project Type', readonly=True,
+                                       ondelete='restrict', copy=False)
     pz_material_account_id = fields.Many2one('account.account', string='Material Debit Account',
-                                             compute='_compute_issue_accounts', store=True,
-                                             ondelete='restrict', copy=False)
+                                             readonly=True, ondelete='restrict', copy=False)
 
     @api.depends('picking_type_id.sequence_code', 'picking_type_id.code')
     def _compute_is_issue(self):
@@ -24,54 +22,57 @@ class Picking(models.Model):
             operation = picking.picking_type_id
             picking.pz_is_issue = operation.code == 'internal' and operation.sequence_code == 'LY'
 
-    @api.depends('pz_project_id', 'return_id')
-    def _compute_issue_accounts(self):
-        # 仅在选项目或指定原单时取值，不随项目资料改动重算历史单据。
-        for picking in self:
-            origin = picking.return_id
-            project = picking.pz_project_id
-            picking.pz_issue_type_id = origin.pz_issue_type_id if origin else project.project_type_id
-            picking.pz_material_account_id = origin.pz_material_account_id if origin else project.material_account_id
+    def copy(self, default=None):
+        # 部分领退料拆出的欠单继承表头及原单；普通复制仍须选择账户。
+        if self.pz_is_issue and default and default.get('backorder_id') == self.id:
+            default = dict(default, pz_project_id=self.pz_project_id.id, return_id=self.return_id.id)
+        return super().copy(default)
 
     @api.model_create_multi
     def create(self, vals_list):
-        # 单据科目只能从项目或原单取，忽略导入及上下文提供的只读值。
+        # 禁止导入或上下文伪造旧单快照，避免新单误走历史冲销逻辑。
         for name in ('pz_issue_type_id', 'pz_material_account_id'):
             if 'default_' + name in self.env.context or any(name in vals for vals in vals_list):
-                raise ValidationError(_('Material accounts are determined by the project.'))
+                raise ValidationError(_('Historical issue settings are read-only.'))
         return super().create(vals_list)
 
     def write(self, vals):
-        # 完成后的项目和来源不可更换，单据不允许直接改写科目快照。
+        # 锁定已完成领用和退料的分析账户、作业及来源，包括没有账户的早期单据。
         if {'pz_material_account_id', 'pz_issue_type_id'} & vals.keys():
-            raise ValidationError(_('Material accounts are determined by the project.'))
+            raise ValidationError(_('Historical issue settings are read-only.'))
         if {'pz_project_id', 'picking_type_id', 'return_id'} & vals.keys():
-            for picking in self.filtered(lambda p: p.pz_project_id or vals.get('pz_project_id')):
+            for picking in self.filtered(lambda p: p.pz_is_issue or p.pz_project_id or vals.get('pz_project_id')):
                 if picking.state in ('done', 'cancel') or picking.return_id:
                     if any(picking[key].id != vals[key] for key in (
                             'pz_project_id', 'picking_type_id', 'return_id') if key in vals):
-                        raise ValidationError(_('The project and original issue are locked.'))
+                        raise ValidationError(_('The analytic account and original issue are locked.'))
         return super().write(vals)
 
-    @api.constrains('pz_project_id', 'return_id', 'picking_type_id')
+    @api.constrains('pz_project_id', 'return_id', 'picking_type_id', 'company_id')
     def _check_issue_origin(self):
-        # 退料继承已完成原领料，未启用项目管理前的历史单据仍走原生退回。
+        # 领用必须指定可读的本公司或共享账户；退料严格继承原单，兼容早期空账户。
         for picking in self:
             origin = picking.return_id
-            if origin and (picking.pz_is_issue or origin.pz_project_id):
-                if (origin.return_id or origin.state != 'done' or origin.picking_type_id != picking.picking_type_id
+            if origin and (picking.pz_is_issue or origin.pz_is_issue):
+                if (origin.company_id != picking.company_id or origin.return_id or origin.state != 'done'
+                        or origin.picking_type_id != picking.picking_type_id
                         or origin.pz_project_id != picking.pz_project_id):
-                    raise ValidationError(_('Return materials against the original project issue.'))
-            if picking.pz_project_id and (not picking.pz_is_issue
-                                          or picking.pz_project_id.company_id != picking.company_id):
-                raise ValidationError(_('Select a material project for this company.'))
+                    raise ValidationError(_('Return materials against the original issue.'))
+            account = picking.pz_project_id
+            if account:
+                account.check_access_rights('read')
+                account.check_access_rule('read')
+                if not picking.pz_is_issue or (account.company_id and account.company_id != picking.company_id):
+                    raise ValidationError(_('Select an analytic account available to this company.'))
+            if picking.pz_is_issue and not origin and (not account or not account.active):
+                raise ValidationError(_('Select an active analytic account for the material issue.'))
 
     def message_post_with_source(self, source_ref, render_values=None, message_type='notification',
                                  subtype_xmlid=False, subtype_id=False, **kwargs):
-        # 无邮箱用户的项目退料仅记录原单链接，保留作者且不触发外发通知。
+        # 无邮箱用户的领用退料仅记录原单链接，保留作者且不触发外发通知。
         if (source_ref == 'mail.message_origin_link' and subtype_xmlid == 'mail.mt_note'
                 and not subtype_id and message_type == 'notification' and not kwargs
-                and len(self) == 1 and not self.env.user.partner_id.email and self.pz_project_id
+                and len(self) == 1 and not self.env.user.partner_id.email and self.pz_is_issue
                 and self.return_id and render_values == {'self': self, 'origin': self.return_id}):
             self.check_access_rights('write')
             self.check_access_rule('write')
@@ -79,27 +80,14 @@ class Picking(models.Model):
         return super().message_post_with_source(source_ref, render_values, message_type,
                                                 subtype_xmlid, subtype_id, **kwargs)
 
-    def _check_issue_ready(self):
-        # 在出入库前复查状态，已停用项目允许按原单冲回，禁止新增领料。
-        self.ensure_one()
-        project = self.pz_project_id
-        if self.return_id:
-            self._check_issue_origin()
-        elif (not project or not project.active or project.project_state != 'open'
-              or not project.project_type_id.active or project.company_id != self.company_id
-              or project.material_account_id != self.pz_material_account_id
-              or project.project_type_id != self.pz_issue_type_id):
-            raise ValidationError(_('Select an active project in progress with current material settings.'))
-        check_account(self.pz_material_account_id, self.company_id)
-
 
 class ReturnPicking(models.TransientModel):
     _inherit = 'stock.return.picking'
 
     def _prepare_picking_default_values(self):
-        # 仅通过退料向导复制项目，普通复制新单仍需重新选择。
+        # 退料向导继承原领用的分析账户，不允许另选。
         vals = super()._prepare_picking_default_values()
-        if self.picking_id.pz_project_id:
+        if self.picking_id.pz_is_issue:
             vals['pz_project_id'] = self.picking_id.pz_project_id.id
         return vals
 
@@ -124,11 +112,12 @@ class StockMove(models.Model):
     def _action_done(self, cancel_backorder=False):
         # 移动层兜底，避免直接验证、改库位、退错商品或超额退料绕过领料单校验。
         issues = self.filtered(lambda m: m.picking_id.pz_is_issue and m.state not in ('done', 'cancel'))
-        for picking in issues.picking_id:
-            if picking.return_id and not picking.return_id.pz_project_id:
-                picking._check_issue_origin()
-            else:
-                picking._check_issue_ready()
+        issues.picking_id._check_issue_origin()
+        # 升级前未过账的草稿可能留有旧科目；本次按原生计价，后续退料也应走新规则。
+        drafts = issues.picking_id.filtered(
+            lambda p: p.state not in ('done', 'cancel') and (p.pz_material_account_id or p.pz_issue_type_id))
+        if drafts:
+            super(Picking, drafts).write({'pz_material_account_id': False, 'pz_issue_type_id': False})
         for move in issues:
             picking = move.picking_id
             virtual = picking.picking_type_id.default_location_dest_id
@@ -144,7 +133,7 @@ class StockMove(models.Model):
                 original = move.origin_returned_move_id
                 if (original.picking_id != picking.return_id or original.product_id != move.product_id
                         or original.state != 'done' or source != original.location_id or dest != original.location_dest_id):
-                    raise ValidationError(_('Return materials against the original project issue.'))
+                    raise ValidationError(_('Return materials against the original issue.'))
         result = super()._action_done(cancel_backorder=cancel_backorder)
         for origin in issues.exists().origin_returned_move_id:
             # 按产品基本单位累计全部已完成退料，覆盖分次退回与拆行。
@@ -154,27 +143,44 @@ class StockMove(models.Model):
                 raise ValidationError(_('Returned quantity exceeds the original material issue.'))
         return result
 
+    def _get_src_account(self, accounts_data):
+        # 新领退料取原生库位科目。旧单按原移动的已过账借方冲销，合并凭证不可按整单取首行。
+        issue = self.picking_id.return_id
+        if not (self.picking_id.pz_is_issue and issue and
+                (issue.pz_material_account_id or not issue.pz_project_id)):
+            return super()._get_src_account(accounts_data)
+        original = self.origin_returned_move_id
+        if not original or original.picking_id != issue or original.company_id != self.company_id:
+            raise ValidationError(_('Return materials against the original issue.'))
+        entries = original.stock_valuation_layer_ids.filtered(
+            lambda layer: layer.quantity and layer.company_id == self.company_id
+        ).account_move_id.filtered(lambda entry: entry.state == 'posted' and entry.company_id == self.company_id)
+        # 早期未合并的凭证仅在凭证头标记移动，不能将合并凭证的其他行归给首个移动。
+        lines = entries.line_ids.filtered(
+            lambda line: line.balance > 0 and line.product_id == original.product_id and (
+                line.pz_stock_move_id == original or (
+                    not line.pz_stock_move_id and not line.move_id.pz_picking_id
+                    and line.move_id.stock_move_id == original)))
+        if not lines or len(lines.account_id) != 1:
+            raise ValidationError(_('Cannot identify a unique debit account on the posted original issue.'))
+        return lines.account_id.id
+
     def _get_accounting_data_for_valuation(self):
-        # 库存商品端由原生计价确定；领料借记项目科目，退料贷记原单科目。
+        # 沿用原生科目解析，领退料的成本侧不能与库存计价侧相同。
         journal, src, dest, valuation = super()._get_accounting_data_for_valuation()
-        picking = self.picking_id
-        if picking.pz_project_id:
-            account = picking.pz_material_account_id.id
-            if account == valuation:
-                raise ValidationError(_('The material account must differ from the stock valuation account.'))
-            if picking.return_id:
-                src = account
-            else:
-                dest = account
+        if self.picking_id.pz_is_issue and (src if self.picking_id.return_id else dest) == valuation:
+            raise ValidationError(_('The material account must differ from the stock valuation account.'))
         return journal, src, dest, valuation
 
     def _generate_valuation_lines_data(self, partner_id, qty, debit_value, credit_value, debit_account_id,
                                        credit_account_id, svl_id, description):
-        # 只在项目成本侧分摊，库存侧不带同一分析账户，防止借贷互抵。
+        # 表头账户只分摊成本侧，退料在贷方冲回，避免库存侧重复分摊。
         vals = super()._generate_valuation_lines_data(partner_id, qty, debit_value, credit_value,
                                                        debit_account_id, credit_account_id, svl_id, description)
         picking = self.picking_id
-        if picking.pz_project_id:
+        if picking.pz_is_issue and picking.pz_project_id:
             key = 'credit_line_vals' if picking.return_id else 'debit_line_vals'
+            stock_key = 'debit_line_vals' if picking.return_id else 'credit_line_vals'
+            vals[stock_key]['analytic_distribution'] = False
             vals[key]['analytic_distribution'] = {str(picking.pz_project_id.id): 100.0}
         return vals

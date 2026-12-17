@@ -14,8 +14,7 @@ class MaterialReport(models.Model):
     company_id = fields.Many2one('res.company', readonly=True)
     currency_id = fields.Many2one('res.currency', readonly=True)
     date = fields.Datetime(readonly=True)
-    project_id = fields.Many2one('account.analytic.account', string='Material Project', readonly=True)
-    project_type_id = fields.Many2one('pz.project.type', readonly=True)
+    project_id = fields.Many2one('account.analytic.account', string='Analytic Account', readonly=True)
     warehouse_id = fields.Many2one('stock.warehouse', readonly=True)
     picking_id = fields.Many2one('stock.picking', string='Transfer', readonly=True)
     original_id = fields.Many2one('stock.picking', string='Original Issue', readonly=True)
@@ -37,15 +36,22 @@ class MaterialReport(models.Model):
 
     @property
     def _table_query(self):
-        # 按移动汇总原始计价层；剔除零数量调价，避免联接凭证行重复计价。无权限时不取金额。
+        # 按移动汇总非零数量计价层，科目独立取实际领用借方或退料贷方，避免合并凭证重复计价。无权限不取金额。
         can_cost = self.env.su or self.env.user.has_group(COST)
         can_entry = can_cost and (self.env.su or self.env.user.has_group('account.group_account_readonly'))
         amount = 'SUM(s.value)' if can_cost else 'NULL::numeric'
         entry = 'MIN(s.account_move_id)' if can_entry else 'NULL::integer'
         return f"""
             SELECT m.id, p.company_id, c.currency_id, p.date_done AS date,
-                   p.pz_project_id AS project_id, p.pz_issue_type_id AS project_type_id,
-                   p.pz_material_account_id AS account_id, t.warehouse_id,
+                   p.pz_project_id AS project_id, t.warehouse_id,
+                   (SELECT CASE WHEN MIN(l.account_id) = MAX(l.account_id) THEN MIN(l.account_id) END
+                      FROM account_move_line l
+                     WHERE l.pz_stock_move_id = m.id AND l.company_id = p.company_id
+                       AND l.parent_state = 'posted'
+                       AND CASE WHEN p.return_id IS NULL THEN l.balance > 0 ELSE l.balance < 0 END
+                       AND EXISTS (SELECT 1 FROM stock_valuation_layer sv
+                                    WHERE sv.stock_move_id = m.id AND sv.quantity <> 0
+                                      AND sv.account_move_id = l.move_id)) AS account_id,
                    p.id AS picking_id, p.return_id AS original_id, p.create_uid AS operator_id,
                    CASE WHEN p.return_id IS NULL THEN 'issue' ELSE 'return' END AS kind,
                    m.product_id, pr.default_code AS sku, pt.uom_id, -v.qty AS quantity,

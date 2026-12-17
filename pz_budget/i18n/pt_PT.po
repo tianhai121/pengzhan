@@ -1,0 +1,16 @@
+#
+msgid ""
+msgstr ""
+"Language: pt_PT\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: pz_budget
+#: model:ir.model.fields,field_description:pz_budget.field_crossovered_budget_lines__remaining_amount
+msgid "Remaining Budget"
+msgstr "Orçamento restante"
+
+#. module: pz_budget
+#: model:ir.model.fields,field_description:pz_budget.field_crossovered_budget_lines__usage_rate
+msgid "Budget Usage Rate"
+msgstr "Taxa de utilização do orçamento"
