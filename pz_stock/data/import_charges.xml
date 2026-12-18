@@ -1,0 +1,45 @@
+<odoo noupdate="1">
+    <!-- 独立的原生到岸成本服务，复用原外部标识，后续升级保留用户维护的资料。 -->
+    <record id="import_duty" model="product.template">
+        <field name="name">Customs Duty</field>
+        <field name="default_code">LC-DUTY</field>
+        <field name="detailed_type">service</field>
+        <field name="categ_id" ref="product.cat_expense"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="purchase_method">purchase</field>
+        <field name="sale_ok" eval="False"/>
+        <field name="available_in_pos" eval="False"/>
+        <field name="landed_cost_ok" eval="True"/>
+        <field name="split_method_landed_cost">by_current_cost_price</field>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="supplier_taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="import_clearance" model="product.template">
+        <field name="name">Miscellaneous Clearance Charges</field>
+        <field name="default_code">LC-CLEARANCE</field>
+        <field name="detailed_type">service</field>
+        <field name="categ_id" ref="product.cat_expense"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="purchase_method">purchase</field>
+        <field name="sale_ok" eval="False"/>
+        <field name="available_in_pos" eval="False"/>
+        <field name="landed_cost_ok" eval="True"/>
+        <field name="split_method_landed_cost">by_current_cost_price</field>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="supplier_taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="import_service" model="product.template">
+        <field name="name">Customs Service Fee</field>
+        <field name="default_code">LC-SERVICE</field>
+        <field name="detailed_type">service</field>
+        <field name="categ_id" ref="product.cat_expense"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="purchase_method">purchase</field>
+        <field name="sale_ok" eval="False"/>
+        <field name="available_in_pos" eval="False"/>
+        <field name="landed_cost_ok" eval="True"/>
+        <field name="split_method_landed_cost">by_current_cost_price</field>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="supplier_taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+</odoo>

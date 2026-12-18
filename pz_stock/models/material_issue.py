@@ -155,7 +155,7 @@ class StockMove(models.Model):
             move.pz_material_unit_cost = move.pz_material_cost / abs(qty) if qty else 0
 
     def _action_done(self, cancel_backorder=False):
-        # 移动层兜底，避免直接验证、改库位、退错商品或超额退料绕过领料单校验。
+        # 移动层兜底，避免直接验证、改用停用或跨仓货位、退错商品或超额退料绕过领料单校验。
         issues = self.filtered(lambda m: m.picking_id.pz_is_issue and m.state not in ('done', 'cancel'))
         issues.picking_id._check_issue_origin()
         # 升级前未过账的草稿可能留有旧科目；本次按原生计价，后续退料也应走新规则。
@@ -177,7 +177,7 @@ class StockMove(models.Model):
             for line in lines:
                 loc, other = (line.location_dest_id, line.location_id) if picking.return_id else (
                     line.location_id, line.location_dest_id)
-                if (other != virtual or loc.usage != 'internal' or loc.pz_hold or not loc.active
+                if (other != virtual or loc.usage != 'internal' or not loc.active
                         or loc.warehouse_id != source.warehouse_id or not loc.parent_path.startswith(source.parent_path)):
                     raise ValidationError(_('Check the material product and issue locations.'))
             if picking.return_id:

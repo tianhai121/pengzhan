@@ -95,7 +95,7 @@ class MoveLine(models.Model):
         return lines
 
     def write(self, vals):
-        # 仅允许负责仓库的库管在审核前更换本仓明细货位，其余已提交字段继续锁定。
+        # 仅允许负责仓库的库管在审核前更换本仓明细货位，仅限启用的内部货位，其余已提交字段继续锁定。
         if len(self) == 1 and _locked(self.picking_id) and set(vals) in ({'location_id'}, {'location_dest_id'}):
             p = self.picking_id
             sending = 'location_id' in vals
@@ -104,7 +104,7 @@ class MoveLine(models.Model):
             p._pz_check_keeper('dispatch' if sending else 'receive')
             root = p.location_id if sending else p.location_dest_id
             dest = self.env['stock.location'].browse(next(iter(vals.values()))).exists()
-            if (not dest or not dest.active or dest.usage != 'internal' or dest.pz_hold
+            if (not dest or not dest.active or dest.usage != 'internal'
                     or dest.company_id != p.company_id or not dest.parent_path.startswith(root.parent_path)):
                 raise ValidationError(_('Detailed operations must follow the transfer route.'))
             if sending and dest != self.location_id:

@@ -236,8 +236,6 @@ msgstr "Data"
 #. module: pz_stock
 #: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
 #: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__warehouse_id
-#: model:ir.model.fields,field_description:pz_stock.field_stock_move_line__pz_bin_warehouse_id
-#: model_terms:ir.ui.view,arch_db:pz_stock.pz_pending_search
 msgid "Warehouse"
 msgstr "Armazém"
 
@@ -260,7 +258,6 @@ msgstr "Movimento"
 #. module: pz_stock
 #: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
 #: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__product_id
-#: model_terms:ir.ui.view,arch_db:pz_stock.pz_pending_search
 msgid "Product"
 msgstr "Produto"
 
@@ -335,7 +332,6 @@ msgstr "Mês"
 
 #. module: pz_stock
 #: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
-#: model_terms:ir.ui.view,arch_db:pz_stock.pz_pending_search
 msgid "Group By"
 msgstr "Agrupar por"
 
@@ -772,289 +768,21 @@ msgid "Transit Cancellation"
 msgstr "Cancelamento em trânsito"
 
 #. module: pz_stock
-#: model:ir.model.fields,field_description:pz_stock.field_account_move__pz_expense_container
-msgid "Expense Container"
-msgstr "Contentor das despesas"
-
-#. module: pz_stock
-#: model:ir.model.fields,field_description:pz_stock.field_stock_landed_cost__pz_batch_id
-#: model:ir.model.fields,field_description:pz_stock.field_purchase_order__pz_batch_id
-#: model:ir.model.fields,field_description:pz_stock.field_account_move__pz_batch_id
-msgid "Container Batch"
-msgstr "Lote do contentor"
-
-#. module: pz_stock
-#: model:ir.model.fields,field_description:pz_stock.field_stock_landed_cost__pz_released_at
-#: model:ir.model.fields,field_description:pz_stock.field_pz_container_batch__released_at
-msgid "Released At"
-msgstr "Data de libertação"
-
-#. module: pz_stock
-#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_release_id
-msgid "Release Transfer"
-msgstr "Transferência de libertação"
-
-#. module: pz_stock
-#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_waiting_receipt
-#: model:ir.model.fields,field_description:pz_stock.field_stock_location__pz_hold
-msgid "Awaiting Allocation"
-msgstr "A aguardar repartição"
-
-#. module: pz_stock
-#: model_terms:ir.ui.view,arch_db:pz_stock.container_cost
-msgid "Complete Allocation and Release"
-msgstr "Concluir a repartição e libertar o stock"
-
-#. module: pz_stock
-#: model_terms:ir.ui.view,arch_db:pz_stock.container_cost
-msgid "I confirm that all actual charges for this container have been recorded and allocated. Release all receipts?"
-msgstr "Confirmo que todas as despesas reais deste contentor foram registadas e repartidas. Transferir todas as receções para stock?"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Enter one container number without spaces or separators."
-msgstr "Indique apenas um número de contentor, sem espaços nem separadores."
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Container batches are managed by the system."
-msgstr "Os lotes de contentores são geridos pelo sistema."
-
-#. module: pz_stock
-#: model:ir.model.constraint,message:pz_stock.constraint_pz_container_batch_open_number_unique
-msgid "This container already has an open batch. Reload the document."
-msgstr "Já existe um lote aberto para este contentor. Atualize o documento."
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Switch to the document company first."
-msgstr "Selecione primeiro a empresa do documento."
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "The container is released or outside the active companies."
-msgstr "O contentor já foi libertado ou não pertence às empresas ativas."
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Receive all purchase orders for this container in full first."
-msgstr "Receba primeiro todas as encomendas deste contentor na íntegra."
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Validate actual landed costs before releasing the container."
-msgstr "Valide os custos reais antes de libertar o contentor."
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Post and allocate every expense bill for this container first."
-msgstr "Lance e reparta primeiro todas as faturas de despesas deste contentor."
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "The container cannot change after receipt or allocation."
-msgstr "Não pode alterar o contentor após a receção ou repartição."
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "This container is already being allocated."
-msgstr "A repartição deste contentor já começou."
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Use a standard warehouse receipt for an open container."
-msgstr "Utilize uma receção normal de armazém para um contentor aberto."
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Set the expense container on a draft vendor bill."
-msgstr "Indique o contentor na fatura de fornecedor em rascunho."
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Cancel the linked landed cost first."
-msgstr "Cancele primeiro a repartição de custos associada."
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Add an actual landed cost line to the expense bill."
-msgstr "Adicione uma linha de custos reais à fatura de despesas."
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Use the original expense bill and the validation action."
-msgstr "Utilize a fatura de despesas original e a ação de validação."
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Use one posted expense bill per container allocation."
-msgstr "Use uma única fatura de despesas lançada por repartição, sem duplicações."
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Allocate the exact actual charges from the posted expense bill."
-msgstr "Os custos e valores devem corresponder à fatura lançada."
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Only draft landed costs can be validated"
-msgstr "Só é possível validar custos em rascunho."
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Use a posted expense bill with the matching container."
-msgstr "Crie a repartição a partir de uma fatura lançada do mesmo contentor."
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Only accountants can release a container."
-msgstr "Apenas os contabilistas podem libertar contentores."
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_stock.py:0
-msgid "Stock awaiting allocation cannot be reserved, transferred or issued."
-msgstr "O stock a aguardar repartição não pode ser reservado, transferido ou expedido."
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_stock.py:0
-msgid "Check the warehouse allocation location."
-msgstr "Verifique a localização de repartição do armazém."
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_stock.py:0
-msgid "Check the container, purchase order and receipt location."
-msgstr "Verifique o contentor, a encomenda e a localização de receção."
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_stock.py:0
-msgid "Receive every container order line in full."
-msgstr "Receba a encomenda do contentor na íntegra. Verifique os artigos, as quantidades e a valorização."
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_stock.py:0
-msgid "Returns are not allowed for container purchases."
-msgstr "Não são permitidas devoluções de compras com contentor."
-
-#. module: pz_stock
-#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_arrival_at
-#: model:ir.model.fields,field_description:pz_stock.field_stock_move_line__pz_received_at
-#: model_terms:ir.ui.view,arch_db:pz_stock.pz_pending_search
-msgid "Physical Arrival"
-msgstr "Data de chegada física"
-
-#. module: pz_stock
-#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_arrival_by
-#: model:ir.model.fields,field_description:pz_stock.field_stock_move_line__pz_arrival_user_id
-msgid "Arrival Confirmed By"
-msgstr "Chegada confirmada por"
-
-#. module: pz_stock
-#: model:ir.model.fields,field_description:pz_stock.field_stock_landed_cost__pz_confirmed
-msgid "Allocation Confirmed"
-msgstr "Repartição confirmada"
-
-#. module: pz_stock
-#: model_terms:ir.ui.view,arch_db:pz_stock.container_picking
-msgid "Confirm Physical Arrival"
-msgstr "Confirmar chegada física"
-
-#. module: pz_stock
-#: model_terms:ir.ui.view,arch_db:pz_stock.container_picking
-msgid "Arrived, awaiting allocation. Stock and valuation are unchanged."
-msgstr "Mercadoria recebida, a aguardar repartição. Quantidade em stock e valorização inalteradas."
-
-#. module: pz_stock
-#: model_terms:ir.ui.view,arch_db:pz_stock.container_search
-msgid "Arrived, Awaiting Allocation"
-msgstr "Chegada confirmada, a aguardar repartição"
-
-#. module: pz_stock
-#: model_terms:ir.ui.view,arch_db:pz_stock.container_cost
-msgid "Confirm Allocation"
-msgstr "Confirmar repartição"
-
-#. module: pz_stock
-#: model_terms:ir.ui.view,arch_db:pz_stock.container_cost
-msgid "Allocation confirmed. Awaiting release of the entire container."
-msgstr "Repartição confirmada. Aguarda a libertação de todo o contentor."
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_stock.py:0
-msgid "Physical arrival is confirmed. Complete the allocation to receive this stock."
-msgstr "Chegada física confirmada. Conclua a repartição para dar entrada no stock."
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Receipt values changed. Recalculate and confirm the allocation again."
-msgstr "O valor de entrada mudou. Volte a calcular e confirme a repartição."
-
-#. module: pz_stock
-#: model:ir.model.fields,field_description:pz_stock.field_stock_move_line__pz_storage_id
-#: model_terms:ir.ui.view,arch_db:pz_stock.pz_pending_search
-msgid "Final Storage Location"
-msgstr "Local de armazenamento final"
-
-#. module: pz_stock
 #: model_terms:ir.ui.view,arch_db:pz_stock.pz_bin_details
 msgid "Dispatch Bin"
 msgstr "Local de expedição"
 
 #. module: pz_stock
-#: model:ir.model.fields,field_description:pz_stock.field_product_product__pz_pending_qty
-#: model_terms:ir.ui.view,arch_db:pz_stock.pz_pending_tree
-msgid "Awaiting Allocation Qty"
-msgstr "Qtd. a aguardar repartição"
+#: model:product.template,name:pz_stock.import_duty
+msgid "Customs Duty"
+msgstr "Direitos aduaneiros"
 
 #. module: pz_stock
-#: model:ir.model.fields,field_description:pz_stock.field_product_product__pz_physical_qty
-msgid "Physical Qty"
-msgstr "Quantidade física total"
+#: model:product.template,name:pz_stock.import_clearance
+msgid "Miscellaneous Clearance Charges"
+msgstr "Despesas diversas de desalfandegamento"
 
 #. module: pz_stock
-#: model:ir.model.fields,field_description:pz_stock.field_stock_move_line__pz_container
-#: model_terms:ir.ui.view,arch_db:pz_stock.pz_pending_search
-msgid "Container Number"
-msgstr "N.º do contentor"
-
-#. module: pz_stock
-#: model:ir.model.fields,field_description:pz_stock.field_stock_move_line__pz_base_uom_id
-msgid "Stock Unit"
-msgstr "Unidade de stock"
-
-#. module: pz_stock
-#: model:ir.actions.act_window,name:pz_stock.pz_pending_action
-#: model:ir.ui.menu,name:pz_stock.pz_pending_menu
-msgid "Stock Awaiting Allocation"
-msgstr "Stock a aguardar repartição"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/storage.py:0
-msgid "Select an active stock location in the receiving warehouse."
-msgstr "Selecione uma localização de stock ativa no armazém de receção."
+#: model:product.template,name:pz_stock.import_service
+msgid "Customs Service Fee"
+msgstr "Taxa de serviços aduaneiros"

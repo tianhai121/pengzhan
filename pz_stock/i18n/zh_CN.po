@@ -236,8 +236,6 @@ msgstr "日期"
 #. module: pz_stock
 #: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
 #: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__warehouse_id
-#: model:ir.model.fields,field_description:pz_stock.field_stock_move_line__pz_bin_warehouse_id
-#: model_terms:ir.ui.view,arch_db:pz_stock.pz_pending_search
 msgid "Warehouse"
 msgstr "仓库"
 
@@ -260,7 +258,6 @@ msgstr "业务类型"
 #. module: pz_stock
 #: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
 #: model:ir.model.fields,field_description:pz_stock.field_pz_material_report__product_id
-#: model_terms:ir.ui.view,arch_db:pz_stock.pz_pending_search
 msgid "Product"
 msgstr "产品"
 
@@ -335,7 +332,6 @@ msgstr "月份"
 
 #. module: pz_stock
 #: model_terms:ir.ui.view,arch_db:pz_stock.material_report_search
-#: model_terms:ir.ui.view,arch_db:pz_stock.pz_pending_search
 msgid "Group By"
 msgstr "分组"
 
@@ -772,289 +768,21 @@ msgid "Transit Cancellation"
 msgstr "在途取消申请"
 
 #. module: pz_stock
-#: model:ir.model.fields,field_description:pz_stock.field_account_move__pz_expense_container
-msgid "Expense Container"
-msgstr "费用货柜号"
-
-#. module: pz_stock
-#: model:ir.model.fields,field_description:pz_stock.field_stock_landed_cost__pz_batch_id
-#: model:ir.model.fields,field_description:pz_stock.field_purchase_order__pz_batch_id
-#: model:ir.model.fields,field_description:pz_stock.field_account_move__pz_batch_id
-msgid "Container Batch"
-msgstr "货柜批次"
-
-#. module: pz_stock
-#: model:ir.model.fields,field_description:pz_stock.field_stock_landed_cost__pz_released_at
-#: model:ir.model.fields,field_description:pz_stock.field_pz_container_batch__released_at
-msgid "Released At"
-msgstr "放行时间"
-
-#. module: pz_stock
-#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_release_id
-msgid "Release Transfer"
-msgstr "放行调拨单"
-
-#. module: pz_stock
-#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_waiting_receipt
-#: model:ir.model.fields,field_description:pz_stock.field_stock_location__pz_hold
-msgid "Awaiting Allocation"
-msgstr "待分摊"
-
-#. module: pz_stock
-#: model_terms:ir.ui.view,arch_db:pz_stock.container_cost
-msgid "Complete Allocation and Release"
-msgstr "完成分摊并入库"
-
-#. module: pz_stock
-#: model_terms:ir.ui.view,arch_db:pz_stock.container_cost
-msgid "I confirm that all actual charges for this container have been recorded and allocated. Release all receipts?"
-msgstr "我确认本柜实际费用均已入账并分摊，没有遗漏。是否将全部收货转入正式库存？"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Enter one container number without spaces or separators."
-msgstr "请只填写一个货柜号，不要输入空格或分隔符。"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Container batches are managed by the system."
-msgstr "货柜批次由系统管理。"
-
-#. module: pz_stock
-#: model:ir.model.constraint,message:pz_stock.constraint_pz_container_batch_open_number_unique
-msgid "This container already has an open batch. Reload the document."
-msgstr "该货柜已有未放行批次，请刷新单据。"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Switch to the document company first."
-msgstr "请先切换到单据所属公司。"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "The container is released or outside the active companies."
-msgstr "该柜已放行或不属于当前启用的公司。"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Receive all purchase orders for this container in full first."
-msgstr "请先收齐该货柜全部采购订单。"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Validate actual landed costs before releasing the container."
-msgstr "请先验证实际费用分摊，再放行货柜。"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Post and allocate every expense bill for this container first."
-msgstr "请先将本柜所有费用账单过账并完成分摊。"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "The container cannot change after receipt or allocation."
-msgstr "已收货或开始分摊后不能更换货柜。"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "This container is already being allocated."
-msgstr "本柜已开始分摊，不能追加收货。"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Use a standard warehouse receipt for an open container."
-msgstr "请使用未放行货柜的标准仓库收货单。"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Set the expense container on a draft vendor bill."
-msgstr "请在供应商账单草稿上填写费用货柜号。"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Cancel the linked landed cost first."
-msgstr "请先取消关联的成本分摊单。"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Add an actual landed cost line to the expense bill."
-msgstr "费用账单须包含实际成本分摊费用行。"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Use the original expense bill and the validation action."
-msgstr "请使用原费用账单并通过验证按钮完成分摊。"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Use one posted expense bill per container allocation."
-msgstr "每张货柜分摊单必须对应一张已过账费用账单，不可重复分摊。"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Allocate the exact actual charges from the posted expense bill."
-msgstr "分摊项目和金额必须与已过账费用账单一致。"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Only draft landed costs can be validated"
-msgstr "只能验证草稿状态的成本分摊单。"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Use a posted expense bill with the matching container."
-msgstr "请从同柜已过账费用账单创建分摊单。"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Only accountants can release a container."
-msgstr "只有会计人员可以放行货柜。"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_stock.py:0
-msgid "Stock awaiting allocation cannot be reserved, transferred or issued."
-msgstr "待分摊库存不能预留、调拨或出库。"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_stock.py:0
-msgid "Check the warehouse allocation location."
-msgstr "请检查仓库的待分摊库位。"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_stock.py:0
-msgid "Check the container, purchase order and receipt location."
-msgstr "请核对货柜号、采购订单和待分摊库位。"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_stock.py:0
-msgid "Receive every container order line in full."
-msgstr "带柜采购单必须一次全量收货，请核对商品、数量和计价方式。"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_stock.py:0
-msgid "Returns are not allowed for container purchases."
-msgstr "带货柜号的采购订单不允许退货。"
-
-#. module: pz_stock
-#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_arrival_at
-#: model:ir.model.fields,field_description:pz_stock.field_stock_move_line__pz_received_at
-#: model_terms:ir.ui.view,arch_db:pz_stock.pz_pending_search
-msgid "Physical Arrival"
-msgstr "实物到货时间"
-
-#. module: pz_stock
-#: model:ir.model.fields,field_description:pz_stock.field_stock_picking__pz_arrival_by
-#: model:ir.model.fields,field_description:pz_stock.field_stock_move_line__pz_arrival_user_id
-msgid "Arrival Confirmed By"
-msgstr "到货确认人"
-
-#. module: pz_stock
-#: model:ir.model.fields,field_description:pz_stock.field_stock_landed_cost__pz_confirmed
-msgid "Allocation Confirmed"
-msgstr "分摊已确认"
-
-#. module: pz_stock
-#: model_terms:ir.ui.view,arch_db:pz_stock.container_picking
-msgid "Confirm Physical Arrival"
-msgstr "确认实物到货"
-
-#. module: pz_stock
-#: model_terms:ir.ui.view,arch_db:pz_stock.container_picking
-msgid "Arrived, awaiting allocation. Stock and valuation are unchanged."
-msgstr "已到货，待分摊。库存数量和计价尚未变动。"
-
-#. module: pz_stock
-#: model_terms:ir.ui.view,arch_db:pz_stock.container_search
-msgid "Arrived, Awaiting Allocation"
-msgstr "已到货，待分摊"
-
-#. module: pz_stock
-#: model_terms:ir.ui.view,arch_db:pz_stock.container_cost
-msgid "Confirm Allocation"
-msgstr "确认分摊"
-
-#. module: pz_stock
-#: model_terms:ir.ui.view,arch_db:pz_stock.container_cost
-msgid "Allocation confirmed. Awaiting release of the entire container."
-msgstr "分摊已确认，等待整柜放行入库。"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_stock.py:0
-msgid "Physical arrival is confirmed. Complete the allocation to receive this stock."
-msgstr "实物到货已确认，请完成分摊后再入库。"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/container_batch.py:0
-msgid "Receipt values changed. Recalculate and confirm the allocation again."
-msgstr "入库价值已变化，请重新计算并确认分摊。"
-
-#. module: pz_stock
-#: model:ir.model.fields,field_description:pz_stock.field_stock_move_line__pz_storage_id
-#: model_terms:ir.ui.view,arch_db:pz_stock.pz_pending_search
-msgid "Final Storage Location"
-msgstr "最终存放位置"
-
-#. module: pz_stock
 #: model_terms:ir.ui.view,arch_db:pz_stock.pz_bin_details
 msgid "Dispatch Bin"
 msgstr "发出货位"
 
 #. module: pz_stock
-#: model:ir.model.fields,field_description:pz_stock.field_product_product__pz_pending_qty
-#: model_terms:ir.ui.view,arch_db:pz_stock.pz_pending_tree
-msgid "Awaiting Allocation Qty"
-msgstr "待分摊数量"
+#: model:product.template,name:pz_stock.import_duty
+msgid "Customs Duty"
+msgstr "关税"
 
 #. module: pz_stock
-#: model:ir.model.fields,field_description:pz_stock.field_product_product__pz_physical_qty
-msgid "Physical Qty"
-msgstr "实物总数量"
+#: model:product.template,name:pz_stock.import_clearance
+msgid "Miscellaneous Clearance Charges"
+msgstr "清关杂费"
 
 #. module: pz_stock
-#: model:ir.model.fields,field_description:pz_stock.field_stock_move_line__pz_container
-#: model_terms:ir.ui.view,arch_db:pz_stock.pz_pending_search
-msgid "Container Number"
-msgstr "货柜号"
-
-#. module: pz_stock
-#: model:ir.model.fields,field_description:pz_stock.field_stock_move_line__pz_base_uom_id
-msgid "Stock Unit"
-msgstr "库存单位"
-
-#. module: pz_stock
-#: model:ir.actions.act_window,name:pz_stock.pz_pending_action
-#: model:ir.ui.menu,name:pz_stock.pz_pending_menu
-msgid "Stock Awaiting Allocation"
-msgstr "待分摊库存"
-
-#. module: pz_stock
-#. odoo-python
-#: code:addons/pz_stock/models/storage.py:0
-msgid "Select an active stock location in the receiving warehouse."
-msgstr "请选择收货仓库下已启用的内部库存位置。"
+#: model:product.template,name:pz_stock.import_service
+msgid "Customs Service Fee"
+msgstr "海关服务费"

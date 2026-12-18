@@ -1,0 +1,85 @@
+#
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:stock_landed_costs.field_stock_valuation_adjustment_lines__additional_landed_cost
+msgid "Additional Landed Cost"
+msgstr "额外的到岸成本"
+
+#. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:stock_landed_costs.account_view_move_form_inherited
+msgid "Create Landed Costs"
+msgstr "创建到岸成本"
+
+#. module: pz_stock
+#: model_terms:ir.actions.act_window,help:stock_landed_costs.action_stock_landed_cost
+msgid "Create a new landed cost"
+msgstr "创建新的到岸成本"
+
+#. module: pz_stock
+#: model:ir.model.fields,help:stock_landed_costs.field_product_product__split_method_landed_cost model:ir.model.fields,help:stock_landed_costs.field_product_template__split_method_landed_cost
+msgid "Default Split Method when used for Landed Cost"
+msgstr "用于到岸成本时的默认拆分方法"
+
+#. module: pz_stock
+#: model:ir.model.fields,help:stock_landed_costs.field_product_product__landed_cost_ok model:ir.model.fields,help:stock_landed_costs.field_product_template__landed_cost_ok
+msgid "Indicates whether the product is a landed cost: when receiving a vendor bill, you can allocate this cost on preceding receipts."
+msgstr "指示产品是否为到岸成本：当收到供应商账单时，您可以在之前的收据上分配此成本。"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:stock_landed_costs.field_account_move_line__is_landed_costs_line
+msgid "Is Landed Costs Line"
+msgstr "是到岸成本明细行"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:stock_landed_costs.field_product_product__landed_cost_ok model:ir.model.fields,field_description:stock_landed_costs.field_product_template__landed_cost_ok
+msgid "Is a Landed Cost"
+msgstr "到岸成本"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:stock_landed_costs.field_stock_landed_cost_lines__cost_id model:ir.model.fields,field_description:stock_landed_costs.field_stock_valuation_adjustment_lines__cost_id model:ir.model.fields,field_description:stock_landed_costs.field_stock_valuation_layer__stock_landed_cost_id model_terms:ir.ui.view,arch_db:stock_landed_costs.view_stock_landed_cost_form
+msgid "Landed Cost"
+msgstr "到岸成本"
+
+#. module: pz_stock
+#: model:ir.actions.act_window,name:stock_landed_costs.action_stock_landed_cost model:ir.model.fields,field_description:stock_landed_costs.field_account_bank_statement_line__landed_costs_ids model:ir.model.fields,field_description:stock_landed_costs.field_account_move__landed_costs_ids model:ir.model.fields,field_description:stock_landed_costs.field_account_payment__landed_costs_ids model:ir.ui.menu,name:stock_landed_costs.menu_stock_landed_cost model_terms:ir.ui.view,arch_db:stock_landed_costs.account_view_move_form_inherited model_terms:ir.ui.view,arch_db:stock_landed_costs.view_stock_landed_cost_form model_terms:ir.ui.view,arch_db:stock_landed_costs.view_stock_landed_cost_search model_terms:ir.ui.view,arch_db:stock_landed_costs.view_stock_landed_cost_tree model_terms:ir.ui.view,arch_db:stock_landed_costs.view_stock_landed_cost_tree2 model:ir.model.fields,field_description:stock_account.field_res_config_settings__module_stock_landed_costs
+msgid "Landed Costs"
+msgstr "到岸成本"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:stock_landed_costs.field_account_bank_statement_line__landed_costs_visible model:ir.model.fields,field_description:stock_landed_costs.field_account_move__landed_costs_visible model:ir.model.fields,field_description:stock_landed_costs.field_account_payment__landed_costs_visible
+msgid "Landed Costs Visible"
+msgstr "到岸成本可见"
+
+#. module: pz_stock
+#: model:mail.message.subtype,description:stock_landed_costs.mt_stock_landed_cost_open
+msgid "Landed cost validated"
+msgstr "到岸成本已验证"
+
+#. module: pz_stock
+#: model_terms:ir.actions.act_window,help:stock_landed_costs.action_stock_landed_cost
+msgid "Landed costs allow you to include additional costs (shipment, insurance, customs duties, etc) into the cost of the product."
+msgstr "到岸成本可将额外费用（运输、保险、关税等）计入产品成本。"
+
+#. module: pz_stock
+#: model:ir.model.fields,field_description:stock_landed_costs.field_res_company__lc_journal_id
+msgid "Lc Journal"
+msgstr "到岸成本日记账"
+
+#. module: pz_stock
+#: model:ir.model,name:stock_landed_costs.model_stock_landed_cost
+msgid "Stock Landed Cost"
+msgstr "库存到岸成本"
+
+#. module: pz_stock
+#: model:ir.model,name:stock_landed_costs.model_stock_landed_cost_lines
+msgid "Stock Landed Cost Line"
+msgstr "库存到岸成本行"
+
+#. module: pz_stock
+#: model:ir.model.fields,help:stock_account.field_res_config_settings__module_stock_landed_costs model_terms:ir.ui.view,arch_db:stock_account.res_config_settings_view_form
+msgid "Affect landed costs on reception operations and split them among products to update their cost price."
+msgstr "影响收货作业的到岸成本，并拆分它们来更新成本价."
