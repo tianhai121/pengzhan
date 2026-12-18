@@ -5,6 +5,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 
 #. module: pz_stock
+#: model_terms:ir.ui.view,arch_db:pz_stock.material_project_stats
+msgid "<span class=\"o_stat_text\">Analytic Balance</span>"
+msgstr "<span class=\"o_stat_text\">Saldo analítico</span>"
+
+#. module: pz_stock
 #: model:ir.actions.act_window,name:pz_stock.valuation_entries
 #: model_terms:ir.ui.view,arch_db:pz_stock.picking_valuation_entries
 msgid "Valuation Entries"

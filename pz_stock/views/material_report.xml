@@ -121,6 +121,9 @@
         <field name="model">account.analytic.account</field>
         <field name="inherit_id" ref="analytic.view_account_analytic_account_form"/>
         <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']/button[.//field[@name='balance']]//span[hasclass('o_stat_text')]" position="replace">
+                <span class="o_stat_text">Analytic Balance</span>
+            </xpath>
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_material_lines" type="object" icon="fa-sign-out" class="oe_stat_button"
                         groups="pengzhan_base.group_product_cost_reader"
