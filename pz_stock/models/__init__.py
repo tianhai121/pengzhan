@@ -6,3 +6,6 @@ from . import material_issue
 from . import material_report
 from . import transfer_approval
 from . import transfer_guard
+from . import container_batch
+from . import container_stock
+from . import storage

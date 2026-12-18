@@ -1,0 +1,124 @@
+<odoo>
+    <record id="pz_bin_details" model="ir.ui.view">
+        <field name="name">stock.move.line.bin.details</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_stock_move_line_detailed_operation_tree"/>
+        <field name="arch" type="xml">
+            <field name="quantity" position="before">
+                <field name="pz_stock_root_id" column_invisible="True"/>
+                <field name="pz_storage_id" column_invisible="not context.get('pz_choose_bin')"
+                       readonly="context.get('pz_arrived') or state in ('done','cancel')"
+                       options="{'no_create':True,'no_open':True}"
+                       domain="[('id','child_of',pz_stock_root_id),('usage','=','internal'),('company_id','=',company_id)]"/>
+            </field>
+            <field name="quant_id" position="before">
+                <field name="location_id" string="Dispatch Bin" column_invisible="not context.get('pz_source_choice')"
+                       options="{'no_open':True,'no_create':True}"
+                       domain="[('id','child_of',picking_location_id),('usage','=','internal'),('company_id','=',company_id)]"/>
+            </field>
+            <field name="quant_id" position="attributes">
+                <attribute name="readonly" add="context.get('pz_fixed_lines')" separator=" or "/>
+            </field>
+            <field name="quantity" position="attributes">
+                <attribute name="readonly" add="context.get('pz_fixed_lines')" separator=" or "/>
+            </field>
+            <xpath expr="//field[@name='location_dest_id'][@options]" position="attributes">
+                <attribute name="column_invisible" add="context.get('pz_choose_bin')" separator=" or "/>
+                <attribute name="readonly">context.get('pz_fixed_lines') and not context.get('pz_receive_choice')</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="pz_bin_move" model="ir.ui.view">
+        <field name="name">stock.move.bin.form</field>
+        <field name="model">stock.move</field>
+        <field name="inherit_id" ref="stock.view_stock_move_operations"/>
+        <field name="arch" type="xml">
+            <field name="move_line_ids" position="before">
+                <field name="pz_choose_bin" invisible="1"/>
+                <field name="pz_arrived_at" invisible="1"/>
+            </field>
+            <field name="move_line_ids" position="attributes">
+                <attribute name="readonly" add="pz_arrived_at" separator=" or "/>
+            </field>
+        </field>
+    </record>
+    <record id="pz_bin_split" model="ir.ui.view">
+        <field name="name">stock.move.line.bin.split</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_stock_move_line_operation_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='location_dest_id'][@domain]" position="attributes">
+                <attribute name="column_invisible" add="parent.pz_choose_bin" separator=" or "/>
+            </xpath>
+            <field name="quantity" position="before">
+                <field name="pz_stock_root_id" column_invisible="True"/>
+                <field name="pz_storage_id" column_invisible="not parent.pz_choose_bin"
+                       readonly="parent.pz_arrived_at or state in ('done','cancel')"
+                       options="{'no_create':True,'no_open':True}"
+                       domain="[('id','child_of',pz_stock_root_id),('usage','=','internal'),('company_id','=',company_id)]"/>
+            </field>
+        </field>
+    </record>
+    <record id="pz_stock_physical" model="ir.ui.view">
+        <field name="name">product.product.physical.stock</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="stock.product_product_stock_tree"/>
+        <field name="arch" type="xml">
+            <field name="qty_available" position="after">
+                <field name="pz_pending_qty" optional="show" groups="stock.group_stock_user"/>
+                <field name="pz_physical_qty" optional="show" groups="stock.group_stock_user"/>
+            </field>
+        </field>
+    </record>
+    <record id="pz_pending_tree" model="ir.ui.view">
+        <field name="name">stock.move.line.awaiting.allocation</field>
+        <field name="model">stock.move.line</field>
+        <field name="priority">1100</field>
+        <field name="arch" type="xml">
+            <tree create="0" edit="0" delete="0" default_order="pz_received_at desc,id">
+                <field name="pz_bin_warehouse_id"/>
+                <field name="pz_container"/>
+                <field name="picking_id"/>
+                <field name="pz_product_code"/>
+                <field name="product_id" context="{'display_default_code':False}"/>
+                <field name="pz_storage_id"/>
+                <field name="quantity_product_uom" string="Awaiting Allocation Qty" sum="Awaiting Allocation Qty"/>
+                <field name="pz_base_uom_id"/>
+                <field name="pz_received_at"/>
+                <field name="pz_arrival_user_id"/>
+            </tree>
+        </field>
+    </record>
+    <record id="pz_pending_search" model="ir.ui.view">
+        <field name="name">stock.move.line.awaiting.allocation.search</field>
+        <field name="model">stock.move.line</field>
+        <field name="priority">1100</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_id"/>
+                <field name="pz_container"/>
+                <field name="pz_bin_warehouse_id"/>
+                <field name="pz_storage_id"/>
+                <field name="picking_id"/>
+                <filter name="arrival" string="Physical Arrival" date="pz_received_at"/>
+                <group expand="0" string="Group By">
+                    <filter name="wh" string="Warehouse" context="{'group_by':'pz_bin_warehouse_id'}"/>
+                    <filter name="container" string="Container Number" context="{'group_by':'pz_container'}"/>
+                    <filter name="product" string="Product" context="{'group_by':'product_id'}"/>
+                    <filter name="bin" string="Final Storage Location" context="{'group_by':'pz_storage_id'}"/>
+                    <filter name="day" string="Physical Arrival" context="{'group_by':'pz_received_at:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="pz_pending_action" model="ir.actions.act_window">
+        <field name="name">Stock Awaiting Allocation</field>
+        <field name="res_model">stock.move.line</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="pz_pending_tree"/>
+        <field name="search_view_id" ref="pz_pending_search"/>
+        <field name="domain">[('pz_received_at','!=',False),('picking_id.state','=','assigned'),('state','not in',('cancel','done'))]</field>
+    </record>
+    <menuitem id="pz_pending_menu" parent="stock.menu_warehouse_report" action="pz_pending_action"
+              groups="stock.group_stock_user" sequence="15"/>
+</odoo>

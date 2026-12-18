@@ -355,6 +355,8 @@ class Picking(models.Model):
         if any(m.state == 'draft' for m in moves):
             moves._action_confirm(merge=False)
         moves._action_assign()
+        if self.pz_is_issue and self.return_id and not self.pz_stage:
+            moves._pz_return_bins()
         totals = defaultdict(lambda: [0.0, 0.0])
         for move in moves:
             demand, reserved = totals[move.product_id]

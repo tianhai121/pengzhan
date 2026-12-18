@@ -1,5 +1,6 @@
-from odoo import api, fields, models
-from odoo.tools import float_round
+from odoo import _, api, fields, models
+from odoo.exceptions import ValidationError
+from odoo.tools import float_compare, float_round
 
 
 class SaleOrderLine(models.Model):
@@ -22,9 +23,36 @@ class AccountMoveLine(models.Model):
         for line in self._integer_sale_lines():
             line.price_unit = float_round(line.price_unit, precision_digits=0)
 
+    def _pz_purchase_bill_lines(self):
+        # 只约束有采购来源的供应商账单商品行，预付款、抵扣和退款沿用原逻辑。
+        return self.filtered(lambda line: line.move_id.move_type == 'in_invoice'
+                             and line.display_type == 'product' and line.purchase_line_id)
+
+    def _pz_purchase_unit_price(self):
+        # 按原生采购开单的汇率日期换算，再按账单行单位折算，最后统一比较单价精度。
+        self.ensure_one()
+        source = self.purchase_line_id
+        price = source.currency_id._convert(
+            source.price_unit, self.move_id.currency_id or source.currency_id,
+            source.company_id, self.move_id.date or fields.Date.today(), round=False)
+        return source.product_uom._compute_price(price, self.product_uom_id)
+
+    @api.constrains('price_unit', 'purchase_line_id', 'product_uom_id', 'move_id', 'display_type')
+    def _pz_check_purchase_price(self):
+        # 直接导入或修改明细也必须与采购行一致，不能只依赖前端只读。
+        precision = self.env['decimal.precision'].precision_get('Product Price')
+        for line in self._pz_purchase_bill_lines():
+            if float_compare(line.price_unit, line._pz_purchase_unit_price(), precision_digits=precision):
+                raise ValidationError(_(
+                    'The unit price must match purchase order %s. Correct the order first, then recreate the bill.',
+                    line.purchase_line_id.order_id.name))
+
     def _compute_price_unit(self):
-        # 保留标准税价、单位转换和供应商带价逻辑。
-        super()._compute_price_unit()
+        # 未显式传价或换单位时按采购行带价，其他单据继续使用原生取价。
+        linked = self._pz_purchase_bill_lines()
+        for line in linked:
+            line.price_unit = line._pz_purchase_unit_price()
+        super(AccountMoveLine, self - linked)._compute_price_unit()
         self.filtered('product_id')._round_sale_unit_price()
 
     @api.model_create_multi

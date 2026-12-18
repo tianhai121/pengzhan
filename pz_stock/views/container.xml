@@ -1,0 +1,101 @@
+<odoo>
+    <record id="container_company" model="ir.rule">
+        <field name="name">Container batch by company</field>
+        <field name="model_id" ref="model_pz_container_batch"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <function model="stock.location" name="_setup_container_locations"/>
+    <record id="container_bill" model="ir.ui.view">
+        <field name="name">account.move.container</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='ref'][@nolabel='1']" position="after">
+                <field name="pz_expense_container" invisible="move_type != 'in_invoice'" readonly="state != 'draft'"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="container_picking" model="ir.ui.view">
+        <field name="name">stock.picking.container</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="pengzhan_base.stock_picking_form_container_number"/>
+        <field name="arch" type="xml">
+            <xpath expr="(//header/button[@name='button_validate'])[1]" position="attributes">
+                <attribute name="invisible" add="pz_waiting_receipt" separator=" or "/>
+            </xpath>
+            <xpath expr="(//header/button[@name='button_validate'])[2]" position="attributes">
+                <attribute name="invisible" add="pz_waiting_receipt" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_cancel']" position="attributes">
+                <attribute name="invisible" add="pz_arrival_at" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[1]" position="before">
+                <button name="button_validate" type="object" string="Confirm Physical Arrival"
+                        class="oe_highlight" groups="stock.group_stock_user"
+                        invisible="not pz_waiting_receipt or pz_arrival_at or state != 'assigned'"/>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-info" role="alert" invisible="not pz_arrival_at or state == 'done'">Arrived, awaiting allocation. Stock and valuation are unchanged.</div>
+            </xpath>
+            <field name="move_ids_without_package" position="attributes">
+                <attribute name="readonly" add="pz_arrival_at" separator=" or "/>
+            </field>
+            <field name="container_number" position="attributes">
+                <attribute name="readonly" add="pz_waiting_receipt" separator=" or "/>
+            </field>
+            <field name="container_number" position="after">
+                <field name="pz_waiting_receipt" invisible="1"/>
+                <field name="pz_arrival_at" invisible="not pz_arrival_at"/>
+                <field name="pz_arrival_by" invisible="not pz_arrival_at"/>
+                <field name="pz_release_id" invisible="not pz_release_id"/>
+            </field>
+        </field>
+    </record>
+    <record id="container_search" model="ir.ui.view">
+        <field name="name">stock.picking.arrival.search</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+        <field name="arch" type="xml">
+            <search position="inside">
+                <separator/>
+                <filter name="pz_arrived" string="Arrived, Awaiting Allocation"
+                        domain="[('pz_arrival_at','!=',False),('state','=','assigned')]"/>
+            </search>
+        </field>
+    </record>
+    <record id="container_cost" model="ir.ui.view">
+        <field name="name">stock.landed.cost.container</field>
+        <field name="model">stock.landed.cost</field>
+        <field name="inherit_id" ref="stock_landed_costs.view_stock_landed_cost_form"/>
+        <field name="arch" type="xml">
+            <field name="picking_ids" position="before">
+                <field name="pz_batch_id" invisible="not pz_batch_id" options="{'no_open': True}"/>
+                <field name="pz_released_at" invisible="not pz_released_at"/>
+            </field>
+            <field name="picking_ids" position="attributes">
+                <attribute name="readonly" add="pz_batch_id" separator=" or "/>
+            </field>
+            <field name="vendor_bill_id" position="attributes">
+                <attribute name="readonly" add="pz_batch_id" separator=" or "/>
+            </field>
+            <xpath expr="//field[@name='cost_lines']/tree/field[@name='price_unit']" position="attributes">
+                <attribute name="readonly" add="parent.pz_batch_id" separator=" or "/>
+            </xpath>
+            <button name="button_validate" position="attributes">
+                <attribute name="invisible" add="pz_batch_id" separator=" or "/>
+            </button>
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-info" role="alert" invisible="not pz_confirmed or state != 'draft'">Allocation confirmed. Awaiting release of the entire container.</div>
+            </xpath>
+            <header position="inside">
+                <field name="pz_confirmed" invisible="1"/>
+                <button name="button_validate" type="object" string="Confirm Allocation" class="oe_highlight"
+                        invisible="state != 'draft' or not pz_batch_id or pz_confirmed"/>
+                <button name="action_pz_release" type="object" string="Complete Allocation and Release"
+                        confirm="I confirm that all actual charges for this container have been recorded and allocated. Release all receipts?"
+                        groups="account.group_account_user" class="oe_highlight"
+                        invisible="state != 'draft' or not pz_confirmed or pz_released_at"/>
+            </header>
+        </field>
+    </record>
+</odoo>

@@ -645,6 +645,12 @@ msgstr "O adiantamento deve ser positivo e não exceder o saldo da encomenda."
 
 #. module: pengzhan_base
 #. odoo-python
+#: code:addons/pengzhan_base/models/price_precision.py:0
+msgid "The unit price must match purchase order %s. Correct the order first, then recreate the bill."
+msgstr "O preço unitário deve coincidir com o da encomenda %s. Corrija primeiro a encomenda e volte a criar a fatura."
+
+#. module: pengzhan_base
+#. odoo-python
 #: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
 msgid "The advance purchase order cannot be changed."
 msgstr "Não é possível alterar a encomenda do adiantamento."

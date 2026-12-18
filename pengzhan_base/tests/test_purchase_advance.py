@@ -1,5 +1,5 @@
 from odoo import Command, fields
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
 
 
@@ -101,6 +101,40 @@ class TestPurchaseAdvance(TransactionCase):
         bill = self._bill()
         self.assertEqual(bill.amount_total, 1000)
         self.assertEqual(bill.invoice_line_ids.purchase_line_id, self.order.order_line)
+
+    def test_purchase_price_lock(self):
+        # 单价按四位精度校验，直接写行、账单命令和导入创建均不能绕过，数量仍可分次调整。
+        self.order.order_line.price_unit = 123.4567
+        bill = self._bill()
+        line = bill.invoice_line_ids
+        self.assertAlmostEqual(line.price_unit, 123.4567, places=4)
+        with self.assertRaises(ValidationError):
+            line.write({'price_unit': 123.4568})
+        with self.assertRaises(ValidationError):
+            bill.write({'invoice_line_ids': [Command.update(line.id, {'price_unit': 60000})]})
+        with self.assertRaises(ValidationError):
+            bill.copy({'invoice_line_ids': [Command.create(dict(
+                self.order.order_line._prepare_account_move_line(), price_unit=1, quantity=1))]})
+        line.quantity = 4
+        self._post_bill(bill)
+        self.assertEqual(self.order.order_line.qty_to_invoice, 6)
+
+    def test_stale_price_and_rebill_after_receipt(self):
+        # 已收货的旧草稿不能按旧价过账；取消后重新开单按新价，不覆盖已完成移动。
+        receipt = self._receive()
+        old = self._bill()
+        old.invoice_date = fields.Date.today()
+        # 先完成草稿日期的延迟重算，模拟采购员在另一笔操作中改价。
+        self.env.flush_all()
+        self.order.order_line.price_unit = 115
+        with self.assertRaises(ValidationError):
+            old.action_post()
+        old.button_cancel()
+        fresh = self._bill()
+        self.assertEqual(fresh.invoice_line_ids.price_unit, 115)
+        self._post_bill(fresh)
+        self.assertEqual(receipt.move_ids.price_unit, 100)
+        self.assertEqual(fresh.amount_total, 1150)
 
     def _receive(self):
         # 按订单全量确认收货，使用真实库存移动触发开单量计算。

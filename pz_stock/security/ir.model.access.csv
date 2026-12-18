@@ -1,4 +1,5 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+container_batch_internal,Container batch linkage,model_pz_container_batch,base.group_user,1,1,1,0
 project_type_read,Project type read,model_pz_project_type,base.group_user,1,0,0,0
 material_stock_read,Material quantities,model_pz_material_report,stock.group_stock_user,1,0,0,0
 material_cost_read,Material costs,model_pz_material_report,pengzhan_base.group_product_cost_reader,1,0,0,0

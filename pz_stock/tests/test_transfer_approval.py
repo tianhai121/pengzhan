@@ -56,6 +56,27 @@ class TestTransferApproval(TransactionCase):
             ('location_id', '=', location.id), ('product_id', '=', self.product.id)])
         return sum(quants.mapped('quantity')), sum(quants.mapped('reserved_quantity'))
 
+    def test_bin_transfer(self):
+        # 仅对应库管可换货位；发出到在途后接收数量不变，实际落在接收货架。
+        src, dst = self.env['stock.location'].create([
+            {'name': 'Shelf', 'location_id': loc.id} for loc in (self.src, self.dst)])
+        self.env['stock.quant']._update_available_quantity(self.product, src, 4)
+        p = self._transfer(self.cross, self.dst, 3)
+        p.action_pz_submit()
+        with self.assertRaises(AccessError):
+            p.move_line_ids.with_user(self.applicant).location_id = src
+        with self.assertRaises(ValidationError):
+            p.move_line_ids.with_user(self.sender).location_id = dst
+        p.move_line_ids.with_user(self.sender).location_id = src
+        p.with_user(self.sender).action_pz_dispatch()
+        self.assertEqual(self._stock(src), (1, 0))
+        receipt = p.pz_receipt_id.with_user(self.receiver)
+        with self.assertRaises(AccessError):
+            receipt.move_line_ids.with_user(self.sender).location_dest_id = dst
+        receipt.move_line_ids.location_dest_id = dst
+        receipt.action_pz_receive()
+        self.assertEqual(self._stock(dst), (3, 0))
+
     def test_cross_transfer(self):
         # 两次审核分别产生真实库存变动，接收单不能改量、取消或重复确认。
         p = self._transfer(self.cross, self.dst, 5)

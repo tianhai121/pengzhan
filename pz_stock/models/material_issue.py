@@ -1,3 +1,5 @@
+from collections import defaultdict
+
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 from odoo.tools import float_compare
@@ -95,6 +97,49 @@ class ReturnPicking(models.TransientModel):
 class StockMove(models.Model):
     _inherit = 'stock.move'
 
+    def _pz_return_bins(self):
+        # 按原领用移动、批号和货位核对基本单位数量，已退或已提交待收的部分不能重复分配。
+        for origin in self.origin_returned_move_id:
+            used = defaultdict(float)
+            prior = origin.returned_move_ids.filtered(
+                lambda m: m not in self and m.state != 'cancel' and (m.state == 'done' or m.picking_id.pz_stage))
+            for line in prior.move_line_ids:
+                used[line.lot_id, line.location_dest_id] += line.quantity_product_uom
+            # 同一货位可能不连续出现，逐行扣除历史已退，保留 A、B、A 的原始次序。
+            available = defaultdict(list)
+            for original in origin.move_line_ids.sorted('id'):
+                key = original.lot_id, original.location_id
+                consumed = min(used[key], original.quantity_product_uom)
+                used[key] -= consumed
+                available[original.lot_id].append([original.location_id, original.quantity_product_uom - consumed])
+            rounding = origin.product_id.uom_id.rounding
+            for move in self.filtered(lambda m: m.origin_returned_move_id == origin):
+                for line in move.move_line_ids.sorted('id'):
+                    need = line.quantity_product_uom
+                    allocations = []
+                    for entry in available[line.lot_id]:
+                        loc, qty = entry
+                        if float_compare(qty, 0, precision_rounding=rounding) <= 0:
+                            continue
+                        take = min(need, qty)
+                        allocations.append((loc, take))
+                        entry[1] -= take
+                        need -= take
+                        if float_compare(need, 0, precision_rounding=rounding) <= 0:
+                            break
+                    if float_compare(need, 0, precision_rounding=rounding) > 0:
+                        raise ValidationError(_('Return materials against the original issue.'))
+                    for index, (loc, take) in enumerate(allocations):
+                        if len(allocations) == 1:
+                            line.location_dest_id = loc
+                        else:
+                            vals = {'quantity': take, 'product_uom_id': move.product_id.uom_id.id,
+                                    'location_dest_id': loc.id}
+                            if not index:
+                                line.write(vals)
+                            else:
+                                line.copy(dict(vals, move_id=move.id, picking_id=move.picking_id.id))
+
     pz_material_cost = fields.Float(string='Material Cost', compute='_compute_material_cost',
                                     digits=(16, 2), groups='pengzhan_base.group_product_cost_reader')
     pz_material_unit_cost = fields.Float(string='Material Unit Cost', compute='_compute_material_cost',
@@ -124,11 +169,17 @@ class StockMove(models.Model):
             lines = move.move_line_ids.filtered('picked')
             source, dest = (move.location_dest_id, move.location_id) if picking.return_id else (
                 move.location_id, move.location_dest_id)
+            # 领料允许原仓下级货位；虚拟一端仍须严格匹配，退料再按原明细核对。
             if (source.usage != 'internal' or dest != virtual or virtual.usage != 'inventory'
                     or move.product_id.type != 'product' or move.product_id.valuation != 'real_time'
-                    or any(l.location_id != move.location_id or l.location_dest_id != move.location_dest_id
-                           or l._should_exclude_for_valuation() for l in lines)):
+                    or any(l._should_exclude_for_valuation() for l in lines)):
                 raise ValidationError(_('Check the material product and issue locations.'))
+            for line in lines:
+                loc, other = (line.location_dest_id, line.location_id) if picking.return_id else (
+                    line.location_id, line.location_dest_id)
+                if (other != virtual or loc.usage != 'internal' or loc.pz_hold or not loc.active
+                        or loc.warehouse_id != source.warehouse_id or not loc.parent_path.startswith(source.parent_path)):
+                    raise ValidationError(_('Check the material product and issue locations.'))
             if picking.return_id:
                 original = move.origin_returned_move_id
                 if (original.picking_id != picking.return_id or original.product_id != move.product_id

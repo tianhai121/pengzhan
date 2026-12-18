@@ -15,7 +15,7 @@ class PosSession(models.Model):
     _inherit = 'pos.session'
 
     def check_sale_stock(self, items):
-        # 仅检查当前会话出库位置，合并正向明细，不用同一订单尚未入库的退款抵扣。
+        # 合并正向明细，按会话出库位置及其内部货位统计可用量，不含预留和本单退款。
         self.ensure_one()
         self.check_access_rights('read')
         self.check_access_rule('read')
@@ -26,9 +26,11 @@ class PosSession(models.Model):
         products = self.env['product.product'].browse(list(demand)).filtered(lambda p: p.type == 'product')
         location = self.config_id.picking_type_id.default_location_src_id
         if products and location.usage == 'internal':
-            quantities = dict(self.env['stock.quant']._read_group(
-                [('location_id', '=', location.id), ('product_id', 'in', products.ids)],
-                ['product_id'], ['quantity:sum']))
+            totals = self.env['stock.quant']._read_group(
+                [('location_id', 'child_of', location.id), ('location_id.usage', '=', 'internal'),
+                 ('product_id', 'in', products.ids)],
+                ['product_id'], ['quantity:sum', 'reserved_quantity:sum'])
+            quantities = {product: qty - reserved for product, qty, reserved in totals}
             for product in products:
                 if float_compare(quantities.get(product, 0), demand[product.id],
                                  precision_rounding=product.uom_id.rounding) < 0:

@@ -66,8 +66,15 @@ class AccountMove(models.Model):
                        Command.create(po._pz_advance_values(amount)))
             super(AccountMove, bill).write({'invoice_line_ids': [command]})
 
+    @api.constrains('invoice_line_ids', 'line_ids', 'currency_id', 'date', 'move_type')
+    def _pz_check_bill_prices(self):
+        # 保存表头或明细时复核草稿，尤其是换币种或订单在开单后改价的情况。
+        self.filtered(lambda m: m.move_type == 'in_invoice' and m.state == 'draft'
+                      ).invoice_line_ids._pz_check_purchase_price()
+
     def _post(self, soft=True):
-        # 过账前再次核对预付额度及关联关系，保留原生过账及支付规则。
+        # 在库存差价调整前再次核对采购价格及预付款，防止旧草稿按过期价格过账。
+        self._pz_check_bill_prices()
         self._pz_sync_advance(posting=True)
         return super()._post(soft=soft)
 

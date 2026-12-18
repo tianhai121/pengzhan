@@ -660,6 +660,12 @@ msgstr "预付金额须大于零且不得超过订单剩余可预付金额。"
 
 #. module: pengzhan_base
 #. odoo-python
+#: code:addons/pengzhan_base/models/price_precision.py:0
+msgid "The unit price must match purchase order %s. Correct the order first, then recreate the bill."
+msgstr "单价必须与采购订单 %s 一致。请先更正采购订单，再重新创建账单。"
+
+#. module: pengzhan_base
+#. odoo-python
 #: code:addons/pengzhan_base/models/purchase_advance_bill.py:0
 msgid "The advance purchase order cannot be changed."
 msgstr "不能更换预付款关联的采购订单。"

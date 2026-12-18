@@ -1,4 +1,5 @@
 from odoo import _, api, fields, models
+from odoo.tools import float_compare
 from odoo.exceptions import AccessError, ValidationError
 
 
@@ -94,7 +95,25 @@ class MoveLine(models.Model):
         return lines
 
     def write(self, vals):
-        # 禁止以详细操作替换已提交的商品、批次、数量和路线。
+        # 仅允许负责仓库的库管在审核前更换本仓明细货位，其余已提交字段继续锁定。
+        if len(self) == 1 and _locked(self.picking_id) and set(vals) in ({'location_id'}, {'location_dest_id'}):
+            p = self.picking_id
+            sending = 'location_id' in vals
+            if self.move_id.picking_id != p or (not sending and not p.pz_dispatch_id):
+                raise AccessError(_('Submitted transfers are locked.'))
+            p._pz_check_keeper('dispatch' if sending else 'receive')
+            root = p.location_id if sending else p.location_dest_id
+            dest = self.env['stock.location'].browse(next(iter(vals.values()))).exists()
+            if (not dest or not dest.active or dest.usage != 'internal' or dest.pz_hold
+                    or dest.company_id != p.company_id or not dest.parent_path.startswith(root.parent_path)):
+                raise ValidationError(_('Detailed operations must follow the transfer route.'))
+            if sending and dest != self.location_id:
+                available = self.move_id._get_available_quantity(
+                    dest, lot_id=self.lot_id, package_id=self.package_id, owner_id=self.owner_id, strict=True)
+                if float_compare(available, self.quantity_product_uom, precision_rounding=self.product_id.uom_id.rounding) < 0:
+                    raise ValidationError(_('Insufficient stock for %(product)s in %(location)s.',
+                                            product=self.product_id.display_name, location=dest.display_name))
+            return super(MoveLine, self.with_env(p._pz_processing().env)).write(vals)
         if set(vals) & {'quantity', 'quantity_product_uom', 'product_uom_id', 'picked', 'product_id',
                         'location_id', 'location_dest_id', 'move_id', 'picking_id', 'lot_id', 'lot_name',
                         'owner_id', 'package_id', 'result_package_id', 'quant_id', 'state'}:
