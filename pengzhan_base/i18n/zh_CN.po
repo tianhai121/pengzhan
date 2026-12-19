@@ -733,3 +733,21 @@ msgstr "退货后已开数量超过可开数量，请先创建退款单。"
 #: code:addons/pengzhan_base/models/purchase_return_billing.py:0
 msgid "No returned items require a credit note."
 msgstr "没有需要开退款单的退货明细。"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_product_template__import_name_zh
+#: model:ir.model.fields,field_description:pengzhan_base.field_product_product__import_name_zh
+msgid "Chinese Product Name"
+msgstr "中文产品名称"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_product_template__import_name_pt
+#: model:ir.model.fields,field_description:pengzhan_base.field_product_product__import_name_pt
+msgid "Portuguese Product Name"
+msgstr "葡语产品名称"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/product_template.py:0
+msgid "Provide both Chinese and Portuguese product names without mapping the standard Name column."
+msgstr "请同时填写中文和葡语产品名称，不要再映射标准名称列。"

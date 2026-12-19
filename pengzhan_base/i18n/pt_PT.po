@@ -720,3 +720,21 @@ msgstr ""
 #: code:addons/pengzhan_base/models/purchase_return_billing.py:0
 msgid "No returned items require a credit note."
 msgstr "Não há devoluções que exijam uma nota de crédito."
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_product_template__import_name_zh
+#: model:ir.model.fields,field_description:pengzhan_base.field_product_product__import_name_zh
+msgid "Chinese Product Name"
+msgstr "Nome do produto em chinês"
+
+#. module: pengzhan_base
+#: model:ir.model.fields,field_description:pengzhan_base.field_product_template__import_name_pt
+#: model:ir.model.fields,field_description:pengzhan_base.field_product_product__import_name_pt
+msgid "Portuguese Product Name"
+msgstr "Nome do produto em português"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/product_template.py:0
+msgid "Provide both Chinese and Portuguese product names without mapping the standard Name column."
+msgstr "Preencha os nomes do produto em chinês e português sem mapear a coluna Nome padrão."

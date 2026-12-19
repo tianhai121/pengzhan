@@ -82,3 +82,30 @@ class TestProductRules(TransactionCase):
         uncoded = self._product(False)
         uncoded.action_archive()
         self.assertFalse(uncoded.default_code)
+
+    def test_bilingual_template_import(self):
+        # 按外部 ID 建档再更新，切换导入语言后仍只维护同一个模板及其指定译名。
+        for lang in ('zh_CN', 'pt_PT', 'pt_AO'):
+            self.env['res.lang']._activate_lang(lang)
+        model = self.env['product.template'].with_context(import_file=True, lang='pt_AO')
+        columns = ['id', 'default_code', 'categ_id/.id', 'import_name_zh', 'import_name_pt']
+        row = ['__import__.pz_rule_lang', 'PZ-RULE-LANG', str(self.category.id), '变压器', 'Transformador']
+        result = model.load(columns, [row])
+        self.assertTrue(result['ids'], result['messages'])
+        product = model.browse(result['ids'])
+        self.assertEqual(product.with_context(lang='zh_CN').name, row[3])
+        self.assertEqual(product.name, row[4])
+        product.with_context(lang='en_US').write({'name': 'Transformer'})
+        row[3:] = ['变压器 A', 'Transformador A']
+        updated = model.with_context(lang='zh_CN').load(columns, [row])
+        self.assertEqual(updated['ids'], product.ids, updated['messages'])
+        for lang in ('pt_AO', 'pt_PT'):
+            self.assertEqual(product.with_context(lang=lang).name, row[4])
+        self.assertEqual(product.with_context(lang='zh_CN').name, row[3])
+        self.assertEqual(product.with_context(lang='en_US').name, 'Transformer')
+        self.assertFalse(model.load(columns, [row[:-1] + ['']])['ids'])
+        self.assertFalse(model.load(columns + ['name'], [row + ['Conflict']])['ids'])
+        self.assertEqual(product.name, row[4])
+        regular = model.load(['id', 'name'], [[row[0], 'Original']])
+        self.assertEqual(regular['ids'], product.ids)
+        self.assertEqual(product.name, 'Original')

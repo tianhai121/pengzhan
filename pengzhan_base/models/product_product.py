@@ -5,6 +5,9 @@ class ProductProduct(models.Model):
     _inherit = 'product.product'
 
     default_code = fields.Char(copy=False, tracking=True)
+    # 双语导入仅在模板入口处理，避免变体通过委托继承显示无法生效的映射列。
+    import_name_zh = fields.Char(related='product_tmpl_id.import_name_zh', readonly=True, exportable=False)
+    import_name_pt = fields.Char(related='product_tmpl_id.import_name_pt', readonly=True, exportable=False)
     lst_price = fields.Float(tracking=True, digits=(16, 0))
     standard_price = fields.Float(
         tracking=True, digits=(16, 2), groups='pengzhan_base.group_product_cost_reader')

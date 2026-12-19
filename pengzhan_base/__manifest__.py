@@ -1,7 +1,7 @@
 {
     'name': 'Pengzhan Base',
     'summary': 'Product category hierarchy and multilingual inventory names',
-    'version': '17.0.1.18.0',
+    'version': '17.0.1.19.0',
     'category': 'Inventory/Inventory',
     'license': 'LGPL-3',
     'depends': ['stock', 'point_of_sale', 'purchase_stock', 'sms', 'stock_landed_costs', 'sale_stock',
