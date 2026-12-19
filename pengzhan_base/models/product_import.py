@@ -60,7 +60,7 @@ class ProductImport(models.TransientModel):
         return len(result), result
 
     def execute_import(self, fields, columns, options, dryrun=False):
-        # 业务表按产品编码定位记录，任何失败回滚当前批次；测试也回滚附件、翻译和编号。
+        # 按编码导入，先排除未映射或无权写入的成本；失败和预检均回滚当前批次。
         if not self._is_product_sheet(columns):
             return super().execute_import(fields, columns, options, dryrun=dryrun)
         try:
@@ -70,7 +70,11 @@ class ProductImport(models.TransientModel):
                     raise ValidationError(_("Use the original eight product column headings."))
                 data = [dict(zip(columns, row)) for row in rows[1:]]
                 for key, target in zip(columns, fields):
-                    if key == '成本' and not target and not any(row[key] for row in data):
+                    if key == '成本' and (not target or target == COLUMNS[key]):
+                        # 即使客户端提交了成本映射，也必须按当前用户的字段权限判断。
+                        if not target or target not in self.env['product.template'].check_field_access_rights('write', None):
+                            for row in data:
+                                row[key] = ''
                         continue
                     if target != COLUMNS[key]:
                         raise ValidationError(_("Check the field mapping and access rights for %s.", key))

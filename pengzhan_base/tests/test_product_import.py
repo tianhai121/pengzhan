@@ -25,8 +25,8 @@ class TestProductImport(TransactionCase):
         cls.unit = cls.env.ref('uom.product_uom_unit').with_context(lang='zh_CN')
         cls.row = ['', '', '测试变压器', 'Teste PZ', 'Test Oil / Test Voltage', 100, 80, cls.unit.name]
 
-    def _run_sheet(self, rows, dryrun=False, picture=False, user=None):
-        # 从真实工作簿经过预览、自动匹配、导入，故意保留空行检测图片错行。
+    def _run_sheet(self, rows, dryrun=False, picture=False, user=None, cost_mapping=None):
+        # 用真实工作簿模拟自动匹配、手动修改成本映射和空行后的图片定位。
         book = Workbook()
         sheet = book.active
         sheet.append(list(COLUMNS))
@@ -46,6 +46,8 @@ class TestProductImport(TransactionCase):
         preview = importer.parse_preview(options)
         self.assertNotIn('error', preview, preview.get('error'))
         fields = [preview['matches'].get(i, [False])[0] for i in range(8)]
+        if cost_mapping is not None:
+            fields[list(COLUMNS).index('成本')] = cost_mapping
         return importer.execute_import(fields, list(COLUMNS), options, dryrun=dryrun)
 
     def test_create_update_and_rollback(self):
@@ -82,8 +84,25 @@ class TestProductImport(TransactionCase):
         self.assertFalse(self.env['product.product'].search([('default_code', '=', row[1])]))
 
     def test_cost_rights(self):
-        # 普通内部用户不能通过成本列绕过字段权限。
+        # 普通用户即使显式提交成本映射，也只能导入其他字段。
         user = new_test_user(self.env, login='pz_import_no_cost', groups='stock.group_stock_manager')
-        result = self._run_sheet([self.row], user=user)
-        self.assertFalse(result['ids'])
-        self.assertIn('成本', result['messages'][0]['message'])
+        for mapping in (None, 'standard_price'):
+            row = self.row.copy()
+            row[1] = 'QA-COST-%s' % mapping
+            result = self._run_sheet([row], user=user, cost_mapping=mapping)
+            self.assertTrue(result['ids'], result['messages'])
+            product = self.env['product.template'].browse(result['ids'])
+            self.assertEqual(product.standard_price, 0)
+            self.assertEqual(product.list_price, 100)
+
+    def test_unmapped_cost(self):
+        # 有权限但主动取消映射时，忽略成本原值，重复导入也不覆盖已有成本。
+        row = self.row.copy()
+        row[1] = 'QA-COST-SKIP'
+        result = self._run_sheet([row], cost_mapping=False)
+        self.assertTrue(result['ids'], result['messages'])
+        product = self.env['product.template'].browse(result['ids'])
+        self.assertEqual(product.standard_price, 0)
+        product.standard_price = 23
+        self.assertEqual(self._run_sheet([row], cost_mapping=False)['ids'], product.ids)
+        self.assertEqual(product.standard_price, 23)
