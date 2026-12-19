@@ -1,4 +1,8 @@
-from odoo import api, fields, models
+from odoo import _, api, fields, models
+from odoo.exceptions import ValidationError
+
+
+_TEMPLATE_CREATE = object()
 
 
 class ProductProduct(models.Model):
@@ -22,6 +26,31 @@ class ProductProduct(models.Model):
         # 变体上下文默认值不会经过模板 default_get，显式复用同一创建规则。
         values = super().default_get(fields_list)
         return self.env['product.template']._prepare_creation_defaults(values, fields_list)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        # 模板在变体生成后才回写手填编码，内部创建的变体由模板统一补号。
+        products = super().create(vals_list)
+        if self.env.context.get('_pz_template_create') is not _TEMPLATE_CREATE:
+            products._assign_missing_codes()
+        return products
+
+    def _assign_missing_codes(self):
+        # 使用事务序列，预检回滚不消耗编号；跳过所有公司及归档记录已占用的编码。
+        missing = self.filtered(lambda p: not (p.default_code or '').strip())
+        if not missing:
+            return
+        sequence = self.env.ref('pengzhan_base.sequence_product_code')
+        self.flush_model(['default_code'])
+        for product in missing:
+            while True:
+                code = sequence.next_by_id()
+                if len(code) != 7:
+                    raise ValidationError(_("The six-digit product sequence is exhausted."))
+                self.env.cr.execute('SELECT 1 FROM product_product WHERE default_code = %s', (code,))
+                if not self.env.cr.fetchone():
+                    product.default_code = code
+                    break
 
     def _archive_reference(self, reference):
         # 全库检查编号占用，仅读取是否存在，避免公司记录规则漏掉冲突编号。

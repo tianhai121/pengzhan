@@ -738,3 +738,81 @@ msgstr "Nome do produto em português"
 #: code:addons/pengzhan_base/models/product_template.py:0
 msgid "Provide both Chinese and Portuguese product names without mapping the standard Name column."
 msgstr "Preencha os nomes do produto em chinês e português sem mapear a coluna Nome padrão."
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/product_product.py:0
+msgid "The six-digit product sequence is exhausted."
+msgstr "A sequência de seis dígitos dos produtos está esgotada."
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/product_import.py:0
+msgid "Anchor one picture per product row in the picture column."
+msgstr "Coloque no máximo uma imagem por linha na coluna de imagens."
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/product_import.py:0
+msgid "Use the original eight product column headings."
+msgstr "Mantenha os oito cabeçalhos originais da folha de produtos."
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/product_import.py:0
+msgid "Check the field mapping and access rights for %s."
+msgstr "Verifique o mapeamento e as permissões do campo %s."
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/product_import.py:0
+msgid "Duplicate product code in the file: %s"
+msgstr "Código de produto duplicado no ficheiro: %s"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/product_import.py:0
+msgid "Row %(row)s: %(error)s"
+msgstr "Linha %(row)s: %(error)s"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/product_import.py:0
+msgid "Archived or multi-variant product: %s"
+msgstr "Produto arquivado ou com várias variantes: %s"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/product_import.py:0
+msgid "Name already exists. Provide the product code: %s"
+msgstr "O nome já existe. Indique o código do produto: %s"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/product_import.py:0
+msgid "New products require both names, a category and a unit."
+msgstr "Indique os nomes em chinês e português, a categoria e a unidade para novos produtos."
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/product_import.py:0
+msgid "Specify a unique leaf category path: %s"
+msgstr "Indique um caminho único para a categoria final: %s"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/product_import.py:0
+msgid "Specify a unique active unit: %s"
+msgstr "Indique uma unidade ativa e única: %s"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/product_import.py:0
+msgid "The unit differs from the existing product."
+msgstr "A unidade difere da unidade do produto existente."
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/product_import.py:0
+msgid "Enter a non-negative number for %s."
+msgstr "Introduza um número não negativo em %s."

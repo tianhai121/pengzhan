@@ -100,7 +100,7 @@
         <field name="inherit_id" ref="product.product_template_only_form_view"/>
         <field name="arch" type="xml">
             <field name="default_code" position="attributes">
-                <attribute name="required">product_variant_count &lt;= 1</attribute>
+                <attribute name="required">id and product_variant_count &lt;= 1</attribute>
             </field>
         </field>
     </record>
@@ -110,7 +110,7 @@
         <field name="inherit_id" ref="product.product_normal_form_view"/>
         <field name="arch" type="xml">
             <field name="default_code" position="attributes">
-                <attribute name="required">1</attribute>
+                <attribute name="required">id != False</attribute>
             </field>
         </field>
     </record>

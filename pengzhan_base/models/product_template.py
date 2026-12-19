@@ -1,6 +1,8 @@
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
+from .product_product import _TEMPLATE_CREATE
+
 
 class ProductTemplate(models.Model):
     _inherit = 'product.template'
@@ -16,6 +18,16 @@ class ProductTemplate(models.Model):
     # 导入列仅传递译名，产品档案仍以原生 name 为唯一数据源。
     import_name_zh = fields.Char('Chinese Product Name', store=False, copy=False, exportable=False)
     import_name_pt = fields.Char('Portuguese Product Name', store=False, copy=False, exportable=False)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        # 只处理本次模板新建的变体；直接建变体时由变体自身负责分配。
+        if not self.env.context.get('create_product_product', True):
+            return super().create(vals_list)
+        creator = self.with_context(_pz_template_create=_TEMPLATE_CREATE)
+        templates = super(ProductTemplate, creator).create(vals_list).with_env(self.env)
+        templates.with_context(active_test=False).product_variant_ids._assign_missing_codes()
+        return templates
 
     @api.model
     def _prepare_import_names(self, values):

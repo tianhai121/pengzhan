@@ -751,3 +751,81 @@ msgstr "葡语产品名称"
 #: code:addons/pengzhan_base/models/product_template.py:0
 msgid "Provide both Chinese and Portuguese product names without mapping the standard Name column."
 msgstr "请同时填写中文和葡语产品名称，不要再映射标准名称列。"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/product_product.py:0
+msgid "The six-digit product sequence is exhausted."
+msgstr "六位产品流水号已用尽。"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/product_import.py:0
+msgid "Anchor one picture per product row in the picture column."
+msgstr "请把图片放在产品图片列，每行最多一张。"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/product_import.py:0
+msgid "Use the original eight product column headings."
+msgstr "请保留产品模板的八个原始表头。"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/product_import.py:0
+msgid "Check the field mapping and access rights for %s."
+msgstr "请检查“%s”的字段映射和访问权限。"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/product_import.py:0
+msgid "Duplicate product code in the file: %s"
+msgstr "文件中产品编码重复：%s"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/product_import.py:0
+msgid "Row %(row)s: %(error)s"
+msgstr "第 %(row)s 行：%(error)s"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/product_import.py:0
+msgid "Archived or multi-variant product: %s"
+msgstr "产品已归档或包含多个变体：%s"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/product_import.py:0
+msgid "Name already exists. Provide the product code: %s"
+msgstr "名称已存在，请填写产品编码：%s"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/product_import.py:0
+msgid "New products require both names, a category and a unit."
+msgstr "新增产品必须填写中葡名称、产品类别和单位。"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/product_import.py:0
+msgid "Specify a unique leaf category path: %s"
+msgstr "请填写可唯一匹配的末级类别路径：%s"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/product_import.py:0
+msgid "Specify a unique active unit: %s"
+msgstr "请填写可唯一匹配的有效单位：%s"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/product_import.py:0
+msgid "The unit differs from the existing product."
+msgstr "单位与已有产品不一致，请核对。"
+
+#. module: pengzhan_base
+#. odoo-python
+#: code:addons/pengzhan_base/models/product_import.py:0
+msgid "Enter a non-negative number for %s."
+msgstr "“%s”必须填写非负数。"

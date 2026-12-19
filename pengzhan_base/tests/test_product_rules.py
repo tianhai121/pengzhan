@@ -22,7 +22,7 @@ class TestProductRules(TransactionCase):
         })
 
     def test_creation_defaults_and_form_requirements(self):
-        # 普通创建默认可库存，显式类型仍保留；非末级类别清空且页面必填。
+        # 新建可留空编码，保存后的表单仍必填；保留类型、类别和 POS 默认规则。
         parent = self.env['product.category'].create({'name': 'Product Rule Parent'})
         self.category.parent_id = parent
         for model, view in [('product.template', 'product.product_template_only_form_view'),
@@ -43,14 +43,14 @@ class TestProductRules(TransactionCase):
                 self.assertTrue(all(n.get('required') == '1' for n in arch.xpath('//field[@name="%s"]' % field)))
             reference = arch.xpath('//field[@name="default_code"]')
             self.assertTrue(reference)
-            expected = 'product_variant_count <= 1' if model == 'product.template' else '1'
+            expected = 'id and product_variant_count <= 1' if model == 'product.template' else 'id != False'
             self.assertTrue(all(n.get('required') == expected for n in reference))
         explicit = self._product('PZ-RULE-EXPLICIT', detailed_type='service', available_in_pos=False)
         self.assertEqual(explicit.detailed_type, 'service')
         self.assertFalse(explicit.available_in_pos)
 
     def test_reference_unique_including_archived_and_write(self):
-        # 数据库约束覆盖创建、修改、归档记录和模板对变体编号的反向写入。
+        # 保留唯一性约束；复制时生成新号，不沿用原编号。
         first = self._product('PZ-RULE-UNIQUE')
         second = self._product('PZ-RULE-SECOND')
         for operation in (
@@ -65,10 +65,12 @@ class TestProductRules(TransactionCase):
         with self.assertRaises(IntegrityError), self.cr.savepoint(), mute_logger('odoo.sql_db'):
             self._product(first.default_code)
             self.env.flush_all()
+        # 原生直接新建变体的返回上下文禁止生成模板变体，正常页面重新读取后复制则应补号。
         self.assertFalse(second.copy().default_code)
+        self.assertRegex(self.env['product.product'].browse(second.id).copy().default_code, r'^P\d{6}$')
 
     def test_archive_collision_restore_and_template(self):
-        # 模板归档联动编号；冲突加序号，原编号可复用，恢复不抢回原编号。
+        # 模板归档联动编号；自动编号与手填编号沿用相同的归档规则。
         product = self._product('PZ-RULE-ARCHIVE')
         self._product('PZ-RULE-ARCHIVE-deactivated', active=False)
         product.product_tmpl_id.action_archive()
@@ -79,9 +81,11 @@ class TestProductRules(TransactionCase):
         product.action_unarchive()
         self.assertEqual(product.default_code, 'PZ-RULE-ARCHIVE-deactivated-2')
         self.assertEqual(replacement.default_code, 'PZ-RULE-ARCHIVE')
-        uncoded = self._product(False)
-        uncoded.action_archive()
-        self.assertFalse(uncoded.default_code)
+        generated = self._product(False)
+        code = generated.default_code
+        self.assertRegex(code, r'^P\d{6}$')
+        generated.action_archive()
+        self.assertEqual(generated.default_code, code + '-deactivated')
 
     def test_bilingual_template_import(self):
         # 按外部 ID 建档再更新，切换导入语言后仍只维护同一个模板及其指定译名。

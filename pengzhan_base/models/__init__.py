@@ -20,3 +20,4 @@ from . import stock_picking_report
 from . import delivery_report
 from . import cost_access
 from . import landed_cost
+from . import product_import
